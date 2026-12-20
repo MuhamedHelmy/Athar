@@ -462,7 +462,7 @@
                 <button type="button" data-fmt="12">١٢ س</button>
                 <button type="button" data-fmt="24">٢٤ س</button>
               </div>
-              <a>القاهرة</a>
+              <button type="button" id="locBtn" style="border:0;background:none;color:var(--gold);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer" title="تحديث حسب موقعك">📍 القاهرة</button>
             </div>
           </div>
           <div class="next"><div><small>الصلاة القادمة</small><b id="nextName">—</b></div><div style="text-align:left"><small>متبقي</small><div class="cd" id="cd">--:--</div></div></div>
@@ -1151,7 +1151,7 @@ setGreet('صديقي');
   } catch {}
 })();
 
-const PRAYERS = [['الفجر','05:18'],['الشروق','06:47'],['الظهر','11:58'],['العصر','14:47'],['المغرب','17:07'],['العشاء','18:30']];
+let PRAYERS = [['الفجر','05:14'],['الشروق','06:46'],['الظهر','11:55'],['العصر','14:40'],['المغرب','17:00'],['العشاء','18:24']];
 let timeFmt = localStorage.getItem('baqiyat-timefmt') || '12';
 function fmtHM(h24, m, sec){
   const mm = String(m).padStart(2,'0');
@@ -1177,6 +1177,71 @@ updateFmtUI();
 try{
   document.getElementById('greg').textContent = '📅 ' + new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(now);
 }catch(e){}
+
+function applyTimings(t, label){
+  const clean = s => String(s || '').slice(0, 5);
+  PRAYERS = [
+    ['الفجر', clean(t.Fajr)],
+    ['الشروق', clean(t.Sunrise)],
+    ['الظهر', clean(t.Dhuhr)],
+    ['العصر', clean(t.Asr)],
+    ['المغرب', clean(t.Maghrib)],
+    ['العشاء', clean(t.Isha)],
+  ];
+  document.getElementById('locBtn').textContent = '📍 ' + label;
+  tickPrayer();
+}
+
+async function loadPrayerTimes(lat, lon, label){
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const yyyy = d.getFullYear();
+  const cacheKey = `baqiyat-pt-${TODAY}-${lat ? lat.toFixed(2)+','+lon.toFixed(2) : 'cairo'}`;
+  const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+  if(cached){ applyTimings(cached.t, cached.label); return; }
+  try {
+    const url = lat !== undefined
+      ? `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${lat}&longitude=${lon}&method=5`
+      : `https://api.aladhan.com/v1/timingsByCity/${dd}-${mm}-${yyyy}?city=Cairo&country=Egypt&method=5`;
+    const r = await fetch(url);
+    if(!r.ok) return;
+    const data = await r.json();
+    const timings = data?.data?.timings;
+    if(!timings) return;
+    const locLabel = label || 'القاهرة';
+    localStorage.setItem(cacheKey, JSON.stringify({t: timings, label: locLabel}));
+    applyTimings(timings, locLabel);
+  } catch {}
+}
+
+function requestLocation(){
+  if(!navigator.geolocation){ toast('المتصفح لا يدعم تحديد الموقع'); return; }
+  document.getElementById('locBtn').textContent = '📍 جاري التحديد…';
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const { latitude, longitude } = pos.coords;
+      localStorage.setItem('baqiyat-loc', JSON.stringify({lat: latitude, lon: longitude}));
+      loadPrayerTimes(latitude, longitude, 'موقعك الحالي');
+      toast('📍 تم تحديث مواقيت الصلاة حسب موقعك بدقة');
+    },
+    () => {
+      document.getElementById('locBtn').textContent = '📍 القاهرة';
+      toast('لم يتم السماح بالموقع — تم عرض مواقيت القاهرة');
+    },
+    {enableHighAccuracy: false, timeout: 8000}
+  );
+}
+document.getElementById('locBtn').onclick = requestLocation;
+
+(function initPrayers(){
+  const savedLoc = JSON.parse(localStorage.getItem('baqiyat-loc') || 'null');
+  if(savedLoc && typeof savedLoc.lat === 'number'){
+    loadPrayerTimes(savedLoc.lat, savedLoc.lon, 'موقعك الحالي');
+  } else {
+    loadPrayerTimes();
+  }
+})();
 
 function tickPrayer(){
   const n = new Date(), mins = n.getHours()*60+n.getMinutes()+n.getSeconds()/60;
