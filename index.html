@@ -69,6 +69,9 @@
   .me{display:flex;align-items:center;gap:10px;padding:5px 5px 5px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line2)}
   .avatar{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:var(--bg);background:linear-gradient(135deg,var(--emerald),#9be7c9)}
   .me b{font-size:14px;display:block}.me small{font-size:11px;color:var(--gold)}
+  .login-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--bg);background:linear-gradient(135deg,var(--gold),#f3dca3);box-shadow:0 8px 24px -10px rgba(232,199,122,.7)}
+  .logout-btn{border:0;background:none;color:var(--muted);cursor:pointer;padding:6px;display:grid;place-items:center;border-radius:10px}
+  .logout-btn:hover{color:var(--danger);background:rgba(255,138,122,.1)}
 
   .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
   .col{display:flex;flex-direction:column;gap:24px;min-width:0}
@@ -256,9 +259,8 @@
       </label>
       <div class="top-actions">
         <button class="icon-btn" data-soon aria-label="الإشعارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
-        <div class="me">
-          <div class="txt"><b>أحمد محمود</b><small>★ المستوى ٢ · مثابر</small></div>
-          <div class="avatar">أ</div>
+        <div id="authArea">
+          <a class="login-btn" href="login.html">تسجيل الدخول</a>
         </div>
       </div>
     </header>
@@ -397,10 +399,24 @@ const DEEDS = [
   {id:'kalima',cat:'akhlaq',icon:'chat',  t:'كلمة طيبة', d:'«والكلمة الطيبة صدقة»', pts:5},
 ];
 
-const KEY = 'baqiyat-' + new Date().toISOString().slice(0,10);
+const TODAY = new Date().toISOString().slice(0,10);
+const KEY = 'baqiyat-' + TODAY;
+let currentUser = null;
+let syncTimer = null;
 let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {fajr:true, sabah:true, tasbih:66, wird:4, sunan:4};
 let filter = 'all';
-const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const save = () => {
+  localStorage.setItem(KEY, JSON.stringify(state));
+  if(!currentUser) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    fetch('/api/deeds', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({date: TODAY, state})
+    }).catch(() => {});
+  }, 350);
+};
 const prog = d => d.target ? Math.min((state[d.id]||0)/d.target,1) : (state[d.id]?1:0);
 const pts  = d => d.target ? Math.round(Math.min(state[d.id]||0,d.target)*d.pts) : (state[d.id]?d.pts:0);
 
@@ -491,7 +507,65 @@ function confetti(){ const cs=['#e8c77a','#34c796','#7cc4ff','#ff9fb2','#fff'];
 const now = new Date();
 try{ document.getElementById('hijri').textContent = '🌙 ' + new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now); }catch(e){}
 const h = now.getHours();
-document.getElementById('greet').innerHTML = (h<12?'صباح الخير':h<18?'نهارك سعيد':'مساء النور') + ' يا <span>أحمد</span> 👋';
+const greetPrefix = h<12?'صباح الخير':h<18?'نهارك سعيد':'مساء النور';
+const setGreet = (name) => {
+  const el = document.getElementById('greet');
+  el.textContent = greetPrefix + ' يا ';
+  const sp = document.createElement('span');
+  sp.textContent = name;
+  el.appendChild(sp);
+  el.appendChild(document.createTextNode(' 👋'));
+};
+setGreet('صديقي');
+
+/* ---------- Auth & Neon DB sync ---------- */
+(async function initAuth(){
+  try {
+    const r = await fetch('/api/auth/me');
+    if(!r.ok) return;
+    const { user } = await r.json();
+    if(!user) return;
+    currentUser = user;
+    const firstName = user.name.trim().split(/\s+/)[0] || user.name;
+    setGreet(firstName);
+    const area = document.getElementById('authArea');
+    area.innerHTML = '';
+    const me = document.createElement('div');
+    me.className = 'me';
+    const txt = document.createElement('div');
+    txt.className = 'txt';
+    const b = document.createElement('b');
+    b.textContent = user.name;
+    const sm = document.createElement('small');
+    sm.textContent = '★ المستوى ٢ · مثابر';
+    txt.append(b, sm);
+    const av = document.createElement('div');
+    av.className = 'avatar';
+    av.textContent = firstName.charAt(0);
+    const out = document.createElement('button');
+    out.className = 'logout-btn';
+    out.title = 'تسجيل الخروج';
+    out.setAttribute('aria-label', 'تسجيل الخروج');
+    out.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
+    out.onclick = async () => {
+      await fetch('/api/auth/logout', {method:'POST'}).catch(()=>{});
+      location.reload();
+    };
+    me.append(txt, av, out);
+    area.appendChild(me);
+
+    const dr = await fetch('/api/deeds?date=' + encodeURIComponent(TODAY));
+    if(dr.ok){
+      const dd = await dr.json();
+      if(dd && dd.state){
+        state = dd.state;
+        localStorage.setItem(KEY, JSON.stringify(state));
+        renderDeeds(false);
+        lastP = renderStats();
+      }
+    }
+  } catch {}
+})();
 
 const PRAYERS = [['الفجر','05:18'],['الشروق','06:47'],['الظهر','11:58'],['العصر','14:47'],['المغرب','17:07'],['العشاء','18:30']];
 function tickPrayer(){

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>تسجيل الدخول — الباقيات الصالحات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#06130f; --bg2:#0b211b; --card:rgba(255,255,255,.04); --card2:rgba(255,255,255,.07);
+    --line:rgba(232,199,122,.16); --line2:rgba(255,255,255,.08);
+    --gold:#e8c77a; --gold2:#b8913f; --emerald:#34c796; --emerald2:#1d8f68;
+    --text:#f4efe1; --muted:#93a89e; --danger:#ff8a7a;
+    --r:26px; --shadow:0 28px 70px -24px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--text);background:var(--bg);
+    -webkit-font-smoothing:antialiased;display:grid;place-items:center;padding:24px 16px;overflow-x:hidden;
+  }
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;
+    background:
+      radial-gradient(900px 600px at 85% -10%, rgba(52,199,150,.2), transparent 60%),
+      radial-gradient(700px 500px at 5% 105%, rgba(232,199,122,.13), transparent 60%),
+      linear-gradient(180deg,#071713 0%, #050f0c 100%);}
+  .bg::before{content:"";position:absolute;inset:0;opacity:.065;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e8c77a' stroke-width='1'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E");
+    mask-image:radial-gradient(circle at 50% 35%, #000 0%, transparent 80%);}
+  .stars span{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.55;animation:tw 4s infinite ease-in-out}
+  @keyframes tw{50%{opacity:.08}}
+
+  .shell{
+    width:100%;max-width:980px;display:grid;grid-template-columns:1.05fr 1fr;
+    border-radius:30px;overflow:hidden;border:1px solid var(--line);
+    background:rgba(8,25,20,.78);backdrop-filter:blur(18px);box-shadow:var(--shadow);
+    animation:fadeUp .55s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+
+  /* Showcase side */
+  .showcase{
+    position:relative;padding:42px 38px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+    background:
+      radial-gradient(460px 280px at 15% 0%, rgba(232,199,122,.22), transparent 70%),
+      linear-gradient(150deg,#0f3a2d 0%, #09241c 58%, #071914 100%);
+    border-inline-end:1px solid var(--line2);overflow:hidden;
+  }
+  .showcase::after{content:"";position:absolute;left:-75px;bottom:-75px;width:260px;height:260px;border-radius:50%;border:1px dashed rgba(232,199,122,.22);pointer-events:none}
+  .moon{position:absolute;left:36px;top:34px;width:48px;height:48px;border-radius:50%;box-shadow:-11px 7px 0 0 var(--gold);transform:rotate(-20deg);opacity:.92;filter:drop-shadow(0 0 18px rgba(232,199,122,.45))}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;position:relative;z-index:1}
+  .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:conic-gradient(from 200deg,var(--gold),var(--emerald),var(--gold));box-shadow:0 8px 30px -8px rgba(232,199,122,.5)}
+  .logo svg{width:26px;height:26px}
+  .brand h1{font-family:"Reem Kufi";font-size:21px;line-height:1.1}
+  .brand small{color:var(--muted);font-size:12px}
+
+  .hero-copy{position:relative;z-index:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gold);background:rgba(232,199,122,.1);border:1px solid var(--line);padding:5px 12px;border-radius:99px;margin-bottom:16px}
+  .hero-copy h2{font-family:"Reem Kufi";font-size:32px;line-height:1.3;margin-bottom:12px}
+  .hero-copy h2 span{background:linear-gradient(90deg,var(--gold),#fff3cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ayah{font-family:"Amiri";font-size:20px;color:#eae3cd;line-height:1.85}
+  .ayah small{display:block;font-family:"IBM Plex Sans Arabic";font-size:12px;color:var(--muted);margin-top:2px}
+
+  .perks{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+  .perk{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line2);font-size:13.5px}
+  .perk i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;background:rgba(52,199,150,.15);flex:none}
+  .perk b{display:block;font-size:14px;font-weight:600}
+  .perk span{color:var(--muted);font-size:12px}
+
+  /* Form side */
+  .panel{padding:40px 36px;display:flex;flex-direction:column;justify-content:center}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--line2);margin-bottom:26px}
+  .seg button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:14.5px;padding:11px;border-radius:12px;cursor:pointer;transition:.25s}
+  .seg button.active{color:var(--bg);background:linear-gradient(135deg,var(--gold),#f3dca3);box-shadow:0 8px 24px -10px rgba(232,199,122,.7)}
+
+  .head{margin-bottom:22px}
+  .head h3{font-family:"Reem Kufi";font-size:25px;margin-bottom:4px}
+  .head p{color:var(--muted);font-size:13.5px}
+
+  form{display:flex;flex-direction:column;gap:16px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field label{font-size:13px;font-weight:500;color:#d6dfd9}
+  .input-wrap{display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line2);transition:.2s}
+  .input-wrap:focus-within{border-color:var(--gold);background:rgba(232,199,122,.05);box-shadow:0 0 0 3px rgba(232,199,122,.12)}
+  .input-wrap svg{width:18px;height:18px;color:var(--muted);flex:none}
+  .input-wrap input{width:100%;padding:13px 0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:14.5px}
+  .input-wrap input::placeholder{color:rgba(147,168,158,.55)}
+  .eye{border:0;background:none;color:var(--muted);cursor:pointer;padding:4px;display:grid;place-items:center}
+  .eye:hover{color:var(--text)}
+
+  .msg{display:none;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.6}
+  .msg.show{display:block}
+  .msg.err{background:rgba(255,138,122,.12);border:1px solid rgba(255,138,122,.35);color:#ffb3a8}
+  .msg.ok{background:rgba(52,199,150,.14);border:1px solid rgba(52,199,150,.38);color:#9bf0cf}
+
+  .submit{
+    margin-top:4px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15.5px;
+    padding:14px;border-radius:15px;color:var(--bg);
+    background:linear-gradient(135deg,var(--gold),#f3dca3);
+    box-shadow:0 12px 32px -12px rgba(232,199,122,.75);
+    transition:transform .15s, opacity .2s;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .submit:hover{opacity:.95}
+  .submit:active{transform:scale(.98)}
+  .submit:disabled{opacity:.6;cursor:wait}
+  .spin{width:18px;height:18px;border:2.5px solid rgba(6,19,15,.25);border-top-color:var(--bg);border-radius:50%;animation:sp .7s linear infinite;display:none}
+  .submit.loading .spin{display:inline-block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  .foot{margin-top:22px;padding-top:18px;border-top:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .foot a{color:var(--gold);text-decoration:none;font-weight:600}
+  .foot a:hover{text-decoration:underline}
+
+  .hidden{display:none !important}
+
+  @media (max-width:840px){
+    .shell{grid-template-columns:1fr;max-width:460px}
+    .showcase{padding:26px 24px;border-inline-end:0;border-bottom:1px solid var(--line2);gap:18px}
+    .hero-copy h2{font-size:24px}
+    .perks,.ayah{display:none}
+    .moon{width:34px;height:34px;left:22px;top:22px}
+    .panel{padding:26px 22px}
+  }
+</style>
+</head>
+<body>
+<div class="bg"><div class="stars" id="stars"></div></div>
+
+<div class="shell">
+  <!-- Showcase -->
+  <section class="showcase">
+    <div class="moon"></div>
+    <a class="brand" href="index.html">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#06130f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/><path d="M17 3l.8 1.7L19.5 5.5l-1.7.8L17 8l-.8-1.7-1.7-.8 1.7-.8z"/></svg></div>
+      <div><h1>الباقيات الصالحات</h1><small>رفيقك اليومي في الخير</small></div>
+    </a>
+
+    <div class="hero-copy">
+      <div class="pill">🌙 حسابك يحفظ وردك على كل أجهزتك</div>
+      <h2>ابدأ رحلتك اليومية في <span>أعمال الخير</span></h2>
+      <p class="ayah">﴿ وَسَارِعُوا إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ وَجَنَّةٍ عَرْضُهَا السَّمَاوَاتُ وَالْأَرْضُ ﴾<small>سورة آل عمران · ١٣٣</small></p>
+    </div>
+
+    <div class="perks">
+      <div class="perk"><i>🔥</i><div><b>سلسلة أيامك والترقيات</b><span>تابع استمرارك أسبوع ورا أسبوع واترقي في المستويات</span></div></div>
+      <div class="perk"><i>🧸</i><div><b>ركن خاص لأطفالك</b><span>شجرة حسنات ومهام مصورة وجوائز تشجعهم كل يوم</span></div></div>
+      <div class="perk"><i>☁️</i><div><b>مزامنة آمنة على السحابة</b><span>تقدمك محفوظ في قاعدة بيانات Neon ومش هيضيع أبداً</span></div></div>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="panel">
+    <div class="seg" role="tablist">
+      <button type="button" class="active" data-mode="login" role="tab">تسجيل الدخول</button>
+      <button type="button" data-mode="register" role="tab">حساب جديد</button>
+    </div>
+
+    <div class="head">
+      <h3 id="formTitle">أهلاً بعودتك 👋</h3>
+      <p id="formSub">سجّل دخولك عشان تكمّل وردك وأعمالك اليومية</p>
+    </div>
+
+    <div class="msg" id="msg" role="alert"></div>
+
+    <form id="authForm" novalidate>
+      <div class="field hidden" id="nameWrap">
+        <label for="name">الاسم</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="مثال: أحمد محمود" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:right" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" dir="ltr" style="text-align:right" required minlength="6" />
+          <button type="button" class="eye" id="togglePw" aria-label="إظهار كلمة المرور">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="submit" id="submitBtn">
+        <span class="spin"></span>
+        <span id="submitTxt">دخول</span>
+      </button>
+    </form>
+
+    <div class="foot">
+      <span>عايز تجرّب الأول؟</span>
+      <a href="index.html">العودة للصفحة الرئيسية ←</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const st = document.getElementById('stars');
+for(let i=0;i<36;i++){ const s=document.createElement('span'); s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%'; s.style.animationDelay=Math.random()*4+'s'; st.appendChild(s); }
+
+let mode = new URLSearchParams(location.search).get('mode') === 'register' ? 'register' : 'login';
+const segBtns = document.querySelectorAll('.seg button');
+const nameWrap = document.getElementById('nameWrap');
+const nameIn = document.getElementById('name');
+const emailIn = document.getElementById('email');
+const pwIn = document.getElementById('password');
+const titleEl = document.getElementById('formTitle');
+const subEl = document.getElementById('formSub');
+const submitBtn = document.getElementById('submitBtn');
+const submitTxt = document.getElementById('submitTxt');
+const msgEl = document.getElementById('msg');
+
+function setMode(m){
+  mode = m;
+  segBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  const isReg = m === 'register';
+  nameWrap.classList.toggle('hidden', !isReg);
+  nameIn.required = isReg;
+  pwIn.autocomplete = isReg ? 'new-password' : 'current-password';
+  titleEl.textContent = isReg ? 'أنشئ حسابك الجديد ✨' : 'أهلاً بعودتك 👋';
+  subEl.textContent = isReg ? 'خطوة بسيطة عشان تحفظ أعمالك وتتابع ترقياتك' : 'سجّل دخولك عشان تكمّل وردك وأعمالك اليومية';
+  submitTxt.textContent = isReg ? 'إنشاء حساب' : 'دخول';
+  showMsg('', '');
+}
+segBtns.forEach(b => b.onclick = () => setMode(b.dataset.mode));
+setMode(mode);
+
+document.getElementById('togglePw').onclick = () => {
+  pwIn.type = pwIn.type === 'password' ? 'text' : 'password';
+};
+
+function showMsg(type, text){
+  msgEl.className = 'msg' + (text ? ` show ${type}` : '');
+  msgEl.textContent = text;
+}
+
+document.getElementById('authForm').onsubmit = async (e) => {
+  e.preventDefault();
+  showMsg('', '');
+  const email = emailIn.value.trim();
+  const password = pwIn.value;
+  const name = nameIn.value.trim();
+
+  if(mode === 'register' && name.length < 2){ return showMsg('err', 'من فضلك اكتب اسمك (حرفين على الأقل).'); }
+  if(!email || !email.includes('@')){ return showMsg('err', 'من فضلك اكتب بريد إلكتروني صحيح.'); }
+  if(password.length < 6){ return showMsg('err', 'كلمة المرور لازم تكون ٦ أحرف على الأقل.'); }
+
+  submitBtn.disabled = true; submitBtn.classList.add('loading');
+  try{
+    const res = await fetch(mode === 'register' ? '/api/auth/register' : '/api/auth/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(mode === 'register' ? {name, email, password} : {email, password})
+    });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok){
+      showMsg('err', data.error || 'حصل خطأ غير متوقع، جرّب تاني.');
+    } else {
+      showMsg('ok', mode === 'register' ? 'تم إنشاء حسابك بنجاح! جاري تحويلك…' : 'أهلاً بيك! جاري تحويلك…');
+      setTimeout(() => { location.href = 'index.html'; }, 700);
+    }
+  } catch {
+    showMsg('err', 'تعذر الاتصال بالخادم. تأكد إنك فاتح الموقع من رابط Vercel.');
+  } finally {
+    submitBtn.disabled = false; submitBtn.classList.remove('loading');
+  }
+};
+
+// If already signed in, redirect to home
+fetch('/api/auth/me').then(r => r.ok ? r.json() : null).then(d => {
+  if(d && d.user) location.href = 'index.html';
+}).catch(() => {});
+</script>
+</body>
+</html>
