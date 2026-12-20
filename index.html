@@ -176,6 +176,10 @@
   .d-counter-bar .num{font-family:"Reem Kufi";font-size:15px;white-space:nowrap}
   .d-counter-bar .num small{color:var(--muted);font-size:12px}
   .d-counter-bar .btns{display:flex;gap:6px}
+  .p5-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-top:10px;border-top:1px dashed var(--line2)}
+  .p5-btn{border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--muted);font:inherit;font-size:11.5px;font-weight:600;padding:7px 4px;border-radius:11px;cursor:pointer;transition:.2s;text-align:center}
+  .p5-btn:hover{border-color:var(--emerald);color:var(--text)}
+  .p5-btn.on{background:var(--emerald);border-color:var(--emerald);color:#04261b;font-weight:700}
 
   /* ---------- Deed Detail Modal ---------- */
   .modal-bg{position:fixed;inset:0;z-index:80;background:rgba(2,10,8,.76);backdrop-filter:blur(8px);display:none;place-items:center;padding:18px}
@@ -542,18 +546,20 @@ const CATS = {all:'الكل', special:'خاص باليوم', salah:'الصلاة
 const COLORS = {special:'#e8c77a', salah:'#34c796', dhikr:'#e8c77a', quran:'#7cc4ff', akhlaq:'#ff9fb2'};
 
 const CORE_DEEDS = [
-  {id:'gaze',  cat:'akhlaq',icon:'heart', t:'غض البصر وحفظ العين', d:'﴿ قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ ﴾ — طهارة للقلب', pts:25, badge:'أساسي يومياً'},
-  {id:'fajr',  cat:'salah', icon:'dawn',  t:'صلاة الفجر في وقتها', d:'«ركعتا الفجر خيرٌ من الدنيا وما فيها»', pts:20},
-  {id:'sabah', cat:'dhikr', icon:'sun',   t:'أذكار الصباح', d:'حصنك من أول اليوم', pts:10},
-  {id:'masaa', cat:'dhikr', icon:'moon',  t:'أذكار المساء', d:'لا يضرك شيء بإذن الله', pts:10},
-  {id:'wird',  cat:'quran', icon:'book',  t:'وِرد القرآن اليومي', d:'صفحات اليوم من خطة الختمة', pts:3, target:6, steps:[1]},
-  {id:'listen_q', cat:'quran', icon:'star', t:'الاستماع للقرآن بصوت شيخ تحبه (٣٠ دقيقة)', d:'﴿ وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا لَعَلَّكُمْ تُرْحَمُونَ ﴾', pts:0.5, target:30, steps:[10,15,30]},
+  {id:'prayers5',  cat:'salah',  icon:'mosque', t:'الصلوات الخمس في وقتها', d:'«أحب الأعمال إلى الله الصلاة على وقتها» — علّم على كل صلاة', pts:30, badge:'أساسي يومياً', prayers:['الفجر','الظهر','العصر','المغرب','العشاء']},
+  {id:'gaze',      cat:'akhlaq', icon:'heart',  t:'غض البصر وحفظ العين', d:'﴿ قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ ﴾ — طهارة للقلب', pts:25, badge:'أساسي يومياً'},
+  {id:'witr',      cat:'salah',  icon:'moon',   t:'قيام الليل والوتر (ولو ركعتين)', d:'ولو بركعتين على الأقل بعد العشاء، والأفضل في الثلث الأخير من الليل', pts:20, badge:'أساسي يومياً'},
+  {id:'wudu_dhikr',cat:'dhikr',  icon:'star',   t:'التسمية قبل الوضوء والذكر بعده', d:'«أشهد أن لا إله إلا الله… اللهم اجعلني من التوابين واجعلني من المتطهرين»', pts:15, badge:'أساسي يومياً'},
+  {id:'exit_dua',  cat:'dhikr',  icon:'dawn',   t:'دعاء الخروج من المنزل', d:'«بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله»', pts:10, badge:'أساسي يومياً'},
+  {id:'sabah',     cat:'dhikr',  icon:'sun',    t:'أذكار الصباح', d:'حصنك من أول اليوم', pts:10},
+  {id:'masaa',     cat:'dhikr',  icon:'moon',   t:'أذكار المساء', d:'لا يضرك شيء بإذن الله', pts:10},
+  {id:'wird',      cat:'quran',  icon:'book',   t:'وِرد القرآن اليومي', d:'صفحات اليوم من خطة الختمة', pts:3, target:6, steps:[1]},
+  {id:'listen_q',  cat:'quran',  icon:'star',   t:'الاستماع للقرآن بصوت شيخ تحبه (٣٠ دقيقة)', d:'﴿ وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا لَعَلَّكُمْ تُرْحَمُونَ ﴾', pts:0.5, target:30, steps:[10,15,30]},
 ];
 
 const RANDOM_POOL = [
   {id:'duha',    cat:'salah',  icon:'sun',    t:'صلاة الضحى', d:'تُجزئ عن صدقة ٣٦٠ مفصلاً', pts:15},
   {id:'sunan',   cat:'salah',  icon:'mosque', t:'السنن الرواتب', d:'بُني له بيتٌ في الجنة', pts:2, target:12, steps:[2]},
-  {id:'witr',    cat:'salah',  icon:'moon',   t:'قيام الليل والوتر', d:'«إن الله وترٌ يحب الوتر»', pts:15},
   {id:'tawba2',  cat:'salah',  icon:'dawn',   t:'ركعتا توبة وشكر', d:'تجديد للعهد مع الله', pts:15},
   {id:'tasbih',  cat:'dhikr',  icon:'beads',  t:'سبحان الله وبحمده', d:'حُطّت خطاياه وإن كانت مثل زبد البحر', pts:0.15, target:100, steps:[1,33]},
   {id:'hawqala', cat:'dhikr',  icon:'star',   t:'لا حول ولا قوة إلا بالله', d:'كنز من كنوز الجنة', pts:0.2, target:50, steps:[1,10]},
@@ -671,11 +677,19 @@ const save = () => {
   }, 350);
 };
 const progOf = (d, sObj) => {
+  if(d.prayers){
+    const arr = Array.isArray(sObj[d.id]) ? sObj[d.id] : [];
+    return Math.min(arr.length / d.prayers.length, 1);
+  }
   if(d.infinite) return (sObj[d.id]||0) >= 10 ? 1 : Math.min((sObj[d.id]||0)/10, 1);
   return d.target ? Math.min((sObj[d.id]||0)/d.target,1) : (sObj[d.id]?1:0);
 };
 const prog = d => progOf(d, state);
 const pts  = d => {
+  if(d.prayers){
+    const arr = Array.isArray(state[d.id]) ? state[d.id] : [];
+    return Math.round((arr.length / d.prayers.length) * d.pts);
+  }
   if(d.infinite) return Math.min(40, Math.floor((state[d.id]||0) / 5) * 2 + ((state[d.id]||0) > 0 ? 5 : 0));
   return d.target ? Math.round(Math.min(state[d.id]||0,d.target)*d.pts) : (state[d.id]?d.pts:0);
 };
@@ -704,20 +718,25 @@ document.getElementById('filters').onclick = e => {
 function deedHTML(d,i){
   const c = COLORS[d.cat] || '#e8c77a', p = prog(d), done = p>=1, C = 2*Math.PI*25;
   const hasCounter = d.target || d.infinite;
+  const hasRing = hasCounter || d.prayers;
   const badgeHtml = d.badge
     ? `<span class="tag ${d.infinite?'inf':'gold'}">${d.badge}</span>`
     : (d.random ? `<span class="tag">متجدد اليوم</span>` : `<span class="tag">${CATS[d.cat]}</span>`);
-  const topRight = hasCounter ? '' : `<button class="check" data-toggle="${d.id}" aria-label="تم">${svg('check','')}</button>`;
-  const bottomBar = hasCounter
-    ? `<div class="d-counter-bar">
+  const topRight = hasRing ? '' : `<button class="check" data-toggle="${d.id}" aria-label="تم">${svg('check','')}</button>`;
+  let bottomBar = '';
+  if(d.prayers){
+    const arr = Array.isArray(state[d.id]) ? state[d.id] : [];
+    bottomBar = `<div class="p5-bar">${d.prayers.map(pn => `<button type="button" class="p5-btn ${arr.includes(pn)?'on':''}" data-prayer="${d.id}" data-pn="${pn}">${arr.includes(pn)?'✓ ':''}${pn}</button>`).join('')}</div>`;
+  } else if(hasCounter){
+    bottomBar = `<div class="d-counter-bar">
          <div class="num">${ar(state[d.id]||0)} <small>/ ${d.infinite?'∞':ar(d.target)}</small></div>
          <div class="btns">${d.steps.map((s,j)=>`<button class="tap ${j===0?'main':''}" data-add="${d.id}" data-n="${s}">+${ar(s)}</button>`).join('')}</div>
-       </div>`
-    : '';
+       </div>`;
+  }
   return `<div class="deed ${done?'done':''} ${d.badge?'special':''}" style="animation-delay:${i*35}ms" id="d-${d.id}" data-open="${d.id}">
     <div class="d-top">
       <div class="d-ic" style="background:${c}1f;color:${c}">${svg(d.icon)}
-        ${hasCounter?`<svg class="mini" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" stroke="${c}33"/><circle cx="28" cy="28" r="25" stroke="${c}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg>`:''}
+        ${hasRing?`<svg class="mini" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" stroke="${c}33"/><circle cx="28" cy="28" r="25" stroke="${c}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg>`:''}
       </div>
       <div class="d-body">
         <h4>${d.t}</h4>
@@ -732,6 +751,40 @@ function deedHTML(d,i){
 
 /* ---------- Full Deed Details Content ---------- */
 const DEED_DETAILS = {
+  prayers5: {
+    quote: 'سُئل النبي ﷺ: أيُّ العملِ أحبُّ إلى الله؟ قال: «الصلاةُ على وقتها» — متفق عليه',
+    label: 'الصلوات الخمس عمود الدين',
+    items: [
+      {t:'الفجر: «من صلّى الصبح فهو في ذمة الله» — «ركعتا الفجر خيرٌ من الدنيا وما فيها».'},
+      {t:'الظهر والعصر والمغرب والعشاء: حافظ عليها في وقتها بخشوع وطمأنينة، فهي أول ما يُحاسب عليه العبد يوم القيامة.'},
+      {t:'اضغط على كل صلاة بعد أدائها لتسجيلها في يومك.'}
+    ]
+  },
+  witr: {
+    quote: '«أفضلُ الصلاةِ بعد الفريضةِ صلاةُ الليل» — رواه مسلم',
+    label: 'كيف أواظب على قيام الليل؟',
+    items: [
+      {t:'وقته يبدأ من بعد صلاة العشاء وحتى طلوع الفجر، وأفضله في الثلث الأخير من الليل وقت النزول الإلهي.'},
+      {t:'صلِّ ولو ركعتين خفيفتين على الأقل ثم أوتر بركعة، ولا تتركه ولو في أشد أيامك انشغالاً.'},
+      {t:'«إن الله وترٌ يحب الوتر، فأوتروا يا أهل القرآن».'}
+    ]
+  },
+  wudu_dhikr: {
+    quote: '«ما منكم من أحدٍ يتوضأ فيُسبغ الوضوء ثم يقول: أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله؛ إلا فُتحت له أبواب الجنة الثمانية يدخل من أيها شاء» — رواه مسلم، وزاد الترمذي: «اللهم اجعلني من التوابين واجعلني من المتطهرين»',
+    label: 'التسمية والذكر الكامل',
+    items: [
+      {t:'قبل الوضوء: «بسم الله».'},
+      {t:'بعد الفراغ من الوضوء: «أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله، اللهم اجعلني من التوابين واجعلني من المتطهرين».'}
+    ]
+  },
+  exit_dua: {
+    quote: '«إذا خرج الرجل من بيته فقال: بسم الله، توكلتُ على الله، لا حول ولا قوة إلا بالله؛ يُقال له حينئذٍ: هُديتَ وكُفيتَ ووُقيتَ، فتتنحّى له الشياطين» — رواه أبو داود والترمذي',
+    label: 'دعاء الخروج من المنزل',
+    items: [
+      {t:'«بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ».'},
+      {t:'«اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ».'}
+    ]
+  },
   gaze: {
     quote: '﴿ قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ وَيَحْفَظُوا فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ۗ إِنَّ اللَّهَ خَبِيرٌ بِمَا يَصْنَعُونَ ﴾',
     label: 'خطوات عملية ليومك',
@@ -842,12 +895,18 @@ function openDeedModal(id){
   };
   const hasCounter = d.target || d.infinite;
   const done = prog(d) >= 1;
-  const foot = hasCounter
-    ? `<div class="modal-cnt">
+  let foot = '';
+  if(d.prayers){
+    const arr = Array.isArray(state[d.id]) ? state[d.id] : [];
+    foot = `<div class="p5-bar" style="width:100%;border:0;padding:0">${d.prayers.map(pn => `<button type="button" class="p5-btn ${arr.includes(pn)?'on':''}" data-prayer="${d.id}" data-pn="${pn}" style="padding:10px 6px;font-size:13px">${arr.includes(pn)?'✓ ':''}${pn}</button>`).join('')}</div>`;
+  } else if(hasCounter){
+    foot = `<div class="modal-cnt">
          <div class="big-n">${ar(state[d.id]||0)} <small style="font-size:15px;color:var(--muted)">/ ${d.infinite?'∞':ar(d.target)}</small></div>
          <div class="btns">${d.steps.map((s,j)=>`<button class="tap ${j===0?'main':''}" data-add="${d.id}" data-n="${s}">+${ar(s)}</button>`).join('')}</div>
-       </div>`
-    : `<button class="modal-act ${done?'is-done':''}" data-toggle="${d.id}">${done?'✓ تم إنجاز العمل (اضغط للتراجع)':'✓ أتممت هذا العمل'}</button>`;
+       </div>`;
+  } else {
+    foot = `<button class="modal-act ${done?'is-done':''}" data-toggle="${d.id}">${done?'✓ تم إنجاز العمل (اضغط للتراجع)':'✓ أتممت هذا العمل'}</button>`;
+  }
 
   document.getElementById('deedModalBox').innerHTML = `
     <div class="modal-h">
@@ -878,7 +937,7 @@ function closeDeedModal(){
 }
 document.getElementById('deedModal').onclick = e => {
   if(e.target.id === 'deedModal' || e.target.closest('#closeModal')){ closeDeedModal(); return; }
-  const act = e.target.closest('[data-toggle],[data-add]');
+  const act = e.target.closest('[data-toggle],[data-add],[data-prayer]');
   if(act){ handleDeedAction(act); openDeedModal(activeModalId); }
 };
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && activeModalId) closeDeedModal(); });
@@ -960,8 +1019,14 @@ function renderWeek(p){
 /* ---------- Interactions ---------- */
 let lastP = 0;
 function handleDeedAction(t){
-  const id = t.dataset.toggle || t.dataset.add, d = DEEDS.find(x=>x.id===id), was = prog(d)>=1;
-  if(t.dataset.toggle) state[id] = !state[id];
+  const id = t.dataset.toggle || t.dataset.add || t.dataset.prayer, d = DEEDS.find(x=>x.id===id), was = prog(d)>=1;
+  if(t.dataset.prayer){
+    const pn = t.dataset.pn;
+    const arr = Array.isArray(state[id]) ? [...state[id]] : [];
+    const idx = arr.indexOf(pn);
+    if(idx >= 0) arr.splice(idx, 1); else arr.push(pn);
+    state[id] = arr;
+  } else if(t.dataset.toggle) state[id] = !state[id];
   else if(d.infinite) state[id] = (state[id]||0) + +t.dataset.n;
   else state[id] = Math.min((state[id]||0) + +t.dataset.n, d.target);
   save(); renderDeeds(false);
@@ -972,7 +1037,7 @@ function handleDeedAction(t){
   lastP = p;
 }
 document.getElementById('deeds').onclick = e => {
-  const t = e.target.closest('[data-toggle],[data-add]');
+  const t = e.target.closest('[data-toggle],[data-add],[data-prayer]');
   if(t){ handleDeedAction(t); return; }
   const card = e.target.closest('[data-open]');
   if(card) openDeedModal(card.dataset.open);
