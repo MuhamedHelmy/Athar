@@ -638,14 +638,17 @@ function renderStats(popIdx){
   return done;
 }
 function renderWeek(done){
-  const names = ['أحد','إثنين','ثلاث','أربع','خميس','جمعة','سبت'], stk = ['🌟','🦄','🍎','🚀','🌈','🐝'];
+  const names = ['سبت','أحد','إثنين','ثلاث','أربع','خميس','جمعة'], stk = ['🌟','🦄','🍎','🚀','🌈','🐝','🏆'];
   const doneMap = new Map(historyRows.map(r => [r.date, r.doneCount]));
-  const now = new Date(); let h='';
-  for(let k=6;k>=0;k--){
-    const d=new Date(now); d.setDate(now.getDate()-k);
+  const now = new Date();
+  const offsetFromSat = (now.getDay() + 1) % 7;
+  const sat = new Date(now); sat.setDate(now.getDate() - offsetFromSat);
+  let h='';
+  for(let i=0;i<7;i++){
+    const d=new Date(sat); d.setDate(sat.getDate()+i);
     const iso = d.toISOString().slice(0,10);
-    const today=k===0, ok = today ? done>=7 : (doneMap.get(iso)||0) >= 7;
-    h += `<div class="wd ${ok?'ok':''} ${today?'today':''}" style="--rot:${(k%3-1)*8}deg"><div class="st">${ok?stk[k%6]:(today?'❔':'')}</div>${today?'اليوم':names[d.getDay()]}</div>`;
+    const today = iso === TODAY, ok = today ? done>=7 : (doneMap.get(iso)||0) >= 7;
+    h += `<div class="wd ${ok?'ok':''} ${today?'today':''}" style="--rot:${(i%3-1)*8}deg"><div class="st">${ok?stk[i%7]:(today?'❔':'')}</div>${today?'اليوم':names[i]}</div>`;
   }
   document.getElementById('week').innerHTML = h;
 }

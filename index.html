@@ -1024,13 +1024,18 @@ function renderStats(){
   return p;
 }
 function renderWeek(p){
-  const names = ['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
-  const now = new Date(); let html = '';
-  for(let k=6;k>=0;k--){
-    const d = new Date(now); d.setDate(now.getDate()-k);
+  // Fixed week starting Saturday (6) -> Friday (5)
+  const order = [[6,'سبت'],[0,'أحد'],[1,'إثنين'],[2,'ثلاثاء'],[3,'أربعاء'],[4,'خميس'],[5,'جمعة']];
+  const now = new Date();
+  const offsetFromSat = (now.getDay() + 1) % 7; // Sat=0, Sun=1, ..., Fri=6
+  const sat = new Date(now); sat.setDate(now.getDate() - offsetFromSat);
+  let html = '';
+  for(let i=0;i<7;i++){
+    const d = new Date(sat); d.setDate(sat.getDate() + i);
     const iso = d.toISOString().slice(0,10);
-    const isToday = k===0, ok = isToday ? p>=.7 : completedDates.has(iso);
-    html += `<div class="day ${ok?'ok':''} ${isToday&&!ok?'today':''}"><div class="c">${ok?svg('check',''):(isToday?ar(Math.round(p*100))+'٪':'')}</div>${isToday?'اليوم':names[d.getDay()]}</div>`;
+    const isToday = iso === TODAY;
+    const ok = isToday ? p>=.7 : completedDates.has(iso);
+    html += `<div class="day ${ok?'ok':''} ${isToday&&!ok?'today':''}"><div class="c">${ok?svg('check',''):(isToday?ar(Math.round(p*100))+'٪':'')}</div>${isToday?'اليوم':order[i][1]}</div>`;
   }
   document.getElementById('week').innerHTML = html;
 }
