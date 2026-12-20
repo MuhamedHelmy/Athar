@@ -2499,12 +2499,10 @@
                 <button type="button" class="adhan-btn" id="adhanToggle">🔔 الأذان التلقائي: مفعّل</button>
                 <button type="button" class="adhan-btn" id="adhanTest">▶ جرّب الأذان</button>
               </div>
-              <label class="adhan-vol">
-                <span>🔉 الصوت (حمد الدغريري)</span>
-                <input type="range" id="adhanVol" min="0.1" max="1" step="0.05" value="0.45" />
-              </label>
+              <small style="color:var(--muted);font-size:11.5px">🔊 بصوت الشيخ حمد الدغريري — يعمل تلقائياً عند دخول وقت الصلاة</small>
             </div>
           </section>
+        </div>
       </div>
     </main>
   </div>
@@ -2584,10 +2582,11 @@
       <div class="modal-h">
         <div>
           <h3 id="adhanTitle">🕌 حان الآن موعد الأذان</h3>
-          <small style="color:var(--gold);font-size:12.5px">بصوت الشيخ حمد الدغريري — المسجد الحرام</small>
+          <small style="color:var(--gold);font-size:12.5px">الأذان الحزين — الشيخ حمد الدغريري</small>
         </div>
         <button type="button" class="modal-close" id="closeAdhan" aria-label="إغلاق">×</button>
       </div>
+      <div id="adhanPlayer" style="border-radius:16px;overflow:hidden;margin-bottom:14px;background:#000;aspect-ratio:16/9"></div>
       <div class="modal-sec">
         <h5>🔊 ردّد مع المؤذن</h5>
         <ul>
@@ -3486,19 +3485,14 @@
       }
     })();
 
-    /* ---------- Adhan Audio (Hamad Al-Daghriri) ---------- */
-    const ADHAN_URL = 'https://archive.org/download/0482_20190923/0482%20%20%20%D8%A3%D8%B0%D8%A7%D9%86%20%D9%85%D8%AF%D9%86%D9%8A%20%D8%B1%D8%A7%D8%A6%D8%B9%20%D9%84%D9%80%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%AF%D8%BA%D8%B1%D9%8A%D8%B1%D9%8A%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85%20%20%D9%85%D8%BA%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1%20%D9%A2%D9%A2%20%D8%B5%D9%81%D8%B1%20%D9%A1%D9%A4%D9%A3%D9%A8%D9%87%D9%80.mp4';
-    const adhanAudio = new Audio(ADHAN_URL);
-    adhanAudio.preload = 'none';
+    /* ---------- Adhan Audio (Hamad Al-Daghriri — YouTube OqOQvF6BAoI) ---------- */
+    const ADHAN_YT_ID = 'OqOQvF6BAoI';
     let adhanEnabled = localStorage.getItem('baqiyat-adhan-on') !== '0';
-    let adhanVol = Number(localStorage.getItem('baqiyat-adhan-vol') || 0.45);
-    adhanAudio.volume = adhanVol;
     let lastFiredAdhan = '';
 
     const adhanToggleBtn = document.getElementById('adhanToggle');
-    const adhanVolIn = document.getElementById('adhanVol');
     const adhanModal = document.getElementById('adhanModal');
-    adhanVolIn.value = String(adhanVol);
+    const adhanPlayer = document.getElementById('adhanPlayer');
 
     function updateAdhanUI() {
       adhanToggleBtn.textContent = adhanEnabled ? '🔔 الأذان التلقائي: مفعّل' : '🔕 الأذان التلقائي: مغلق';
@@ -3510,25 +3504,15 @@
       adhanEnabled = !adhanEnabled;
       localStorage.setItem('baqiyat-adhan-on', adhanEnabled ? '1' : '0');
       updateAdhanUI();
-      toast(adhanEnabled ? '🔔 تم تفعيل صوت الأذان التلقائي' : '🔕 تم إيقاف الأذان التلقائي');
-    };
-    adhanVolIn.oninput = () => {
-      adhanVol = Number(adhanVolIn.value);
-      adhanAudio.volume = adhanVol;
-      localStorage.setItem('baqiyat-adhan-vol', String(adhanVol));
+      toast(adhanEnabled ? '🔔 تم تفعيل الأذان التلقائي' : '🔕 تم إيقاف الأذان التلقائي');
     };
     function startAdhan(prayerName) {
       document.getElementById('adhanTitle').textContent = prayerName ? `🕌 حان الآن موعد أذان ${prayerName}` : '🕌 الأذان — ردّد مع المؤذن';
+      adhanPlayer.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${ADHAN_YT_ID}?autoplay=1&rel=0" title="أذان الشيخ حمد الدغريري" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       adhanModal.classList.add('open');
-      adhanAudio.currentTime = 0;
-      adhanAudio.volume = adhanVol;
-      adhanAudio.play().catch(() => {
-        toast('اضغط «▶ جرّب الأذان» مرة واحدة لتفعيل الصوت في المتصفح');
-      });
     }
     function stopAdhan() {
-      adhanAudio.pause();
-      adhanAudio.currentTime = 0;
+      adhanPlayer.innerHTML = '';
       adhanModal.classList.remove('open');
     }
     document.getElementById('adhanTest').onclick = () => startAdhan('');
