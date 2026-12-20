@@ -303,18 +303,18 @@
           <div class="badge-row">
             <div class="badge">
               <svg viewBox="0 0 100 100"><path fill="url(#g2)" d="M50 3l11 15 18-4 2 18 15 11-8 16 8 16-15 11-2 18-18-4-11 15-11-15-18 4-2-18-15-11 8-16-8-16 15-11 2-18 18 4z"/></svg>
-              <b>٢</b>
+              <b id="lvlBadge">١</b>
             </div>
             <div>
-              <h4>مثابر</h4>
-              <p>كمّل <b style="color:var(--gold)" id="lvlLeft">٣ أيام</b> متواصلة وتترقى لـ <b style="color:var(--text)">مجتهد</b> 🌙</p>
+              <h4 id="lvlTitle">مبتدئ</h4>
+              <p id="lvlDesc">كمّل <b style="color:var(--gold)" id="lvlLeft">٧ أيام</b> متواصلة وتترقى لـ <b style="color:var(--text)" id="lvlNextName">مثابر</b> ⭐</p>
             </div>
           </div>
           <div class="bar"><i id="lvlBar" style="width:0"></i></div>
-          <div class="bar-l"><span id="lvlTxt">٤ / ٧ أيام</span><span>المستوى ٣</span></div>
-          <div class="path">
-            <div class="step on"><i>🌱</i>مبتدئ</div>
-            <div class="step on now"><i>⭐</i>مثابر</div>
+          <div class="bar-l"><span id="lvlTxt">٠ / ٧ أيام</span><span id="lvlNextNum">المستوى ٢</span></div>
+          <div class="path" id="lvlPath">
+            <div class="step on now"><i>🌱</i>مبتدئ</div>
+            <div class="step"><i>⭐</i>مثابر</div>
             <div class="step"><i>🌙</i>مجتهد</div>
             <div class="step"><i>💎</i>سابق بالخيرات</div>
             <div class="step"><i>👑</i>المحسنين</div>
@@ -324,7 +324,7 @@
         <section class="card">
           <div class="streak-big">
             <div class="flame"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z"/></svg></div>
-            <div><b id="sBig">٤ أيام</b><small>سلسلة متواصلة · أطول سلسلة ١٢ يوم</small></div>
+            <div><b id="sBig">٠ أيام</b><small id="sSub">سلسلة متواصلة · ابدأ يومك الأول</small></div>
           </div>
           <div class="week" id="week"></div>
         </section>
@@ -400,13 +400,15 @@ const DEEDS = [
 ];
 
 const TODAY = new Date().toISOString().slice(0,10);
-const KEY = 'baqiyat-' + TODAY;
+const KEY = 'baqiyat-guest-' + TODAY;
 let currentUser = null;
 let syncTimer = null;
-let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {fajr:true, sabah:true, tasbih:66, wird:4, sunan:4};
+let completedDates = new Set();
+let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
 let filter = 'all';
+const storageKey = () => currentUser ? `baqiyat-u${currentUser.id}-${TODAY}` : KEY;
 const save = () => {
-  localStorage.setItem(KEY, JSON.stringify(state));
+  localStorage.setItem(storageKey(), JSON.stringify(state));
   if(!currentUser) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(() => {
@@ -417,8 +419,10 @@ const save = () => {
     }).catch(() => {});
   }, 350);
 };
-const prog = d => d.target ? Math.min((state[d.id]||0)/d.target,1) : (state[d.id]?1:0);
+const progOf = (d, sObj) => d.target ? Math.min((sObj[d.id]||0)/d.target,1) : (sObj[d.id]?1:0);
+const prog = d => progOf(d, state);
 const pts  = d => d.target ? Math.round(Math.min(state[d.id]||0,d.target)*d.pts) : (state[d.id]?d.pts:0);
+const dayScore = sObj => DEEDS.reduce((a,d)=>a+progOf(d,sObj||{}),0)/DEEDS.length;
 
 /* ---------- Render ---------- */
 document.getElementById('filters').innerHTML = Object.entries(CATS).map(([k,v]) =>
@@ -450,6 +454,23 @@ function renderDeeds(anim){
   el.innerHTML = list.map(deedHTML).join('');
   if(!anim) el.querySelectorAll('.deed').forEach(x=>x.style.animation='none');
 }
+const LEVELS = [
+  {name:'مبتدئ', icon:'🌱'},
+  {name:'مثابر', icon:'⭐'},
+  {name:'مجتهد', icon:'🌙'},
+  {name:'سابق بالخيرات', icon:'💎'},
+  {name:'المحسنين', icon:'👑'},
+];
+function calcStreak(todayDone){
+  let s = todayDone ? 1 : 0;
+  const d = new Date();
+  for(let k=1;k<=60;k++){
+    const dt = new Date(d); dt.setDate(d.getDate()-k);
+    const iso = dt.toISOString().slice(0,10);
+    if(completedDates.has(iso)) s++; else break;
+  }
+  return s;
+}
 function renderStats(){
   const total = DEEDS.length, done = DEEDS.filter(d=>prog(d)>=1).length;
   const p = DEEDS.reduce((a,d)=>a+prog(d),0)/total;
@@ -459,13 +480,34 @@ function renderStats(){
   document.getElementById('hDone').textContent = ar(done);
   document.getElementById('hTotal').textContent = ar(total);
   document.getElementById('hPts').textContent = ar(DEEDS.reduce((a,d)=>a+pts(d),0));
-  // streak: today counts when >= 70%
-  const base = 4, today = p >= .7 ? 1 : 0, s = base + today;
+  const todayOk = p >= .7;
+  const s = calcStreak(todayOk);
+  const lvlIdx = Math.min(Math.floor(s / 7), LEVELS.length - 1);
+  const inLvl = s % 7;
+  const leftDays = lvlIdx < LEVELS.length - 1 ? 7 - inLvl : 0;
   document.getElementById('hStreak').textContent = ar(s);
-  document.getElementById('sBig').textContent = ar(s) + ' أيام';
-  document.getElementById('lvlBar').style.width = (s/7*100)+'%';
-  document.getElementById('lvlTxt').textContent = `${ar(s)} / ${ar(7)} أيام`;
-  document.getElementById('lvlLeft').textContent = `${ar(7-s)} ${7-s>2?'أيام':'يوم'}`;
+  document.getElementById('sBig').textContent = ar(s) + (s===1?' يوم':' أيام');
+  document.getElementById('sSub').textContent = s > 0 ? `سلسلة متواصلة · كمّل ٧٠٪ يومياً للحفاظ عليها` : `سلسلة متواصلة · كمّل ٧٠٪ اليوم لتبدأ سلسلتك`;
+  document.getElementById('lvlBadge').textContent = ar(lvlIdx + 1);
+  document.getElementById('lvlTitle').textContent = LEVELS[lvlIdx].name;
+  const meLvl = document.getElementById('meLvl');
+  if(meLvl) meLvl.textContent = `★ المستوى ${ar(lvlIdx + 1)} · ${LEVELS[lvlIdx].name}`;
+  if(lvlIdx < LEVELS.length - 1){
+    const next = LEVELS[lvlIdx + 1];
+    document.getElementById('lvlDesc').innerHTML = `كمّل <b style="color:var(--gold)">${ar(leftDays)} ${leftDays>2?'أيام':'يوم'}</b> متواصلة وتترقى لـ <b style="color:var(--text)">${next.name}</b> ${next.icon}`;
+    document.getElementById('lvlBar').style.width = (inLvl/7*100)+'%';
+    document.getElementById('lvlTxt').textContent = `${ar(inLvl)} / ${ar(7)} أيام`;
+    document.getElementById('lvlNextNum').textContent = `المستوى ${ar(lvlIdx + 2)}`;
+  } else {
+    document.getElementById('lvlDesc').innerHTML = `ما شاء الله! وصلت لأعلى مستوى <b style="color:var(--gold)">${LEVELS[lvlIdx].name}</b> 👑`;
+    document.getElementById('lvlBar').style.width = '100%';
+    document.getElementById('lvlTxt').textContent = `${ar(s)} يوم متواصل`;
+    document.getElementById('lvlNextNum').textContent = 'أعلى مستوى';
+  }
+  document.querySelectorAll('#lvlPath .step').forEach((el,i)=>{
+    el.classList.toggle('on', i <= lvlIdx);
+    el.classList.toggle('now', i === lvlIdx);
+  });
   renderWeek(p);
   return p;
 }
@@ -474,7 +516,8 @@ function renderWeek(p){
   const now = new Date(); let html = '';
   for(let k=6;k>=0;k--){
     const d = new Date(now); d.setDate(now.getDate()-k);
-    const isToday = k===0, ok = (!isToday && k<=4) || (isToday && p>=.7);
+    const iso = d.toISOString().slice(0,10);
+    const isToday = k===0, ok = isToday ? p>=.7 : completedDates.has(iso);
     html += `<div class="day ${ok?'ok':''} ${isToday&&!ok?'today':''}"><div class="c">${ok?svg('check',''):(isToday?ar(Math.round(p*100))+'٪':'')}</div>${isToday?'اليوم':names[d.getDay()]}</div>`;
   }
   document.getElementById('week').innerHTML = html;
@@ -537,7 +580,8 @@ setGreet('صديقي');
     const b = document.createElement('b');
     b.textContent = user.name;
     const sm = document.createElement('small');
-    sm.textContent = '★ المستوى ٢ · مثابر';
+    sm.id = 'meLvl';
+    sm.textContent = '★ المستوى ١ · مبتدئ';
     txt.append(b, sm);
     const av = document.createElement('div');
     av.className = 'avatar';
@@ -557,12 +601,16 @@ setGreet('صديقي');
     const dr = await fetch('/api/deeds?date=' + encodeURIComponent(TODAY));
     if(dr.ok){
       const dd = await dr.json();
-      if(dd && dd.state){
-        state = dd.state;
-        localStorage.setItem(KEY, JSON.stringify(state));
-        renderDeeds(false);
-        lastP = renderStats();
+      completedDates = new Set();
+      if(Array.isArray(dd.history)){
+        for(const row of dd.history){
+          if(row.date !== TODAY && dayScore(row.state) >= .7) completedDates.add(row.date);
+        }
       }
+      state = (dd && dd.state && typeof dd.state === 'object') ? dd.state : {};
+      localStorage.setItem(storageKey(), JSON.stringify(state));
+      renderDeeds(false);
+      lastP = renderStats();
     }
   } catch {}
 })();

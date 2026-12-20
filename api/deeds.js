@@ -18,11 +18,17 @@ export async function GET(request) {
     await ensureSchema();
     const sql = getSql();
     const rows = await sql`
-      SELECT state FROM daily_deeds
-      WHERE user_id = ${user.id} AND deed_date = ${deedDate}
-      LIMIT 1
+      SELECT TO_CHAR(deed_date, 'YYYY-MM-DD') AS deed_date, state
+      FROM daily_deeds
+      WHERE user_id = ${user.id}
+      ORDER BY deed_date DESC
+      LIMIT 60
     `;
-    return json({ state: rows[0]?.state || null });
+    const todayRow = rows.find((r) => r.deed_date === deedDate);
+    return json({
+      state: todayRow ? todayRow.state : {},
+      history: rows.map((r) => ({ date: r.deed_date, state: r.state })),
+    });
   } catch (err) {
     return handleDbError(err);
   }
