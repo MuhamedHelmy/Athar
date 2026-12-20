@@ -136,6 +136,16 @@
   .sin-del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px 6px}
   .sin-del:hover{color:var(--danger)}
   .sin-empty{font-size:13px;color:var(--muted);text-align:center;padding:14px;border:1px dashed var(--line2);border-radius:14px}
+
+  /* ---------- Advice section ---------- */
+  .advice-list{display:flex;flex-direction:column;gap:14px}
+  .advice-item{padding:18px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid var(--line2);transition:.2s}
+  .advice-item:hover{border-color:var(--line)}
+  .advice-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .advice-top h4{font-family:"Reem Kufi";font-size:16.5px;color:var(--gold)}
+  .advice-quote{font-family:"Amiri";font-size:19px;color:#f3ebd6;line-height:1.85;padding:10px 14px;border-radius:12px;background:rgba(232,199,122,.07);border-inline-start:3px solid var(--gold);margin-bottom:10px}
+  .advice-exp{font-size:13.5px;color:#d6dfd9;line-height:1.85}
+  .advice-exp b{color:var(--emerald)}
   .hero-stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
   .chip{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid var(--line2);font-size:13px}
   .chip b{font-size:16px;font-family:"Reem Kufi"}
@@ -400,6 +410,15 @@
             <button type="submit">+ أضف</button>
           </form>
           <div class="sin-list" id="sinList"></div>
+        </section>
+
+        <!-- Dedicated Advice & Reminders Section -->
+        <section class="card">
+          <div class="card-h">
+            <h3>💡 نصائح وإرشادات إيمانية</h3>
+            <span style="font-size:12px;color:var(--muted)">تذكرة وفهم صحيح</span>
+          </div>
+          <div class="advice-list" id="adviceList"></div>
         </section>
       </div>
 
@@ -1227,6 +1246,44 @@ function renderSins(){
     el.appendChild(row);
   }
 }
+
+/* ---------- Advice Section Data ---------- */
+const ADVICES = [
+  {
+    tag: 'حديث وشرحه',
+    title: 'إذا خرجت المرأة استشرفها الشيطان',
+    quote: '«المرأةُ عورةٌ، فإذا خرجتْ استشرفها الشيطانُ» — رواه الترمذي وصححه الألباني',
+    exp: '<b>المعنى والشرح:</b> كلمة «استشرفها الشيطان» تعني أنه يرفع بصره نحوها ويترصدها، فيُزيّنها في أعين الناظرين أو يُغويها ويُغوي بها. والمقصود من الحديث ليس منع المرأة من قضاء حوائجها المشروعة، بل التحذير والتنبيه إلى ضرورة التزام الحجاب الساتر، والوقار، وعدم التبرّج أو الزينة عند الخروج؛ صيانةً لها وحفظاً لقلبها وقلوب الناس.'
+  },
+  {
+    tag: 'حديث وشرحه',
+    title: 'أقرب ما تكون المرأة من ربها في قعر بيتها',
+    quote: '«وأقربُ ما تكونُ من وجهِ ربِّها وهي في قَعْرِ بيتِها» — رواه ابن خزيمة وابن حبان وصححه الألباني',
+    exp: '<b>المعنى والشرح:</b> يبيّن النبي ﷺ أن قرار المرأة في بيتها وصلاتها فيه وقيامها على شؤون أسرتها هو من أعظم مواطن القُرب والأجر عند الله تعالى. فالبيت في الإسلام ليس تضييقاً عليها، بل هو مملكة سكينة وبركة وفضل، ولها أن تخرج لحاجتها أو علمها أو صلتها بالضوابط الشرعية.'
+  },
+  {
+    tag: 'أصل شرعي',
+    title: 'الأصل في المرأة الستر والحياء',
+    quote: '﴿ وَقَرْنَ فِي بُيُوتِكُنَّ وَلَا تَبَرَّجْنَ تَبَرُّجَ الْجَاهِلِيَّةِ الْأُولَىٰ ﴾ · «الحياءُ لا يأتي إلا بخير»',
+    exp: '<b>المعنى والشرح:</b> الأصل في المسلمة الستر والحياء؛ فالستر كرامة وحماية لها، وليس تقييداً. ويشمل الستر لبسها المحتشم، وحياءها في كلامها وتعاملها، وكذلك حفظ صورها وخصوصيتها على مواقع التواصل الاجتماعي، فكلما زاد الستر والحياء زاد الوقار والعِزّ.'
+  },
+  {
+    tag: 'تذكرة للجميع',
+    title: 'غض البصر وحفظ القلب للرجال والنساء',
+    quote: '﴿ قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ… وَقُل لِّلْمُؤْمِنَاتِ يَغْضُضْنَ مِنْ أَبْصَارِهِنَّ ﴾',
+    exp: '<b>المعنى والشرح:</b> كما أُمرت المرأة بالستر، أُمر الرجل والمرأة معاً بغض البصر وحفظ القلب؛ لأن العين بريد القلب، ومن حفظ بصره عما حرّم الله في الشارع وعلى الهاتف، أبدله الله نوراً وطمأنينة وحلاوةً في إيمانه.'
+  }
+];
+document.getElementById('adviceList').innerHTML = ADVICES.map(a => `
+  <article class="advice-item">
+    <div class="advice-top">
+      <h4>${a.title}</h4>
+      <span class="tag gold">${a.tag}</span>
+    </div>
+    <div class="advice-quote">${a.quote}</div>
+    <p class="advice-exp">${a.exp}</p>
+  </article>
+`).join('');
 
 renderDeeds(true); renderSins(); lastP = renderStats();
 </script>
