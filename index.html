@@ -51,6 +51,19 @@
   .tab.active{color:var(--bg);background:linear-gradient(135deg,var(--gold),#f3dca3);font-weight:700;box-shadow:0 10px 30px -12px rgba(232,199,122,.7)}
   .tab .pill{margin-inline-start:auto;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(52,199,150,.15);color:var(--emerald)}
   .tab.active .pill{background:rgba(0,0,0,.15);color:var(--bg)}
+  .tab .chev{margin-inline-start:auto;width:16px;height:16px;transition:transform .25s}
+  .tab.open .chev{transform:rotate(180deg)}
+  .sub-nav{display:flex;flex-direction:column;gap:3px;padding-inline-start:18px;margin:2px 0 6px;border-inline-start:1.5px solid var(--line);margin-inline-start:22px;overflow:hidden;transition:max-height .25s ease, opacity .25s ease;max-height:240px;opacity:1}
+  .sub-nav.closed{max-height:0;opacity:0;margin:0}
+  .sub-link{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:11px;color:var(--muted);font-size:13px;font-weight:500;text-decoration:none;cursor:pointer;background:none;border:0;font-family:inherit;text-align:start;transition:.2s;width:100%}
+  .sub-link:hover,.sub-link.active{color:var(--gold);background:rgba(232,199,122,.12);font-weight:700}
+  .view-pane.hidden{display:none !important}
+  .m-subtabs{display:none;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .m-subtabs::-webkit-scrollbar{display:none}
+  .m-subtabs button{white-space:nowrap;border:1px solid var(--line2);background:var(--card);color:var(--muted);padding:9px 14px;border-radius:14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+  .m-subtabs button.active{color:var(--bg);background:linear-gradient(135deg,var(--gold),#f3dca3);border-color:transparent;font-weight:700}
+  @media (max-width:900px){ .m-subtabs{display:flex} }
+  html{scroll-behavior:smooth}
   .kids-promo{margin-top:auto;position:relative;overflow:hidden;border-radius:var(--r);padding:18px;
     background:linear-gradient(150deg,#2a2160,#5b3fa8 60%,#f08bb4);}
   .kids-promo h4{font-family:"Reem Kufi";font-size:17px;margin-bottom:4px}
@@ -146,6 +159,23 @@
   .advice-quote{font-family:"Amiri";font-size:19px;color:#f3ebd6;line-height:1.85;padding:10px 14px;border-radius:12px;background:rgba(232,199,122,.07);border-inline-start:3px solid var(--gold);margin-bottom:10px}
   .advice-exp{font-size:13.5px;color:#d6dfd9;line-height:1.85}
   .advice-exp b{color:var(--emerald)}
+
+  /* ---------- Hijri Seasons Card ---------- */
+  .ramadan-cd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;margin-bottom:14px;
+    background:linear-gradient(135deg,rgba(232,199,122,.18),rgba(52,199,150,.1));border:1px solid var(--line)}
+  .ramadan-cd b{font-family:"Reem Kufi";font-size:19px;color:var(--gold);display:block}
+  .ramadan-cd small{font-size:12px;color:var(--muted)}
+  .ramadan-cd .days-num{font-family:"Reem Kufi";font-size:24px;color:var(--text);white-space:nowrap;text-align:center}
+  .ramadan-cd .days-num span{display:block;font-family:"IBM Plex Sans Arabic";font-size:10.5px;color:var(--gold)}
+  .s-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .s-tab{border:1px solid var(--line2);background:var(--card);color:var(--muted);font:inherit;font-size:12px;font-weight:600;padding:6px 11px;border-radius:99px;cursor:pointer;transition:.2s}
+  .s-tab.active{background:rgba(232,199,122,.16);border-color:var(--gold);color:var(--gold)}
+  .s-box{padding:14px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line2)}
+  .s-box h4{font-family:"Reem Kufi";font-size:16px;color:var(--text);margin-bottom:4px}
+  .s-box .s-sub{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.6}
+  .s-box ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .s-box li{font-size:12.5px;line-height:1.65;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid var(--line2)}
+  .s-box li b{color:var(--gold)}
   .hero-stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
   .chip{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid var(--line2);font-size:13px}
   .chip b{font-size:16px;font-family:"Reem Kufi"}
@@ -217,6 +247,15 @@
   .modal-cnt .big-n{font-family:"Reem Kufi";font-size:28px;color:var(--gold)}
   .modal-cnt .btns{display:flex;gap:8px}
   .modal-cnt .tap{padding:10px 16px;font-size:14px;border-radius:12px}
+  .cd-form{display:flex;flex-direction:column;gap:14px}
+  .cd-form label{display:block;font-size:13px;color:#d6dfd9;margin-bottom:6px;font-weight:600}
+  .cd-form input,.cd-form textarea,.cd-form select{width:100%;padding:11px 14px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid var(--line2);color:var(--text);font:inherit;font-size:14px;outline:0}
+  .cd-form input:focus,.cd-form textarea:focus,.cd-form select:focus{border-color:var(--gold)}
+  .cd-form textarea{min-height:92px;resize:vertical;line-height:1.7}
+  .cd-form select option{background:#0b211b;color:var(--text)}
+  .cd-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .modal-del{border:1px solid rgba(255,138,122,.35);background:rgba(255,138,122,.1);color:var(--danger);padding:12px 14px;border-radius:14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .modal-del:hover{background:rgba(255,138,122,.2)}
   .check{width:38px;height:38px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer;background:none;color:transparent;transition:.25s;flex:none}
   .check svg{width:20px;height:20px}
   .check:hover{border-color:var(--emerald)}
@@ -386,11 +425,14 @@
           </div>
         </section>
 
+        <!-- Mobile quick view switcher (mirrors "يومي" dropdown) -->
+        <div class="m-subtabs" id="mSubTabs"></div>
+
         <!-- Deeds -->
-        <section class="card">
+        <section class="card view-pane" id="sec-deeds">
           <div class="card-h">
             <h3>أعمال اليوم المتجددة</h3>
-            <button type="button" class="shuffle-btn" id="shuffleDeeds">🔄 بدّل العشوائي</button>
+            <button type="button" class="shuffle-btn" id="addDeedBtn">+ أضف عمل أساسي</button>
           </div>
           <div class="season-banner" id="seasonBanner"></div>
           <div class="filters" id="filters"></div>
@@ -398,7 +440,7 @@
         </section>
 
         <!-- Self-Accountability & Repentance -->
-        <section class="card repent">
+        <section class="card repent view-pane hidden" id="sec-repent">
           <div class="card-h">
             <h3>🤲 محاسبة النفس والاستغفار</h3>
             <span style="font-size:12px;color:var(--muted)">سِرّ بينك وبين الله</span>
@@ -412,13 +454,21 @@
           <div class="sin-list" id="sinList"></div>
         </section>
 
-        <!-- Dedicated Advice & Reminders Section -->
-        <section class="card">
+        <!-- Dedicated Quran & Sunnah Guidance Section -->
+        <section class="card view-pane hidden" id="sec-guidance">
           <div class="card-h">
-            <h3>💡 نصائح وإرشادات إيمانية</h3>
-            <span style="font-size:12px;color:var(--muted)">تذكرة وفهم صحيح</span>
+            <h3>📖 تذكرة من الكتاب والسنة</h3>
+            <span style="font-size:12px;color:var(--muted)">آيات وأحاديث وشرحها العملي</span>
           </div>
           <div class="advice-list" id="adviceList"></div>
+        </section>
+
+        <!-- Hijri Seasons Explorer -->
+        <section class="card view-pane hidden" id="sec-seasons">
+          <div class="card-h"><h3>🌙 مواسم الخير الهجرية</h3><span style="font-size:12px;color:var(--muted)">استعرض أعمال أي موسم هجري</span></div>
+          <div class="ramadan-cd" id="ramadanCd"></div>
+          <div class="s-tabs" id="seasonTabs"></div>
+          <div class="s-box" id="seasonBox"></div>
         </section>
       </div>
 
@@ -486,6 +536,49 @@
   <div class="modal" id="deedModalBox"></div>
 </div>
 
+<div class="modal-bg" id="addDeedModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-h">
+      <div>
+        <h3>✨ إضافة عمل أساسي يومي</h3>
+        <small style="color:var(--muted);font-size:12.5px">هيفضل ظاهرلك كل يوم مع باقي أعمالك الأساسية</small>
+      </div>
+      <button type="button" class="modal-close" id="closeAddDeed" aria-label="إغلاق">×</button>
+    </div>
+    <form class="cd-form" id="addDeedForm">
+      <div>
+        <label for="cdTitle">اسم العمل</label>
+        <input id="cdTitle" required minlength="2" maxlength="80" placeholder="مثال: حفظ ربع صفحة قرآن · صدقة يومية…" />
+      </div>
+      <div class="cd-row">
+        <div>
+          <label for="cdCat">التصنيف</label>
+          <select id="cdCat">
+            <option value="salah">الصلاة</option>
+            <option value="dhikr">الأذكار</option>
+            <option value="quran">القرآن</option>
+            <option value="akhlaq" selected>أعمال البر</option>
+          </select>
+        </div>
+        <div>
+          <label for="cdPts">النقاط</label>
+          <select id="cdPts">
+            <option value="10">+١٠ نقاط</option>
+            <option value="15" selected>+١٥ نقطة</option>
+            <option value="20">+٢٠ نقطة</option>
+            <option value="25">+٢٥ نقطة</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="cdDesc">الشرح أو الوصف أو الدليل (اختياري)</label>
+        <textarea id="cdDesc" maxlength="500" placeholder="اكتب فضل العمل أو آية أو حديث أو خطواته — هيظهرلك كامل لما تدوس على الكارت…"></textarea>
+      </div>
+      <button type="submit" class="modal-act" id="cdSubmit">حفظ العمل الأساسي ✓</button>
+    </form>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -511,11 +604,42 @@ const I = {
 };
 const svg = (k,cls='i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 
-/* ---------- Sidebar tabs ---------- */
-const tabs = [['home','يومي','',true],['kids','ركن الأطفال','جديد',false,'kids.html'],['trophy','الترقيات والأوسمة'],['chart','إحصائياتي'],['users','العائلة والأصدقاء'],['gear','الإعدادات']];
-document.getElementById('sideTabs').innerHTML = tabs.map(([i,t,p,a,href]) => href
-  ? `<a class="tab" href="${href}" style="text-decoration:none">${svg(i,'')}${t}${p?`<span class="pill">${p}</span>`:''}</a>`
-  : `<button class="tab ${a?'active':''}" ${a?'':'data-soon'}>${svg(i,'')}${t}${p?`<span class="pill">${p}</span>`:''}</button>`).join('');
+/* ---------- Sidebar tabs + "يومي" dropdown view switcher ---------- */
+const HOME_SUBS = [
+  ['sec-deeds',    '✨ أعمال اليوم'],
+  ['sec-repent',   '🤲 محاسبة النفس'],
+  ['sec-guidance', '📖 تذكرة من الكتاب والسنة'],
+  ['sec-seasons',  '🌙 مواسم الخير الهجرية'],
+];
+const tabs = [['kids','ركن الأطفال','جديد',false,'kids.html'],['trophy','الترقيات والأوسمة'],['chart','إحصائياتي'],['users','العائلة والأصدقاء'],['gear','الإعدادات']];
+const chevSvg = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+document.getElementById('sideTabs').innerHTML =
+  `<button type="button" class="tab active open" id="homeDropBtn">${svg('home','')}يومي${chevSvg}</button>
+   <div class="sub-nav" id="homeSubNav">
+     ${HOME_SUBS.map(([id, label], idx) => `<button type="button" class="sub-link ${idx===0?'active':''}" data-view="${id}">${label}</button>`).join('')}
+   </div>`
+  + tabs.map(([i,t,p,a,href]) => href
+    ? `<a class="tab" href="${href}" style="text-decoration:none">${svg(i,'')}${t}${p?`<span class="pill">${p}</span>`:''}</a>`
+    : `<button class="tab ${a?'active':''}" ${a?'':'data-soon'}>${svg(i,'')}${t}${p?`<span class="pill">${p}</span>`:''}</button>`).join('');
+
+document.getElementById('mSubTabs').innerHTML = HOME_SUBS.map(([id, label], idx) =>
+  `<button type="button" class="${idx===0?'active':''}" data-view="${id}">${label}</button>`).join('');
+
+function switchView(viewId){
+  document.querySelectorAll('.view-pane').forEach(sec => sec.classList.toggle('hidden', sec.id !== viewId));
+  document.querySelectorAll('[data-view]').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewId));
+}
+
+document.getElementById('homeDropBtn').onclick = () => {
+  document.getElementById('homeDropBtn').classList.toggle('open');
+  document.getElementById('homeSubNav').classList.toggle('closed');
+};
+document.getElementById('homeSubNav').onclick = e => {
+  const btn = e.target.closest('[data-view]'); if(btn) switchView(btn.dataset.view);
+};
+document.getElementById('mSubTabs').onclick = e => {
+  const btn = e.target.closest('[data-view]'); if(btn) switchView(btn.dataset.view);
+};
 
 /* ---------- Daily Wisdom (Ayah / Hadith / Hikma / Nasiha) ---------- */
 const WISDOMS = [
@@ -594,8 +718,24 @@ const RANDOM_POOL = [
   {id:'suqya',   cat:'akhlaq', icon:'gift',   t:'سقيا ماء أو إطعام طائر', d:'في كل كبد رطبة أجر', pts:10},
 ];
 
-function buildTodayDeeds(shuffleOffset = 0){
-  const list = [...CORE_DEEDS];
+const esc = s => String(s || '').replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const CAT_ICON = {salah:'mosque', dhikr:'star', quran:'book', akhlaq:'heart'};
+let customDeeds = JSON.parse(localStorage.getItem('baqiyat-custom-guest') || '[]');
+
+function buildTodayDeeds(){
+  const list = [
+    ...CORE_DEEDS,
+    ...customDeeds.map(cd => ({
+      id: 'custom_' + cd.id,
+      customId: cd.id,
+      cat: cd.category || 'akhlaq',
+      icon: CAT_ICON[cd.category] || 'star',
+      t: esc(cd.title),
+      d: esc(cd.description) || 'عمل أساسي خاص أضفته إلى وردك اليومي',
+      pts: Number(cd.pts || 15),
+      badge: 'عملي الخاص'
+    }))
+  ];
   const banners = [];
 
   // Weekday special deeds
@@ -641,11 +781,24 @@ function buildTodayDeeds(shuffleOffset = 0){
     banners.push(`🌕 <b>تذكير:</b> غداً تبدأ الأيام البيض (١٣، ١٤، ١٥ ${hMonthName}) — انوِ الصيام!`);
   }
   if(hMonth === 9){
-    banners.push('🌙 <b>رمضان مبارك:</b> شهر القرآن والرحمة والعتق من النار.');
+    banners.push('🌙 <b>رمضان مبارك:</b> شهر القرآن والرحمة والعتق من النار — اغتنم كل لحظة فيه.');
     list.push(
-      {id:'ram_fast', cat:'salah', icon:'moon', t:'صيام يوم من رمضان', d:'إيماناً واحتساباً', pts:30, badge:'رمضان'},
-      {id:'ram_tarawih', cat:'salah', icon:'mosque', t:'صلاة التراويح والقيام', d:'من قام رمضان إيماناً واحتساباً غُفر له', pts:25, badge:'رمضان'}
+      {id:'ram_fast',    cat:'salah',  icon:'moon',   t:'صيام يوم من رمضان', d:'«من صام رمضان إيماناً واحتساباً غُفر له ما تقدم من ذنبه»', pts:30, badge:'رمضان'},
+      {id:'ram_tarawih', cat:'salah',  icon:'mosque', t:'صلاة التراويح والقيام', d:'«من قام رمضان إيماناً واحتساباً غُفر له ما تقدم من ذنبه»', pts:25, badge:'رمضان'},
+      {id:'ram_juz',     cat:'quran',  icon:'book',   t:'وِرد ختمة رمضان (جزء يومياً)', d:'٢٠ صفحة في اليوم لتختم القرآن كاملاً في رمضان', pts:2, target:20, steps:[2,4,10], badge:'رمضان'},
+      {id:'ram_iftar',   cat:'akhlaq', icon:'gift',   t:'إفطار صائم ولو بتمرة أو ماء', d:'«من فطّر صائماً كان له مثل أجره»', pts:20, badge:'رمضان'},
+      {id:'ram_dua',     cat:'dhikr',  icon:'star',   t:'الدعاء المستجاب قبل الإفطار', d:'«للصائم عند فطره دعوة ما تُرد»', pts:15, badge:'رمضان'}
     );
+    if(hDay >= 21){
+      banners.push('✨ <b>العشر الأواخر من رمضان:</b> تحرَّ ليلة القدر وأكثر من «اللهم إنك عفو تحب العفو فاعف عني».');
+      list.push(
+        {id:'ram_qadr',  cat:'dhikr',  icon:'moon',   t:'دعاء ليلة القدر والتهجد', d:'«اللهم إنك عفوٌّ تحب العفو فاعفُ عني» — عداد مفتوح', pts:25, infinite:true, steps:[1,10,33], badge:'العشر الأواخر · ∞'},
+        {id:'ram_fitr',  cat:'akhlaq', icon:'gift',   t:'إخراج زكاة الفطر قبل صلاة العيد', d:'طُهرة للصائم وطُعمة للمساكين', pts:25, badge:'العشر الأواخر'}
+      );
+    }
+  } else if(hMonth === 8){
+    banners.push('🌿 <b>شهر شعبان:</b> شهر تُرفع فيه الأعمال — أكثر من الصيام والاستعداد لرمضان.');
+    list.push({id:'shaban_fast', cat:'salah', icon:'moon', t:'صيام تطوع في شعبان', d:'كان النبي ﷺ يكثر الصيام في شعبان', pts:25, badge:'شعبان'});
   } else if(hMonth === 12 && hDay <= 10){
     banners.push('🕋 <b>العشر من ذي الحجة:</b> ما من أيام العمل الصالح فيها أحب إلى الله من هذه الأيام.');
     list.push({id:'hajj_takbir', cat:'dhikr', icon:'beads', t:'التكبير والتهليل والتحميد', d:'الله أكبر الله أكبر لا إله إلا الله — مفتوح', pts:20, infinite:true, steps:[1,10,33], badge:'عشر ذي الحجة · ∞'});
@@ -656,9 +809,9 @@ function buildTodayDeeds(shuffleOffset = 0){
     list.push({id:'shawwal_fast', cat:'salah', icon:'moon', t:'صيام يوم من الست من شوال', d:'كصيام الدهر كله', pts:25, badge:'شوال'});
   }
 
-  // Deterministic daily random pick (5 varied deeds) + optional user shuffle
+  // Deterministic daily random pick (5 varied deeds) — auto-rotates every new day
   const pool = [...RANDOM_POOL];
-  let seed = (daySeed + shuffleOffset * 7919) >>> 0;
+  let seed = daySeed >>> 0;
   for(let i=pool.length-1;i>0;i--){
     seed = (seed * 1664525 + 1013904223) >>> 0;
     const j = seed % (i + 1);
@@ -670,8 +823,7 @@ function buildTodayDeeds(shuffleOffset = 0){
   return list;
 }
 
-let shuffleOffset = Number(localStorage.getItem('baqiyat-shuf-' + new Date().toISOString().slice(0,10)) || 0);
-let DEEDS = buildTodayDeeds(shuffleOffset);
+let DEEDS = buildTodayDeeds();
 
 const TODAY = new Date().toISOString().slice(0,10);
 const KEY = 'baqiyat-guest-' + TODAY;
@@ -683,7 +835,6 @@ let filter = 'all';
 const storageKey = () => currentUser ? `baqiyat-u${currentUser.id}-${TODAY}` : KEY;
 const save = () => {
   state._pct = Math.round(dayScore(state) * 100);
-  state._shuffle = shuffleOffset;
   localStorage.setItem(storageKey(), JSON.stringify(state));
   if(!currentUser) return;
   clearTimeout(syncTimer);
@@ -714,14 +865,42 @@ const pts  = d => {
 };
 const dayScore = sObj => DEEDS.reduce((a,d)=>a+progOf(d,sObj||{}),0)/DEEDS.length;
 
-document.getElementById('shuffleDeeds').onclick = () => {
-  shuffleOffset++;
-  localStorage.setItem('baqiyat-shuf-' + TODAY, String(shuffleOffset));
-  DEEDS = buildTodayDeeds(shuffleOffset);
-  save();
-  renderDeeds(true);
-  lastP = renderStats();
-  toast('🎲 تم تبديل الأعمال العشوائية لليوم');
+/* ---------- Add Custom Core Deed Modal ---------- */
+const addDeedModal = document.getElementById('addDeedModal');
+document.getElementById('addDeedBtn').onclick = () => addDeedModal.classList.add('open');
+document.getElementById('closeAddDeed').onclick = () => addDeedModal.classList.remove('open');
+addDeedModal.onclick = e => { if(e.target === addDeedModal) addDeedModal.classList.remove('open'); };
+document.getElementById('addDeedForm').onsubmit = async e => {
+  e.preventDefault();
+  const title = document.getElementById('cdTitle').value.trim();
+  const description = document.getElementById('cdDesc').value.trim();
+  const category = document.getElementById('cdCat').value;
+  const ptsVal = Number(document.getElementById('cdPts').value || 15);
+  if(title.length < 2) return;
+  const btn = document.getElementById('cdSubmit');
+  btn.disabled = true; btn.textContent = 'جاري الحفظ…';
+  try{
+    if(currentUser){
+      const r = await fetch('/api/custom-deeds', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({title, description, category, pts: ptsVal})
+      });
+      const d = await r.json().catch(()=>({}));
+      if(!r.ok){ toast(d.error || 'حصل خطأ في الحفظ'); return; }
+      customDeeds.push(d.deed);
+    } else {
+      customDeeds.push({id: Date.now(), title, description, category, pts: ptsVal});
+      localStorage.setItem('baqiyat-custom-guest', JSON.stringify(customDeeds));
+    }
+    DEEDS = buildTodayDeeds();
+    renderDeeds(true);
+    lastP = renderStats();
+    document.getElementById('addDeedForm').reset();
+    addDeedModal.classList.remove('open');
+    toast('✨ تم إضافة العمل الأساسي — هيظهرلك كل يوم');
+  } finally {
+    btn.disabled = false; btn.textContent = 'حفظ العمل الأساسي ✓';
+  }
 };
 
 /* ---------- Render ---------- */
@@ -899,6 +1078,14 @@ const DEED_DETAILS = {
       {t:'استغل وقت المواصلات أو المشي أو الاسترخاء قبل النوم في الاستماع بإنصات وتدبّر.'},
       {t:'كل ١٠ أو ١٥ دقيقة استماع سجّلها من العداد تحت عشان تكمّل ٣٠ دقيقة وتاخد نقاطك.'}
     ]
+  },
+  ram_qadr: {
+    quote: '«اللهم إنك عفوٌّ تحب العفو فاعفُ عني» — رواه الترمذي وصححه',
+    label: 'اغتنام العشر الأواخر وليلة القدر',
+    items: [
+      {t:'أحيِ الليل بالتهجد والقرآن والدعاء، خصوصاً في الليالي الوترية (٢١، ٢٣، ٢٥، ٢٧، ٢٩).'},
+      {t:'أكثر من دعاء العفو، وتصدّق ولو بالقليل كل ليلة لعلّها توافق ليلة القدر خير من ألف شهر.'}
+    ]
   }
 };
 
@@ -927,6 +1114,7 @@ function openDeedModal(id){
     foot = `<button class="modal-act ${done?'is-done':''}" data-toggle="${d.id}">${done?'✓ تم إنجاز العمل (اضغط للتراجع)':'✓ أتممت هذا العمل'}</button>`;
   }
 
+  const delBtn = d.customId ? `<button type="button" class="modal-del" data-del-custom="${d.customId}">🗑 حذف العمل</button>` : '';
   document.getElementById('deedModalBox').innerHTML = `
     <div class="modal-h">
       <div class="title-row">
@@ -946,7 +1134,7 @@ function openDeedModal(id){
       <h5>${det.label}</h5>
       <ul>${det.items.map(it=>`<li>${it.t}${it.s?`<small>${it.s}</small>`:''}</li>`).join('')}</ul>
     </div>
-    <div class="modal-foot">${foot}</div>
+    <div class="modal-foot">${foot}${delBtn}</div>
   `;
   document.getElementById('deedModal').classList.add('open');
 }
@@ -954,8 +1142,21 @@ function closeDeedModal(){
   activeModalId = null;
   document.getElementById('deedModal').classList.remove('open');
 }
-document.getElementById('deedModal').onclick = e => {
+document.getElementById('deedModal').onclick = async e => {
   if(e.target.id === 'deedModal' || e.target.closest('#closeModal')){ closeDeedModal(); return; }
+  const del = e.target.closest('[data-del-custom]');
+  if(del){
+    const cid = Number(del.dataset.delCustom);
+    if(currentUser){ await fetch('/api/custom-deeds?id=' + cid, {method:'DELETE'}).catch(()=>{}); }
+    customDeeds = customDeeds.filter(x => x.id !== cid);
+    if(!currentUser) localStorage.setItem('baqiyat-custom-guest', JSON.stringify(customDeeds));
+    DEEDS = buildTodayDeeds();
+    closeDeedModal();
+    renderDeeds(false);
+    lastP = renderStats();
+    toast('تم حذف العمل الخاص');
+    return;
+  }
   const act = e.target.closest('[data-toggle],[data-add],[data-prayer]');
   if(act){ handleDeedAction(act); openDeedModal(activeModalId); }
 };
@@ -1127,7 +1328,17 @@ setGreet('صديقي');
     me.append(txt, av, out);
     area.appendChild(me);
 
-    const dr = await fetch('/api/deeds?date=' + encodeURIComponent(TODAY));
+    const [dr, cr] = await Promise.all([
+      fetch('/api/deeds?date=' + encodeURIComponent(TODAY)),
+      fetch('/api/custom-deeds')
+    ]);
+    if(cr.ok){
+      const cd = await cr.json();
+      if(Array.isArray(cd.deeds)){
+        customDeeds = cd.deeds;
+        DEEDS = buildTodayDeeds();
+      }
+    }
     if(dr.ok){
       const dd = await dr.json();
       completedDates = new Set();
@@ -1138,11 +1349,6 @@ setGreet('صديقي');
         }
       }
       state = (dd && dd.state && typeof dd.state === 'object') ? dd.state : {};
-      if(typeof state._shuffle === 'number' && state._shuffle !== shuffleOffset){
-        shuffleOffset = state._shuffle;
-        localStorage.setItem('baqiyat-shuf-' + TODAY, String(shuffleOffset));
-        DEEDS = buildTodayDeeds(shuffleOffset);
-      }
       localStorage.setItem(storageKey(), JSON.stringify(state));
       renderDeeds(false);
       renderSins();
@@ -1360,6 +1566,97 @@ document.getElementById('adviceList').innerHTML = ADVICES.map(a => `
     <p class="advice-exp">${a.exp}</p>
   </article>
 `).join('');
+
+/* ---------- Hijri Seasons Explorer & Ramadan Countdown ---------- */
+const SEASONS_DATA = [
+  {
+    id:'ramadan', name:'رمضان 🌙', title:'شهر رمضان المبارك (الشهر ٩)',
+    sub:'تظهر أعماله تلقائياً في قائمتك اليومية طوال شهر رمضان:',
+    items:[
+      '<b>صيام اليوم</b> إيماناً واحتساباً',
+      '<b>صلاة التراويح والقيام</b> يومياً',
+      '<b>ختمة القرآن:</b> جزء يومياً (٢٠ صفحة)',
+      '<b>إفطار صائم</b> ولو بتمرة أو شربة ماء',
+      '<b>الدعاء المستجاب</b> قبل أذان المغرب',
+      '<b>العشر الأواخر وليلة القدر:</b> التهجد + «اللهم إنك عفو تحب العفو فاعف عني» (∞)',
+      '<b>إخراج زكاة الفطر</b> قبل صلاة العيد'
+    ]
+  },
+  {
+    id:'rajab', name:'رجب 🕋', title:'شهر رجب (أحد الأشهر الحُرُم — الشهر ٧)',
+    sub:'شهر حرام تعظم فيه الحسنات وتُجتنب فيه الذنوب، وبوابة الاستعداد لرمضان:',
+    items:[
+      '<b>تعظيم الشهر الحرام:</b> حفظ اللسان واجتناب الظلم والمشاحنة',
+      '<b>صيام التطوع:</b> الاثنين والخميس والأيام البيض (١٣، ١٤، ١٥)',
+      '<b>التدرب على الطاعات:</b> قيام الليل وورد القرآن استعداداً لرمضان'
+    ]
+  },
+  {
+    id:'shaban', name:'شعبان 🌿', title:'شهر شعبان (الشهر ٨)',
+    sub:'شهر تُرفع فيه الأعمال إلى الله وكان النبي ﷺ يكثر فيه الصيام:',
+    items:[
+      '<b>الإكثار من صيام التطوع</b> اقتداءً بالنبي ﷺ',
+      '<b>مراجعة القرآن وتصفية القلب</b> قبل دخول رمضان'
+    ]
+  },
+  {
+    id:'shawwal', name:'شوال ✨', title:'شهر شوال (الشهر ١٠)',
+    sub:'بعد رمضان مباشرة، فرصة صيام الدهر كله:',
+    items:[
+      '<b>صيام الست من شوال:</b> «من صام رمضان ثم أتبعه ستاً من شوال كان كصيام الدهر»',
+      '<b>المداومة على ورد القرآن وقيام الليل</b> بعد رمضان'
+    ]
+  },
+  {
+    id:'dhulhijjah', name:'ذو الحجة 🕋', title:'العشر من ذي الحجة (الشهر ١٢)',
+    sub:'أعظم أيام الدنيا على الإطلاق:',
+    items:[
+      '<b>التكبير والتهليل والتحميد</b> (عداد مفتوح ∞)',
+      '<b>صيام التسع الأوائل</b> وخاصة <b>يوم عرفة (٩ ذي الحجة)</b> — يكفّر سنتين',
+      '<b>الأضحية والصدقة</b> وصلة الرحم في أيام العيد'
+    ]
+  },
+  {
+    id:'muharram', name:'المحرم 🌊', title:'شهر الله المحرم وعاشوراء (الشهر ١)',
+    sub:'أفضل الصيام بعد رمضان شهر الله المحرم:',
+    items:[
+      '<b>صيام تاسوعاء وعاشوراء (٩ و١٠ محرم):</b> يكفّر السنة الماضية',
+      '<b>تعظيم الشهر الحرام</b> وبداية عام هجري جديد بالتوبة والعمل الصالح'
+    ]
+  },
+  {
+    id:'white', name:'الأيام البيض 🌕', title:'الأيام البيض (١٣ و١٤ و١٥ كل شهر هجري)',
+    sub:'تظهر تلقائياً في قائمتك اليومية كل شهر هجري:',
+    items:[
+      '<b>صيام ٣ أيام من كل شهر:</b> كصيام الدهر كله',
+      '<b>تذكير تلقائي يوم ١٢</b> لتبيت نية الصيام'
+    ]
+  }
+];
+
+function renderRamadanCountdown(){
+  const el = document.getElementById('ramadanCd');
+  if(hMonth === 9){
+    el.innerHTML = `<div><b>🌙 رمضان مبارك!</b><small>نحن في اليوم ${ar(hDay)} من شهر رمضان — تقبّل الله طاعتك</small></div><div class="days-num">${ar(30 - hDay)}<span>يوم متبقي</span></div>`;
+  } else {
+    const monthsDiff = (9 - hMonth + 12) % 12;
+    const approxDays = Math.max(1, Math.round(monthsDiff * 29.5 - (hDay - 1)));
+    el.innerHTML = `<div><b>🌙 العدّ التنازلي لرمضان</b><small>اللهم بلّغنا رمضان لا فاقدين ولا مفقودين</small></div><div class="days-num">~${ar(approxDays)}<span>يوم تقريباً</span></div>`;
+  }
+}
+let activeSeason = hMonth === 9 ? 'ramadan' : hMonth === 7 ? 'ramadan' : hMonth === 8 ? 'shaban' : hMonth === 10 ? 'shawwal' : hMonth === 12 ? 'dhulhijjah' : hMonth === 1 ? 'muharram' : 'ramadan';
+function renderSeasons(){
+  document.getElementById('seasonTabs').innerHTML = SEASONS_DATA.map(s =>
+    `<button type="button" class="s-tab ${s.id===activeSeason?'active':''}" data-season="${s.id}">${s.name}</button>`).join('');
+  const cur = SEASONS_DATA.find(s => s.id === activeSeason) || SEASONS_DATA[0];
+  document.getElementById('seasonBox').innerHTML = `<h4>${cur.title}</h4><p class="s-sub">${cur.sub}</p><ul>${cur.items.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+}
+document.getElementById('seasonTabs').onclick = e => {
+  const b = e.target.closest('[data-season]'); if(!b) return;
+  activeSeason = b.dataset.season; renderSeasons();
+};
+renderRamadanCountdown();
+renderSeasons();
 
 renderDeeds(true); renderSins(); lastP = renderStats();
 </script>

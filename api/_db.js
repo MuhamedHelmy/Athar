@@ -68,6 +68,17 @@ export async function ensureSchema() {
           PRIMARY KEY (kid_id, deed_date)
         )
       `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS custom_deeds (
+          id SERIAL PRIMARY KEY,
+          user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          title TEXT NOT NULL,
+          description TEXT NOT NULL DEFAULT '',
+          category TEXT NOT NULL DEFAULT 'akhlaq',
+          pts INTEGER NOT NULL DEFAULT 15,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
     })().catch((err) => {
       _schemaPromise = null;
       throw err;
