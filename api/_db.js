@@ -47,6 +47,27 @@ export async function ensureSchema() {
           PRIMARY KEY (user_id, deed_date)
         )
       `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS kids (
+          id SERIAL PRIMARY KEY,
+          user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          name TEXT NOT NULL,
+          age INTEGER NOT NULL CHECK (age >= 2 AND age <= 18),
+          emoji TEXT NOT NULL DEFAULT '🦁',
+          color TEXT NOT NULL DEFAULT '#ffb547',
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS kid_daily_progress (
+          kid_id INTEGER NOT NULL REFERENCES kids(id) ON DELETE CASCADE,
+          deed_date DATE NOT NULL,
+          state JSONB NOT NULL DEFAULT '{}'::jsonb,
+          stars INTEGER NOT NULL DEFAULT 0,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          PRIMARY KEY (kid_id, deed_date)
+        )
+      `;
     })().catch((err) => {
       _schemaPromise = null;
       throw err;

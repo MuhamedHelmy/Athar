@@ -52,21 +52,52 @@
   .kid .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:24px}
   .kid b{font-size:16px;line-height:1}.kid small{display:block;font-size:12px;color:var(--muted)}
   .kid.active{border-color:var(--kid);background:rgba(255,255,255,.1);transform:scale(1.03)}
-  .kid.add{padding:6px 14px;color:var(--muted);border:2px dashed rgba(255,255,255,.2)}
+  .kid.add{padding:8px 16px;color:var(--yellow);border:2px dashed rgba(255,213,74,.45);font-weight:700}
+  .kid.add:hover{background:rgba(255,213,74,.12)}
   .top-r{display:flex;gap:10px;align-items:center}
   .stars-pill{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;background:linear-gradient(135deg,#ffd54a,#ffb547);color:#4a2a00;font-weight:800;font-size:20px;box-shadow:0 10px 30px -10px rgba(255,200,60,.8)}
   .stars-pill .s{font-size:22px;display:inline-block}
   .stars-pill.bump .s{animation:bump .6s}
   @keyframes bump{40%{transform:scale(1.6) rotate(20deg)}}
-  .lock{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
-  .lock svg{width:20px;height:20px}
 
   .grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:24px;align-items:start}
   .col{display:flex;flex-direction:column;gap:24px;min-width:0}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
-  .card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
+  .card-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px;flex-wrap:wrap}
   .card-h h3{font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px}
   .card-h span{font-size:14px;color:var(--muted)}
+
+  /* Gate / Onboarding card */
+  .gate{max-width:560px;margin:30px auto;padding:34px 28px;border-radius:32px;text-align:center;
+    background:linear-gradient(160deg,rgba(91,63,209,.42),rgba(255,126,182,.16));border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow)}
+  .gate .big-e{font-size:64px;margin-bottom:10px;display:block}
+  .gate h2{font-size:30px;font-weight:800;margin-bottom:8px}
+  .gate p{color:var(--muted);font-size:15.5px;line-height:1.7;margin-bottom:22px}
+  .btn-pri{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:16px;font-weight:800;font-size:16px;
+    background:linear-gradient(135deg,var(--yellow),#ffe9a0);color:#2a1660;box-shadow:0 12px 30px -10px rgba(255,213,74,.7)}
+  .btn-pri:hover{opacity:.95}
+
+  /* Add Kid Form (used in onboarding & modal) */
+  .kform{text-align:right;display:flex;flex-direction:column;gap:15px}
+  .kf label{display:block;font-size:14px;font-weight:700;margin-bottom:6px;color:#e9e3ff}
+  .kf input[type="text"], .kf input[type="number"]{width:100%;padding:12px 15px;border-radius:16px;background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.14);color:var(--text);font:inherit;font-size:16px;outline:0}
+  .kf input:focus{border-color:var(--yellow)}
+  .age-hint{display:inline-block;margin-top:6px;font-size:12.5px;padding:4px 10px;border-radius:99px;background:rgba(94,230,176,.16);color:var(--mint);font-weight:700}
+  .pick-row{display:flex;flex-wrap:wrap;gap:8px}
+  .epick{width:48px;height:48px;border-radius:16px;font-size:26px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:2px solid transparent;transition:.2s}
+  .epick.on{border-color:var(--yellow);background:rgba(255,213,74,.18);transform:scale(1.08)}
+  .cpick{width:34px;height:34px;border-radius:50%;border:3px solid transparent;transition:.2s}
+  .cpick.on{border-color:#fff;transform:scale(1.15)}
+  .ferr{display:none;padding:10px 14px;border-radius:14px;background:rgba(255,126,126,.16);border:1px solid rgba(255,126,126,.4);color:#ffc2c2;font-size:13.5px}
+  .ferr.show{display:block}
+
+  /* Modal */
+  .modal-bg{position:fixed;inset:0;z-index:80;background:rgba(10,6,28,.78);backdrop-filter:blur(8px);display:none;place-items:center;padding:16px}
+  .modal-bg.open{display:grid}
+  .modal{width:100%;max-width:460px;border-radius:28px;padding:24px;background:linear-gradient(160deg,#25195e,#140e33);border:1px solid rgba(255,255,255,.15);box-shadow:var(--shadow)}
+  .modal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .modal-h h3{font-size:22px;font-weight:800}
+  .modal-x{width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.08);font-size:20px;display:grid;place-items:center}
 
   /* hero */
   .hero{position:relative;overflow:hidden;border-radius:34px;padding:28px;display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:center;
@@ -78,8 +109,8 @@
   @keyframes wob{50%{transform:rotate(-6deg) translateY(-4px)}}
   .bubble{position:relative;background:#fff;color:#3b2391;padding:10px 16px;border-radius:18px;font-weight:700;font-size:15px;max-width:260px;line-height:1.5}
   .bubble::after{content:"";position:absolute;right:-8px;top:50%;transform:translateY(-50%);border:8px solid transparent;border-left-color:#fff;border-right:0}
-  .hero h2{font-size:clamp(30px,3.4vw,44px);font-weight:800;line-height:1.15;margin-bottom:6px}
-  .hero p.sub{font-size:17px;opacity:.9;margin-bottom:18px}
+  .hero h2{font-size:clamp(30px,3.4vw,42px);font-weight:800;line-height:1.15;margin-bottom:6px}
+  .hero p.sub{font-size:16px;opacity:.92;margin-bottom:18px}
   .lvl{background:rgba(0,0,0,.18);border-radius:20px;padding:14px 16px;max-width:460px}
   .lvl-top{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:8px}
   .bar{height:16px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;position:relative}
@@ -98,22 +129,25 @@
 
   /* missions */
   .missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-  .m{position:relative;border-radius:24px;padding:18px 16px 16px;text-align:center;background:var(--card);border:2px solid var(--line);transition:transform .25s, border-color .25s, background .25s;animation:in .5s both}
+  .m{position:relative;border-radius:24px;padding:18px 14px 16px;text-align:center;background:var(--card);border:2px solid var(--line);transition:transform .25s, border-color .25s, background .25s;animation:in .5s both;display:flex;flex-direction:column}
   @keyframes in{from{opacity:0;transform:translateY(14px) scale(.96)}}
-  .m:hover{transform:translateY(-4px) rotate(-.5deg)}
-  .m .emo{width:76px;height:76px;margin:0 auto 10px;border-radius:24px;display:grid;place-items:center;font-size:42px;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
-  .m h4{font-size:17px;font-weight:700;line-height:1.35;min-height:46px}
-  .m .rw{font-size:14px;color:var(--yellow);font-weight:700;margin:4px 0 12px}
-  .m .go{width:100%;padding:10px;border-radius:16px;font-weight:800;font-size:16px;background:rgba(255,255,255,.1);border-bottom:4px solid rgba(0,0,0,.25);transition:.15s}
+  .m:hover{transform:translateY(-4px) rotate(-.4deg)}
+  .m .ktype{align-self:center;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin-bottom:8px}
+  .m .ktype.rel{background:rgba(108,200,255,.18);color:var(--sky)}
+  .m .ktype.life{background:rgba(255,126,182,.18);color:var(--pink)}
+  .m .emo{width:70px;height:70px;margin:0 auto 10px;border-radius:22px;display:grid;place-items:center;font-size:38px;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+  .m h4{font-size:16px;font-weight:700;line-height:1.35;min-height:44px}
+  .m .rw{font-size:14px;color:var(--yellow);font-weight:700;margin:4px 0 10px}
+  .m .go{margin-top:auto;width:100%;padding:10px;border-radius:16px;font-weight:800;font-size:15px;background:rgba(255,255,255,.1);border-bottom:4px solid rgba(0,0,0,.25);transition:.15s}
   .m .go:active{transform:translateY(3px);border-bottom-width:1px}
   .m.done{border-color:var(--mint);background:linear-gradient(180deg,rgba(94,230,176,.18),rgba(94,230,176,.04))}
   .m.done .go{background:var(--mint);color:#063b28}
-  .m.done::after{content:"✓";position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;background:var(--mint);color:#063b28;display:grid;place-items:center;font-weight:800;animation:pop .5s}
-  .dots{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
-  .dot{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.25);font-size:11px;display:grid;place-items:center;color:var(--muted);transition:.25s}
+  .m.done::after{content:"✓";position:absolute;top:10px;left:10px;width:28px;height:28px;border-radius:50%;background:var(--mint);color:#063b28;display:grid;place-items:center;font-weight:800;animation:pop .5s}
+  .dots{display:flex;justify-content:center;gap:5px;margin-bottom:10px}
+  .dot{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.25);font-size:11px;display:grid;place-items:center;color:var(--muted);transition:.25s}
   .dot.on{background:var(--mint);border:2px solid var(--mint);color:#063b28;font-weight:800}
 
-  /* story */
+  /* story, memorize, rewards, week */
   .story{position:relative;overflow:hidden;border:0;background:linear-gradient(150deg,#0e7c86,#29b6a8 55%,#9be7c9);color:#05302c}
   .story .scene{height:130px;border-radius:20px;margin-bottom:14px;position:relative;overflow:hidden;background:linear-gradient(180deg,#0a3d62,#1e6fa0 55%,#2b9bd1);}
   .story .scene .w{position:absolute;bottom:-6px;left:-10%;width:120%;height:46px;background:#0b5e8a;border-radius:50% 50% 0 0;animation:wave 4s ease-in-out infinite}
@@ -130,7 +164,6 @@
   .play .tr i{display:block;height:100%;width:0;background:#05302c;border-radius:inherit;transition:width .3s linear}
   .play small{font-weight:700;font-size:13px}
 
-  /* memorize */
   .mem .verse{font-family:"Reem Kufi";font-size:20px;line-height:1.9;text-align:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.05);margin-bottom:12px;min-height:76px;display:grid;place-items:center}
   .mem .steps{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
   .mem .steps button{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.08);font-weight:800;font-size:16px;border:2px solid transparent}
@@ -140,7 +173,6 @@
   .mem .act button{flex:1;padding:10px;border-radius:14px;font-weight:700;background:rgba(255,255,255,.08)}
   .mem .act button.pri{background:var(--sky);color:#062a44}
 
-  /* rewards */
   .rewards{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
   .rw-it{border-radius:20px;padding:12px 6px;text-align:center;background:rgba(255,255,255,.05);border:2px solid var(--line);position:relative}
   .rw-it .e{font-size:38px;display:block;transition:.3s}
@@ -151,7 +183,6 @@
   .rw-it.owned{border-color:var(--yellow);background:rgba(255,213,74,.1)}
   .rw-it.owned small{color:var(--mint)}
 
-  /* week stickers */
   .week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
   .wd{text-align:center;font-size:13px;color:var(--muted)}
   .wd .st{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.15);margin-bottom:6px}
@@ -159,8 +190,9 @@
   .wd.today .st{border:2px solid var(--yellow)}
   .wd.today{color:var(--yellow);font-weight:700}
 
+  .hidden{display:none !important}
   .bottom-nav,.m-only{display:none}
-  .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:60;background:#fff;color:#3b2391;font-weight:800;padding:12px 20px;border-radius:18px;font-size:16px;box-shadow:var(--shadow);transition:.35s}
+  .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:90;background:#fff;color:#3b2391;font-weight:800;padding:12px 20px;border-radius:18px;font-size:16px;box-shadow:var(--shadow);transition:.35s}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .fly{position:fixed;z-index:70;font-size:30px;pointer-events:none;transition:all .8s cubic-bezier(.5,-0.4,.5,1)}
   .confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:65;pointer-events:none;border-radius:3px;animation:fall linear forwards}
@@ -172,15 +204,14 @@
     aside.side{display:none}
     main{padding:16px 14px 110px}
     .m-only{display:flex}
-    .lock{display:none}
     .hero{grid-template-columns:1fr;padding:20px;border-radius:28px}
     .mascot .big{width:64px;height:64px;font-size:38px;border-radius:22px}
     .tree-box{max-width:340px;justify-self:center;width:100%}
     .missions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .m{padding:14px 10px 12px}
-    .m .emo{width:60px;height:60px;font-size:32px;border-radius:20px}
-    .m h4{font-size:15px;min-height:40px}
-    .dot{width:24px;height:24px}
+    .m .emo{width:58px;height:58px;font-size:30px;border-radius:18px}
+    .m h4{font-size:14.5px;min-height:40px}
+    .dot{width:23px;height:23px}
     .side-col{grid-template-columns:1fr !important}
     .bottom-nav{display:flex;position:fixed;bottom:12px;left:12px;right:12px;z-index:40;justify-content:space-around;align-items:center;padding:8px;border-radius:24px;background:rgba(30,20,70,.88);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:var(--shadow)}
     .bn{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);padding:6px 10px;border-radius:14px;font-family:"IBM Plex Sans Arabic"}
@@ -207,101 +238,134 @@
     </a>
     <nav class="tabs" id="sideTabs"></nav>
     <div class="parent">
-      <b>🔐 وضع ولي الأمر</b>
-      حدّد مهام كل طفل، واعتمد النجوم، واختار الجوائز الحقيقية اللي هيكسبها.
+      <b>🔐 حساب ولي الأمر</b>
+      كل طفل مضاف هنا محفوظ في قاعدة بيانات Neon بمهامه المناسبة لعمره ونجومه.
     </div>
   </aside>
 
   <main>
-    <header class="top">
-      <div class="kids-switch" id="kids"></div>
-      <div class="top-r">
-        <div class="stars-pill" id="starsPill"><span class="s">⭐</span><span id="stars">0</span></div>
-        <button class="lock" data-soon aria-label="وضع ولي الأمر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
-      </div>
-    </header>
+    <!-- Loading -->
+    <div id="loadingBox" class="gate">
+      <span class="big-e">🌟</span>
+      <h2>جاري تجهيز ركن الأطفال…</h2>
+      <p>ثواني وهتفتح شجرة الحسنات</p>
+    </div>
 
-    <div class="grid">
-      <div class="col">
-        <section class="hero">
-          <div>
-            <div class="mascot">
-              <div class="big" id="kidEmoji">🦁</div>
-              <div class="bubble" id="bubble">يلا نزرع شجرتنا النهارده! 🌱</div>
+    <!-- Not Logged In -->
+    <div id="loginGate" class="gate hidden">
+      <span class="big-e">🧸</span>
+      <h2>ركن الأطفال مرتبط بحسابك</h2>
+      <p>سجّل دخولك عشان تضيف أطفالك، وتختار لكل طفل عمره وشخصيته، وتتحفظ نجومهم ومهامهم اليومية في قاعدة البيانات.</p>
+      <a class="btn-pri" href="login.html">تسجيل الدخول / حساب جديد ←</a>
+    </div>
+
+    <!-- First-time Onboarding (0 kids) -->
+    <div id="onboardGate" class="gate hidden">
+      <span class="big-e">🌱</span>
+      <h2>أضف أول بطل في العائلة!</h2>
+      <p>اكتب اسم طفلك وعمره عشان نطلعله مهام دينية ودنيوية ممتعة ومناسبة لسنه كل يوم.</p>
+      <div id="onboardFormHost"></div>
+    </div>
+
+    <!-- Active Kids App -->
+    <div id="kidsApp" class="hidden">
+      <header class="top">
+        <div class="kids-switch" id="kids"></div>
+        <div class="top-r">
+          <div class="stars-pill" id="starsPill"><span class="s">⭐</span><span id="stars">٠</span></div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <div class="col">
+          <section class="hero">
+            <div>
+              <div class="mascot">
+                <div class="big" id="kidEmoji">🦁</div>
+                <div class="bubble" id="bubble">يلا نزرع شجرتنا النهارده! 🌱</div>
+              </div>
+              <h2 id="hello">أهلاً يا بطل!</h2>
+              <p class="sub" id="heroSub">كل مهمة بتعملها بتطلّع ثمرة جديدة في شجرة الحسنات 🍎</p>
+              <div class="lvl">
+                <div class="lvl-top"><span id="lvlName">🏅 برعم صغير · مستوى ١</span><span id="lvlNum">٠ / ١٠</span></div>
+                <div class="bar"><i id="lvlBar" style="width:0"></i></div>
+              </div>
             </div>
-            <h2 id="hello">أهلاً يا بطل يوسف!</h2>
-            <p class="sub">كل مهمة بتعملها بتطلّع ثمرة جديدة في شجرة الحسنات 🍎</p>
-            <div class="lvl">
-              <div class="lvl-top"><span id="lvlName">🏅 بطل صغير · مستوى ٣</span><span id="lvlNum">٠ / ١٠</span></div>
-              <div class="bar"><i id="lvlBar" style="width:0"></i></div>
+            <div class="tree-box">
+              <svg viewBox="0 0 300 250" id="tree">
+                <ellipse cx="150" cy="238" rx="110" ry="10" fill="rgba(0,0,0,.18)"/>
+                <path d="M138 238 C140 200 136 175 128 150 L146 160 L150 120 L158 160 L174 148 C166 175 162 200 164 238 Z" fill="#8a5a3c"/>
+                <path d="M150 160 C130 150 112 150 98 140 M152 170 C172 160 190 158 204 146" stroke="#8a5a3c" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <g fill="url(#leaf)">
+                  <circle cx="150" cy="78" r="56"/><circle cx="96" cy="108" r="44"/><circle cx="204" cy="108" r="44"/>
+                  <circle cx="120" cy="58" r="36"/><circle cx="182" cy="60" r="36"/><circle cx="150" cy="128" r="40"/>
+                </g>
+                <g fill="rgba(255,255,255,.18)"><circle cx="128" cy="50" r="12"/><circle cx="84" cy="94" r="8"/></g>
+                <g id="fruits"></g>
+              </svg>
+              <b id="treeTxt">٠ ثمرات من ١٠</b>
+              <small>كمّل كل المهام عشان شجرتك تبقى مليانة!</small>
             </div>
-          </div>
-          <div class="tree-box">
-            <svg viewBox="0 0 300 250" id="tree">
-              <ellipse cx="150" cy="238" rx="110" ry="10" fill="rgba(0,0,0,.18)"/>
-              <path d="M138 238 C140 200 136 175 128 150 L146 160 L150 120 L158 160 L174 148 C166 175 162 200 164 238 Z" fill="#8a5a3c"/>
-              <path d="M150 160 C130 150 112 150 98 140 M152 170 C172 160 190 158 204 146" stroke="#8a5a3c" stroke-width="7" fill="none" stroke-linecap="round"/>
-              <g fill="url(#leaf)">
-                <circle cx="150" cy="78" r="56"/><circle cx="96" cy="108" r="44"/><circle cx="204" cy="108" r="44"/>
-                <circle cx="120" cy="58" r="36"/><circle cx="182" cy="60" r="36"/><circle cx="150" cy="128" r="40"/>
-              </g>
-              <g fill="rgba(255,255,255,.18)"><circle cx="128" cy="50" r="12"/><circle cx="84" cy="94" r="8"/></g>
-              <g id="fruits"></g>
-            </svg>
-            <b id="treeTxt">٠ ثمرات من ١٠</b>
-            <small>كمّل كل المهام عشان شجرتك تبقى مليانة!</small>
-          </div>
-        </section>
+          </section>
 
-        <section class="card">
-          <div class="card-h">
-            <h3>🎯 مهامي النهارده</h3>
-            <div style="display:flex;align-items:center;gap:10px">
-              <span id="mCount"></span>
-              <button type="button" id="kidShuffle" style="padding:6px 12px;border-radius:12px;background:rgba(255,213,74,.16);border:1px solid rgba(255,213,74,.4);color:var(--yellow);font-size:13px;font-weight:700">🎲 بدّل المهام</button>
+          <section class="card">
+            <div class="card-h">
+              <h3>🎯 مهامي النهارده</h3>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span id="mCount"></span>
+                <button type="button" id="kidShuffle" style="padding:6px 12px;border-radius:12px;background:rgba(255,213,74,.16);border:1px solid rgba(255,213,74,.4);color:var(--yellow);font-size:13px;font-weight:700">🎲 بدّل المهام</button>
+              </div>
             </div>
-          </div>
-          <div class="missions" id="missions"></div>
-        </section>
-      </div>
+            <div class="missions" id="missions"></div>
+          </section>
+        </div>
 
-      <div class="col side-col">
-        <section class="card story">
-          <div class="scene"><span class="mn">🌙</span><span class="whale">🐋</span><div class="w"></div><div class="w b"></div></div>
-          <h4>قصة اليوم: سيدنا يونس والحوت</h4>
-          <p>اسمع القصة واعرف إزاي الدعاء نجّاه من الظلمات · <b>+٣ ⭐</b></p>
-          <div class="play">
-            <button id="playBtn" aria-label="تشغيل"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-            <div class="tr"><i id="track"></i></div>
-            <small id="time">٤:٣٠</small>
-          </div>
-        </section>
+        <div class="col side-col">
+          <section class="card story">
+            <div class="scene"><span class="mn">🌙</span><span class="whale">🐋</span><div class="w"></div><div class="w b"></div></div>
+            <h4>قصة اليوم: سيدنا يونس والحوت</h4>
+            <p>اسمع القصة واعرف إزاي الدعاء نجّاه من الظلمات · <b>+٣ ⭐</b></p>
+            <div class="play">
+              <button id="playBtn" aria-label="تشغيل"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+              <div class="tr"><i id="track"></i></div>
+              <small id="time">٤:٣٠</small>
+            </div>
+          </section>
 
-        <section class="card mem">
-          <div class="card-h"><h3>🧠 احفظ معايا</h3><span>سورة الإخلاص</span></div>
-          <div class="verse" id="verse"></div>
-          <div class="steps" id="vSteps"></div>
-          <div class="act"><button data-soon>🔊 اسمع</button><button class="pri" id="vNext">حفظتها! ✓</button></div>
-        </section>
+          <section class="card mem">
+            <div class="card-h"><h3>🧠 احفظ معايا</h3><span>سورة الإخلاص</span></div>
+            <div class="verse" id="verse"></div>
+            <div class="steps" id="vSteps"></div>
+            <div class="act"><button data-soon>🔊 اسمع</button><button class="pri" id="vNext">حفظتها! ✓</button></div>
+          </section>
 
-        <section class="card">
-          <div class="card-h"><h3>🎁 متجر الجوائز</h3><span>اجمع ⭐ وافتح</span></div>
-          <div class="rewards" id="rewards"></div>
-        </section>
+          <section class="card">
+            <div class="card-h"><h3>🎁 متجر الجوائز</h3><span>اجمع ⭐ وافتح</span></div>
+            <div class="rewards" id="rewards"></div>
+          </section>
 
-        <section class="card">
-          <div class="card-h"><h3>📅 لوحة الملصقات</h3><span>الأسبوع ده</span></div>
-          <div class="week" id="week"></div>
-        </section>
+          <section class="card">
+            <div class="card-h"><h3>📅 لوحة الملصقات</h3><span>الأسبوع ده</span></div>
+            <div class="week" id="week"></div>
+          </section>
+        </div>
       </div>
     </div>
   </main>
 </div>
 
+<!-- Add Kid Modal -->
+<div class="modal-bg" id="addModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-h"><h3>✨ أضف طفل جديد</h3><button type="button" class="modal-x" id="closeAdd">×</button></div>
+    <div id="modalFormHost"></div>
+  </div>
+</div>
+
 <nav class="bottom-nav">
   <a class="bn" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>يومي</a>
   <button class="bn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>الأطفال</button>
-  <button class="bn fab" data-soon>⭐</button>
+  <button class="bn fab" id="mAddBtn" aria-label="أضف طفل">+</button>
   <button class="bn" data-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/></svg>الترقيات</button>
   <button class="bn" data-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>إحصائياتي</button>
 </nav>
@@ -310,6 +374,7 @@
 
 <script>
 const ar = n => Number(n).toLocaleString('ar-EG');
+const TODAY = new Date().toISOString().slice(0,10);
 
 /* sidebar */
 const IC = {
@@ -330,49 +395,110 @@ const bg = document.getElementById('bg');
 ['⭐','🌙','✨','☁️','⭐','✨','🌟','☁️'].forEach((e,i)=>{ const s=document.createElement('i'); s.textContent=e; s.style.cssText=`left:${8+i*12}%;top:${10+(i*37)%70}%;font-size:${16+(i%3)*8}px;animation-delay:${-i}s`; bg.appendChild(s); });
 for(let i=0;i<30;i++){ const t=document.createElement('span'); t.className='twinkle'; t.style.left=Math.random()*100+'%'; t.style.top=Math.random()*100+'%'; t.style.animationDelay=Math.random()*3+'s'; bg.appendChild(t); }
 
-/* data */
-const KIDS = {
-  yusuf:{name:'يوسف', age:7, emoji:'🦁', color:'#ffb547', base:27, title:'بطل صغير', lvl:3},
-  maryam:{name:'مريم', age:5, emoji:'🦋', color:'#ff8fc7', base:14, title:'نجمة مبتدئة', lvl:2},
-};
-const CORE_MISSIONS = [
-  {id:'five',  e:'🕌', t:'صليت الصلوات الخمس',      s:1, c:'#b8f0d8', dots:['فجر','ظهر','عصر','مغرب','عشاء']},
-  {id:'sabah', e:'🤲', t:'قلت أذكار الصباح',        s:2, c:'#fff0a8'},
-  {id:'sleep', e:'🌙', t:'قلت أذكار النوم',          s:2, c:'#cfc6ff'},
-];
-const KID_POOL = [
-  {id:'fajr',   e:'🌅', t:'صليت الفجر',                s:3, c:'#ffd9a0'},
-  {id:'bism',   e:'🍽️', t:'قلت بسم الله قبل الأكل',     s:1, c:'#ffd0e4'},
-  {id:'surah',  e:'📖', t:'قرأت سورة قصيرة',           s:2, c:'#c9e8ff'},
-  {id:'help',   e:'🧹', t:'ساعدت ماما أو بابا',         s:2, c:'#d9ccff'},
-  {id:'smile',  e:'😊', t:'ابتسمت في وش أخويا',         s:1, c:'#ffe1c4'},
-  {id:'coin',   e:'🪙', t:'حطيت في حصالة الصدقة',       s:2, c:'#fff3b8'},
-  {id:'wudu',   e:'💧', t:'اتوضيت لوحدي',              s:1, c:'#bdeeff'},
-  {id:'bed',    e:'🛏️', t:'رتّبت سريري وأوضتي',         s:2, c:'#ffd6e8'},
-  {id:'truth',  e:'💎', t:'قلت الصدق ومكدبتش خالص',     s:2, c:'#c6f6e5'},
-  {id:'bird',   e:'🐦', t:'حطيت مية أو أكل لعصفورة',    s:2, c:'#ffe8b8'},
-  {id:'share',  e:'🧸', t:'شاركت لعبتي مع أخويا',       s:2, c:'#e0d4ff'},
-  {id:'thanks', e:'💝', t:'قلت الحمد لله بعد الأكل',    s:1, c:'#ffd9d9'},
-  {id:'dua',    e:'🤲', t:'دعيت لماما وبابا',           s:2, c:'#d6f0ff'},
-  {id:'clean',  e:'🌿', t:'شيلت حاجة من على الأرض',     s:1, c:'#ccf5d3'},
-  {id:'calm',   e:'🕊️', t:'ما اتعصبتش ولا زعّقت',       s:2, c:'#e8dcff'},
-];
-const K_WD = new Date().getDay();
-const K_DAY_SEED = (() => {
-  const s = new Date().toISOString().slice(0,10);
-  let h = 0; for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) >>> 0; return h;
-})();
-let kidShuf = Number(localStorage.getItem('baqiyat-kshuf-' + new Date().toISOString().slice(0,10)) || 0);
-function buildKidMissions(){
-  const list = [...CORE_MISSIONS];
-  if(K_WD === 5){
-    list.push({id:'k_fri_salat', e:'💚', t:'صلّيت على النبي ﷺ كتير (الجمعة)', s:3, c:'#b8f0d8'});
-    list.push({id:'k_fri_kahf',  e:'📖', t:'سمعت أو قرأت آيات من سورة الكهف', s:3, c:'#c9e8ff'});
-  } else if(K_WD === 4){
-    list.push({id:'k_thu_istigh', e:'✨', t:'قلت أستغفر الله ١٠ مرات (الخميس)', s:2, c:'#fff0a8'});
+/* ---------- Age-tailored Religious + Life Missions ---------- */
+const MISSIONS_BY_TIER = {
+  // 3 - 6 years
+  young: {
+    label: 'براعم صغيرة (٣ – ٦ سنين)',
+    core: [
+      {id:'y_bism',  type:'rel',  e:'🍽️', t:'قلت بسم الله قبل الأكل',       s:2, c:'#ffd0e4'},
+      {id:'y_salam', type:'rel',  e:'👋', t:'قلت السلام عليكم وأنا داخل البيت', s:2, c:'#b8f0d8'},
+      {id:'y_sleep', type:'rel',  e:'🌙', t:'قلت أذكار النوم قبل ما أنام',   s:2, c:'#cfc6ff'},
+    ],
+    pool: [
+      {id:'y_knock', type:'life', e:'🚪', t:'استأذنت وخبطت قبل ما أدخل الأوضة', s:2, c:'#ffe1c4'},
+      {id:'y_toys',  type:'life', e:'🧸', t:'لمّيت ألعابي كلها بعد اللعب',     s:2, c:'#d9ccff'},
+      {id:'y_teeth', type:'life', e:'🪥', t:'غسلت أسناني وإيدي كويس',          s:2, c:'#bdeeff'},
+      {id:'y_pray',  type:'rel',  e:'🕌', t:'صليت جنب ماما أو بابا',           s:3, c:'#b8f0d8'},
+      {id:'y_hamd',  type:'rel',  e:'💝', t:'قلت الحمد لله بعد الأكل',        s:1, c:'#ffd9d9'},
+      {id:'y_surah', type:'rel',  e:'📖', t:'سمعت أو قرأت سورة قصيرة',        s:2, c:'#c9e8ff'},
+      {id:'y_smile', type:'life', e:'😊', t:'ابتسمت وقلت كلام حلو لأخويا',     s:1, c:'#fff0a8'},
+      {id:'y_share', type:'life', e:'🤝', t:'شاركت لعبتي مع أخويا أو صاحبي',   s:2, c:'#e0d4ff'},
+      {id:'y_bird',  type:'life', e:'🐦', t:'حطيت مية أو أكل لعصفورة أو قطة',  s:2, c:'#ffe8b8'},
+      {id:'y_calm',  type:'life', e:'🕊️', t:'ما زعّقتش ولا عيّطت على الفاضي',  s:2, c:'#e8dcff'},
+      {id:'y_dua',   type:'rel',  e:'🤲', t:'دعيت لماما وبابا',               s:2, c:'#d6f0ff'},
+      {id:'y_clean', type:'life', e:'🌿', t:'رميت الورق في الباسكت مش في الأرض', s:1, c:'#ccf5d3'},
+    ]
+  },
+  // 7 - 10 years
+  mid: {
+    label: 'أبطال الخير (٧ – ١٠ سنين)',
+    core: [
+      {id:'m_five',  type:'rel',  e:'🕌', t:'صليت الصلوات الخمس',            s:1, c:'#b8f0d8', dots:['فجر','ظهر','عصر','مغرب','عشاء']},
+      {id:'m_sabah', type:'rel',  e:'🤲', t:'قلت أذكار الصباح',              s:2, c:'#fff0a8'},
+      {id:'m_knock', type:'life', e:'🚪', t:'استأذنت عند دخول البيت والغرف',  s:2, c:'#ffe1c4'},
+    ],
+    pool: [
+      {id:'m_fajr',  type:'rel',  e:'🌅', t:'صليت الفجر',                    s:3, c:'#ffd9a0'},
+      {id:'m_wudu',  type:'rel',  e:'💧', t:'اتوضيت لوحدي بشكل صح',          s:2, c:'#bdeeff'},
+      {id:'m_quran', type:'rel',  e:'📖', t:'قرأت صفحة من القرآن',           s:3, c:'#c9e8ff'},
+      {id:'m_coin',  type:'rel',  e:'🪙', t:'حطيت في حصالة الصدقة',          s:2, c:'#fff3b8'},
+      {id:'m_sleep', type:'rel',  e:'🌙', t:'قلت أذكار النوم',               s:2, c:'#cfc6ff'},
+      {id:'m_bed',   type:'life', e:'🛏️', t:'رتّبت سريري وأوضتي بنفسي',       s:2, c:'#ffd6e8'},
+      {id:'m_study', type:'life', e:'📚', t:'خلّصت واجبي ومذاكرتي بدري',      s:3, c:'#c9e8ff'},
+      {id:'m_help',  type:'life', e:'🧹', t:'ساعدت ماما أو بابا في البيت',    s:2, c:'#d9ccff'},
+      {id:'m_truth', type:'life', e:'💎', t:'قلت الصدق وما كدبتش خالص',       s:3, c:'#c6f6e5'},
+      {id:'m_perm',  type:'life', e:'🙋', t:'استأذنت قبل ما أخد حاجة مش بتاعتي', s:2, c:'#ffd0e4'},
+      {id:'m_calm',  type:'life', e:'🕊️', t:'مسكت أعصابي وما اتعصبتش',        s:2, c:'#e8dcff'},
+      {id:'m_thank', type:'life', e:'💝', t:'شكرت اللي ساعدني وقلت جزاك الله خيراً', s:2, c:'#ffd9d9'},
+    ]
+  },
+  // 11 - 15 years
+  teen: {
+    label: 'ناشئون وقدوة (١١ – ١٥ سنة)',
+    core: [
+      {id:'t_five',  type:'rel',  e:'🕌', t:'حافظت على الصلوات الخمس في وقتها', s:1, c:'#b8f0d8', dots:['فجر','ظهر','عصر','مغرب','عشاء']},
+      {id:'t_gaze',  type:'rel',  e:'🛡️', t:'غضضت بصري وحفظت عيني على الموبايل', s:3, c:'#ffd9a0'},
+      {id:'t_perm',  type:'life', e:'🚪', t:'استأذنت قبل الدخول واحترمت الخصوصية', s:2, c:'#ffe1c4'},
+    ],
+    pool: [
+      {id:'t_quran', type:'rel',  e:'📖', t:'قرأت صفحتين من القرآن بتدبّر',    s:3, c:'#c9e8ff'},
+      {id:'t_adhkar',type:'rel',  e:'🤲', t:'أذكار الصباح والمساء',            s:2, c:'#fff0a8'},
+      {id:'t_duha',  type:'rel',  e:'☀️', t:'صليت ركعتين ضحى أو سنن',          s:3, c:'#ffd9a0'},
+      {id:'t_sadaqa',type:'rel',  e:'🪙', t:'تصدقت أو ساعدت حد محتاج',         s:3, c:'#fff3b8'},
+      {id:'t_screen',type:'life', e:'📵', t:'نظّمت وقت الموبايل وما ضيعتش وقتي', s:3, c:'#ffd0e4'},
+      {id:'t_study', type:'life', e:'🎯', t:'ذاكرت وخلصت مهامي بدون تأجيل',    s:3, c:'#c9e8ff'},
+      {id:'t_book',  type:'life', e:'📘', t:'قرأت ١٠ دقايق من كتاب مفيد',      s:2, c:'#d9ccff'},
+      {id:'t_home',  type:'life', e:'🏠', t:'ساعدت أهلي في مهمة في البيت',     s:2, c:'#c6f6e5'},
+      {id:'t_polite',type:'life', e:'💬', t:'اتكلمت بأدب ولطف مع الكبير والصغير', s:2, c:'#ffe8b8'},
+      {id:'t_desk',  type:'life', e:'🗂️', t:'رتّبت أوضتي ومكتبي',              s:2, c:'#ffd6e8'},
+      {id:'t_promis',type:'life', e:'🤝', t:'التزمت بوعدي وما خلفتوش',         s:2, c:'#e0d4ff'},
+      {id:'t_dua',   type:'rel',  e:'❤️', t:'دعيت لوالديّ وبرّيتهم اليوم',     s:2, c:'#ffd9d9'},
+    ]
   }
-  const pool = [...KID_POOL];
-  let seed = (K_DAY_SEED + kidShuf * 4217) >>> 0;
+};
+
+const tierForAge = age => age <= 6 ? 'young' : age <= 10 ? 'mid' : 'teen';
+const REWARDS = [
+  {e:'🦁', t:'الأسد الشجاع', c:10},{e:'🚀', t:'صاروخ الفضاء', c:25},{e:'🏰', t:'قلعة الأبطال', c:40},
+  {e:'🐪', t:'جمل الصحراء', c:55},{e:'🎨', t:'علبة ألوان حقيقية', c:70},{e:'👑', t:'تاج الصالحين', c:100},
+];
+const VERSES = ['قُلْ هُوَ اللَّهُ أَحَدٌ','اللَّهُ الصَّمَدُ','لَمْ يَلِدْ وَلَمْ يُولَدْ','وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ'];
+const BUBBLES = ['برافو عليك! 👏','ما شاء الله يا بطل! 🌟','شجرتك بتكبر! 🌳','كمان شوية وتخلص! 💪','أنت قدوة! 🏆'];
+const AVATARS = ['🦁','🦋','🐼','🐰','🦊','🚀','🦄','🐻'];
+const COLORS = ['#ffb547','#ff8fc7','#5ee6b0','#6cc8ff','#b08cff','#ff8a7a'];
+const K_WD = new Date().getDay();
+const K_DAY_SEED = (() => { let h=0; for(let i=0;i<TODAY.length;i++) h=(h*31+TODAY.charCodeAt(i))>>>0; return h; })();
+
+let kidsList = [];
+let activeKid = null;
+let MISSIONS = [];
+let st = {};
+let prevStars = 0;
+let historyRows = [];
+let lastDone = 0;
+let saveTimer = null;
+
+function buildMissionsForKid(kid, shuf){
+  const tier = MISSIONS_BY_TIER[tierForAge(kid.age)];
+  const list = [...tier.core];
+  if(K_WD === 5){
+    list.push({id:'k_fri_salat', type:'rel', e:'💚', t:'صلّيت على النبي ﷺ كتير (الجمعة)', s:3, c:'#b8f0d8'});
+  } else if(K_WD === 4){
+    list.push({id:'k_thu_istigh', type:'rel', e:'✨', t:'قلت أستغفر الله ١٠ مرات (الخميس)', s:2, c:'#fff0a8'});
+  }
+  const pool = [...tier.pool];
+  let seed = (K_DAY_SEED + kid.id * 997 + (shuf || 0) * 4217) >>> 0;
   for(let i=pool.length-1;i>0;i--){
     seed = (seed * 1664525 + 1013904223) >>> 0;
     const j = seed % (i + 1);
@@ -381,40 +507,106 @@ function buildKidMissions(){
   while(list.length < 10 && pool.length) list.push(pool.shift());
   return list;
 }
-let MISSIONS = buildKidMissions();
-document.getElementById('kidShuffle').onclick = () => {
-  kidShuf++;
-  localStorage.setItem('baqiyat-kshuf-' + new Date().toISOString().slice(0,10), String(kidShuf));
-  MISSIONS = buildKidMissions();
-  renderAll(true);
-  toast('🎲 مهام جديدة وصلت! يلا نلعب');
-};
-const REWARDS = [
-  {e:'🦁', t:'الأسد الشجاع', c:10},{e:'🚀', t:'صاروخ الفضاء', c:25},{e:'🏰', t:'قلعة الأبطال', c:40},
-  {e:'🐪', t:'جمل الصحراء', c:55},{e:'🎨', t:'علبة ألوان حقيقية', c:70},{e:'👑', t:'تاج الصالحين', c:100},
-];
-const VERSES = ['قُلْ هُوَ اللَّهُ أَحَدٌ','اللَّهُ الصَّمَدُ','لَمْ يَلِدْ وَلَمْ يُولَدْ','وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ'];
-const BUBBLES = ['برافو عليك! 👏','ما شاء الله يا بطل! 🌟','شجرتك بتكبر! 🌳','كمان شوية وتخلص! 💪','أنت قدوة! 🏆'];
 
-let kid = localStorage.getItem('baqiyat-kid') || 'yusuf';
-const dayKey = () => `baqiyat-kid-${kid}-${new Date().toISOString().slice(0,10)}`;
-let st;
-const load = () => { st = JSON.parse(localStorage.getItem(dayKey())||'null') || (kid==='yusuf'?{fajr:1,bism:1,five:2,verse:2}:{bism:1,verse:1}); };
-const save = () => localStorage.setItem(dayKey(), JSON.stringify(st));
 const isDone = m => m.dots ? (st[m.id]||0) >= m.dots.length : !!st[m.id];
 const earned = m => m.dots ? (st[m.id]||0)*m.s : (st[m.id]?m.s:0);
-const total = () => KIDS[kid].base + MISSIONS.reduce((a,m)=>a+earned(m),0) + (st.story?3:0);
+const todayStars = () => MISSIONS.reduce((a,m)=>a+earned(m),0) + (st.story?3:0) + ((st.verse||0)>=4?5:0);
+const totalStars = () => prevStars + todayStars();
 
-/* render */
-function renderKids(){
-  document.getElementById('kids').innerHTML = Object.entries(KIDS).map(([k,v]) =>
-    `<button class="kid ${k===kid?'active':''}" data-kid="${k}" style="--kid:${v.color}"><div class="av" style="background:${v.color}33">${v.emoji}</div><div><b>${v.name}</b><small>${ar(v.age)} سنين</small></div></button>`).join('')
-    + `<button class="kid add" data-soon>+ أضف طفل</button>`;
-  const v = KIDS[kid];
-  document.documentElement.style.setProperty('--kid', v.color);
-  document.getElementById('kidEmoji').textContent = v.emoji;
-  document.getElementById('hello').textContent = `أهلاً يا ${kid==='maryam'?'بطلة':'بطل'} ${v.name}!`;
-  document.getElementById('lvlName').textContent = `🏅 ${v.title} · مستوى ${ar(v.lvl)}`;
+function kidLevel(stars){
+  if(stars >= 100) return {n:4, t:'قدوة الصالحين'};
+  if(stars >= 50) return {n:3, t:'بطل الخير'};
+  if(stars >= 20) return {n:2, t:'نجم مجتهد'};
+  return {n:1, t:'برعم صغير'};
+}
+
+function saveProgress(){
+  if(!activeKid) return;
+  st._done = MISSIONS.filter(isDone).length;
+  const tStars = todayStars();
+  activeKid.total_stars = prevStars + tStars;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    fetch('/api/kids-progress', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({kidId: activeKid.id, date: TODAY, state: st, stars: tStars})
+    }).catch(() => {});
+  }, 300);
+}
+
+/* ---------- Add Kid Form Builder ---------- */
+function mountAddKidForm(hostEl, onCreated){
+  let selEmoji = AVATARS[0], selColor = COLORS[0];
+  hostEl.innerHTML = `
+    <form class="kform">
+      <div class="ferr"></div>
+      <div class="kf">
+        <label>اسم الطفل</label>
+        <input type="text" name="name" placeholder="مثال: يوسف أو مريم" required minlength="2" maxlength="40" />
+      </div>
+      <div class="kf">
+        <label>العمر (من ٣ إلى ١٥ سنة)</label>
+        <input type="number" name="age" min="3" max="15" value="7" required />
+        <span class="age-hint">أبطال الخير (٧ – ١٠ سنين)</span>
+      </div>
+      <div class="kf">
+        <label>اختار شخصيته المفضلة</label>
+        <div class="pick-row">${AVATARS.map((e,i)=>`<button type="button" class="epick ${i===0?'on':''}" data-e="${e}">${e}</button>`).join('')}</div>
+      </div>
+      <div class="kf">
+        <label>اختار لونه المفضل</label>
+        <div class="pick-row">${COLORS.map((c,i)=>`<button type="button" class="cpick ${i===0?'on':''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+      </div>
+      <button type="submit" class="btn-pri" style="width:100%">حفظ الطفل وبدء المهام ✨</button>
+    </form>`;
+  const form = hostEl.querySelector('form');
+  const ageIn = form.querySelector('input[name="age"]');
+  const hint = form.querySelector('.age-hint');
+  const errEl = form.querySelector('.ferr');
+  ageIn.oninput = () => {
+    const a = Number(ageIn.value);
+    hint.textContent = a>=3 && a<=15 ? MISSIONS_BY_TIER[tierForAge(a)].label : 'اكتب عمر بين ٣ و١٥';
+  };
+  form.onclick = e => {
+    const ep = e.target.closest('[data-e]');
+    if(ep){ selEmoji = ep.dataset.e; form.querySelectorAll('.epick').forEach(x=>x.classList.toggle('on',x===ep)); }
+    const cp = e.target.closest('[data-c]');
+    if(cp){ selColor = cp.dataset.c; form.querySelectorAll('.cpick').forEach(x=>x.classList.toggle('on',x===cp)); }
+  };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    errEl.classList.remove('show');
+    const name = form.querySelector('input[name="name"]').value.trim();
+    const age = Number(ageIn.value);
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'جاري الحفظ…';
+    try{
+      const r = await fetch('/api/kids', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({name, age, emoji: selEmoji, color: selColor})
+      });
+      const d = await r.json().catch(()=>({}));
+      if(!r.ok){ errEl.textContent = d.error || 'حصل خطأ'; errEl.classList.add('show'); }
+      else { onCreated(d.kid); }
+    } catch {
+      errEl.textContent = 'تعذر الاتصال بالخادم'; errEl.classList.add('show');
+    } finally {
+      btn.disabled = false; btn.textContent = 'حفظ الطفل وبدء المهام ✨';
+    }
+  };
+}
+
+/* ---------- Render ---------- */
+function renderKidsBar(){
+  document.getElementById('kids').innerHTML = kidsList.map(k =>
+    `<button class="kid ${activeKid && k.id===activeKid.id?'active':''}" data-kid="${k.id}" style="--kid:${k.color}"><div class="av" style="background:${k.color}33">${k.emoji}</div><div><b>${k.name}</b><small>${ar(k.age)} سنين</small></div></button>`).join('')
+    + `<button class="kid add" id="openAddBtn">+ أضف طفل</button>`;
+  if(!activeKid) return;
+  document.documentElement.style.setProperty('--kid', activeKid.color);
+  document.getElementById('kidEmoji').textContent = activeKid.emoji;
+  document.getElementById('hello').textContent = `أهلاً يا بطل ${activeKid.name}!`;
+  document.getElementById('heroSub').textContent = `مهام مخصصة لعمر ${ar(activeKid.age)} سنين · ${MISSIONS_BY_TIER[tierForAge(activeKid.age)].label} 🍎`;
 }
 function renderMissions(anim){
   document.getElementById('missions').innerHTML = MISSIONS.map((m,i)=>{
@@ -423,7 +615,8 @@ function renderMissions(anim){
       ? `<div class="dots">${m.dots.map((x,j)=>`<span class="dot ${j<n?'on':''}">${j<n?'✓':''}</span>`).join('')}</div>
          <button class="go" data-dot="${m.id}">${d?'تمام! 🎉':`صليت ${m.dots[Math.min(n,4)]}`}</button>`
       : `<button class="go" data-m="${m.id}">${d?'عملتها! 🎉':'عملتها ✋'}</button>`;
-    return `<div class="m ${d?'done':''}" style="--c:${m.c};${anim?`animation-delay:${i*40}ms`:'animation:none'}" id="m-${m.id}">
+    return `<div class="m ${d?'done':''}" style="--c:${m.c};${anim?`animation-delay:${i*35}ms`:'animation:none'}" id="m-${m.id}">
+      <span class="ktype ${m.type}">${m.type==='rel'?'ديني 🌙':'آداب وحياة 🌟'}</span>
       <div class="emo">${m.e}</div><h4>${m.t}</h4><div class="rw">+${ar(m.dots?m.s*m.dots.length:m.s)} ⭐</div>${body}</div>`;
   }).join('');
 }
@@ -436,39 +629,85 @@ function renderStats(popIdx){
   document.getElementById('mCount').textContent = `خلصت ${ar(done)} من ${ar(MISSIONS.length)}`;
   document.getElementById('lvlNum').textContent = `${ar(done)} / ${ar(MISSIONS.length)}`;
   document.getElementById('lvlBar').style.width = done/MISSIONS.length*100 + '%';
-  const t = total(); document.getElementById('stars').textContent = ar(t);
+  const t = totalStars();
+  const lv = kidLevel(t);
+  document.getElementById('lvlName').textContent = `🏅 ${lv.t} · مستوى ${ar(lv.n)}`;
+  document.getElementById('stars').textContent = ar(t);
   document.getElementById('rewards').innerHTML = REWARDS.map(r=>`<div class="rw-it ${t>=r.c?'owned':'locked'}"><span class="e">${r.e}</span><b>${r.t}</b><small>${t>=r.c?'✓ اتفتحت':ar(r.c)+' ⭐'}</small></div>`).join('');
   renderWeek(done);
   return done;
 }
 function renderWeek(done){
   const names = ['أحد','إثنين','ثلاث','أربع','خميس','جمعة','سبت'], stk = ['🌟','🦄','🍎','🚀','🌈','🐝'];
+  const doneMap = new Map(historyRows.map(r => [r.date, r.doneCount]));
   const now = new Date(); let h='';
-  for(let k=6;k>=0;k--){ const d=new Date(now); d.setDate(now.getDate()-k);
-    const today=k===0, ok = today ? done>=7 : (kid==='yusuf' ? k!==3 : k<3);
-    h += `<div class="wd ${ok?'ok':''} ${today?'today':''}" style="--rot:${(k%3-1)*8}deg"><div class="st">${ok?stk[k%6]:(today?'❔':'')}</div>${today?'اليوم':names[d.getDay()]}</div>`; }
+  for(let k=6;k>=0;k--){
+    const d=new Date(now); d.setDate(now.getDate()-k);
+    const iso = d.toISOString().slice(0,10);
+    const today=k===0, ok = today ? done>=7 : (doneMap.get(iso)||0) >= 7;
+    h += `<div class="wd ${ok?'ok':''} ${today?'today':''}" style="--rot:${(k%3-1)*8}deg"><div class="st">${ok?stk[k%6]:(today?'❔':'')}</div>${today?'اليوم':names[d.getDay()]}</div>`;
+  }
   document.getElementById('week').innerHTML = h;
 }
 function renderVerse(){
   const v = st.verse||0;
   document.getElementById('verse').textContent = v>=4 ? '🎉 حفظت سورة الإخلاص كلها! ما شاء الله' : VERSES[v];
   document.getElementById('vSteps').innerHTML = VERSES.map((_,i)=>`<button class="${i<v?'ok':''} ${i===v?'cur':''}">${ar(i+1)}</button>`).join('');
-  document.getElementById('vNext').textContent = v>=4 ? 'السورة الجاية ←' : 'حفظتها! ✓';
+  document.getElementById('vNext').textContent = v>=4 ? 'أحسنت يا بطل ✓' : 'حفظتها! ✓';
 }
-function renderAll(anim){ renderKids(); renderMissions(anim); lastDone = renderStats(); renderVerse(); }
 
-/* interactions */
-let lastDone = 0;
-document.addEventListener('click', e=>{
+async function selectKid(kidObj){
+  activeKid = kidObj;
+  localStorage.setItem('baqiyat-active-kid', String(kidObj.id));
+  st = {}; prevStars = 0; historyRows = [];
+  MISSIONS = buildMissionsForKid(activeKid, 0);
+  renderKidsBar();
+  try{
+    const r = await fetch(`/api/kids-progress?kidId=${kidObj.id}&date=${encodeURIComponent(TODAY)}`);
+    if(r.ok){
+      const d = await r.json();
+      st = (d.state && typeof d.state === 'object') ? d.state : {};
+      prevStars = Number(d.prevStars || 0);
+      historyRows = Array.isArray(d.history) ? d.history : [];
+      MISSIONS = buildMissionsForKid(activeKid, Number(st._shuf || 0));
+    }
+  } catch {}
+  renderMissions(true);
+  lastDone = renderStats();
+  renderVerse();
+}
+
+/* ---------- Modal helpers ---------- */
+function openAddModal(){
+  mountAddKidForm(document.getElementById('modalFormHost'), (newKid) => {
+    kidsList.push(newKid);
+    document.getElementById('addModal').classList.remove('open');
+    showView('kidsApp');
+    selectKid(newKid);
+    toast(`🎉 أهلاً يا ${newKid.name}! تم حفظه في قاعدة البيانات`);
+  });
+  document.getElementById('addModal').classList.add('open');
+}
+document.getElementById('closeAdd').onclick = () => document.getElementById('addModal').classList.remove('open');
+document.getElementById('addModal').onclick = e => { if(e.target.id === 'addModal') document.getElementById('addModal').classList.remove('open'); };
+document.getElementById('mAddBtn').onclick = () => { if(kidsList.length) openAddModal(); };
+
+function showView(id){
+  ['loadingBox','loginGate','onboardGate','kidsApp'].forEach(v => document.getElementById(v).classList.toggle('hidden', v !== id));
+}
+
+/* ---------- Interactions ---------- */
+document.addEventListener('click', e => {
+  if(e.target.closest('#openAddBtn')){ openAddModal(); return; }
   const k = e.target.closest('[data-kid]');
-  if(k){ kid = k.dataset.kid; localStorage.setItem('baqiyat-kid',kid); load(); renderAll(true); return; }
+  if(k){ const found = kidsList.find(x => x.id === Number(k.dataset.kid)); if(found) selectKid(found); return; }
   const b = e.target.closest('[data-m],[data-dot]');
-  if(b){
+  if(b && activeKid){
     const id = b.dataset.m || b.dataset.dot, m = MISSIONS.find(x=>x.id===id), was = isDone(m);
     if(b.dataset.m) st[id] = st[id]?0:1;
     else { if(was) st[id]=0; else st[id]=(st[id]||0)+1; }
-    const gained = earned(m) > 0 && !(was);
-    save(); renderMissions(false);
+    const gained = earned(m) > 0 && !was;
+    saveProgress(); renderMissions(false);
     const done = renderStats(isDone(m)&&!was ? MISSIONS.filter(isDone).length-1 : -1);
     if(gained){ flyStar(b); bump(); bubble(); }
     if(lastDone<MISSIONS.length && done===MISSIONS.length){ confetti(); toast('🏆 شجرتك اتملت! أنت بطل حقيقي'); }
@@ -476,15 +715,32 @@ document.addEventListener('click', e=>{
   }
   if(e.target.closest('[data-soon]')) toast('🚧 دي جاية في الخطوة الجاية');
 });
-document.getElementById('vNext').onclick = ()=>{ st.verse = (st.verse||0)>=4 ? 4 : (st.verse||0)+1; save(); renderVerse(); if(st.verse===4){confetti(); toast('🎉 حفظت السورة! +٥ ⭐');} else bubble(); };
+
+document.getElementById('kidShuffle').onclick = () => {
+  if(!activeKid) return;
+  st._shuf = Number(st._shuf || 0) + 1;
+  MISSIONS = buildMissionsForKid(activeKid, st._shuf);
+  saveProgress();
+  renderMissions(true);
+  lastDone = renderStats();
+  toast('🎲 مهام جديدة وصلت! يلا نلعب');
+};
+
+document.getElementById('vNext').onclick = () => {
+  if(!activeKid) return;
+  st.verse = (st.verse||0)>=4 ? 4 : (st.verse||0)+1;
+  saveProgress(); renderVerse(); renderStats();
+  if(st.verse===4){ confetti(); toast('🎉 حفظت السورة! +٥ ⭐'); } else bubble();
+};
 
 let playing=false, prog=0, timer;
 document.getElementById('playBtn').onclick = function(){
+  if(!activeKid) return;
   playing=!playing;
   this.innerHTML = playing ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   clearInterval(timer);
   if(playing) timer=setInterval(()=>{ prog=Math.min(prog+2,100); document.getElementById('track').style.width=prog+'%';
-    if(prog>=100){ clearInterval(timer); playing=false; if(!st.story){ st.story=1; save(); renderStats(); bump(); toast('📖 خلصت القصة! +٣ ⭐'); } } },120);
+    if(prog>=100){ clearInterval(timer); playing=false; if(!st.story){ st.story=1; saveProgress(); renderStats(); bump(); toast('📖 خلصت القصة! +٣ ⭐'); } } },120);
 };
 
 function bump(){ const p=document.getElementById('starsPill'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
@@ -500,7 +756,35 @@ function confetti(){ const cs=['#ffd54a','#ff7eb6','#5ee6b0','#6cc8ff','#9b7bff'
   for(let i=0;i<100;i++){ const c=document.createElement('div'); c.className='confetti'; c.style.left=Math.random()*100+'vw'; c.style.background=cs[i%5];
     c.style.animationDuration=(2+Math.random()*2.5)+'s'; c.style.animationDelay=Math.random()*.6+'s'; document.body.appendChild(c); setTimeout(()=>c.remove(),5200);} }
 
-load(); renderAll(true);
+/* ---------- Init from Neon ---------- */
+(async function init(){
+  try{
+    const mr = await fetch('/api/auth/me');
+    const md = mr.ok ? await mr.json() : {user:null};
+    if(!md.user){ showView('loginGate'); return; }
+
+    const kr = await fetch('/api/kids');
+    const kd = kr.ok ? await kr.json() : {kids:[]};
+    kidsList = Array.isArray(kd.kids) ? kd.kids : [];
+
+    if(kidsList.length === 0){
+      mountAddKidForm(document.getElementById('onboardFormHost'), (newKid) => {
+        kidsList.push(newKid);
+        showView('kidsApp');
+        selectKid(newKid);
+        toast(`🎉 أهلاً يا ${newKid.name}! يلا نبدأ أول مهمة`);
+      });
+      showView('onboardGate');
+    } else {
+      showView('kidsApp');
+      const savedId = Number(localStorage.getItem('baqiyat-active-kid') || 0);
+      const initial = kidsList.find(k => k.id === savedId) || kidsList[0];
+      await selectKid(initial);
+    }
+  } catch {
+    showView('loginGate');
+  }
+})();
 </script>
 </body>
 </html>
