@@ -149,20 +149,18 @@
 
   /* story, memorize, rewards, week */
   .story{position:relative;overflow:hidden;border:0;background:linear-gradient(150deg,#0e7c86,#29b6a8 55%,#9be7c9);color:#05302c}
-  .story .scene{height:130px;border-radius:20px;margin-bottom:14px;position:relative;overflow:hidden;background:linear-gradient(180deg,#0a3d62,#1e6fa0 55%,#2b9bd1);}
-  .story .scene .w{position:absolute;bottom:-6px;left:-10%;width:120%;height:46px;background:#0b5e8a;border-radius:50% 50% 0 0;animation:wave 4s ease-in-out infinite}
-  .story .scene .w.b{bottom:-20px;background:#0a4b70;animation-delay:-2s}
-  @keyframes wave{50%{transform:translateX(16px)}}
-  .story .scene .whale{position:absolute;bottom:18px;right:30%;font-size:54px;animation:float 4s ease-in-out infinite}
-  .story .scene .mn{position:absolute;top:14px;left:20px;font-size:28px}
-  .story h4{font-size:22px;font-weight:800}
-  .story p{font-size:14px;opacity:.85;margin-bottom:12px}
-  .play{display:flex;align-items:center;gap:12px}
-  .play button{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(0,0,0,.4);color:#0e7c86}
-  .play button svg{width:22px;height:22px}
-  .play .tr{flex:1;height:8px;border-radius:99px;background:rgba(5,48,44,.2);overflow:hidden}
-  .play .tr i{display:block;height:100%;width:0;background:#05302c;border-radius:inherit;transition:width .3s linear}
-  .play small{font-weight:700;font-size:13px}
+  .story .scene{height:185px;border-radius:18px;margin-bottom:14px;position:relative;overflow:hidden;background:#0a3d62;cursor:pointer}
+  .story .scene img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  .story .scene:hover img{transform:scale(1.04)}
+  .story .scene .play-ov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,48,44,.28)}
+  .story .scene .play-ov span{width:62px;height:62px;border-radius:50%;background:#fff;color:#0e7c86;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4);font-size:24px;padding-inline-start:4px}
+  .story .scene iframe{width:100%;height:100%;border:0;display:block}
+  .story h4{font-size:19px;font-weight:800;line-height:1.4;margin-bottom:4px}
+  .story p{font-size:13.5px;opacity:.88;margin-bottom:12px}
+  .story-acts{display:flex;gap:8px;flex-wrap:wrap}
+  .story-acts button{flex:1;padding:10px 12px;border-radius:14px;font-weight:800;font-size:14px;background:rgba(5,48,44,.16);color:#05302c;transition:.2s}
+  .story-acts button.done-btn{background:#fff;color:#0e7c86}
+  .story-acts button.done-btn.ok{background:#05302c;color:#9be7c9}
 
   .mem .verse{font-family:"Reem Kufi";font-size:20px;line-height:1.9;text-align:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.05);margin-bottom:12px;min-height:76px;display:grid;place-items:center}
   .mem .steps{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
@@ -322,13 +320,12 @@
 
         <div class="col side-col">
           <section class="card story">
-            <div class="scene"><span class="mn">🌙</span><span class="whale">🐋</span><div class="w"></div><div class="w b"></div></div>
-            <h4>قصة اليوم: سيدنا يونس والحوت</h4>
-            <p>اسمع القصة واعرف إزاي الدعاء نجّاه من الظلمات · <b>+٣ ⭐</b></p>
-            <div class="play">
-              <button id="playBtn" aria-label="تشغيل"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-              <div class="tr"><i id="track"></i></div>
-              <small id="time">٤:٣٠</small>
+            <div class="scene" id="storyScene"></div>
+            <h4 id="storyTitle">قصة اليوم</h4>
+            <p>اتفرّج على قصة اليوم واتعلم منها درس جميل · <b>+٣ ⭐</b></p>
+            <div class="story-acts">
+              <button type="button" class="done-btn" id="storyDoneBtn">✓ خلّصت القصة (+٣ ⭐)</button>
+              <button type="button" id="storyNextBtn">🎲 قصة تانية</button>
             </div>
           </section>
 
@@ -679,6 +676,8 @@ async function selectKid(kidObj){
   renderMissions(true);
   lastDone = renderStats();
   renderVerse();
+  storyOffset = 0;
+  renderStory(false);
 }
 
 /* ---------- Modal helpers ---------- */
@@ -737,14 +736,58 @@ document.getElementById('vNext').onclick = () => {
   if(st.verse===4){ confetti(); toast('🎉 حفظت السورة! +٥ ⭐'); } else bubble();
 };
 
-let playing=false, prog=0, timer;
-document.getElementById('playBtn').onclick = function(){
+/* ---------- Daily Random YouTube Stories (15 curated stories) ---------- */
+const STORIES = [
+  {id:'9HLNnST8Kew', t:'قصة سيدنا محمد ﷺ للأطفال (السيرة النبوية)'},
+  {id:'4d29BO3bpoE', t:'قصة أصحاب الكهف ومعجزة النوم ٣٠٩ سنوات'},
+  {id:'DW9yfwguBlY', t:'قصة سيدنا يوسف عليه السلام للأطفال'},
+  {id:'zlsiTW3VK8Y', t:'قصة ذي القرنين للأطفال كاملة'},
+  {id:'ife8US-687I', t:'قصة سيدنا سليمان والهدهد'},
+  {id:'DW1cy1ykpMw', t:'قصة سيدنا إبراهيم عليه السلام'},
+  {id:'yUkUWlQ45hw', t:'قصة السيدة مريم العذراء للأطفال'},
+  {id:'PBnqOqjmSEU', t:'قصة سيدنا نوح عليه السلام والسفينة'},
+  {id:'mBwwSMx7rCE', t:'قصة ناقة صالح عليه السلام'},
+  {id:'KQMheBLejDA', t:'تعليم الوضوء للأطفال خطوة بخطوة 💧'},
+  {id:'FRgCU5z-HVM', t:'قصة نملة سيدنا سليمان للأطفال'},
+  {id:'ZubVqCRp_Kc', t:'قصة سيدنا موسى عليه السلام'},
+  {id:'mT470AlR06U', t:'قصة أصحاب الفيل للأطفال 🐘'},
+  {id:'M1veaJ81bo4', t:'قصة سيدنا يونس والحوت 🐋'},
+  {id:'rF9Naidt5MI', t:'تعليم الوضوء والصلاة للأطفال صوت وصورة'},
+];
+let storyOffset = 0;
+function currentStory(){
+  const kidSeed = activeKid ? activeKid.id * 7 : 0;
+  const idx = (K_DAY_SEED + kidSeed + storyOffset) % STORIES.length;
+  return STORIES[idx];
+}
+function renderStory(autoplay){
+  const s = currentStory();
+  document.getElementById('storyTitle').textContent = '🎬 ' + s.t;
+  const sc = document.getElementById('storyScene');
+  if(autoplay){
+    sc.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${s.id}?autoplay=1&rel=0" title="${s.t}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  } else {
+    sc.innerHTML = `<img src="https://i.ytimg.com/vi/${s.id}/hqdefault.jpg" alt="${s.t}" loading="lazy" /><div class="play-ov"><span>▶</span></div>`;
+  }
+  const btn = document.getElementById('storyDoneBtn');
+  btn.classList.toggle('ok', !!st.story);
+  btn.textContent = st.story ? '✓ خلّصت قصة اليوم (+٣ ⭐)' : '✓ خلّصت القصة (+٣ ⭐)';
+}
+document.getElementById('storyScene').onclick = () => {
+  if(!document.querySelector('#storyScene iframe')) renderStory(true);
+};
+document.getElementById('storyNextBtn').onclick = () => {
+  storyOffset = (storyOffset + 1) % STORIES.length;
+  renderStory(false);
+};
+document.getElementById('storyDoneBtn').onclick = () => {
   if(!activeKid) return;
-  playing=!playing;
-  this.innerHTML = playing ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-  clearInterval(timer);
-  if(playing) timer=setInterval(()=>{ prog=Math.min(prog+2,100); document.getElementById('track').style.width=prog+'%';
-    if(prog>=100){ clearInterval(timer); playing=false; if(!st.story){ st.story=1; saveProgress(); renderStats(); bump(); toast('📖 خلصت القصة! +٣ ⭐'); } } },120);
+  if(!st.story){
+    st.story = 1; saveProgress(); renderStats(); renderStory(false); bump();
+    toast('📖 برافو! خلّصت قصة اليوم +٣ ⭐');
+  } else {
+    toast('⭐ أخدت نجوم قصة النهارده بالفعل!');
+  }
 };
 
 function bump(){ const p=document.getElementById('starsPill'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
