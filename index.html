@@ -147,22 +147,56 @@
   .filters::-webkit-scrollbar{display:none}
   .f{white-space:nowrap;border:1px solid var(--line2);background:var(--card);color:var(--muted);padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:13.5px;transition:.2s}
   .f.active{color:var(--text);border-color:var(--gold);background:rgba(232,199,122,.1)}
-  .deeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:16px}
-  .deed{position:relative;display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line2);
+  .deeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
+  .deed{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line2);cursor:pointer;
     transition:transform .25s, border-color .25s, background .25s;animation:in .5s both}
+  .d-top{display:flex;gap:13px;align-items:flex-start}
   @keyframes in{from{opacity:0;transform:translateY(10px)}}
   .deed:hover{transform:translateY(-3px);border-color:var(--line)}
   .deed.done{background:linear-gradient(135deg,rgba(52,199,150,.13),rgba(52,199,150,.03));border-color:rgba(52,199,150,.35)}
-  .d-ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;flex:none;position:relative}
-  .d-ic svg.i{width:24px;height:24px}
-  .d-ic svg.mini{position:absolute;inset:-4px;width:58px;height:58px;transform:rotate(-90deg)}
+  .d-ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex:none;position:relative;margin-top:2px}
+  .d-ic svg.i{width:23px;height:23px}
+  .d-ic svg.mini{position:absolute;inset:-4px;width:56px;height:56px;transform:rotate(-90deg)}
   .d-ic svg.mini circle{fill:none;stroke-width:3}
   .d-body{flex:1;min-width:0}
-  .d-body h4{font-size:15px;font-weight:600;margin-bottom:3px}
-  .d-body p{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .d-meta{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11.5px}
-  .tag{padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted)}
-  .pts{color:var(--gold)}
+  .d-body h4{font-size:15.5px;font-weight:600;margin-bottom:4px;line-height:1.35}
+  .d-body p{font-size:12.5px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .d-meta{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11.5px;flex-wrap:wrap}
+  .tag{padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--muted);white-space:nowrap}
+  .pts{color:var(--gold);white-space:nowrap}
+  .d-more{margin-inline-start:auto;font-size:11px;color:var(--muted);opacity:.75}
+  .deed:hover .d-more{color:var(--gold);opacity:1}
+  .d-counter-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px dashed var(--line2)}
+  .d-counter-bar .num{font-family:"Reem Kufi";font-size:15px;white-space:nowrap}
+  .d-counter-bar .num small{color:var(--muted);font-size:12px}
+  .d-counter-bar .btns{display:flex;gap:6px}
+
+  /* ---------- Deed Detail Modal ---------- */
+  .modal-bg{position:fixed;inset:0;z-index:80;background:rgba(2,10,8,.76);backdrop-filter:blur(8px);display:none;place-items:center;padding:18px}
+  .modal-bg.open{display:grid;animation:fadeM .2s ease}
+  @keyframes fadeM{from{opacity:0}}
+  .modal{width:100%;max-width:540px;max-height:88vh;overflow-y:auto;border-radius:26px;padding:26px 24px;
+    background:linear-gradient(160deg,#0c2820,#071713);border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.85)}
+  .modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+  .modal-h .title-row{display:flex;align-items:center;gap:14px}
+  .modal-h h3{font-family:"Reem Kufi";font-size:22px;line-height:1.25}
+  .modal-close{width:36px;height:36px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--muted);font-size:20px;cursor:pointer;display:grid;place-items:center;flex:none}
+  .modal-close:hover{color:var(--text);border-color:var(--gold)}
+  .modal-quote{font-family:"Amiri";font-size:20px;line-height:1.9;color:#f3ebd6;padding:14px 16px;border-radius:16px;background:rgba(232,199,122,.08);border:1px solid var(--line);margin-bottom:16px}
+  .modal-sec{margin-bottom:16px}
+  .modal-sec h5{font-size:13px;color:var(--gold);margin-bottom:8px;font-weight:700}
+  .modal-sec ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .modal-sec li{padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line2);font-size:14px;line-height:1.8}
+  .modal-sec li small{display:block;color:var(--gold);font-size:12px;margin-top:3px}
+  .modal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--line2);flex-wrap:wrap}
+  .modal-act{flex:1;min-width:160px;border:0;padding:13px 18px;border-radius:14px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+    background:linear-gradient(135deg,var(--gold),#f3dca3);color:var(--bg);transition:.15s}
+  .modal-act.is-done{background:var(--emerald);color:#04261b}
+  .modal-act:active{transform:scale(.97)}
+  .modal-cnt{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;flex-wrap:wrap}
+  .modal-cnt .big-n{font-family:"Reem Kufi";font-size:28px;color:var(--gold)}
+  .modal-cnt .btns{display:flex;gap:8px}
+  .modal-cnt .tap{padding:10px 16px;font-size:14px;border-radius:12px}
   .check{width:38px;height:38px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);display:grid;place-items:center;cursor:pointer;background:none;color:transparent;transition:.25s;flex:none}
   .check svg{width:20px;height:20px}
   .check:hover{border-color:var(--emerald)}
@@ -406,6 +440,10 @@
   <button class="bn" data-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>إحصائياتي</button>
 </nav>
 
+<div class="modal-bg" id="deedModal" role="dialog" aria-modal="true">
+  <div class="modal" id="deedModalBox"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -641,23 +679,177 @@ document.getElementById('filters').onclick = e => {
 };
 
 function deedHTML(d,i){
-  const c = COLORS[d.cat] || '#e8c77a', p = prog(d), done = p>=1, C = 2*Math.PI*26;
+  const c = COLORS[d.cat] || '#e8c77a', p = prog(d), done = p>=1, C = 2*Math.PI*25;
   const hasCounter = d.target || d.infinite;
-  const right = hasCounter
-    ? `<div class="counter"><div class="num">${ar(state[d.id]||0)} <small>/ ${d.infinite?'∞':ar(d.target)}</small></div>
-         <div class="btns">${d.steps.map((s,j)=>`<button class="tap ${j===0?'main':''}" data-add="${d.id}" data-n="${s}">+${ar(s)}</button>`).join('')}</div></div>`
-    : `<button class="check" data-toggle="${d.id}" aria-label="تم">${svg('check','')}</button>`;
   const badgeHtml = d.badge
     ? `<span class="tag ${d.infinite?'inf':'gold'}">${d.badge}</span>`
     : (d.random ? `<span class="tag">متجدد اليوم</span>` : `<span class="tag">${CATS[d.cat]}</span>`);
-  return `<div class="deed ${done?'done':''} ${d.badge?'special':''}" style="animation-delay:${i*35}ms" id="d-${d.id}">
-    <div class="d-ic" style="background:${c}1f;color:${c}">${svg(d.icon)}
-      ${hasCounter?`<svg class="mini" viewBox="0 0 58 58"><circle cx="29" cy="29" r="26" stroke="${c}33"/><circle cx="29" cy="29" r="26" stroke="${c}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg>`:''}
+  const topRight = hasCounter ? '' : `<button class="check" data-toggle="${d.id}" aria-label="تم">${svg('check','')}</button>`;
+  const bottomBar = hasCounter
+    ? `<div class="d-counter-bar">
+         <div class="num">${ar(state[d.id]||0)} <small>/ ${d.infinite?'∞':ar(d.target)}</small></div>
+         <div class="btns">${d.steps.map((s,j)=>`<button class="tap ${j===0?'main':''}" data-add="${d.id}" data-n="${s}">+${ar(s)}</button>`).join('')}</div>
+       </div>`
+    : '';
+  return `<div class="deed ${done?'done':''} ${d.badge?'special':''}" style="animation-delay:${i*35}ms" id="d-${d.id}" data-open="${d.id}">
+    <div class="d-top">
+      <div class="d-ic" style="background:${c}1f;color:${c}">${svg(d.icon)}
+        ${hasCounter?`<svg class="mini" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" stroke="${c}33"/><circle cx="28" cy="28" r="25" stroke="${c}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg>`:''}
+      </div>
+      <div class="d-body">
+        <h4>${d.t}</h4>
+        <p>${d.d}</p>
+        <div class="d-meta">${badgeHtml}<span class="pts">${d.infinite?'مفتوح ∞':'+'+ar(d.target?Math.round(d.target*d.pts):d.pts)+' نقطة'}</span><span class="d-more">التفاصيل ↗</span></div>
+      </div>
+      ${topRight}
     </div>
-    <div class="d-body"><h4>${d.t}</h4><p title="${d.d}">${d.d}</p>
-      <div class="d-meta">${badgeHtml}<span class="pts">${d.infinite?'مفتوح ∞':'+'+ar(d.target?Math.round(d.target*d.pts):d.pts)+' نقطة'}</span></div></div>
-    ${right}</div>`;
+    ${bottomBar}
+  </div>`;
 }
+
+/* ---------- Full Deed Details Content ---------- */
+const DEED_DETAILS = {
+  gaze: {
+    quote: '﴿ قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ وَيَحْفَظُوا فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ۗ إِنَّ اللَّهَ خَبِيرٌ بِمَا يَصْنَعُونَ ﴾',
+    label: 'خطوات عملية ليومك',
+    items: [
+      {t:'اصرف بصرك في الثانية الأولى فورًا، فلك النظرة الأولى (الفجأة) وليست لك الثانية.'},
+      {t:'قلّص المثيرات على موبايلك (ألغِ متابعة أي حساب يشتّت قلبك).'},
+      {t:'استحضر مراقبة الله وقل في نفسك: «تركتها لله»؛ ومن ترك شيئاً لله عوّضه الله حلاوةً في قلبه.'}
+    ]
+  },
+  fajr: {
+    quote: '«ركعتا الفجر خيرٌ من الدنيا وما فيها» — «من صلّى الصبح فهو في ذمة الله»',
+    label: 'تذكير سريع',
+    items: [
+      {t:'صلِّ ركعتي سنة الفجر الخفيفتين قبل الفرض.'},
+      {t:'احرص على أدائها في وقتها قبل الشروق، واجعل منبهك بعيداً عن السرير.'}
+    ]
+  },
+  sabah: {
+    quote: '﴿ وَاذْكُر رَّبَّكَ فِي نَفْسِكَ تَضَرُّعًا وَخِيفَةً وَدُونَ الْجَهْرِ مِنَ الْقَوْلِ بِالْغُدُوِّ وَالْآصَالِ ﴾',
+    label: 'من أهم أذكار الصباح',
+    items: [
+      {t:'آية الكرسي (اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ…)', s:'مرة واحدة — لا يزال عليك من الله حافظ'},
+      {t:'سورة الإخلاص والفلق والناس', s:'٣ مرات — تكفيك من كل شيء'},
+      {t:'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.', s:'مرة واحدة'},
+      {t:'بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.', s:'٣ مرات'},
+      {t:'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك… (سيد الاستغفار)', s:'مرة واحدة بصدق ويقين'}
+    ]
+  },
+  masaa: {
+    quote: '«من قال حين يمسي: بسم الله الذي لا يضر مع اسمه شيء… ثلاث مرات لم تصبه فجأة بلاء حتى يصبح»',
+    label: 'من أهم أذكار المساء',
+    items: [
+      {t:'آية الكرسي', s:'مرة واحدة'},
+      {t:'سورة الإخلاص والفلق والناس', s:'٣ مرات'},
+      {t:'أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له…', s:'مرة واحدة'},
+      {t:'أعوذ بكلمات الله التامات من شر ما خلق.', s:'٣ مرات'},
+      {t:'سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت…', s:'مرة واحدة'}
+    ]
+  },
+  open_istigh: {
+    quote: '«مَن لَزِمَ الاستغفارَ جعل اللهُ له من كلِّ همٍّ فرجاً، ومن كلِّ ضيقٍ مخرجاً، ورزقه من حيث لا يحتسب»',
+    label: 'صيغ مباركة للاستغفار',
+    items: [
+      {t:'أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.'},
+      {t:'ربِّ اغفر لي وتب عليَّ إنك أنت التواب الرحيم.'},
+      {t:'لا إله إلا أنت سبحانك إني كنت من الظالمين.'}
+    ]
+  },
+  thu_istigh: {
+    quote: '«تُعرض الأعمال في كل يوم خميس واثنين، فيغفر الله عز وجل في ذلك اليوم لكل امرئ لا يشرك بالله شيئاً»',
+    label: 'وقفة مع نهاية الأسبوع',
+    items: [
+      {t:'استغفر الله من كل تقصير أو كلمة أو نظرة مرّت خلال الأسبوع.'},
+      {t:'أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.'}
+    ]
+  },
+  fri_salat: {
+    quote: '«أكثروا من الصلاة عليّ يوم الجمعة وليلة الجمعة، فإن صلاتكم معروضة عليّ»',
+    label: 'صيغة الصلاة الإبراهيمية',
+    items: [
+      {t:'اللهم صلِّ وسلم وبارك على نبينا محمد وعلى آله وصحبه أجمعين.'},
+      {t:'العداد مفتوح بلا سقف — كلما تذكرت اضغط وزِد من صلاتك على النبي ﷺ.'}
+    ]
+  },
+  fri_kahf: {
+    quote: '«من قرأ سورة الكهف في يوم الجمعة أضاء له من النور ما بين الجمعتين»',
+    label: 'تيسير القراءة',
+    items: [
+      {t:'يمكنك تقسيمها على ٣ جلسات: بعد الفجر، وبعد الظهر، وقبل المغرب.'}
+    ]
+  },
+  sacred_guard: {
+    quote: '﴿ إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ اثْنَا عَشَرَ شَهْرًا… مِنْهَا أَرْبَعَةٌ حُرُمٌ ۚ فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ ﴾',
+    label: 'كيف أعظّم الشهر الحرام اليوم؟',
+    items: [
+      {t:'احفظ لسانك تماماً عن الغيبة والنميمة والجدال غير النافع.'},
+      {t:'تجنّب ظلم نفسك بالمعاصي، وضاعف من النوافل والصدقة والصيام.'}
+    ]
+  },
+  wird: {
+    quote: '«اقرؤوا القرآن فإنه يأتي يوم القيامة شفيعاً لأصحابه»',
+    label: 'خطة الورد',
+    items: [
+      {t:'اقرأ صفحتين بعد كل صلاة أو ٦ صفحات متصلة بتدبّر وخشوع.'},
+      {t:'كل صفحة تقرأها اضغط +١ عشان تحفظ تقدمك اليومي.'}
+    ]
+  }
+};
+
+let activeModalId = null;
+function openDeedModal(id){
+  const d = DEEDS.find(x => x.id === id); if(!d) return;
+  activeModalId = id;
+  const c = COLORS[d.cat] || '#e8c77a';
+  const det = DEED_DETAILS[id] || {
+    quote: d.d,
+    label: 'فضل العمل وكيف تؤديه',
+    items: [{t: `احتسب النية لله في «${d.t}»، وأدِّه بإخلاص واطمئنان قلب.`}]
+  };
+  const hasCounter = d.target || d.infinite;
+  const done = prog(d) >= 1;
+  const foot = hasCounter
+    ? `<div class="modal-cnt">
+         <div class="big-n">${ar(state[d.id]||0)} <small style="font-size:15px;color:var(--muted)">/ ${d.infinite?'∞':ar(d.target)}</small></div>
+         <div class="btns">${d.steps.map((s,j)=>`<button class="tap ${j===0?'main':''}" data-add="${d.id}" data-n="${s}">+${ar(s)}</button>`).join('')}</div>
+       </div>`
+    : `<button class="modal-act ${done?'is-done':''}" data-toggle="${d.id}">${done?'✓ تم إنجاز العمل (اضغط للتراجع)':'✓ أتممت هذا العمل'}</button>`;
+
+  document.getElementById('deedModalBox').innerHTML = `
+    <div class="modal-h">
+      <div class="title-row">
+        <div class="d-ic" style="background:${c}1f;color:${c}">${svg(d.icon)}</div>
+        <div>
+          <h3>${d.t}</h3>
+          <div class="d-meta" style="margin-top:4px">
+            <span class="tag ${d.badge?'gold':''}">${d.badge || CATS[d.cat]}</span>
+            <span class="pts">${d.infinite?'عداد مفتوح ∞':'+'+ar(d.target?Math.round(d.target*d.pts):d.pts)+' نقطة'}</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="modal-close" id="closeModal" aria-label="إغلاق">×</button>
+    </div>
+    <div class="modal-quote">${det.quote}</div>
+    <div class="modal-sec">
+      <h5>${det.label}</h5>
+      <ul>${det.items.map(it=>`<li>${it.t}${it.s?`<small>${it.s}</small>`:''}</li>`).join('')}</ul>
+    </div>
+    <div class="modal-foot">${foot}</div>
+  `;
+  document.getElementById('deedModal').classList.add('open');
+}
+function closeDeedModal(){
+  activeModalId = null;
+  document.getElementById('deedModal').classList.remove('open');
+}
+document.getElementById('deedModal').onclick = e => {
+  if(e.target.id === 'deedModal' || e.target.closest('#closeModal')){ closeDeedModal(); return; }
+  const act = e.target.closest('[data-toggle],[data-add]');
+  if(act){ handleDeedAction(act); openDeedModal(activeModalId); }
+};
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && activeModalId) closeDeedModal(); });
 function renderDeeds(anim){
   const list = DEEDS.filter(d => filter==='all' || (filter==='special' ? !!d.badge : d.cat===filter));
   const el = document.getElementById('deeds');
@@ -735,8 +927,7 @@ function renderWeek(p){
 
 /* ---------- Interactions ---------- */
 let lastP = 0;
-document.getElementById('deeds').onclick = e => {
-  const t = e.target.closest('[data-toggle],[data-add]'); if(!t) return;
+function handleDeedAction(t){
   const id = t.dataset.toggle || t.dataset.add, d = DEEDS.find(x=>x.id===id), was = prog(d)>=1;
   if(t.dataset.toggle) state[id] = !state[id];
   else if(d.infinite) state[id] = (state[id]||0) + +t.dataset.n;
@@ -747,6 +938,12 @@ document.getElementById('deeds').onclick = e => {
   if(lastP<.7 && p>=.7) toast('🔥 يومك اتحسب في السلسلة! كمّل كده');
   if(lastP<1 && p>=1){ confetti(); toast('🏆 أتممت كل أعمال اليوم — تقبّل الله منك'); }
   lastP = p;
+}
+document.getElementById('deeds').onclick = e => {
+  const t = e.target.closest('[data-toggle],[data-add]');
+  if(t){ handleDeedAction(t); return; }
+  const card = e.target.closest('[data-open]');
+  if(card) openDeedModal(card.dataset.open);
 };
 document.addEventListener('click', e => { if(e.target.closest('[data-soon]')) toast('🚧 الصفحة دي جاية في الخطوة الجاية'); });
 
