@@ -4,6 +4,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#06130f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="الباقيات" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <title>الباقيات الصالحات — يومك</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -358,6 +364,7 @@
       border-color: transparent;
       font-weight: 700
     }
+
     .next-up {
       padding: 20px;
       border-radius: 20px;
@@ -370,6 +377,7 @@
       gap: 16px;
       flex-wrap: wrap
     }
+
     .next-up .nu-tag {
       display: inline-flex;
       align-items: center;
@@ -382,12 +390,49 @@
       border-radius: 99px;
       margin-bottom: 8px
     }
-    .next-up h4 { font-family: "Reem Kufi"; font-size: 20px; margin-bottom: 4px }
-    .next-up p { font-size: 13.5px; color: #dff3ea; line-height: 1.7 }
-    .nu-group-h { font-size: 13px; font-weight: 700; color: var(--gold); margin: 14px 0 10px; display: flex; align-items: center; gap: 6px }
-    .all-done { text-align: center; padding: 34px 18px; border-radius: 20px; background: rgba(52, 199, 150, .1); border: 1px dashed rgba(52, 199, 150, .4) }
-    .all-done b { font-family: "Reem Kufi"; font-size: 24px; color: var(--emerald); display: block; margin-bottom: 6px }
-    .all-done p { color: var(--muted); font-size: 14px }
+
+    .next-up h4 {
+      font-family: "Reem Kufi";
+      font-size: 20px;
+      margin-bottom: 4px
+    }
+
+    .next-up p {
+      font-size: 13.5px;
+      color: #dff3ea;
+      line-height: 1.7
+    }
+
+    .nu-group-h {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 14px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .all-done {
+      text-align: center;
+      padding: 34px 18px;
+      border-radius: 20px;
+      background: rgba(52, 199, 150, .1);
+      border: 1px dashed rgba(52, 199, 150, .4)
+    }
+
+    .all-done b {
+      font-family: "Reem Kufi";
+      font-size: 24px;
+      color: var(--emerald);
+      display: block;
+      margin-bottom: 6px
+    }
+
+    .all-done p {
+      color: var(--muted);
+      font-size: 14px
+    }
 
     @media (max-width:900px) {
       .m-subtabs {
@@ -1003,22 +1048,26 @@
       border: 1px dashed var(--line2);
       border-radius: 14px
     }
+
     .tawba-adhkar {
       margin-top: 18px;
       padding-top: 16px;
       border-top: 1px dashed var(--line2);
     }
+
     .tawba-adhkar h4 {
       font-family: "Reem Kufi";
       font-size: 16.5px;
       color: var(--gold);
       margin-bottom: 10px;
     }
+
     .ta-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 10px;
     }
+
     .ta-card {
       padding: 14px;
       border-radius: 16px;
@@ -1028,21 +1077,25 @@
       flex-direction: column;
       gap: 8px;
     }
+
     .ta-card.done {
       border-color: rgba(52, 199, 150, .38);
       background: rgba(52, 199, 150, .08);
     }
+
     .ta-card .ta-t {
       font-size: 12px;
       color: var(--gold);
       font-weight: 700;
     }
+
     .ta-card .ta-q {
       font-family: "Amiri";
       font-size: 17px;
       line-height: 1.85;
       color: #f3ebd6;
     }
+
     .ta-card .ta-f {
       display: flex;
       align-items: center;
@@ -1051,10 +1104,12 @@
       margin-top: auto;
       padding-top: 6px;
     }
+
     .ta-card small {
       font-size: 11px;
       color: var(--muted);
     }
+
     .sin-dua {
       font-family: "Amiri";
       font-size: 15.5px;
@@ -1062,6 +1117,7 @@
       margin-top: 4px;
       line-height: 1.7;
     }
+
     .istighfar-btn.sub {
       background: rgba(52, 199, 150, .14);
       color: var(--emerald);
@@ -2227,62 +2283,56 @@
     }
 
     @media (max-width:900px) {
-      .app {
-        grid-template-columns: 1fr
-      }
+      .app { grid-template-columns: 1fr }
+      aside.side { display: none }
+      main { padding: 12px 12px 96px }
+      .search, .me .txt { display: none }
+      .m-only { display: flex }
+      header.top { margin-bottom: 12px; gap: 8px }
+      .col { gap: 12px }
+      .grid { gap: 12px }
+      .card { padding: 14px 12px; border-radius: 18px }
+      .card-h { margin-bottom: 10px }
+      .card-h h3 { font-size: 16.5px }
 
-      aside.side {
-        display: none
-      }
+      /* Compact, eye-friendly Hero on mobile */
+      .hero { grid-template-columns: 1fr auto; padding: 16px 14px; gap: 10px; border-radius: 20px; align-items: start }
+      .hero .date, .dt-pill { font-size: 11px; padding: 4px 9px }
+      .datetime-bar { gap: 5px; margin-bottom: 8px }
+      .hero h2 { font-size: 20px; margin-bottom: 4px }
+      .wisdom { margin-top: 8px; padding: 10px 12px; border-radius: 14px; grid-column: 1 / -1 }
+      .ayah { font-size: 15px; line-height: 1.7 }
+      .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px }
+      .chip { padding: 7px 6px; font-size: 11px; border-radius: 11px; justify-content: center; flex-direction: column; gap: 2px; text-align: center }
+      .chip b { font-size: 14px }
+      .chip svg { width: 14px; height: 14px }
+      .ring-wrap { width: 84px; height: 84px; order: 0; align-self: start }
+      .ring-center b { font-size: 22px }
+      .ring-center small { font-size: 9px; margin-top: 2px }
+      .moon { display: none }
 
-      main {
-        padding: 18px 16px 110px
-      }
+      /* Compact deed cards on mobile (less scrolling!) */
+      .season-banner { padding: 10px 12px; font-size: 12px; margin-bottom: 10px }
+      .f { padding: 6px 12px; font-size: 12px }
+      .deeds { grid-template-columns: 1fr; gap: 9px; margin-top: 10px }
+      .deed { padding: 12px 12px; gap: 9px; border-radius: 15px }
+      .d-top { gap: 10px }
+      .d-ic { width: 40px; height: 40px; border-radius: 12px }
+      .d-ic svg.i { width: 19px; height: 19px }
+      .d-ic svg.mini { width: 48px; height: 48px }
+      .d-body h4 { font-size: 14px; margin-bottom: 2px }
+      .d-body p { font-size: 11.5px; -webkit-line-clamp: 1 }
+      .d-meta { margin-top: 5px; gap: 6px; font-size: 10.5px }
+      .check { width: 34px; height: 34px; border-radius: 10px }
+      .p5-bar { gap: 4px; padding-top: 8px }
+      .p5-btn { font-size: 11px; padding: 6px 2px; border-radius: 9px }
+      .d-counter-bar { padding-top: 8px }
 
-      .search,
-      .me .txt {
-        display: none
-      }
-
-      .m-only {
-        display: flex
-      }
-
-      header.top {
-        margin-bottom: 18px
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 22px;
-        border-radius: 24px
-      }
-
-      .ring-wrap {
-        width: 150px;
-        height: 150px;
-        justify-self: center;
-        order: -1
-      }
-
-      .ring-center b {
-        font-size: 36px
-      }
-
-      .moon {
-        width: 38px;
-        height: 38px;
-        left: 24px;
-        top: 20px
-      }
-
-      .deeds {
-        grid-template-columns: 1fr
-      }
-
-      .side-col {
-        grid-template-columns: 1fr !important
-      }
+      /* Hide side column on mobile unless "الصلاة والتقدم" tab is selected */
+      .grid:not(.m-show-side) .side-col { display: none !important }
+      .grid.m-show-side .side-col { display: flex !important; flex-direction: column; gap: 12px }
+      .m-subtabs { position: sticky; top: 8px; z-index: 25; background: rgba(6, 19, 15, .86); backdrop-filter: blur(12px); padding: 6px 4px; border-radius: 16px; border: 1px solid var(--line2) }
+      .m-subtabs button { padding: 7px 12px; font-size: 12px; border-radius: 11px }
 
       .bottom-nav {
         display: flex;
@@ -2418,6 +2468,7 @@
           <input placeholder="ابحث عن عمل أو ذكر أو سورة…" />
         </label>
         <div class="top-actions">
+          <button type="button" class="shuffle-btn" id="installBtn" title="تثبيت كتطبيق على جهازك">📲 ثبّت التطبيق</button>
           <button class="icon-btn" data-soon aria-label="الإشعارات"><svg viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
               <path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8" />
@@ -2494,7 +2545,8 @@
             <div class="card-h">
               <div>
                 <h3>⏳ ما لم يُنجز اليوم</h3>
-                <span style="font-size:12px;color:var(--muted)" id="pendSub">مرتّبة ذكياً حسب الوقت الحالي لتشجيعك على إتمام يومك</span>
+                <span style="font-size:12px;color:var(--muted)" id="pendSub">مرتّبة ذكياً حسب الوقت الحالي لتشجيعك على
+                  إتمام يومك</span>
               </div>
               <span class="tag gold" id="pendBadge">٠ متبقي</span>
             </div>
@@ -2510,6 +2562,8 @@
             </div>
             <p class="repent-verse">﴿ قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن
               رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ﴾</p>
+            <p style="font-size:13.5px;color:var(--gold);margin:-6px 0 14px;line-height:1.7">✍️ اكتب ذنوبك وتقصيرك هنا
+              قبل أن تنساها لتستغفر الله منها — <b>﴿ أَحْصَاهُ اللَّهُ وَنَسُوهُ ﴾</b> (المجادلة · ٦)</p>
             <div class="sin-chips" id="sinChips"></div>
             <form class="sin-form" id="sinForm">
               <input id="sinInput" placeholder="اكتب تقصيراً أو ذنباً تريد الاستغفار منه اليوم…" maxlength="120" />
@@ -2610,7 +2664,8 @@
                 <button type="button" class="adhan-btn" id="adhanToggle">🔔 الأذان التلقائي: مفعّل</button>
                 <button type="button" class="adhan-btn" id="adhanTest">▶ جرّب الأذان</button>
               </div>
-              <small style="color:var(--muted);font-size:11.5px">🔊 بصوت الشيخ حمد الدغريري — يعمل تلقائياً عند دخول وقت الصلاة</small>
+              <small style="color:var(--muted);font-size:11.5px">🔊 بصوت الشيخ حمد الدغريري — يعمل تلقائياً عند دخول وقت
+                الصلاة</small>
             </div>
           </section>
         </div>
@@ -2697,8 +2752,10 @@
         </div>
         <button type="button" class="modal-close" id="closeAdhan" aria-label="إغلاق">×</button>
       </div>
-      <div id="adhanPlayer" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden" aria-hidden="true"></div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:16px;background:rgba(52,199,150,.1);border:1px solid rgba(52,199,150,.3);margin-bottom:14px;color:var(--emerald);font-weight:700;font-size:14px">
+      <div id="adhanPlayer" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden"
+        aria-hidden="true"></div>
+      <div
+        style="display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:16px;background:rgba(52,199,150,.1);border:1px solid rgba(52,199,150,.3);margin-bottom:14px;color:var(--emerald);font-weight:700;font-size:14px">
         <span>🔊</span>
         <span>جاري تشغيل الأذان الآن… استمع وردّد مع المؤذن</span>
       </div>
@@ -2769,11 +2826,26 @@
         ? `<a class="tab" href="${href}" style="text-decoration:none">${svg(i, '')}${t}${p ? `<span class="pill">${p}</span>` : ''}</a>`
         : `<button class="tab ${a ? 'active' : ''}" ${a ? '' : 'data-soon'}>${svg(i, '')}${t}${p ? `<span class="pill">${p}</span>` : ''}</button>`).join('');
 
-    document.getElementById('mSubTabs').innerHTML = HOME_SUBS.map(([id, label], idx) =>
+    const MOBILE_SUBS = [
+      ['sec-deeds', '✨ أعمال اليوم'],
+      ['sec-pending', '⏳ المتبقي'],
+      ['sec-side', '🕌 الصلاة والتقدم'],
+      ['sec-repent', '🤲 محاسبة النفس'],
+      ['sec-guidance', '📖 تذكرة'],
+      ['sec-seasons', '🌙 المواسم'],
+    ];
+    document.getElementById('mSubTabs').innerHTML = MOBILE_SUBS.map(([id, label], idx) =>
       `<button type="button" class="${idx === 0 ? 'active' : ''}" data-view="${id}">${label}</button>`).join('');
 
     function switchView(viewId) {
-      document.querySelectorAll('.view-pane').forEach(sec => sec.classList.toggle('hidden', sec.id !== viewId));
+      const gridEl = document.querySelector('.grid');
+      if (viewId === 'sec-side') {
+        gridEl.classList.add('m-show-side');
+        document.querySelectorAll('.view-pane').forEach(sec => sec.classList.add('hidden'));
+      } else {
+        gridEl.classList.remove('m-show-side');
+        document.querySelectorAll('.view-pane').forEach(sec => sec.classList.toggle('hidden', sec.id !== viewId));
+      }
       document.querySelectorAll('[data-view]').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewId));
     }
 
@@ -3336,16 +3408,16 @@
       const fajrM = toMins(PRAYERS[0]?.[1] || '05:14');
       const sunrM = toMins(PRAYERS[1]?.[1] || '06:46');
       const duhrM = toMins(PRAYERS[2]?.[1] || '11:55');
-      const asrM  = toMins(PRAYERS[3]?.[1] || '14:40');
-      const magM  = toMins(PRAYERS[4]?.[1] || '17:00');
+      const asrM = toMins(PRAYERS[3]?.[1] || '14:40');
+      const magM = toMins(PRAYERS[4]?.[1] || '17:00');
       const ishaM = toMins(PRAYERS[5]?.[1] || '18:24');
 
       if (d.id === 'prayers5') {
         const doneArr = Array.isArray(state.prayers5) ? state.prayers5 : [];
         const slots = [
           ['الفجر', fajrM, sunrM, 'ابدأ يومك في ذمة الله — صلِّ الفجر في وقتها'],
-          ['الظهر', duhrM, asrM,  'توضأ وتجهّز لصلاة الظهر وأدّها في وقتها بخشوع'],
-          ['العصر', asrM,  magM,  'حافظ على الصلاة الوسطى — توضأ وتجهّز لصلاة العصر'],
+          ['الظهر', duhrM, asrM, 'توضأ وتجهّز لصلاة الظهر وأدّها في وقتها بخشوع'],
+          ['العصر', asrM, magM, 'حافظ على الصلاة الوسطى — توضأ وتجهّز لصلاة العصر'],
           ['المغرب', magM, ishaM, 'اقترب أو دخل وقت المغرب — توضأ وتجهّز للصلاة الآن'],
           ['العشاء', ishaM, 1440, 'توضأ وتجهّز لصلاة العشاء لتختم فروض يومك في ذمة الله'],
         ];
@@ -3762,12 +3834,16 @@
       updateAdhanUI();
       toast(adhanEnabled ? '🔔 تم تفعيل الأذان التلقائي' : '🔕 تم إيقاف الأذان التلقائي');
     };
+    let adhanAutoClose = null;
     function startAdhan(prayerName) {
       document.getElementById('adhanTitle').textContent = prayerName ? `🕌 حان الآن موعد أذان ${prayerName}` : '🕌 الأذان — ردّد مع المؤذن';
       adhanPlayer.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${ADHAN_YT_ID}?autoplay=1&rel=0" title="أذان الشيخ حمد الدغريري" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       adhanModal.classList.add('open');
+      clearTimeout(adhanAutoClose);
+      adhanAutoClose = setTimeout(() => stopAdhan(), 190000); // auto-close after 3:03 Adhan ends
     }
     function stopAdhan() {
+      clearTimeout(adhanAutoClose);
       adhanPlayer.innerHTML = '';
       adhanModal.classList.remove('open');
     }
@@ -3781,7 +3857,7 @@
       document.getElementById('liveClock').textContent = '🕒 ' + fmtHM(n.getHours(), n.getMinutes(), n.getSeconds());
       // Auto-trigger Adhan at exact prayer minute (excluding Sunrise)
       const nowHM = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
-      if (adhanEnabled && n.getSeconds() <= 2) {
+      if (adhanEnabled) {
         const hit = PRAYERS.find(([nm, t]) => nm !== 'الشروق' && t === nowHM);
         if (hit) {
           const key = TODAY + '-' + hit[0];
@@ -3995,6 +4071,27 @@
         title: 'اشغل نفسك بذكر الله والطاعة ولا تتركها للفراغ',
         quote: '﴿ فَإِذَا فَرَغْتَ فَانصَبْ ۝ وَإِلَىٰ رَبِّكَ فَارْغَبْ ﴾ — سورة الشرح · ٧–٨',
         exp: '<b>التأصيل والشرح:</b> قاعدة نفسية وشرعية عظيمة: «النفس إن لم تشغلها بالحق شغلتك بالباطل». فإذا فرغت من شغلك أو دراستك أو عمل البيت، فاجعل لك نَصباً واجتهاداً في ذكر الله وتلاوة القرآن وطلب العلم النافع؛ لأن الفراغ غير المنظّم هو أوسع أبواب الغفلة والوساوس، أما دوام الذكر فيحفظ القلب ويبارك في العمر.'
+      },
+      {
+        id: 'adv_khushu',
+        tag: 'روح الصلاة',
+        title: 'الخشوع والسكينة بين يدي الله في الصلاة',
+        quote: '﴿ قَدْ أَفْلَحَ الْمُؤْمِنُونَ ۝ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ ﴾ · ﴿ إِنِّي أَنَا رَبُّكَ فَاخْلَعْ نَعْلَيْكَ إِنَّكَ بِالْوَادِ الْمُقَدَّسِ طُوًى ﴾',
+        exp: '<b>التأصيل والشرح:</b> الصلاة وقوفٌ ومناجاةٌ مباشرة بين يدي ملك الملوك؛ فاستشعر رهبة المقام كما أُمِر موسى عليه السلام بالتعظيم والأدب حين ناجى ربه. اثبُت وانتصب بسكينة ووقار، ولا تعبث أو تهتز أو تلتفت، وأعطِ كل ركنٍ طمأنينته؛ فليس للعبد من صلاته إلا ما عقل وخشع منها.'
+      },
+      {
+        id: 'adv_after_salah',
+        tag: 'أذكار الصلاة',
+        title: 'الاستغفار والتسبيح بعد الصلاة لجبر نقصها',
+        quote: '«كان رسول الله ﷺ إذا انصرف من صلاته استغفر ثلاثاً، وقال: اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام» — رواه مسلم',
+        exp: '<b>التأصيل والشرح:</b> لا يكاد العبد يسلم في صلاته من سهوٍ أو خواطرَ أو تقصير؛ لذلك شُرع الاستغفار ثلاثاً عقب السلام مباشرة ثم التسبيح (سبحان الله ٣٣، والحمد لله ٣٣، والله أكبر ٣٣) لتستغفر الله مما وقع من خللٍ في صلاتك، وترجوه أن يجبرها ويتقبلها منك، فحافظ عليها ولا تقم مسرعاً.'
+      },
+      {
+        id: 'adv_nawafil',
+        tag: 'محبة الله',
+        title: 'تقرّب إلى الله بالنوافل حتى يحبك الله',
+        quote: '«وما يزال عبدي يتقرّب إليّ بالنوافل حتى أحبَّه، فإذا أحببتُه كنتُ سمعَه الذي يسمع به، وبصرَه الذي يبصر به…» — حديث قدسي (رواه البخاري)',
+        exp: '<b>التأصيل والشرح:</b> الفرائض هي رأس المال وأساس النجاة، ثم تأتي النوافل (كالسنن الرواتب، وصلاة الضحى، وقيام الليل، وصيام التطوع، والصدقة) لتجبر ما نقص من الفرائض يوم القيامة، وترفع العبد إلى أعظم منزلة: <b>محبة الله تعالى</b> وتوفيقه وحفظه لجوارحه وإجابة دعائه.'
       }
     ];
 
@@ -4138,6 +4235,39 @@
     renderSeasons();
 
     renderDeeds(true); renderSins(); lastP = renderStats();
+
+    /* ---------- PWA Install & Service Worker ---------- */
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+    let deferredInstall = null;
+    const installBtn = document.getElementById('installBtn');
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone && installBtn) installBtn.style.display = 'none';
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstall = e;
+      if (installBtn) installBtn.style.display = 'inline-flex';
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredInstall = null;
+      if (installBtn) installBtn.style.display = 'none';
+      toast('🎉 تم تثبيت تطبيق الباقيات الصالحات على جهازك!');
+    });
+    if (installBtn) {
+      installBtn.onclick = async () => {
+        if (deferredInstall) {
+          deferredInstall.prompt();
+          await deferredInstall.userChoice;
+          deferredInstall = null;
+        } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+          toast('📲 على آيفون: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»');
+        } else {
+          toast('📲 من قائمة المتصفح (⋮) اختر «تثبيت التطبيق / Install App»');
+        }
+      };
+    }
   </script>
 </body>
 
