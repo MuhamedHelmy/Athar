@@ -94,6 +94,42 @@
   .hero h2 span{background:linear-gradient(90deg,var(--gold),#fff3cf);-webkit-background-clip:text;background-clip:text;color:transparent}
   .ayah{font-family:"Amiri";font-size:clamp(17px,1.6vw,21px);color:#e9e2cc;line-height:1.9;max-width:560px}
   .ayah small{display:block;font-family:"IBM Plex Sans Arabic";font-size:12px;color:var(--muted);margin-top:2px}
+  .wisdom{margin-top:12px;padding:14px 16px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid var(--line);max-width:580px}
+  .wisdom-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .wisdom-tag{font-size:11.5px;font-weight:600;color:var(--gold);background:rgba(232,199,122,.12);padding:3px 10px;border-radius:99px}
+  .wisdom-next{border:0;background:rgba(255,255,255,.07);color:var(--muted);font:inherit;font-size:11.5px;padding:4px 10px;border-radius:99px;cursor:pointer;transition:.2s}
+  .wisdom-next:hover{color:var(--text);background:rgba(255,255,255,.14)}
+  .season-banner{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;margin-bottom:16px;
+    background:linear-gradient(135deg,rgba(232,199,122,.14),rgba(52,199,150,.08));border:1px solid var(--line);font-size:13.5px;line-height:1.6}
+  .season-banner i{font-style:normal;font-size:22px;flex:none}
+  .season-banner b{color:var(--gold)}
+  .deed.special{border-color:rgba(232,199,122,.32);background:linear-gradient(135deg,rgba(232,199,122,.08),rgba(255,255,255,.02))}
+  .tag.gold{background:rgba(232,199,122,.15);color:var(--gold)}
+  .tag.inf{background:rgba(124,196,255,.15);color:#7cc4ff}
+  .shuffle-btn{border:1px solid var(--line);background:rgba(232,199,122,.08);color:var(--gold);font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:12px;cursor:pointer;transition:.2s}
+  .shuffle-btn:hover{background:rgba(232,199,122,.16)}
+
+  /* ---------- Repentance / Muhasaba section ---------- */
+  .repent{background:linear-gradient(160deg,rgba(255,138,122,.06),rgba(52,199,150,.04));border-color:rgba(232,199,122,.18)}
+  .repent-verse{font-family:"Amiri";font-size:17px;color:#e9dfc4;margin-bottom:14px;line-height:1.8}
+  .sin-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .sin-chip{border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-size:12.5px;padding:7px 12px;border-radius:99px;cursor:pointer;transition:.2s}
+  .sin-chip:hover{border-color:var(--danger);background:rgba(255,138,122,.1)}
+  .sin-form{display:flex;gap:8px;margin-bottom:16px}
+  .sin-form input{flex:1;padding:11px 14px;border-radius:14px;background:rgba(0,0,0,.24);border:1px solid var(--line2);color:var(--text);font:inherit;font-size:13.5px;outline:0}
+  .sin-form input:focus{border-color:var(--gold)}
+  .sin-form button{border:0;padding:0 16px;border-radius:14px;background:var(--card2);border:1px solid var(--line);color:var(--gold);font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+  .sin-list{display:flex;flex-direction:column;gap:10px}
+  .sin-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line2);flex-wrap:wrap}
+  .sin-item.forgiven{border-color:rgba(52,199,150,.35);background:rgba(52,199,150,.09)}
+  .sin-item b{font-size:14px;display:block}
+  .sin-item small{font-size:11.5px;color:var(--muted)}
+  .sin-actions{display:flex;align-items:center;gap:8px}
+  .istighfar-btn{border:0;padding:8px 13px;border-radius:12px;background:linear-gradient(135deg,var(--emerald),#5ee6b0);color:#04261b;font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;transition:.15s}
+  .istighfar-btn:active{transform:scale(.95)}
+  .sin-del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px 6px}
+  .sin-del:hover{color:var(--danger)}
+  .sin-empty{font-size:13px;color:var(--muted);text-align:center;padding:14px;border:1px dashed var(--line2);border-radius:14px}
   .hero-stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
   .chip{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid var(--line2);font-size:13px}
   .chip b{font-size:16px;font-family:"Reem Kufi"}
@@ -272,8 +308,14 @@
           <div class="moon"></div>
           <div style="position:relative;z-index:1">
             <div class="date" id="hijri">—</div>
-            <h2 id="greet">صباح الخير يا <span>أحمد</span></h2>
-            <p class="ayah">﴿ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ أَمَلًا ﴾<small>سورة الكهف · ٤٦</small></p>
+            <h2 id="greet">صباح الخير يا <span>صديقي</span></h2>
+            <div class="wisdom">
+              <div class="wisdom-top">
+                <span class="wisdom-tag" id="wType">آية اليوم</span>
+                <button type="button" class="wisdom-next" id="wNext">↻ إشراقة أخرى</button>
+              </div>
+              <p class="ayah" id="wText">﴿ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ أَمَلًا ﴾<small id="wSrc">سورة الكهف · ٤٦</small></p>
+            </div>
             <div class="hero-stats">
               <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb347" stroke-width="2" stroke-linejoin="round"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z"/></svg><b id="hStreak">٤</b> أيام متواصلة</div>
               <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#e8c77a" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/></svg><b id="hPts">٠</b> نقطة اليوم</div>
@@ -289,11 +331,27 @@
         <!-- Deeds -->
         <section class="card">
           <div class="card-h">
-            <h3>أعمال اليوم</h3>
-            <a data-soon>+ أضف عملاً خاصاً</a>
+            <h3>أعمال اليوم المتجددة</h3>
+            <button type="button" class="shuffle-btn" id="shuffleDeeds">🔄 بدّل العشوائي</button>
           </div>
+          <div class="season-banner" id="seasonBanner"></div>
           <div class="filters" id="filters"></div>
           <div class="deeds" id="deeds"></div>
+        </section>
+
+        <!-- Self-Accountability & Repentance -->
+        <section class="card repent">
+          <div class="card-h">
+            <h3>🤲 محاسبة النفس والاستغفار</h3>
+            <span style="font-size:12px;color:var(--muted)">سِرّ بينك وبين الله</span>
+          </div>
+          <p class="repent-verse">﴿ قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ﴾</p>
+          <div class="sin-chips" id="sinChips"></div>
+          <form class="sin-form" id="sinForm">
+            <input id="sinInput" placeholder="اكتب تقصيراً أو ذنباً تريد الاستغفار منه اليوم…" maxlength="120" />
+            <button type="submit">+ أضف</button>
+          </form>
+          <div class="sin-list" id="sinList"></div>
         </section>
       </div>
 
@@ -379,25 +437,156 @@ document.getElementById('sideTabs').innerHTML = tabs.map(([i,t,p,a,href]) => hre
   ? `<a class="tab" href="${href}" style="text-decoration:none">${svg(i,'')}${t}${p?`<span class="pill">${p}</span>`:''}</a>`
   : `<button class="tab ${a?'active':''}" ${a?'':'data-soon'}>${svg(i,'')}${t}${p?`<span class="pill">${p}</span>`:''}</button>`).join('');
 
-/* ---------- Deeds data ---------- */
-const CATS = {all:'الكل', salah:'الصلاة', dhikr:'الأذكار', quran:'القرآن', akhlaq:'أعمال البر'};
-const COLORS = {salah:'#34c796', dhikr:'#e8c77a', quran:'#7cc4ff', akhlaq:'#ff9fb2'};
-const DEEDS = [
+/* ---------- Daily Wisdom (Ayah / Hadith / Hikma / Nasiha) ---------- */
+const WISDOMS = [
+  {type:'آية اليوم', text:'﴿ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ أَمَلًا ﴾', src:'سورة الكهف · ٤٦'},
+  {type:'حديث شريف', text:'«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قلَّ»', src:'متفق عليه'},
+  {type:'نصيحة اليوم', text:'ابدأ يومك بركعتين خفيفتين ودعوة صادقة، فالبدايات الصالحة تبارك في اليوم كله.', src:'همسة صباحية'},
+  {type:'آية اليوم', text:'﴿ إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ ۚ ذَٰلِكَ ذِكْرَىٰ لِلذَّاكِرِينَ ﴾', src:'سورة هود · ١١٤'},
+  {type:'حديث شريف', text:'«لا تحقرنَّ من المعروف شيئاً، ولو أن تلقى أخاك بوجهٍ طلق»', src:'رواه مسلم'},
+  {type:'حكمة اليوم', text:'لا تنتظر أن يكتمل وقتك للطاعة؛ بل اقتطع لها من زحمة يومك، يبارك الله لك فيما بقي.', src:'حكمة'},
+  {type:'حديث شريف', text:'«مَن لَزِمَ الاستغفارَ جعل اللهُ له من كلِّ همٍّ فرجاً، ومن كلِّ ضيقٍ مخرجاً»', src:'رواه أبو داود'},
+  {type:'نصيحة اليوم', text:'اجعل بينك وبين الله خبيئة عمل صالح لا يعلم بها أحد؛ فهي أرجى الأعمال قبولاً.', src:'نصيحة عملية'},
+  {type:'آية اليوم', text:'﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾', src:'سورة البقرة · ١٥٢'},
+  {type:'حكمة اليوم', text:'العبرة ليست بكثرة البدايات، بل بالعودة الصادقة كلما فترت الهمّة.', src:'حكمة'},
+];
+const daySeed = (() => {
+  const s = new Date().toISOString().slice(0,10);
+  let h = 0; for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) >>> 0; return h;
+})();
+let wIdx = daySeed % WISDOMS.length;
+function renderWisdom(){
+  const w = WISDOMS[wIdx];
+  document.getElementById('wType').textContent = w.type;
+  const wt = document.getElementById('wText');
+  wt.textContent = w.text;
+  const sm = document.createElement('small'); sm.textContent = w.src; wt.appendChild(sm);
+}
+renderWisdom();
+document.getElementById('wNext').onclick = () => { wIdx = (wIdx + 1) % WISDOMS.length; renderWisdom(); };
+
+/* ---------- Hijri & Weekday Context ---------- */
+const nowDate = new Date();
+const WEEKDAY = nowDate.getDay(); // 0=Sun..4=Thu,5=Fri,6=Sat
+let hMonth = 0, hDay = 0, hMonthName = '';
+try {
+  const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {day:'numeric', month:'numeric'}).formatToParts(nowDate);
+  hMonth = Number(parts.find(p=>p.type==='month')?.value || 0);
+  hDay = Number(parts.find(p=>p.type==='day')?.value || 0);
+  hMonthName = new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura', {month:'long'}).format(nowDate);
+} catch {}
+const SACRED_MONTHS = new Set([1, 7, 11, 12]); // المحرم، رجب، ذو القعدة، ذو الحجة
+const isSacred = SACRED_MONTHS.has(hMonth);
+const isWhiteDay = hDay >= 13 && hDay <= 15;
+
+/* ---------- Dynamic Deeds Engine ---------- */
+const CATS = {all:'الكل', special:'خاص باليوم', salah:'الصلاة', dhikr:'الأذكار', quran:'القرآن', akhlaq:'أعمال البر'};
+const COLORS = {special:'#e8c77a', salah:'#34c796', dhikr:'#e8c77a', quran:'#7cc4ff', akhlaq:'#ff9fb2'};
+
+const CORE_DEEDS = [
   {id:'fajr',  cat:'salah', icon:'dawn',  t:'صلاة الفجر في وقتها', d:'«ركعتا الفجر خيرٌ من الدنيا وما فيها»', pts:20},
-  {id:'duha',  cat:'salah', icon:'sun',   t:'صلاة الضحى', d:'تُجزئ عن صدقة ٣٦٠ مفصلاً', pts:15},
-  {id:'sunan', cat:'salah', icon:'mosque',t:'السنن الرواتب', d:'بُني له بيتٌ في الجنة', pts:2, target:12, steps:[2]},
-  {id:'witr',  cat:'salah', icon:'moon',  t:'قيام الليل والوتر', d:'«إن الله وترٌ يحب الوتر»', pts:15},
   {id:'sabah', cat:'dhikr', icon:'sun',   t:'أذكار الصباح', d:'حصنك من أول اليوم', pts:10},
   {id:'masaa', cat:'dhikr', icon:'moon',  t:'أذكار المساء', d:'لا يضرك شيء بإذن الله', pts:10},
-  {id:'tasbih',cat:'dhikr', icon:'beads', t:'سبحان الله وبحمده', d:'حُطّت خطاياه وإن كانت مثل زبد البحر', pts:0.1, target:200, steps:[1,33]},
-  {id:'istigh',cat:'dhikr', icon:'star',  t:'الاستغفار', d:'«من لزم الاستغفار جعل الله له من كل همٍّ فرجاً»', pts:0.1, target:100, steps:[1,10]},
-  {id:'salat', cat:'dhikr', icon:'heart', t:'الصلاة على النبي ﷺ', d:'من صلّى عليّ صلاة صلّى الله عليه بها عشراً', pts:0.1, target:100, steps:[1,10]},
-  {id:'wird',  cat:'quran', icon:'book',  t:'وِرد القرآن', d:'صفحات اليوم من خطة الختمة', pts:3, target:10, steps:[1]},
-  {id:'kahf',  cat:'quran', icon:'book',  t:'سورة الملك قبل النوم', d:'المانعة من عذاب القبر', pts:10},
-  {id:'sadaqa',cat:'akhlaq',icon:'gift',  t:'صدقة ولو بالقليل', d:'«اتقوا النار ولو بشق تمرة»', pts:15},
-  {id:'birr',  cat:'akhlaq',icon:'heart', t:'بر الوالدين وصلة الرحم', d:'مكالمة أو زيارة أو دعوة', pts:15},
-  {id:'kalima',cat:'akhlaq',icon:'chat',  t:'كلمة طيبة', d:'«والكلمة الطيبة صدقة»', pts:5},
+  {id:'wird',  cat:'quran', icon:'book',  t:'وِرد القرآن اليومي', d:'صفحات اليوم من خطة الختمة', pts:3, target:6, steps:[1]},
 ];
+
+const RANDOM_POOL = [
+  {id:'duha',    cat:'salah',  icon:'sun',    t:'صلاة الضحى', d:'تُجزئ عن صدقة ٣٦٠ مفصلاً', pts:15},
+  {id:'sunan',   cat:'salah',  icon:'mosque', t:'السنن الرواتب', d:'بُني له بيتٌ في الجنة', pts:2, target:12, steps:[2]},
+  {id:'witr',    cat:'salah',  icon:'moon',   t:'قيام الليل والوتر', d:'«إن الله وترٌ يحب الوتر»', pts:15},
+  {id:'tawba2',  cat:'salah',  icon:'dawn',   t:'ركعتا توبة وشكر', d:'تجديد للعهد مع الله', pts:15},
+  {id:'tasbih',  cat:'dhikr',  icon:'beads',  t:'سبحان الله وبحمده', d:'حُطّت خطاياه وإن كانت مثل زبد البحر', pts:0.15, target:100, steps:[1,33]},
+  {id:'hawqala', cat:'dhikr',  icon:'star',   t:'لا حول ولا قوة إلا بالله', d:'كنز من كنوز الجنة', pts:0.2, target:50, steps:[1,10]},
+  {id:'mulk',    cat:'quran',  icon:'book',   t:'سورة الملك قبل النوم', d:'المانعة من عذاب القبر', pts:12},
+  {id:'tafsir',  cat:'quran',  icon:'book',   t:'تدبّر تفسير صفحة من القرآن', d:'أفلا يتدبرون القرآن', pts:12},
+  {id:'sadaqa',  cat:'akhlaq', icon:'gift',   t:'صدقة خفية ولو بالقليل', d:'«اتقوا النار ولو بشق تمرة»', pts:15},
+  {id:'birr',    cat:'akhlaq', icon:'heart',  t:'بر الوالدين أو الدعاء لهما', d:'مكالمة دافئة أو زيارة أو دعوة', pts:15},
+  {id:'silah',   cat:'akhlaq', icon:'heart',  t:'صلة قريب لم تكلمه منذ فترة', d:'من أحب أن يُبسط له في رزقه فليصل رحمه', pts:15},
+  {id:'suroor',  cat:'akhlaq', icon:'chat',   t:'إدخال سرور على قلب مسلم', d:'رسالة طيبة أو مساعدة أو ابتسامة', pts:10},
+  {id:'ghaib',   cat:'akhlaq', icon:'star',   t:'الدعاء للمسلمين بظهر الغيب', d:'ولك بمثل', pts:10},
+  {id:'aza',     cat:'akhlaq', icon:'gift',   t:'إماطة الأذى أو مساعدة عابر', d:'شعبة من شعب الإيمان', pts:10},
+  {id:'ghayz',   cat:'akhlaq', icon:'heart',  t:'كظم الغيظ والعفو اليوم', d:'والكاظمين الغيظ والعافين عن الناس', pts:15},
+  {id:'suqya',   cat:'akhlaq', icon:'gift',   t:'سقيا ماء أو إطعام طائر', d:'في كل كبد رطبة أجر', pts:10},
+];
+
+function buildTodayDeeds(shuffleOffset = 0){
+  const list = [...CORE_DEEDS];
+  const banners = [];
+
+  // Weekday special deeds
+  if(WEEKDAY === 5){
+    banners.push('🕌 <b>يوم الجمعة:</b> أكثر من الصلاة على النبي ﷺ بلا عدد محدد، ولا تنسَ سورة الكهف وساعة الاستجابة.');
+    list.push(
+      {id:'fri_salat', cat:'dhikr', icon:'heart', t:'الإكثار من الصلاة على النبي ﷺ', d:'يوم الجمعة — عداد مفتوح بلا سقف', pts:15, infinite:true, steps:[1,10,33], badge:'يوم الجمعة · ∞'},
+      {id:'fri_kahf',  cat:'quran', icon:'book',  t:'قراءة سورة الكهف', d:'نورٌ ما بين الجمعتين', pts:25, badge:'يوم الجمعة'},
+      {id:'fri_dua',   cat:'dhikr', icon:'star',  t:'الدعاء في ساعة الاستجابة', d:'آخر ساعة قبل المغرب يوم الجمعة', pts:15, badge:'يوم الجمعة'}
+    );
+  } else if(WEEKDAY === 4){
+    banners.push('🤲 <b>يوم الخميس:</b> تُرفع فيه الأعمال إلى الله — استغفر من ذنوب الأسبوع واحرص على صيام السنة.');
+    list.push(
+      {id:'thu_istigh', cat:'dhikr', icon:'star',  t:'الاستغفار من ذنوب الأسبوع', d:'تُرفع الأعمال يوم الخميس — عداد مفتوح', pts:15, infinite:true, steps:[1,10,33], badge:'يوم الخميس · ∞'},
+      {id:'thu_fast',   cat:'salah', icon:'moon',  t:'صيام سنة الخميس', d:'«أحب أن يُرفع عملي وأنا صائم»', pts:25, badge:'يوم الخميس'}
+    );
+  } else if(WEEKDAY === 1){
+    banners.push('🌙 <b>يوم الاثنين:</b> يوم تُرفع فيه الأعمال — جدّد نيتك لبداية الأسبوع وصُم إن استطعت.');
+    list.push(
+      {id:'mon_fast', cat:'salah', icon:'moon', t:'صيام سنة الاثنين', d:'تُعرض الأعمال يومي الاثنين والخميس', pts:25, badge:'يوم الاثنين'},
+      {id:'mon_open', cat:'dhikr', icon:'star', t:'الاستغفار المفتوح', d:'بداية أسبوع بقلب نقي — عداد مفتوح', pts:15, infinite:true, steps:[1,10,33], badge:'مفتوح ∞'}
+    );
+  } else {
+    const dayMsg = {
+      0:'☀️ <b>الأحد:</b> يوم جميل لتجديد النشاط في الطاعة والصدقة.',
+      2:'✨ <b>الثلاثاء:</b> واظب على ذِكر الله وسط زحمة الأسبوع.',
+      3:'🌿 <b>الأربعاء:</b> تهيّأ لصيام الخميس غداً واستكثر من الاستغفار.',
+      6:'📖 <b>السبت:</b> خذ نفساً هادئاً مع القرآن وتدبّر معانيه.'
+    }[WEEKDAY];
+    if(dayMsg) banners.push(dayMsg);
+    list.push({id:'open_istigh', cat:'dhikr', icon:'star', t:'الاستغفار المفتوح', d:'«من لزم الاستغفار جعل الله له من كل همٍّ فرجاً»', pts:15, infinite:true, steps:[1,10,33], badge:'مفتوح ∞'});
+  }
+
+  // Hijri seasonal deeds
+  if(isSacred){
+    banners.push(`🕋 <b>شهر ${hMonthName} من الأشهر الحُرُم:</b> تعظم فيه الحسنات وتُجتنب فيه الذنوب.`);
+    list.push({id:'sacred_guard', cat:'akhlaq', icon:'heart', t:`تعظيم شهر ${hMonthName} الحرام`, d:'حفظ اللسان واجتناب الظلم والمشاحنة اليوم', pts:20, badge:'شهر حرام'});
+  }
+  if(isWhiteDay){
+    banners.push(`🌕 <b>الأيام البيض (${ar(hDay)} ${hMonthName}):</b> صيامها كصيام الدهر كله.`);
+    list.push({id:'white_fast', cat:'salah', icon:'moon', t:`صيام اليوم الأبيض (${ar(hDay)} ${hMonthName})`, d:'صيام ١٣ و١٤ و١٥ من كل شهر هجري', pts:25, badge:'الأيام البيض'});
+  } else if(hDay === 12){
+    banners.push(`🌕 <b>تذكير:</b> غداً تبدأ الأيام البيض (١٣، ١٤، ١٥ ${hMonthName}) — انوِ الصيام!`);
+  }
+  if(hMonth === 9){
+    banners.push('🌙 <b>رمضان مبارك:</b> شهر القرآن والرحمة والعتق من النار.');
+    list.push(
+      {id:'ram_fast', cat:'salah', icon:'moon', t:'صيام يوم من رمضان', d:'إيماناً واحتساباً', pts:30, badge:'رمضان'},
+      {id:'ram_tarawih', cat:'salah', icon:'mosque', t:'صلاة التراويح والقيام', d:'من قام رمضان إيماناً واحتساباً غُفر له', pts:25, badge:'رمضان'}
+    );
+  } else if(hMonth === 12 && hDay <= 10){
+    banners.push('🕋 <b>العشر من ذي الحجة:</b> ما من أيام العمل الصالح فيها أحب إلى الله من هذه الأيام.');
+    list.push({id:'hajj_takbir', cat:'dhikr', icon:'beads', t:'التكبير والتهليل والتحميد', d:'الله أكبر الله أكبر لا إله إلا الله — مفتوح', pts:20, infinite:true, steps:[1,10,33], badge:'عشر ذي الحجة · ∞'});
+    if(hDay === 9) list.push({id:'arafah', cat:'salah', icon:'moon', t:'صيام يوم عرفة', d:'يكفّر السنة الماضية والباقية', pts:40, badge:'يوم عرفة'});
+  } else if(hMonth === 1 && (hDay === 9 || hDay === 10)){
+    list.push({id:'ashura', cat:'salah', icon:'moon', t:hDay===10?'صيام يوم عاشوراء':'صيام يوم تاسوعاء', d:'يكفّر السنة الماضية', pts:30, badge:'عاشوراء'});
+  } else if(hMonth === 10){
+    list.push({id:'shawwal_fast', cat:'salah', icon:'moon', t:'صيام يوم من الست من شوال', d:'كصيام الدهر كله', pts:25, badge:'شوال'});
+  }
+
+  // Deterministic daily random pick (5 varied deeds) + optional user shuffle
+  const pool = [...RANDOM_POOL];
+  let seed = (daySeed + shuffleOffset * 7919) >>> 0;
+  for(let i=pool.length-1;i>0;i--){
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  for(const d of pool.slice(0, 5)) list.push({...d, random:true});
+
+  document.getElementById('seasonBanner').innerHTML = `<i>✨</i><div>${banners.join('<br/>')}</div>`;
+  return list;
+}
+
+let shuffleOffset = Number(localStorage.getItem('baqiyat-shuf-' + new Date().toISOString().slice(0,10)) || 0);
+let DEEDS = buildTodayDeeds(shuffleOffset);
 
 const TODAY = new Date().toISOString().slice(0,10);
 const KEY = 'baqiyat-guest-' + TODAY;
@@ -419,10 +608,25 @@ const save = () => {
     }).catch(() => {});
   }, 350);
 };
-const progOf = (d, sObj) => d.target ? Math.min((sObj[d.id]||0)/d.target,1) : (sObj[d.id]?1:0);
+const progOf = (d, sObj) => {
+  if(d.infinite) return (sObj[d.id]||0) >= 10 ? 1 : Math.min((sObj[d.id]||0)/10, 1);
+  return d.target ? Math.min((sObj[d.id]||0)/d.target,1) : (sObj[d.id]?1:0);
+};
 const prog = d => progOf(d, state);
-const pts  = d => d.target ? Math.round(Math.min(state[d.id]||0,d.target)*d.pts) : (state[d.id]?d.pts:0);
+const pts  = d => {
+  if(d.infinite) return Math.min(40, Math.floor((state[d.id]||0) / 5) * 2 + ((state[d.id]||0) > 0 ? 5 : 0));
+  return d.target ? Math.round(Math.min(state[d.id]||0,d.target)*d.pts) : (state[d.id]?d.pts:0);
+};
 const dayScore = sObj => DEEDS.reduce((a,d)=>a+progOf(d,sObj||{}),0)/DEEDS.length;
+
+document.getElementById('shuffleDeeds').onclick = () => {
+  shuffleOffset++;
+  localStorage.setItem('baqiyat-shuf-' + TODAY, String(shuffleOffset));
+  DEEDS = buildTodayDeeds(shuffleOffset);
+  renderDeeds(true);
+  lastP = renderStats();
+  toast('🎲 تم تبديل الأعمال العشوائية لليوم');
+};
 
 /* ---------- Render ---------- */
 document.getElementById('filters').innerHTML = Object.entries(CATS).map(([k,v]) =>
@@ -435,21 +639,25 @@ document.getElementById('filters').onclick = e => {
 };
 
 function deedHTML(d,i){
-  const c = COLORS[d.cat], p = prog(d), done = p>=1, C = 2*Math.PI*26;
-  const right = d.target
-    ? `<div class="counter"><div class="num">${ar(state[d.id]||0)} <small>/ ${ar(d.target)}</small></div>
+  const c = COLORS[d.cat] || '#e8c77a', p = prog(d), done = p>=1, C = 2*Math.PI*26;
+  const hasCounter = d.target || d.infinite;
+  const right = hasCounter
+    ? `<div class="counter"><div class="num">${ar(state[d.id]||0)} <small>/ ${d.infinite?'∞':ar(d.target)}</small></div>
          <div class="btns">${d.steps.map((s,j)=>`<button class="tap ${j===0?'main':''}" data-add="${d.id}" data-n="${s}">+${ar(s)}</button>`).join('')}</div></div>`
     : `<button class="check" data-toggle="${d.id}" aria-label="تم">${svg('check','')}</button>`;
-  return `<div class="deed ${done?'done':''}" style="animation-delay:${i*35}ms" id="d-${d.id}">
+  const badgeHtml = d.badge
+    ? `<span class="tag ${d.infinite?'inf':'gold'}">${d.badge}</span>`
+    : (d.random ? `<span class="tag">متجدد اليوم</span>` : `<span class="tag">${CATS[d.cat]}</span>`);
+  return `<div class="deed ${done?'done':''} ${d.badge?'special':''}" style="animation-delay:${i*35}ms" id="d-${d.id}">
     <div class="d-ic" style="background:${c}1f;color:${c}">${svg(d.icon)}
-      ${d.target?`<svg class="mini" viewBox="0 0 58 58"><circle cx="29" cy="29" r="26" stroke="${c}33"/><circle cx="29" cy="29" r="26" stroke="${c}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg>`:''}
+      ${hasCounter?`<svg class="mini" viewBox="0 0 58 58"><circle cx="29" cy="29" r="26" stroke="${c}33"/><circle cx="29" cy="29" r="26" stroke="${c}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg>`:''}
     </div>
     <div class="d-body"><h4>${d.t}</h4><p title="${d.d}">${d.d}</p>
-      <div class="d-meta"><span class="tag">${CATS[d.cat]}</span><span class="pts">+${ar(d.target?Math.round(d.target*d.pts):d.pts)} نقطة</span></div></div>
+      <div class="d-meta">${badgeHtml}<span class="pts">${d.infinite?'مفتوح ∞':'+'+ar(d.target?Math.round(d.target*d.pts):d.pts)+' نقطة'}</span></div></div>
     ${right}</div>`;
 }
 function renderDeeds(anim){
-  const list = DEEDS.filter(d => filter==='all' || d.cat===filter);
+  const list = DEEDS.filter(d => filter==='all' || (filter==='special' ? !!d.badge : d.cat===filter));
   const el = document.getElementById('deeds');
   el.innerHTML = list.map(deedHTML).join('');
   if(!anim) el.querySelectorAll('.deed').forEach(x=>x.style.animation='none');
@@ -529,9 +737,10 @@ document.getElementById('deeds').onclick = e => {
   const t = e.target.closest('[data-toggle],[data-add]'); if(!t) return;
   const id = t.dataset.toggle || t.dataset.add, d = DEEDS.find(x=>x.id===id), was = prog(d)>=1;
   if(t.dataset.toggle) state[id] = !state[id];
+  else if(d.infinite) state[id] = (state[id]||0) + +t.dataset.n;
   else state[id] = Math.min((state[id]||0) + +t.dataset.n, d.target);
   save(); renderDeeds(false);
-  if(!was && prog(d)>=1){ toast(`✨ ما شاء الله! أتممت «${d.t}» · +${ar(d.target?Math.round(d.target*d.pts):d.pts)} نقطة`); if(navigator.vibrate) navigator.vibrate(30); }
+  if(!was && prog(d)>=1){ toast(d.infinite ? `✨ ما شاء الله! استمر في «${d.t}» بلا توقف` : `✨ ما شاء الله! أتممت «${d.t}» · +${ar(d.target?Math.round(d.target*d.pts):d.pts)} نقطة`); if(navigator.vibrate) navigator.vibrate(30); }
   const p = renderStats();
   if(lastP<.7 && p>=.7) toast('🔥 يومك اتحسب في السلسلة! كمّل كده');
   if(lastP<1 && p>=1){ confetti(); toast('🏆 أتممت كل أعمال اليوم — تقبّل الله منك'); }
@@ -610,6 +819,7 @@ setGreet('صديقي');
       state = (dd && dd.state && typeof dd.state === 'object') ? dd.state : {};
       localStorage.setItem(storageKey(), JSON.stringify(state));
       renderDeeds(false);
+      renderSins();
       lastP = renderStats();
     }
   } catch {}
@@ -631,7 +841,62 @@ tickPrayer(); setInterval(tickPrayer,1000);
 const st = document.getElementById('stars');
 for(let i=0;i<40;i++){ const s=document.createElement('span'); s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*45+'%'; s.style.animationDelay=Math.random()*4+'s'; st.appendChild(s); }
 
-renderDeeds(true); lastP = renderStats();
+/* ---------- Self-Accountability & Repentance ---------- */
+const QUICK_SINS = ['تأخير صلاة عن وقتها','غيبة أو كلمة غير طيبة','غضب أو تسرّع','إضاعة وقت طويل','نظرة أو سماع غير مباح','تقصير في حق الأهل'];
+document.getElementById('sinChips').innerHTML = QUICK_SINS.map(s => `<button type="button" class="sin-chip" data-qsin="${s}">+ ${s}</button>`).join('');
+function addSin(text){
+  const t = String(text || '').trim();
+  if(!t) return;
+  if(!Array.isArray(state._sins)) state._sins = [];
+  state._sins.unshift({id: Date.now() + Math.random(), text: t, count: 0});
+  save(); renderSins();
+  toast('🤲 اعترفنا بالتقصير — استغفر الله وتُب إليه الآن');
+}
+document.getElementById('sinChips').onclick = e => {
+  const b = e.target.closest('[data-qsin]'); if(b) addSin(b.dataset.qsin);
+};
+document.getElementById('sinForm').onsubmit = e => {
+  e.preventDefault();
+  const inp = document.getElementById('sinInput');
+  addSin(inp.value); inp.value = '';
+};
+function renderSins(){
+  const list = Array.isArray(state._sins) ? state._sins : [];
+  const el = document.getElementById('sinList');
+  if(!list.length){
+    el.innerHTML = '<div class="sin-empty">اللهم احفظنا من الزلل — لو قصّرت في شيء اليوم سجّله هنا واستغفر الله منه بصدق 🌿</div>';
+    return;
+  }
+  el.innerHTML = '';
+  for(const item of list){
+    const row = document.createElement('div');
+    row.className = 'sin-item' + (item.count > 0 ? ' forgiven' : '');
+    const info = document.createElement('div');
+    const b = document.createElement('b'); b.textContent = item.text;
+    const sm = document.createElement('small');
+    sm.textContent = item.count > 0 ? `تُبتُ واستغفرت (${ar(item.count)} مرة) — غفر الله لي ✨` : 'لم أستغفر منها بعد';
+    info.append(b, sm);
+    const act = document.createElement('div'); act.className = 'sin-actions';
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'istighfar-btn';
+    btn.textContent = item.count > 0 ? 'أستغفر الله +١ 🤲' : 'أستغفر الله وأتوب إليه 🤲';
+    btn.onclick = () => {
+      item.count = (item.count || 0) + 1;
+      save(); renderSins();
+      if(item.count === 1) toast('✨ «وَاللَّهُ يُرِيدُ أَن يَتُوبَ عَلَيْكُمْ» — تقبّل الله توبتك');
+    };
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'sin-del';
+    del.textContent = '×'; del.title = 'حذف';
+    del.onclick = () => {
+      state._sins = state._sins.filter(x => x.id !== item.id);
+      save(); renderSins();
+    };
+    act.append(btn, del);
+    row.append(info, act);
+    el.appendChild(row);
+  }
+}
+
+renderDeeds(true); renderSins(); lastP = renderStats();
 </script>
 </body>
 </html>

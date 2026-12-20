@@ -254,7 +254,13 @@
         </section>
 
         <section class="card">
-          <div class="card-h"><h3>🎯 مهامي النهارده</h3><span id="mCount"></span></div>
+          <div class="card-h">
+            <h3>🎯 مهامي النهارده</h3>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span id="mCount"></span>
+              <button type="button" id="kidShuffle" style="padding:6px 12px;border-radius:12px;background:rgba(255,213,74,.16);border:1px solid rgba(255,213,74,.4);color:var(--yellow);font-size:13px;font-weight:700">🎲 بدّل المهام</button>
+            </div>
+          </div>
           <div class="missions" id="missions"></div>
         </section>
       </div>
@@ -329,18 +335,60 @@ const KIDS = {
   yusuf:{name:'يوسف', age:7, emoji:'🦁', color:'#ffb547', base:27, title:'بطل صغير', lvl:3},
   maryam:{name:'مريم', age:5, emoji:'🦋', color:'#ff8fc7', base:14, title:'نجمة مبتدئة', lvl:2},
 };
-const MISSIONS = [
-  {id:'fajr',  e:'🌅', t:'صليت الفجر',            s:3, c:'#ffd9a0'},
+const CORE_MISSIONS = [
   {id:'five',  e:'🕌', t:'صليت الصلوات الخمس',      s:1, c:'#b8f0d8', dots:['فجر','ظهر','عصر','مغرب','عشاء']},
-  {id:'bism',  e:'🍽️', t:'قلت بسم الله قبل الأكل',   s:1, c:'#ffd0e4'},
   {id:'sabah', e:'🤲', t:'قلت أذكار الصباح',        s:2, c:'#fff0a8'},
-  {id:'surah', e:'📖', t:'قرأت سورة قصيرة',         s:2, c:'#c9e8ff'},
-  {id:'help',  e:'🧹', t:'ساعدت ماما أو بابا',       s:2, c:'#d9ccff'},
-  {id:'smile', e:'😊', t:'ابتسمت في وش أخويا',       s:1, c:'#ffe1c4'},
-  {id:'coin',  e:'🪙', t:'حطيت في حصالة الصدقة',     s:2, c:'#fff3b8'},
-  {id:'wudu',  e:'💧', t:'اتوضيت لوحدي',            s:1, c:'#bdeeff'},
   {id:'sleep', e:'🌙', t:'قلت أذكار النوم',          s:2, c:'#cfc6ff'},
 ];
+const KID_POOL = [
+  {id:'fajr',   e:'🌅', t:'صليت الفجر',                s:3, c:'#ffd9a0'},
+  {id:'bism',   e:'🍽️', t:'قلت بسم الله قبل الأكل',     s:1, c:'#ffd0e4'},
+  {id:'surah',  e:'📖', t:'قرأت سورة قصيرة',           s:2, c:'#c9e8ff'},
+  {id:'help',   e:'🧹', t:'ساعدت ماما أو بابا',         s:2, c:'#d9ccff'},
+  {id:'smile',  e:'😊', t:'ابتسمت في وش أخويا',         s:1, c:'#ffe1c4'},
+  {id:'coin',   e:'🪙', t:'حطيت في حصالة الصدقة',       s:2, c:'#fff3b8'},
+  {id:'wudu',   e:'💧', t:'اتوضيت لوحدي',              s:1, c:'#bdeeff'},
+  {id:'bed',    e:'🛏️', t:'رتّبت سريري وأوضتي',         s:2, c:'#ffd6e8'},
+  {id:'truth',  e:'💎', t:'قلت الصدق ومكدبتش خالص',     s:2, c:'#c6f6e5'},
+  {id:'bird',   e:'🐦', t:'حطيت مية أو أكل لعصفورة',    s:2, c:'#ffe8b8'},
+  {id:'share',  e:'🧸', t:'شاركت لعبتي مع أخويا',       s:2, c:'#e0d4ff'},
+  {id:'thanks', e:'💝', t:'قلت الحمد لله بعد الأكل',    s:1, c:'#ffd9d9'},
+  {id:'dua',    e:'🤲', t:'دعيت لماما وبابا',           s:2, c:'#d6f0ff'},
+  {id:'clean',  e:'🌿', t:'شيلت حاجة من على الأرض',     s:1, c:'#ccf5d3'},
+  {id:'calm',   e:'🕊️', t:'ما اتعصبتش ولا زعّقت',       s:2, c:'#e8dcff'},
+];
+const K_WD = new Date().getDay();
+const K_DAY_SEED = (() => {
+  const s = new Date().toISOString().slice(0,10);
+  let h = 0; for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) >>> 0; return h;
+})();
+let kidShuf = Number(localStorage.getItem('baqiyat-kshuf-' + new Date().toISOString().slice(0,10)) || 0);
+function buildKidMissions(){
+  const list = [...CORE_MISSIONS];
+  if(K_WD === 5){
+    list.push({id:'k_fri_salat', e:'💚', t:'صلّيت على النبي ﷺ كتير (الجمعة)', s:3, c:'#b8f0d8'});
+    list.push({id:'k_fri_kahf',  e:'📖', t:'سمعت أو قرأت آيات من سورة الكهف', s:3, c:'#c9e8ff'});
+  } else if(K_WD === 4){
+    list.push({id:'k_thu_istigh', e:'✨', t:'قلت أستغفر الله ١٠ مرات (الخميس)', s:2, c:'#fff0a8'});
+  }
+  const pool = [...KID_POOL];
+  let seed = (K_DAY_SEED + kidShuf * 4217) >>> 0;
+  for(let i=pool.length-1;i>0;i--){
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  while(list.length < 10 && pool.length) list.push(pool.shift());
+  return list;
+}
+let MISSIONS = buildKidMissions();
+document.getElementById('kidShuffle').onclick = () => {
+  kidShuf++;
+  localStorage.setItem('baqiyat-kshuf-' + new Date().toISOString().slice(0,10), String(kidShuf));
+  MISSIONS = buildKidMissions();
+  renderAll(true);
+  toast('🎲 مهام جديدة وصلت! يلا نلعب');
+};
 const REWARDS = [
   {e:'🦁', t:'الأسد الشجاع', c:10},{e:'🚀', t:'صاروخ الفضاء', c:25},{e:'🏰', t:'قلعة الأبطال', c:40},
   {e:'🐪', t:'جمل الصحراء', c:55},{e:'🎨', t:'علبة ألوان حقيقية', c:70},{e:'👑', t:'تاج الصالحين', c:100},
