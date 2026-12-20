@@ -656,6 +656,8 @@ let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
 let filter = 'all';
 const storageKey = () => currentUser ? `baqiyat-u${currentUser.id}-${TODAY}` : KEY;
 const save = () => {
+  state._pct = Math.round(dayScore(state) * 100);
+  state._shuffle = shuffleOffset;
   localStorage.setItem(storageKey(), JSON.stringify(state));
   if(!currentUser) return;
   clearTimeout(syncTimer);
@@ -682,6 +684,7 @@ document.getElementById('shuffleDeeds').onclick = () => {
   shuffleOffset++;
   localStorage.setItem('baqiyat-shuf-' + TODAY, String(shuffleOffset));
   DEEDS = buildTodayDeeds(shuffleOffset);
+  save();
   renderDeeds(true);
   lastP = renderStats();
   toast('🎲 تم تبديل الأعمال العشوائية لليوم');
@@ -1031,10 +1034,16 @@ setGreet('صديقي');
       completedDates = new Set();
       if(Array.isArray(dd.history)){
         for(const row of dd.history){
-          if(row.date !== TODAY && dayScore(row.state) >= .7) completedDates.add(row.date);
+          const pctVal = typeof row.state?._pct === 'number' ? row.state._pct / 100 : dayScore(row.state);
+          if(row.date !== TODAY && pctVal >= .7) completedDates.add(row.date);
         }
       }
       state = (dd && dd.state && typeof dd.state === 'object') ? dd.state : {};
+      if(typeof state._shuffle === 'number' && state._shuffle !== shuffleOffset){
+        shuffleOffset = state._shuffle;
+        localStorage.setItem('baqiyat-shuf-' + TODAY, String(shuffleOffset));
+        DEEDS = buildTodayDeeds(shuffleOffset);
+      }
       localStorage.setItem(storageKey(), JSON.stringify(state));
       renderDeeds(false);
       renderSins();
