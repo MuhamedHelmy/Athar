@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>المصحف الشريف — الباقيات الصالحات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#06130f; --card:rgba(255,255,255,.04); --line:rgba(232,199,122,.16); --line2:rgba(255,255,255,.08);
+    --gold:#e8c77a; --emerald:#34c796; --text:#f4efe1; --muted:#93a89e;
+    --r:22px; --shadow:0 24px 60px -22px rgba(0,0,0,.65);
+    --m-font:26px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  button,select,input{font:inherit;color:inherit}
+  a{color:inherit;text-decoration:none}
+
+  .bg{position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(900px 600px at 85% -10%, rgba(52,199,150,.16), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(232,199,122,.1), transparent 60%),
+      linear-gradient(180deg,#071713 0%, #050f0c 100%);}
+
+  .app{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
+  aside.side{position:sticky;top:0;height:100vh;padding:26px 20px;border-inline-start:1px solid var(--line2);display:flex;flex-direction:column;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:conic-gradient(from 200deg,var(--gold),var(--emerald),var(--gold))}
+  .logo svg{width:26px;height:26px}
+  .brand h1{font-family:"Reem Kufi";font-size:20px;line-height:1.1}
+  .brand small{color:var(--muted);font-size:12px}
+  nav.tabs{display:flex;flex-direction:column;gap:6px}
+  .tab{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;color:var(--muted);cursor:pointer;border:1px solid transparent;transition:.25s;font-weight:500;background:none;width:100%;text-align:start}
+  .tab svg{width:20px;height:20px;flex:none}
+  .tab:hover{color:var(--text);background:var(--card)}
+  .tab.active{color:var(--bg);background:linear-gradient(135deg,var(--gold),#f3dca3);font-weight:700;box-shadow:0 10px 30px -12px rgba(232,199,122,.7)}
+  .tab .pill{margin-inline-start:auto;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(52,199,150,.15);color:var(--emerald)}
+  .side-tip{margin-top:auto;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line2);font-size:12.5px;color:var(--muted);line-height:1.75}
+  .side-tip b{color:var(--gold);display:block;margin-bottom:4px;font-size:13.5px}
+
+  main{padding:22px 28px 60px;max-width:1060px;width:100%;margin:0 auto}
+
+  /* Toolbar */
+  .toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;padding:16px;border-radius:22px;background:var(--card);border:1px solid var(--line2)}
+  .tb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .tb-selects{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+  .sel{padding:9px 12px;border-radius:13px;background:rgba(0,0,0,.3);border:1px solid var(--line2);color:var(--text);font-size:13.5px;outline:0;cursor:pointer;min-width:0}
+  .sel:focus{border-color:var(--gold)}
+  .sel option{background:#0b211b;color:var(--text)}
+  .page-jump{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:13px;background:rgba(0,0,0,.3);border:1px solid var(--line2);font-size:13px;color:var(--muted)}
+  .page-jump input{width:54px;background:none;border:0;outline:0;color:var(--gold);font-weight:700;text-align:center;font-size:14px}
+  .tb-btns{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .tbtn{border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+  .tbtn:hover{border-color:var(--gold);color:var(--gold)}
+  .tbtn.gold{background:rgba(232,199,122,.14);border-color:var(--line);color:var(--gold)}
+  .tbtn.mint{background:rgba(52,199,150,.15);border-color:rgba(52,199,150,.4);color:var(--emerald)}
+
+  /* Mushaf Sheet */
+  .mushaf-wrap{max-width:780px;margin:0 auto}
+  .mushaf{
+    position:relative;border-radius:26px;padding:28px 34px 26px;transition:background .3s, color .3s;
+    background:#f9f2e1;color:#1d170e;
+    border:2px solid #d4b46a;
+    box-shadow:0 26px 70px -24px rgba(0,0,0,.75), inset 0 0 0 6px #f9f2e1, inset 0 0 0 7.5px rgba(184,145,63,.45);
+    min-height:540px;
+  }
+  .mushaf.night{
+    background:linear-gradient(180deg,#0c221b,#081914);color:#f3ebd6;
+    border-color:rgba(232,199,122,.32);
+    box-shadow:var(--shadow), inset 0 0 0 6px #0a1e18, inset 0 0 0 7.5px rgba(232,199,122,.18);
+  }
+  .m-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:18px;border-bottom:1.5px solid rgba(184,145,63,.35);font-size:13.5px;font-weight:700;color:#8a6823}
+  .mushaf.night .m-head{color:var(--gold);border-color:rgba(232,199,122,.2)}
+  .surah-hdr{
+    text-align:center;margin:18px 0 12px;padding:10px 18px;border-radius:14px;
+    background:linear-gradient(90deg,transparent,rgba(184,145,63,.18),transparent);
+    border-top:1.5px solid rgba(184,145,63,.45);border-bottom:1.5px solid rgba(184,145,63,.45);
+    font-family:"Reem Kufi";font-size:21px;color:#6c4e12;
+  }
+  .mushaf.night .surah-hdr{color:var(--gold);background:linear-gradient(90deg,transparent,rgba(232,199,122,.12),transparent)}
+  .basmalah{text-align:center;font-family:"Amiri Quran","Amiri",serif;font-size:calc(var(--m-font) * .95);margin:8px 0 14px;color:#3d2b0a}
+  .mushaf.night .basmalah{color:#f6e2ae}
+
+  .ayahs{
+    font-family:"Amiri Quran","Amiri",serif;
+    font-size:var(--m-font);
+    line-height:2.25;
+    text-align:justify;
+    text-align-last:center;
+    word-spacing:2px;
+  }
+  .v-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:"Amiri",serif;font-size:.66em;font-weight:700;
+    color:#8a6823;margin:0 5px;vertical-align:middle;
+  }
+  .mushaf.night .v-num{color:var(--gold)}
+
+  .m-foot{display:flex;align-items:center;justify-content:center;margin-top:20px;padding-top:12px;border-top:1.5px solid rgba(184,145,63,.3);font-family:"Reem Kufi";font-size:15px;color:#8a6823}
+  .mushaf.night .m-foot{color:var(--gold);border-color:rgba(232,199,122,.2)}
+  .m-loading{display:grid;place-items:center;min-height:420px;font-size:16px;color:var(--muted)}
+
+  /* Bottom Page Controls */
+  .pager{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:16px}
+  .pbtn{padding:13px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;font-size:14.5px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+  .pbtn:hover:not(:disabled){border-color:var(--gold);color:var(--gold);background:rgba(232,199,122,.08)}
+  .pbtn:disabled{opacity:.35;cursor:not-allowed}
+  .pbtn.next{background:linear-gradient(135deg,var(--gold),#f3dca3);color:var(--bg);border:0}
+  .pbtn.next:hover:not(:disabled){opacity:.94;color:var(--bg)}
+  .p-indicator{font-family:"Reem Kufi";font-size:15px;color:var(--muted);padding:0 8px;white-space:nowrap}
+
+  .bottom-nav,.m-brand{display:none}
+  .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:60;
+    background:#10291f;border:1px solid rgba(52,199,150,.45);color:var(--text);padding:12px 18px;border-radius:14px;font-size:14px;box-shadow:var(--shadow);transition:.35s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr}
+    aside.side{display:none}
+    main{padding:14px 12px 104px}
+    .m-brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .m-brand .l{display:flex;align-items:center;gap:10px}
+    .m-brand .logo{width:38px;height:38px;border-radius:11px}
+    .m-brand b{font-family:"Reem Kufi";font-size:17px}
+    .toolbar{padding:12px;border-radius:18px;gap:10px}
+    .tb-selects{display:grid;grid-template-columns:1fr 1fr;width:100%}
+    .sel{width:100%;font-size:13px;padding:9px 8px}
+    .page-jump{grid-column:1 / -1;justify-content:center}
+    .tb-btns{width:100%;justify-content:space-between}
+    .tbtn{padding:8px 10px;font-size:12px}
+    .mushaf{padding:18px 16px 18px;border-radius:20px;min-height:440px}
+    .ayahs{line-height:2.15}
+    .pager{gap:8px}
+    .pbtn{padding:12px 10px;font-size:13.5px}
+    .bottom-nav{display:flex;position:fixed;bottom:10px;left:10px;right:10px;z-index:40;justify-content:space-around;align-items:center;
+      padding:8px;border-radius:22px;background:rgba(10,30,24,.9);backdrop-filter:blur(16px);border:1px solid var(--line2);box-shadow:var(--shadow)}
+    .bn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--muted);background:none;border:0;padding:6px 10px;border-radius:14px}
+    .bn svg{width:22px;height:22px}
+    .bn.active{color:var(--gold)}
+    .toast{bottom:96px}
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="index.html">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#06130f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/><path d="M17 3l.8 1.7L19.5 5.5l-1.7.8L17 8l-.8-1.7-1.7-.8 1.7-.8z"/></svg></div>
+      <div><h1>الباقيات الصالحات</h1><small>رفيقك اليومي في الخير</small></div>
+    </a>
+    <nav class="tabs" id="sideTabs"></nav>
+    <div class="side-tip">
+      <b>📖 مصحف المدينة المنورة</b>
+      ٦٠٤ صفحة — كل صفحة تنتهي بنهاية آية بالظبط. احفظ علامة الوقوف عشان تكمّل من أي جهاز.
+    </div>
+  </aside>
+
+  <main>
+    <div class="m-brand">
+      <a class="l" href="index.html">
+        <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#06130f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg></div>
+        <b>المصحف الشريف</b>
+      </a>
+      <button type="button" class="tbtn gold" id="mJumpBm" style="display:none">🔖 علامتي</button>
+    </div>
+
+    <section class="toolbar">
+      <div class="tb-row">
+        <div class="tb-selects">
+          <select class="sel" id="surahSel" aria-label="اختر السورة"></select>
+          <select class="sel" id="juzSel" aria-label="اختر الجزء"></select>
+          <label class="page-jump">صفحة <input id="pageIn" type="number" min="1" max="604" value="1" /> من ٦٠٤</label>
+        </div>
+      </div>
+      <div class="tb-row">
+        <div class="tb-btns">
+          <button type="button" class="tbtn" id="fontDown" title="تصغير الخط">أ-</button>
+          <button type="button" class="tbtn" id="fontUp" title="تكبير الخط">أ+</button>
+          <button type="button" class="tbtn" id="themeBtn">🌙 ليلي</button>
+        </div>
+        <div class="tb-btns">
+          <button type="button" class="tbtn gold" id="bmSave">🔖 حفظ العلامة</button>
+          <button type="button" class="tbtn" id="bmGo" style="display:none">↩ ارجع لعلامتي</button>
+          <button type="button" class="tbtn mint" id="addWirdBtn">✓ أضف لوردي</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="mushaf-wrap">
+      <article class="mushaf" id="mushaf">
+        <div class="m-head">
+          <span id="mSurah">—</span>
+          <span id="mJuz">—</span>
+        </div>
+        <div id="mBody" class="m-loading">جاري تحميل الصفحة…</div>
+        <div class="m-foot" id="mFoot">—</div>
+      </article>
+
+      <div class="pager">
+        <button type="button" class="pbtn" id="prevBtn">→ الصفحة السابقة</button>
+        <span class="p-indicator" id="pInd">١ / ٦٠٤</span>
+        <button type="button" class="pbtn next" id="nextBtn">الصفحة التالية ←</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="bottom-nav">
+  <a class="bn" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>يومي</a>
+  <button class="bn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>المصحف</button>
+  <a class="bn" href="kids.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>الأطفال</a>
+  <button class="bn" data-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/></svg>الترقيات</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ar = n => Number(n).toLocaleString('ar-EG');
+const IC = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  book:'<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/>',
+  kids:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+};
+const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+document.getElementById('sideTabs').innerHTML = [
+  ['home','يومي','index.html'],
+  ['book','المصحف الشريف',null,true],
+  ['kids','ركن الأطفال','kids.html',false,'جديد'],
+  ['trophy','الترقيات والأوسمة'],
+  ['chart','إحصائياتي']
+].map(([i,t,href,a,p]) => href
+  ? `<a class="tab" href="${href}">${ico(i)}${t}${p?`<span class="pill">${p}</span>`:''}</a>`
+  : `<button class="tab ${a?'active':''}" ${a?'':'data-soon'}>${ico(i)}${t}</button>`).join('');
+
+/* 114 Surahs [name, Madinah Mushaf start page] */
+const SURAHS = [
+  ['الفاتحة',1],['البقرة',2],['آل عمران',50],['النساء',77],['المائدة',106],['الأنعام',128],['الأعراف',151],['الأنفال',177],['التوبة',187],['يونس',208],
+  ['هود',221],['يوسف',235],['الرعد',249],['إبراهيم',255],['الحجر',262],['النحل',267],['الإسراء',282],['الكهف',293],['مريم',305],['طه',312],
+  ['الأنبياء',322],['الحج',332],['المؤمنون',342],['النور',350],['الفرقان',359],['الشعراء',367],['النمل',377],['القصص',385],['العنكبوت',396],['الروم',404],
+  ['لقمان',411],['السجدة',415],['الأحزاب',418],['سبأ',428],['فاطر',434],['يس',440],['الصافات',446],['ص',453],['الزمر',458],['غافر',467],
+  ['فصلت',477],['الشورى',483],['الزخرف',489],['الدخان',496],['الجاثية',499],['الأحقاف',502],['محمد',507],['الفتح',511],['الحجرات',515],['ق',518],
+  ['الذاريات',520],['الطور',523],['النجم',526],['القمر',528],['الرحمن',531],['الواقعة',534],['الحديد',537],['المجادلة',542],['الحشر',545],['الممتحنة',549],
+  ['الصف',551],['الجمعة',553],['المنافقون',554],['التغابن',556],['الطلاق',558],['التحريم',560],['الملك',562],['القلم',564],['الحاقة',566],['المعارج',568],
+  ['نوح',570],['الجن',572],['المزمل',574],['المدثر',575],['القيامة',577],['الإنسان',578],['المرسلات',580],['النبأ',582],['النازعات',583],['عبس',585],
+  ['التكوير',586],['الانفطار',587],['المطففين',587],['الانشقاق',589],['البروج',590],['الطارق',591],['الأعلى',591],['الغاشية',592],['الفجر',593],['البلد',594],
+  ['الشمس',595],['الليل',595],['الضحى',596],['الشرح',596],['التين',597],['العلق',597],['القدر',598],['البينة',598],['الزلزلة',599],['العاديات',599],
+  ['القارعة',600],['التكاثر',600],['العصر',601],['الهمزة',601],['الفيل',601],['قريش',602],['الماعون',602],['الكوثر',602],['الكافرون',603],['النصر',603],
+  ['المسد',603],['الإخلاص',604],['الفلق',604],['الناس',604]
+];
+const JUZ_PAGES = [1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+
+const surahSel = document.getElementById('surahSel');
+surahSel.innerHTML = SURAHS.map(([nm, pg], i) => `<option value="${pg}">${ar(i+1)}. سورة ${nm}</option>`).join('');
+const juzSel = document.getElementById('juzSel');
+juzSel.innerHTML = JUZ_PAGES.map((pg, i) => `<option value="${pg}">الجزء ${ar(i+1)}</option>`).join('');
+
+let curPage = Math.max(1, Math.min(604, Number(localStorage.getItem('baqiyat-qpage') || 1)));
+let bookmarkPage = Number(localStorage.getItem('baqiyat-qbm') || 0);
+let currentUser = null;
+const pageCache = new Map();
+
+/* Theme & Font */
+let isNight = localStorage.getItem('baqiyat-qtheme') === 'night';
+let fontSize = Number(localStorage.getItem('baqiyat-qfont') || (window.innerWidth < 600 ? 22 : 26));
+function applyStyle(){
+  document.getElementById('mushaf').classList.toggle('night', isNight);
+  document.getElementById('themeBtn').textContent = isNight ? '📜 ورق المصحف' : '🌙 ليلي';
+  document.documentElement.style.setProperty('--m-font', fontSize + 'px');
+}
+applyStyle();
+document.getElementById('themeBtn').onclick = () => { isNight = !isNight; localStorage.setItem('baqiyat-qtheme', isNight?'night':'paper'); applyStyle(); };
+document.getElementById('fontUp').onclick = () => { fontSize = Math.min(38, fontSize + 2); localStorage.setItem('baqiyat-qfont', fontSize); applyStyle(); };
+document.getElementById('fontDown').onclick = () => { fontSize = Math.max(17, fontSize - 2); localStorage.setItem('baqiyat-qfont', fontSize); applyStyle(); };
+
+function updateBookmarkUI(){
+  const showGo = bookmarkPage > 0 && bookmarkPage !== curPage;
+  document.getElementById('bmGo').style.display = showGo ? 'inline-flex' : 'none';
+  document.getElementById('mJumpBm').style.display = showGo ? 'inline-flex' : 'none';
+  document.getElementById('bmSave').textContent = bookmarkPage === curPage ? '🔖 علامتك هنا ✓' : '🔖 حفظ العلامة';
+}
+
+const BASMALAH_RE = /^بِسْمِ\s+ٱللَّهِ\s+ٱلرَّحْمَٰنِ\s+ٱلرَّحِيمِ\s*/u;
+
+async function loadPage(p){
+  p = Math.max(1, Math.min(604, Number(p) || 1));
+  curPage = p;
+  localStorage.setItem('baqiyat-qpage', String(p));
+  document.getElementById('pageIn').value = p;
+  document.getElementById('pInd').textContent = `${ar(p)} / ٦٠٤`;
+  document.getElementById('mFoot').textContent = `— ${ar(p)} —`;
+  document.getElementById('prevBtn').disabled = p <= 1;
+  document.getElementById('nextBtn').disabled = p >= 604;
+  updateBookmarkUI();
+
+  // Sync dropdowns
+  let sIdx = 0; for(let i=0;i<SURAHS.length;i++){ if(SURAHS[i][1] <= p) sIdx = i; }
+  surahSel.selectedIndex = sIdx;
+  let jIdx = 0; for(let i=0;i<JUZ_PAGES.length;i++){ if(JUZ_PAGES[i] <= p) jIdx = i; }
+  juzSel.selectedIndex = jIdx;
+
+  const body = document.getElementById('mBody');
+  if(!pageCache.has(p)) body.innerHTML = '<div class="m-loading">جاري تحميل الصفحة…</div>';
+
+  try{
+    let data = pageCache.get(p);
+    if(!data){
+      const r = await fetch(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`);
+      if(!r.ok) throw new Error('fetch');
+      const j = await r.json();
+      data = j.data;
+      pageCache.set(p, data);
+    }
+    const ayahs = data.ayahs || [];
+    if(!ayahs.length) throw new Error('empty');
+    const first = ayahs[0];
+    document.getElementById('mSurah').textContent = first.surah?.name || '';
+    document.getElementById('mJuz').textContent = `الجزء ${ar(first.juz)}`;
+
+    let html = '';
+    let lastSurah = null;
+    let inPara = false;
+    for(const a of ayahs){
+      const sNum = a.surah.number;
+      if(sNum !== lastSurah && a.numberInSurah === 1){
+        if(inPara){ html += '</div>'; inPara = false; }
+        html += `<div class="surah-hdr">${a.surah.name}</div>`;
+        if(sNum !== 1 && sNum !== 9){
+          html += `<div class="basmalah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+        }
+      }
+      if(!inPara){ html += '<div class="ayahs">'; inPara = true; }
+      let txt = a.text;
+      if(a.numberInSurah === 1 && sNum !== 1 && sNum !== 9){
+        txt = txt.replace(BASMALAH_RE, '').trim();
+      }
+      html += `${txt}<span class="v-num">﴿${ar(a.numberInSurah)}﴾</span> `;
+      lastSurah = sNum;
+    }
+    if(inPara) html += '</div>';
+    body.className = '';
+    body.innerHTML = html;
+    window.scrollTo({top: 0, behavior: 'smooth'});
+
+    // Prefetch next page for instant turning
+    if(p < 604 && !pageCache.has(p + 1)){
+      fetch(`https://api.alquran.cloud/v1/page/${p+1}/quran-uthmani`).then(r=>r.ok?r.json():null).then(j=>{ if(j?.data) pageCache.set(p+1, j.data); }).catch(()=>{});
+    }
+  } catch {
+    body.className = 'm-loading';
+    body.textContent = 'تعذر تحميل الصفحة — تأكد من الاتصال بالإنترنت وحاول تاني.';
+  }
+}
+
+/* Controls */
+surahSel.onchange = () => loadPage(Number(surahSel.value));
+juzSel.onchange = () => loadPage(Number(juzSel.value));
+document.getElementById('pageIn').onchange = e => loadPage(Number(e.target.value));
+document.getElementById('prevBtn').onclick = () => loadPage(curPage - 1);
+document.getElementById('nextBtn').onclick = () => loadPage(curPage + 1);
+
+/* Keyboard arrows */
+document.addEventListener('keydown', e => {
+  if(document.activeElement.tagName === 'INPUT') return;
+  if(e.key === 'ArrowLeft') loadPage(curPage + 1);
+  if(e.key === 'ArrowRight') loadPage(curPage - 1);
+});
+
+/* Touch swipe for mobile */
+let sx = 0, sy = 0;
+const mushafEl = document.getElementById('mushaf');
+mushafEl.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+mushafEl.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - sx;
+  const dy = e.changedTouches[0].clientY - sy;
+  if(Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4){
+    if(dx > 0) loadPage(curPage + 1); else loadPage(curPage - 1);
+  }
+}, {passive:true});
+
+/* Bookmark (Neon + localStorage) */
+document.getElementById('bmSave').onclick = async () => {
+  bookmarkPage = curPage;
+  localStorage.setItem('baqiyat-qbm', String(curPage));
+  updateBookmarkUI();
+  if(currentUser){
+    await fetch('/api/quran-bookmark', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({page: curPage})
+    }).catch(()=>{});
+  }
+  toast(`🔖 تم حفظ علامة الوقوف عند صفحة ${ar(curPage)}`);
+};
+const goBm = () => { if(bookmarkPage) loadPage(bookmarkPage); };
+document.getElementById('bmGo').onclick = goBm;
+document.getElementById('mJumpBm').onclick = goBm;
+
+/* Add +1 page to today's Wird */
+document.getElementById('addWirdBtn').onclick = async () => {
+  const TODAY = new Date().toISOString().slice(0,10);
+  const key = currentUser ? `baqiyat-u${currentUser.id}-${TODAY}` : `baqiyat-guest-${TODAY}`;
+  let st = JSON.parse(localStorage.getItem(key) || '{}');
+  st.wird = Math.min(6, Number(st.wird || 0) + 1);
+  localStorage.setItem(key, JSON.stringify(st));
+  if(currentUser){
+    await fetch('/api/deeds', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({date: TODAY, state: st})
+    }).catch(()=>{});
+  }
+  toast(`📖 تم إضافة صفحة لوردك اليوم (${ar(st.wird)} / ٦)`);
+};
+
+document.addEventListener('click', e => { if(e.target.closest('[data-soon]')) toast('🚧 الصفحة دي جاية في الخطوة الجاية'); });
+let tt; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2600); }
+
+/* Init auth + Neon bookmark */
+(async function init(){
+  try{
+    const mr = await fetch('/api/auth/me');
+    const md = mr.ok ? await mr.json() : null;
+    if(md?.user){
+      currentUser = md.user;
+      const br = await fetch('/api/quran-bookmark');
+      const bd = br.ok ? await br.json() : null;
+      if(bd?.page){
+        bookmarkPage = Number(bd.page);
+        localStorage.setItem('baqiyat-qbm', String(bookmarkPage));
+        curPage = bookmarkPage;
+      }
+    }
+  } catch {}
+  loadPage(curPage);
+})();
+</script>
+</body>
+</html>

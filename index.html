@@ -152,13 +152,18 @@
 
   /* ---------- Advice section ---------- */
   .advice-list{display:flex;flex-direction:column;gap:14px}
-  .advice-item{padding:18px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid var(--line2);transition:.2s}
+  .advice-item{padding:18px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid var(--line2);transition:.25s}
   .advice-item:hover{border-color:var(--line)}
+  .advice-item.read{border-color:rgba(52,199,150,.38);background:linear-gradient(135deg,rgba(52,199,150,.11),rgba(52,199,150,.02))}
   .advice-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
   .advice-top h4{font-family:"Reem Kufi";font-size:16.5px;color:var(--gold)}
   .advice-quote{font-family:"Amiri";font-size:19px;color:#f3ebd6;line-height:1.85;padding:10px 14px;border-radius:12px;background:rgba(232,199,122,.07);border-inline-start:3px solid var(--gold);margin-bottom:10px}
   .advice-exp{font-size:13.5px;color:#d6dfd9;line-height:1.85}
   .advice-exp b{color:var(--emerald)}
+  .advice-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2)}
+  .advice-check{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:.2s}
+  .advice-check:hover{border-color:var(--emerald);color:var(--text)}
+  .advice-item.read .advice-check{background:var(--emerald);border-color:var(--emerald);color:#04261b;font-weight:700}
 
   /* ---------- Hijri Seasons Card ---------- */
   .ramadan-cd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;margin-bottom:14px;
@@ -457,8 +462,11 @@
         <!-- Dedicated Quran & Sunnah Guidance Section -->
         <section class="card view-pane hidden" id="sec-guidance">
           <div class="card-h">
-            <h3>📖 تذكرة من الكتاب والسنة</h3>
-            <span style="font-size:12px;color:var(--muted)">آيات وأحاديث وشرحها العملي</span>
+            <div>
+              <h3>📖 تذكرة من الكتاب والسنة</h3>
+              <span style="font-size:12px;color:var(--muted)" id="advSub">تذكرات اليوم المتجددة · علّم على ما قرأته وفهمته</span>
+            </div>
+            <button type="button" class="shuffle-btn" id="advToggleAll">عرض الكل</button>
           </div>
           <div class="advice-list" id="adviceList"></div>
         </section>
@@ -526,10 +534,9 @@
 <!-- Mobile bottom nav -->
 <nav class="bottom-nav">
   <button class="bn active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>يومي</button>
+  <button class="bn" onclick="location.href='quran.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14"/></svg>المصحف</button>
   <button class="bn" onclick="location.href='kids.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>الأطفال</button>
-  <button class="bn fab" data-soon aria-label="سبحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="bn" data-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/></svg>الترقيات</button>
-  <button class="bn" data-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>إحصائياتي</button>
 </nav>
 
 <div class="modal-bg" id="deedModal" role="dialog" aria-modal="true">
@@ -611,7 +618,7 @@ const HOME_SUBS = [
   ['sec-guidance', '📖 تذكرة من الكتاب والسنة'],
   ['sec-seasons',  '🌙 مواسم الخير الهجرية'],
 ];
-const tabs = [['kids','ركن الأطفال','جديد',false,'kids.html'],['trophy','الترقيات والأوسمة'],['chart','إحصائياتي'],['users','العائلة والأصدقاء'],['gear','الإعدادات']];
+const tabs = [['book','المصحف الشريف','',false,'quran.html'],['kids','ركن الأطفال','جديد',false,'kids.html'],['trophy','الترقيات والأوسمة'],['chart','إحصائياتي'],['users','العائلة والأصدقاء'],['gear','الإعدادات']];
 const chevSvg = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
 document.getElementById('sideTabs').innerHTML =
   `<button type="button" class="tab active open" id="homeDropBtn">${svg('home','')}يومي${chevSvg}</button>
@@ -1352,6 +1359,7 @@ setGreet('صديقي');
       localStorage.setItem(storageKey(), JSON.stringify(state));
       renderDeeds(false);
       renderSins();
+      renderAdvices();
       lastP = renderStats();
     }
   } catch {}
@@ -1523,49 +1531,127 @@ function renderSins(){
   }
 }
 
-/* ---------- Advice Section Data ---------- */
+/* ---------- Advice Section Data (Daily Random + Read Check) ---------- */
 const ADVICES = [
   {
+    id: 'adv_istishraf',
     tag: 'حديث وشرحه',
     title: 'إذا خرجت المرأة استشرفها الشيطان',
     quote: '«المرأةُ عورةٌ، فإذا خرجتْ استشرفها الشيطانُ» — رواه الترمذي وصححه الألباني',
     exp: '<b>المعنى والشرح:</b> كلمة «استشرفها الشيطان» تعني أنه يرفع بصره نحوها ويترصدها، فيُزيّنها في أعين الناظرين أو يُغويها ويُغوي بها. والمقصود من الحديث ليس منع المرأة من قضاء حوائجها المشروعة، بل التحذير والتنبيه إلى ضرورة التزام الحجاب الساتر، والوقار، وعدم التبرّج أو الزينة عند الخروج؛ صيانةً لها وحفظاً لقلبها وقلوب الناس.'
   },
   {
+    id: 'adv_home',
     tag: 'حديث وشرحه',
     title: 'أقرب ما تكون المرأة من ربها في قعر بيتها',
     quote: '«وأقربُ ما تكونُ من وجهِ ربِّها وهي في قَعْرِ بيتِها» — رواه ابن خزيمة وابن حبان وصححه الألباني',
     exp: '<b>المعنى والشرح:</b> يبيّن النبي ﷺ أن قرار المرأة في بيتها وصلاتها فيه وقيامها على شؤون أسرتها هو من أعظم مواطن القُرب والأجر عند الله تعالى. فالبيت في الإسلام ليس تضييقاً عليها، بل هو مملكة سكينة وبركة وفضل، ولها أن تخرج لحاجتها أو علمها أو صلتها بالضوابط الشرعية.'
   },
   {
+    id: 'adv_satr',
     tag: 'أصل شرعي',
     title: 'الأصل في المرأة الستر والحياء',
     quote: '﴿ وَقَرْنَ فِي بُيُوتِكُنَّ وَلَا تَبَرَّجْنَ تَبَرُّجَ الْجَاهِلِيَّةِ الْأُولَىٰ ﴾ · «الحياءُ لا يأتي إلا بخير»',
     exp: '<b>المعنى والشرح:</b> الأصل في المسلمة الستر والحياء؛ فالستر كرامة وحماية لها، وليس تقييداً. ويشمل الستر لبسها المحتشم، وحياءها في كلامها وتعاملها، وكذلك حفظ صورها وخصوصيتها على مواقع التواصل الاجتماعي، فكلما زاد الستر والحياء زاد الوقار والعِزّ.'
   },
   {
+    id: 'adv_exit_modest',
     tag: 'ضوابط الخروج',
     title: 'وإن كان لا بُدّ من الخروج… فالخروج بالمحافظة',
     quote: '﴿ يَا أَيُّهَا النَّبِيُّ قُل لِّأَزْوَاجِكَ وَبَنَاتِكَ وَنِسَاءِ الْمُؤْمِنِينَ يُدْنِينَ عَلَيْهِنَّ مِن جَلَابِيبِهِنَّ ۚ ذَٰلِكَ أَدْنَىٰ أَن يُعْرَفْنَ فَلَا يُؤْذَيْنَ ﴾',
     exp: '<b>المعنى والشرح:</b> إذا احتاجت المرأة للخروج لحاجة أو عمل أو دراسة أو صلة رحم، فلتخرج بالمحافظة والضوابط الشرعية: الحجاب الشرعي الساتر الفضفاض غير الشفاف ولا المُلفت، وترك التبرّج والعطر، وغض البصر، والوقار في المشي والكلام، مع ذكر دعاء الخروج من المنزل ليحفظها الله حتى تعود.'
   },
   {
+    id: 'adv_gaze',
     tag: 'تذكرة للجميع',
     title: 'غض البصر وحفظ القلب للرجال والنساء',
     quote: '﴿ قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ… وَقُل لِّلْمُؤْمِنَاتِ يَغْضُضْنَ مِنْ أَبْصَارِهِنَّ ﴾',
     exp: '<b>المعنى والشرح:</b> كما أُمرت المرأة بالستر، أُمر الرجل والمرأة معاً بغض البصر وحفظ القلب؛ لأن العين بريد القلب، ومن حفظ بصره عما حرّم الله في الشارع وعلى الهاتف، أبدله الله نوراً وطمأنينة وحلاوةً في إيمانه.'
+  },
+  {
+    id: 'adv_tawba',
+    tag: 'توبة ورجوع إلى الله',
+    title: 'اجعل بعد كل ذنب توبة إلى الله',
+    quote: '«وأتبِعِ السيئةَ الحسنةَ تمحُها» — رواه الترمذي · ﴿ إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ ﴾',
+    exp: '<b>المعنى والشرح:</b> كلُّ بني آدم خطّاء وخير الخطّائين التوّابون؛ فلا تترك للشيطان مجالاً ليُيئسك بعد أي زلّة أو تقصير. بادر فوراً بالتوبة والاستغفار والندم الصادق، وأتبع الذنب بحسنة تمحُه (ركعتي توبة، أو صدقة، أو استغفار، أو ورد قرآن)؛ فباب التوبة مفتوح دائماً والله يفرح بتوبة عبده.'
+  },
+  {
+    id: 'adv_wudu',
+    tag: 'فقه الطهارة',
+    title: 'إسباغ الوضوء وإتقانه',
+    quote: '«ألا أدلُّكم على ما يمحو اللهُ به الخطايا ويرفعُ به الدرجات؟… إسباغُ الوضوءِ على المكاره» — رواه مسلم',
+    exp: '<b>التأصيل والشرح:</b> «الإسباغ» هو الإتمام والإكمال؛ أي تعميم أعضاء الوضوء بالماء وإبلاغه كل موضعٍ واجب (وخاصة المرفقين، وبين الأصابع، والكعبين والعقبين) دون استعجال أو تقصير، خصوصاً «على المكاره» كشدة البرد أو التعب. فإحسان الوضوء سببٌ مباشر لمحو الخطايا ورفع الدرجات وصحّة الصلاة.'
+  },
+  {
+    id: 'adv_social_gaze',
+    tag: 'فقه النظر الرقمي',
+    title: 'مسؤولية البصر أثناء تصفّح مواقع التواصل',
+    quote: '﴿ إِنَّ السَّمْعَ وَالْبَصَرَ وَالْفُؤَادَ كُلُّ أُولَٰئِكَ كَانَ عَنْهُ مَسْئُولًا ﴾ · «يا علي لا تُتبع النظرةَ النظرةَ، فإن لك الأولى وليست لك الآخرة»',
+    exp: '<b>التأصيل والشرح:</b> القاعدة الشرعية أن «النظرة الأولى» التي تقع فجأةً بلا قصدٍ معفوّ عنها بشرط صرف البصر فوراً، أما التوقف وإطالة النظر أو التتبع في صور المتبرجات ومقاطعهن على فيسبوك وغيره فهو مما يُحاسب عليه العبد يوم القيامة؛ لأنه يُضعف الخشوع ويُورث قسوة القلب. والوقاية العملية تكون بغلق المنشور فوراً، وتنظيف قائمة المتابعة، وتقليل التصفّح العشوائي.'
+  },
+  {
+    id: 'adv_social_photo',
+    tag: 'سدّ الذرائع',
+    title: 'صيانة الصورة الشخصية على مواقع التواصل',
+    quote: '﴿ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ ﴾ · ﴿ ذَٰلِكَ أَزْكَىٰ لَهُمْ ﴾',
+    exp: '<b>التأصيل والشرح:</b> من قواعد الشريعة «سدّ الذرائع»؛ فما أدّى إلى الفتنة يُمنع صيانةً للقلوب. ونشر المرأة لصورتها الشخصية على المنصات المفتوحة يتيح للأجانب إطالة النظر وتكراره وتداول الصورة دون علمها، فيكون سبباً في إثم الناظرين وفتنتهم. فحفظ الخصوصية والامتناع عن نشر الصور الشخصية من تمام الستر والوقار، وأبعدُ عن أن تكون المسلمة سبباً للفتنة أو عوناً للشيطان على غيرها.'
+  },
+  {
+    id: 'adv_iftiqar',
+    tag: 'أعمال القلوب',
+    title: 'لا تَغترّ بعملك… أنت الفقير إلى الله',
+    quote: '﴿ يَا أَيُّهَا النَّاسُ أَنتُمُ الْفُقَرَاءُ إِلَى اللَّهِ ۖ وَاللَّهُ هُوَ الْغَنِيُّ الْحَمِيدُ ﴾ · ﴿ رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ ﴾',
+    exp: '<b>التأصيل والشرح:</b> في الحديث القدسي الصحيح: «يا عبادي لو أن أولكم وآخركم وإنسكم وجنكم كانوا على أتقى قلب رجل واحد منكم ما زاد ذلك في ملكي شيئاً» (رواه مسلم)، وقال ﷺ: «لن يُدخل أحداً عملُه الجنة… إلا أن يتغمّدني الله برحمته» (متفق عليه). فمهما أكثرت من الطاعات فإياك أن ترى لنفسك فضلاً أو تُعجب بعملك؛ فأنت الذي تحتاج إلى عبادتك لنجاة نفسك، أما الله فغنيٌّ عن العالمين. وأكثر بقلبٍ منكسر من دعاء: <b>«ربِّ إني لما أنزلتَ إليَّ من خيرٍ فقير»</b>.'
   }
 ];
-document.getElementById('adviceList').innerHTML = ADVICES.map(a => `
-  <article class="advice-item">
-    <div class="advice-top">
-      <h4>${a.title}</h4>
-      <span class="tag gold">${a.tag}</span>
-    </div>
-    <div class="advice-quote">${a.quote}</div>
-    <p class="advice-exp">${a.exp}</p>
-  </article>
-`).join('');
+
+function getDailyAdvices(){
+  const pool = [...ADVICES];
+  let seed = (daySeed ^ 0x5bd1e995) >>> 0;
+  for(let i=pool.length-1;i>0;i--){
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, 3);
+}
+let showAllAdvices = false;
+function renderAdvices(){
+  const readSet = new Set(Array.isArray(state._readAdvices) ? state._readAdvices : []);
+  const list = showAllAdvices ? ADVICES : getDailyAdvices();
+  document.getElementById('advToggleAll').textContent = showAllAdvices
+    ? `تذكرات اليوم (${ar(3)})`
+    : `عرض الكل (${ar(ADVICES.length)})`;
+  document.getElementById('advSub').textContent = showAllAdvices
+    ? `كل التذكرات (${ar(ADVICES.length)}) · قرأت منها ${ar(readSet.size)}`
+    : `٣ تذكرات متجددة تلقائياً كل يوم · علّم على ما قرأته وفهمته`;
+  document.getElementById('adviceList').innerHTML = list.map(a => {
+    const isRead = readSet.has(a.id);
+    return `<article class="advice-item ${isRead?'read':''}">
+      <div class="advice-top">
+        <h4>${a.title}</h4>
+        <span class="tag gold">${a.tag}</span>
+      </div>
+      <div class="advice-quote">${a.quote}</div>
+      <p class="advice-exp">${a.exp}</p>
+      <div class="advice-foot">
+        <small style="color:var(--muted);font-size:11.5px">${isRead?'بارك الله فيك — نفع الله بما علمت ✨':'اقرأ التذكرة وعلّم عليها بعد الفهم'}</small>
+        <button type="button" class="advice-check" data-read-adv="${a.id}">${isRead?'✓ قرأتها وفهمتها':'○ قرأتها وفهمتها'}</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+document.getElementById('advToggleAll').onclick = () => { showAllAdvices = !showAllAdvices; renderAdvices(); };
+document.getElementById('adviceList').onclick = e => {
+  const b = e.target.closest('[data-read-adv]'); if(!b) return;
+  const id = b.dataset.readAdv;
+  if(!Array.isArray(state._readAdvices)) state._readAdvices = [];
+  const idx = state._readAdvices.indexOf(id);
+  if(idx >= 0) state._readAdvices.splice(idx, 1);
+  else { state._readAdvices.push(id); toast('📖 بارك الله فيك — اللهم علمنا ما ينفعنا'); }
+  save(); renderAdvices();
+};
+renderAdvices();
 
 /* ---------- Hijri Seasons Explorer & Ramadan Countdown ---------- */
 const SEASONS_DATA = [
