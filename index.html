@@ -439,6 +439,7 @@ document.getElementById('sideTabs').innerHTML = tabs.map(([i,t,p,a,href]) => hre
 
 /* ---------- Daily Wisdom (Ayah / Hadith / Hikma / Nasiha) ---------- */
 const WISDOMS = [
+  {type:'آية اليوم', text:'﴿ قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ وَيَحْفَظُوا فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ﴾', src:'سورة النور · ٣٠'},
   {type:'آية اليوم', text:'﴿ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ أَمَلًا ﴾', src:'سورة الكهف · ٤٦'},
   {type:'حديث شريف', text:'«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قلَّ»', src:'متفق عليه'},
   {type:'نصيحة اليوم', text:'ابدأ يومك بركعتين خفيفتين ودعوة صادقة، فالبدايات الصالحة تبارك في اليوم كله.', src:'همسة صباحية'},
@@ -484,6 +485,7 @@ const CATS = {all:'الكل', special:'خاص باليوم', salah:'الصلاة
 const COLORS = {special:'#e8c77a', salah:'#34c796', dhikr:'#e8c77a', quran:'#7cc4ff', akhlaq:'#ff9fb2'};
 
 const CORE_DEEDS = [
+  {id:'gaze',  cat:'akhlaq',icon:'heart', t:'غض البصر وحفظ العين', d:'﴿ قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ ﴾ — طهارة للقلب', pts:25, badge:'أساسي يومياً'},
   {id:'fajr',  cat:'salah', icon:'dawn',  t:'صلاة الفجر في وقتها', d:'«ركعتا الفجر خيرٌ من الدنيا وما فيها»', pts:20},
   {id:'sabah', cat:'dhikr', icon:'sun',   t:'أذكار الصباح', d:'حصنك من أول اليوم', pts:10},
   {id:'masaa', cat:'dhikr', icon:'moon',  t:'أذكار المساء', d:'لا يضرك شيء بإذن الله', pts:10},
@@ -842,7 +844,7 @@ const st = document.getElementById('stars');
 for(let i=0;i<40;i++){ const s=document.createElement('span'); s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*45+'%'; s.style.animationDelay=Math.random()*4+'s'; st.appendChild(s); }
 
 /* ---------- Self-Accountability & Repentance ---------- */
-const QUICK_SINS = ['تأخير صلاة عن وقتها','غيبة أو كلمة غير طيبة','غضب أو تسرّع','إضاعة وقت طويل','نظرة أو سماع غير مباح','تقصير في حق الأهل'];
+const QUICK_SINS = ['عدم غض البصر','تأخير صلاة عن وقتها','غيبة أو كلمة غير طيبة','غضب أو تسرّع','إضاعة وقت طويل','تقصير في حق الأهل'];
 document.getElementById('sinChips').innerHTML = QUICK_SINS.map(s => `<button type="button" class="sin-chip" data-qsin="${s}">+ ${s}</button>`).join('');
 function addSin(text){
   const t = String(text || '').trim();
