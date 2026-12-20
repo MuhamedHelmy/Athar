@@ -89,7 +89,13 @@
   .hero::after{content:"";position:absolute;left:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
     border:1px dashed rgba(232,199,122,.25);}
   .moon{position:absolute;left:40px;top:26px;width:54px;height:54px;border-radius:50%;box-shadow:-12px 8px 0 0 var(--gold);transform:rotate(-20deg);opacity:.9;filter:drop-shadow(0 0 18px rgba(232,199,122,.5))}
-  .hero .date{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--gold);background:rgba(232,199,122,.1);border:1px solid var(--line);padding:6px 12px;border-radius:99px;margin-bottom:14px}
+  .hero .date{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--gold);background:rgba(232,199,122,.1);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+  .datetime-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .dt-pill{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:var(--text);background:rgba(0,0,0,.25);border:1px solid var(--line2);padding:6px 12px;border-radius:99px}
+  .dt-pill.clock{color:var(--emerald);border-color:rgba(52,199,150,.3);font-family:"Reem Kufi";font-size:13.5px;direction:ltr}
+  .fmt-toggle{display:inline-flex;background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:10px;padding:2px;gap:2px}
+  .fmt-toggle button{border:0;background:none;color:var(--muted);font:inherit;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:8px;cursor:pointer;transition:.2s}
+  .fmt-toggle button.active{background:var(--gold);color:var(--bg)}
   .hero h2{font-family:"Reem Kufi";font-size:clamp(26px,3vw,38px);line-height:1.25;margin-bottom:10px}
   .hero h2 span{background:linear-gradient(90deg,var(--gold),#fff3cf);-webkit-background-clip:text;background-clip:text;color:transparent}
   .ayah{font-family:"Amiri";font-size:clamp(17px,1.6vw,21px);color:#e9e2cc;line-height:1.9;max-width:560px}
@@ -341,7 +347,11 @@
         <section class="hero">
           <div class="moon"></div>
           <div style="position:relative;z-index:1">
-            <div class="date" id="hijri">—</div>
+            <div class="datetime-bar">
+              <div class="date" id="hijri">—</div>
+              <div class="dt-pill" id="greg">📅 —</div>
+              <div class="dt-pill clock" id="liveClock">🕒 --:--:--</div>
+            </div>
             <h2 id="greet">صباح الخير يا <span>صديقي</span></h2>
             <div class="wisdom">
               <div class="wisdom-top">
@@ -422,7 +432,16 @@
         </section>
 
         <section class="card prayer">
-          <div class="card-h"><h3>مواقيت الصلاة</h3><a>القاهرة</a></div>
+          <div class="card-h">
+            <h3>مواقيت الصلاة</h3>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="fmt-toggle" id="fmtToggle" role="group" aria-label="نظام الساعة">
+                <button type="button" data-fmt="12">١٢ س</button>
+                <button type="button" data-fmt="24">٢٤ س</button>
+              </div>
+              <a>القاهرة</a>
+            </div>
+          </div>
           <div class="next"><div><small>الصلاة القادمة</small><b id="nextName">—</b></div><div style="text-align:left"><small>متبقي</small><div class="cd" id="cd">--:--</div></div></div>
           <div id="pList"></div>
         </section>
@@ -1025,14 +1044,44 @@ setGreet('صديقي');
 })();
 
 const PRAYERS = [['الفجر','05:18'],['الشروق','06:47'],['الظهر','11:58'],['العصر','14:47'],['المغرب','17:07'],['العشاء','18:30']];
+let timeFmt = localStorage.getItem('baqiyat-timefmt') || '12';
+function fmtHM(h24, m, sec){
+  const mm = String(m).padStart(2,'0');
+  const ss = sec !== undefined ? ':' + String(sec).padStart(2,'0') : '';
+  if(timeFmt === '24'){
+    return `${String(h24).padStart(2,'0')}:${mm}${ss}`;
+  }
+  const suffix = h24 >= 12 ? 'م' : 'ص';
+  const h12 = h24 % 12 || 12;
+  return `${String(h12).padStart(2,'0')}:${mm}${ss} ${suffix}`;
+}
+function updateFmtUI(){
+  document.querySelectorAll('#fmtToggle button').forEach(b => b.classList.toggle('active', b.dataset.fmt === timeFmt));
+}
+document.getElementById('fmtToggle').onclick = e => {
+  const b = e.target.closest('[data-fmt]'); if(!b) return;
+  timeFmt = b.dataset.fmt;
+  localStorage.setItem('baqiyat-timefmt', timeFmt);
+  updateFmtUI();
+  tickPrayer();
+};
+updateFmtUI();
+try{
+  document.getElementById('greg').textContent = '📅 ' + new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(now);
+}catch(e){}
+
 function tickPrayer(){
   const n = new Date(), mins = n.getHours()*60+n.getMinutes()+n.getSeconds()/60;
+  document.getElementById('liveClock').textContent = '🕒 ' + fmtHM(n.getHours(), n.getMinutes(), n.getSeconds());
   let idx = PRAYERS.findIndex(([,t]) => { const [a,b]=t.split(':'); return a*60+ +b > mins; });
   let target; if(idx<0){ idx=0; const [a,b]=PRAYERS[0][1].split(':'); target=a*60+ +b+1440; } else { const [a,b]=PRAYERS[idx][1].split(':'); target=a*60+ +b; }
   const left = Math.max(0, Math.floor((target-mins)*60)), hh=Math.floor(left/3600), mm=Math.floor(left%3600/60), ss=left%60;
   document.getElementById('nextName').textContent = PRAYERS[idx][0];
   document.getElementById('cd').textContent = [hh,mm,ss].map(x=>String(x).padStart(2,'0')).join(':');
-  document.getElementById('pList').innerHTML = PRAYERS.map(([nm,t],i)=>`<div class="p-row ${i===idx?'is-next':''}"><span>${nm}</span><span>${t}</span></div>`).join('');
+  document.getElementById('pList').innerHTML = PRAYERS.map(([nm,t],i)=>{
+    const [ph,pm] = t.split(':').map(Number);
+    return `<div class="p-row ${i===idx?'is-next':''}"><span>${nm}</span><span>${fmtHM(ph, pm)}</span></div>`;
+  }).join('');
 }
 tickPrayer(); setInterval(tickPrayer,1000);
 
