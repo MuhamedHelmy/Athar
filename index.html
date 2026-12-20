@@ -358,6 +358,36 @@
       border-color: transparent;
       font-weight: 700
     }
+    .next-up {
+      padding: 20px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(52, 199, 150, .18), rgba(232, 199, 122, .12));
+      border: 1px solid rgba(52, 199, 150, .4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap
+    }
+    .next-up .nu-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--bg);
+      background: var(--emerald);
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px
+    }
+    .next-up h4 { font-family: "Reem Kufi"; font-size: 20px; margin-bottom: 4px }
+    .next-up p { font-size: 13.5px; color: #dff3ea; line-height: 1.7 }
+    .nu-group-h { font-size: 13px; font-weight: 700; color: var(--gold); margin: 14px 0 10px; display: flex; align-items: center; gap: 6px }
+    .all-done { text-align: center; padding: 34px 18px; border-radius: 20px; background: rgba(52, 199, 150, .1); border: 1px dashed rgba(52, 199, 150, .4) }
+    .all-done b { font-family: "Reem Kufi"; font-size: 24px; color: var(--emerald); display: block; margin-bottom: 6px }
+    .all-done p { color: var(--muted); font-size: 14px }
 
     @media (max-width:900px) {
       .m-subtabs {
@@ -972,6 +1002,70 @@
       padding: 14px;
       border: 1px dashed var(--line2);
       border-radius: 14px
+    }
+    .tawba-adhkar {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--line2);
+    }
+    .tawba-adhkar h4 {
+      font-family: "Reem Kufi";
+      font-size: 16.5px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .ta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .ta-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, .24);
+      border: 1px solid var(--line2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ta-card.done {
+      border-color: rgba(52, 199, 150, .38);
+      background: rgba(52, 199, 150, .08);
+    }
+    .ta-card .ta-t {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .ta-card .ta-q {
+      font-family: "Amiri";
+      font-size: 17px;
+      line-height: 1.85;
+      color: #f3ebd6;
+    }
+    .ta-card .ta-f {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .ta-card small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .sin-dua {
+      font-family: "Amiri";
+      font-size: 15.5px;
+      color: #e6dec6;
+      margin-top: 4px;
+      line-height: 1.7;
+    }
+    .istighfar-btn.sub {
+      background: rgba(52, 199, 150, .14);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 199, 150, .35);
     }
 
     /* ---------- Advice section ---------- */
@@ -2395,6 +2489,19 @@
             <div class="deeds" id="deeds"></div>
           </section>
 
+          <!-- Pending / Time-Aware Remaining Deeds -->
+          <section class="card view-pane hidden" id="sec-pending">
+            <div class="card-h">
+              <div>
+                <h3>⏳ ما لم يُنجز اليوم</h3>
+                <span style="font-size:12px;color:var(--muted)" id="pendSub">مرتّبة ذكياً حسب الوقت الحالي لتشجيعك على إتمام يومك</span>
+              </div>
+              <span class="tag gold" id="pendBadge">٠ متبقي</span>
+            </div>
+            <div id="nextUpBox"></div>
+            <div id="pendingList"></div>
+          </section>
+
           <!-- Self-Accountability & Repentance -->
           <section class="card repent view-pane hidden" id="sec-repent">
             <div class="card-h">
@@ -2409,6 +2516,10 @@
               <button type="submit">+ أضف</button>
             </form>
             <div class="sin-list" id="sinList"></div>
+            <div class="tawba-adhkar">
+              <h4>✨ أذكار وأدعية التوبة والاستغفار</h4>
+              <div class="ta-grid" id="tawbaAdhkar"></div>
+            </div>
           </section>
 
           <!-- Dedicated Quran & Sunnah Guidance Section -->
@@ -2642,6 +2753,7 @@
     /* ---------- Sidebar tabs + "يومي" dropdown view switcher ---------- */
     const HOME_SUBS = [
       ['sec-deeds', '✨ أعمال اليوم'],
+      ['sec-pending', '⏳ ما لم يُنجز اليوم'],
       ['sec-repent', '🤲 محاسبة النفس'],
       ['sec-guidance', '📖 تذكرة من الكتاب والسنة'],
       ['sec-seasons', '🌙 مواسم الخير الهجرية'],
@@ -2731,16 +2843,16 @@
       { id: 'exit_dua', cat: 'dhikr', icon: 'dawn', t: 'دعاء الخروج من المنزل', d: '«بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله»', pts: 10, badge: 'أساسي يومياً' },
       { id: 'sabah', cat: 'dhikr', icon: 'sun', t: 'أذكار الصباح', d: 'حصنك من أول اليوم', pts: 10 },
       { id: 'masaa', cat: 'dhikr', icon: 'moon', t: 'أذكار المساء', d: 'لا يضرك شيء بإذن الله', pts: 10 },
-      { id: 'wird', cat: 'quran', icon: 'book', t: 'وِرد القرآن اليومي', d: 'صفحات اليوم من خطة الختمة', pts: 3, target: 6, steps: [1] },
-      { id: 'listen_q', cat: 'quran', icon: 'star', t: 'الاستماع للقرآن بصوت شيخ تحبه (٣٠ دقيقة)', d: '﴿ وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا لَعَلَّكُمْ تُرْحَمُونَ ﴾', pts: 0.5, target: 30, steps: [10, 15, 30] },
+      { id: 'wird', cat: 'quran', icon: 'book', t: 'وِرد القرآن اليومي', d: 'صفحات اليوم من خطة الختمة', pts: 3, target: 6, step: 1, unit: 'صفحة', btnLabel: '📖 قرأت صفحة' },
+      { id: 'listen_q', cat: 'quran', icon: 'star', t: 'الاستماع للقرآن بصوت شيخ تحبه (٣٠ دقيقة)', d: '﴿ وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا لَعَلَّكُمْ تُرْحَمُونَ ﴾', pts: 15 },
     ];
 
     const RANDOM_POOL = [
       { id: 'duha', cat: 'salah', icon: 'sun', t: 'صلاة الضحى', d: 'تُجزئ عن صدقة ٣٦٠ مفصلاً', pts: 15 },
-      { id: 'sunan', cat: 'salah', icon: 'mosque', t: 'السنن الرواتب', d: 'بُني له بيتٌ في الجنة', pts: 2, target: 12, steps: [2] },
+      { id: 'sunan', cat: 'salah', icon: 'mosque', t: 'السنن الرواتب', d: 'بُني له بيتٌ في الجنة', pts: 2, target: 12, step: 2, unit: 'ركعة', btnLabel: '🕌 صليت ركعتين' },
       { id: 'tawba2', cat: 'salah', icon: 'dawn', t: 'ركعتا توبة وشكر', d: 'تجديد للعهد مع الله', pts: 15 },
-      { id: 'tasbih', cat: 'dhikr', icon: 'beads', t: 'سبحان الله وبحمده', d: 'حُطّت خطاياه وإن كانت مثل زبد البحر', pts: 0.15, target: 100, steps: [1, 33] },
-      { id: 'hawqala', cat: 'dhikr', icon: 'star', t: 'لا حول ولا قوة إلا بالله', d: 'كنز من كنوز الجنة', pts: 0.2, target: 50, steps: [1, 10] },
+      { id: 'tasbih', cat: 'dhikr', icon: 'beads', t: 'سبحان الله وبحمده', d: 'حُطّت خطاياه وإن كانت مثل زبد البحر', pts: 0.15, target: 100, step: 1, unit: 'مرة', btnLabel: '📿 سبحان الله وبحمده' },
+      { id: 'hawqala', cat: 'dhikr', icon: 'star', t: 'لا حول ولا قوة إلا بالله', d: 'كنز من كنوز الجنة', pts: 0.2, target: 50, step: 1, unit: 'مرة', btnLabel: '📿 لا حول ولا قوة إلا بالله' },
       { id: 'mulk', cat: 'quran', icon: 'book', t: 'سورة الملك قبل النوم', d: 'المانعة من عذاب القبر', pts: 12 },
       { id: 'tafsir', cat: 'quran', icon: 'book', t: 'تدبّر تفسير صفحة من القرآن', d: 'أفلا يتدبرون القرآن', pts: 12 },
       { id: 'sadaqa', cat: 'akhlaq', icon: 'gift', t: 'صدقة خفية ولو بالقليل', d: '«اتقوا النار ولو بشق تمرة»', pts: 15 },
@@ -2777,21 +2889,21 @@
       if (WEEKDAY === 5) {
         banners.push('🕌 <b>يوم الجمعة:</b> أكثر من الصلاة على النبي ﷺ بلا عدد محدد، ولا تنسَ سورة الكهف وساعة الاستجابة.');
         list.push(
-          { id: 'fri_salat', cat: 'dhikr', icon: 'heart', t: 'الإكثار من الصلاة على النبي ﷺ', d: 'يوم الجمعة — عداد مفتوح بلا سقف', pts: 15, infinite: true, steps: [1, 10, 33], badge: 'يوم الجمعة · ∞' },
+          { id: 'fri_salat', cat: 'dhikr', icon: 'heart', t: 'الإكثار من الصلاة على النبي ﷺ', d: 'يوم الجمعة — سبحة مفتوحة بلا سقف', pts: 15, infinite: true, step: 1, unit: 'مرة', btnLabel: '💚 اللهم صلِّ على محمد ﷺ', badge: 'يوم الجمعة · ∞' },
           { id: 'fri_kahf', cat: 'quran', icon: 'book', t: 'قراءة سورة الكهف', d: 'نورٌ ما بين الجمعتين', pts: 25, badge: 'يوم الجمعة' },
           { id: 'fri_dua', cat: 'dhikr', icon: 'star', t: 'الدعاء في ساعة الاستجابة', d: 'آخر ساعة قبل المغرب يوم الجمعة', pts: 15, badge: 'يوم الجمعة' }
         );
       } else if (WEEKDAY === 4) {
         banners.push('🤲 <b>يوم الخميس:</b> تُرفع فيه الأعمال إلى الله — استغفر من ذنوب الأسبوع واحرص على صيام السنة.');
         list.push(
-          { id: 'thu_istigh', cat: 'dhikr', icon: 'star', t: 'الاستغفار من ذنوب الأسبوع', d: 'تُرفع الأعمال يوم الخميس — عداد مفتوح', pts: 15, infinite: true, steps: [1, 10, 33], badge: 'يوم الخميس · ∞' },
+          { id: 'thu_istigh', cat: 'dhikr', icon: 'star', t: 'الاستغفار من ذنوب الأسبوع', d: 'تُرفع الأعمال يوم الخميس — سبحة مفتوحة', pts: 15, infinite: true, step: 1, unit: 'مرة', btnLabel: '🤲 أستغفر الله', badge: 'يوم الخميس · ∞' },
           { id: 'thu_fast', cat: 'salah', icon: 'moon', t: 'صيام سنة الخميس', d: '«أحب أن يُرفع عملي وأنا صائم»', pts: 25, badge: 'يوم الخميس' }
         );
       } else if (WEEKDAY === 1) {
         banners.push('🌙 <b>يوم الاثنين:</b> يوم تُرفع فيه الأعمال — جدّد نيتك لبداية الأسبوع وصُم إن استطعت.');
         list.push(
           { id: 'mon_fast', cat: 'salah', icon: 'moon', t: 'صيام سنة الاثنين', d: 'تُعرض الأعمال يومي الاثنين والخميس', pts: 25, badge: 'يوم الاثنين' },
-          { id: 'mon_open', cat: 'dhikr', icon: 'star', t: 'الاستغفار المفتوح', d: 'بداية أسبوع بقلب نقي — عداد مفتوح', pts: 15, infinite: true, steps: [1, 10, 33], badge: 'مفتوح ∞' }
+          { id: 'mon_open', cat: 'dhikr', icon: 'star', t: 'الاستغفار المفتوح', d: 'بداية أسبوع بقلب نقي — سبحة مفتوحة', pts: 15, infinite: true, step: 1, unit: 'مرة', btnLabel: '🤲 أستغفر الله', badge: 'مفتوح ∞' }
         );
       } else {
         const dayMsg = {
@@ -2801,7 +2913,7 @@
           6: '📖 <b>السبت:</b> خذ نفساً هادئاً مع القرآن وتدبّر معانيه.'
         }[WEEKDAY];
         if (dayMsg) banners.push(dayMsg);
-        list.push({ id: 'open_istigh', cat: 'dhikr', icon: 'star', t: 'الاستغفار المفتوح', d: '«من لزم الاستغفار جعل الله له من كل همٍّ فرجاً»', pts: 15, infinite: true, steps: [1, 10, 33], badge: 'مفتوح ∞' });
+        list.push({ id: 'open_istigh', cat: 'dhikr', icon: 'star', t: 'الاستغفار المفتوح', d: '«من لزم الاستغفار جعل الله له من كل همٍّ فرجاً»', pts: 15, infinite: true, step: 1, unit: 'مرة', btnLabel: '🤲 أستغفر الله', badge: 'مفتوح ∞' });
       }
 
       // Hijri seasonal deeds
@@ -2820,14 +2932,14 @@
         list.push(
           { id: 'ram_fast', cat: 'salah', icon: 'moon', t: 'صيام يوم من رمضان', d: '«من صام رمضان إيماناً واحتساباً غُفر له ما تقدم من ذنبه»', pts: 30, badge: 'رمضان' },
           { id: 'ram_tarawih', cat: 'salah', icon: 'mosque', t: 'صلاة التراويح والقيام', d: '«من قام رمضان إيماناً واحتساباً غُفر له ما تقدم من ذنبه»', pts: 25, badge: 'رمضان' },
-          { id: 'ram_juz', cat: 'quran', icon: 'book', t: 'وِرد ختمة رمضان (جزء يومياً)', d: '٢٠ صفحة في اليوم لتختم القرآن كاملاً في رمضان', pts: 2, target: 20, steps: [2, 4, 10], badge: 'رمضان' },
+          { id: 'ram_juz', cat: 'quran', icon: 'book', t: 'وِرد ختمة رمضان (جزء يومياً)', d: '٢٠ صفحة في اليوم لتختم القرآن كاملاً في رمضان', pts: 2, target: 20, step: 2, unit: 'صفحة', btnLabel: '📖 قرأت صفحتين', badge: 'رمضان' },
           { id: 'ram_iftar', cat: 'akhlaq', icon: 'gift', t: 'إفطار صائم ولو بتمرة أو ماء', d: '«من فطّر صائماً كان له مثل أجره»', pts: 20, badge: 'رمضان' },
           { id: 'ram_dua', cat: 'dhikr', icon: 'star', t: 'الدعاء المستجاب قبل الإفطار', d: '«للصائم عند فطره دعوة ما تُرد»', pts: 15, badge: 'رمضان' }
         );
         if (hDay >= 21) {
           banners.push('✨ <b>العشر الأواخر من رمضان:</b> تحرَّ ليلة القدر وأكثر من «اللهم إنك عفو تحب العفو فاعف عني».');
           list.push(
-            { id: 'ram_qadr', cat: 'dhikr', icon: 'moon', t: 'دعاء ليلة القدر والتهجد', d: '«اللهم إنك عفوٌّ تحب العفو فاعفُ عني» — عداد مفتوح', pts: 25, infinite: true, steps: [1, 10, 33], badge: 'العشر الأواخر · ∞' },
+            { id: 'ram_qadr', cat: 'dhikr', icon: 'moon', t: 'دعاء ليلة القدر والتهجد', d: '«اللهم إنك عفوٌّ تحب العفو فاعفُ عني» — سبحة مفتوحة', pts: 25, infinite: true, step: 1, unit: 'مرة', btnLabel: '🌙 اللهم إنك عفو فاعف عني', badge: 'العشر الأواخر · ∞' },
             { id: 'ram_fitr', cat: 'akhlaq', icon: 'gift', t: 'إخراج زكاة الفطر قبل صلاة العيد', d: 'طُهرة للصائم وطُعمة للمساكين', pts: 25, badge: 'العشر الأواخر' }
           );
         }
@@ -2836,7 +2948,7 @@
         list.push({ id: 'shaban_fast', cat: 'salah', icon: 'moon', t: 'صيام تطوع في شعبان', d: 'كان النبي ﷺ يكثر الصيام في شعبان', pts: 25, badge: 'شعبان' });
       } else if (hMonth === 12 && hDay <= 10) {
         banners.push('🕋 <b>العشر من ذي الحجة:</b> ما من أيام العمل الصالح فيها أحب إلى الله من هذه الأيام.');
-        list.push({ id: 'hajj_takbir', cat: 'dhikr', icon: 'beads', t: 'التكبير والتهليل والتحميد', d: 'الله أكبر الله أكبر لا إله إلا الله — مفتوح', pts: 20, infinite: true, steps: [1, 10, 33], badge: 'عشر ذي الحجة · ∞' });
+        list.push({ id: 'hajj_takbir', cat: 'dhikr', icon: 'beads', t: 'التكبير والتهليل والتحميد', d: 'الله أكبر الله أكبر لا إله إلا الله — سبحة مفتوحة', pts: 20, infinite: true, step: 1, unit: 'مرة', btnLabel: '🕋 الله أكبر', badge: 'عشر ذي الحجة · ∞' });
         if (hDay === 9) list.push({ id: 'arafah', cat: 'salah', icon: 'moon', t: 'صيام يوم عرفة', d: 'يكفّر السنة الماضية والباقية', pts: 40, badge: 'يوم عرفة' });
       } else if (hMonth === 1 && (hDay === 9 || hDay === 10)) {
         list.push({ id: 'ashura', cat: 'salah', icon: 'moon', t: hDay === 10 ? 'صيام يوم عاشوراء' : 'صيام يوم تاسوعاء', d: 'يكفّر السنة الماضية', pts: 30, badge: 'عاشوراء' });
@@ -2961,9 +3073,15 @@
         const arr = Array.isArray(state[d.id]) ? state[d.id] : [];
         bottomBar = `<div class="p5-bar">${d.prayers.map(pn => `<button type="button" class="p5-btn ${arr.includes(pn) ? 'on' : ''}" data-prayer="${d.id}" data-pn="${pn}">${arr.includes(pn) ? '✓ ' : ''}${pn}</button>`).join('')}</div>`;
       } else if (hasCounter) {
+        const unit = d.unit || 'مرة';
+        const step = d.step || 1;
+        const label = d.btnLabel || '📿 سبّح';
+        const cntTxt = d.infinite
+          ? `${ar(state[d.id] || 0)} <small>${unit}</small>`
+          : `${ar(state[d.id] || 0)} <small>/ ${ar(d.target)} ${unit}</small>`;
         bottomBar = `<div class="d-counter-bar">
-         <div class="num">${ar(state[d.id] || 0)} <small>/ ${d.infinite ? '∞' : ar(d.target)}</small></div>
-         <div class="btns">${d.steps.map((s, j) => `<button class="tap ${j === 0 ? 'main' : ''}" data-add="${d.id}" data-n="${s}">+${ar(s)}</button>`).join('')}</div>
+         <div class="num">${cntTxt}</div>
+         <div class="btns"><button class="tap main" data-add="${d.id}" data-n="${step}" style="padding:7px 14px">${label}</button></div>
        </div>`;
       }
       return `<div class="deed ${done ? 'done' : ''} ${d.badge ? 'special' : ''}" style="animation-delay:${i * 35}ms" id="d-${d.id}" data-open="${d.id}">
@@ -3141,9 +3259,15 @@
         const arr = Array.isArray(state[d.id]) ? state[d.id] : [];
         foot = `<div class="p5-bar" style="width:100%;border:0;padding:0">${d.prayers.map(pn => `<button type="button" class="p5-btn ${arr.includes(pn) ? 'on' : ''}" data-prayer="${d.id}" data-pn="${pn}" style="padding:10px 6px;font-size:13px">${arr.includes(pn) ? '✓ ' : ''}${pn}</button>`).join('')}</div>`;
       } else if (hasCounter) {
+        const unit = d.unit || 'مرة';
+        const step = d.step || 1;
+        const label = d.btnLabel || '📿 سبّح';
+        const cntTxt = d.infinite
+          ? `${ar(state[d.id] || 0)} <small style="font-size:15px;color:var(--muted)">${unit}</small>`
+          : `${ar(state[d.id] || 0)} <small style="font-size:15px;color:var(--muted)">/ ${ar(d.target)} ${unit}</small>`;
         foot = `<div class="modal-cnt">
-         <div class="big-n">${ar(state[d.id] || 0)} <small style="font-size:15px;color:var(--muted)">/ ${d.infinite ? '∞' : ar(d.target)}</small></div>
-         <div class="btns">${d.steps.map((s, j) => `<button class="tap ${j === 0 ? 'main' : ''}" data-add="${d.id}" data-n="${s}">+${ar(s)}</button>`).join('')}</div>
+         <div class="big-n">${cntTxt}</div>
+         <div class="btns"><button class="tap main" data-add="${d.id}" data-n="${step}" style="padding:11px 20px">${label}</button></div>
        </div>`;
       } else {
         foot = `<button class="modal-act ${done ? 'is-done' : ''}" data-toggle="${d.id}">${done ? '✓ تم إنجاز العمل (اضغط للتراجع)' : '✓ أتممت هذا العمل'}</button>`;
@@ -3201,7 +3325,134 @@
       const el = document.getElementById('deeds');
       el.innerHTML = list.map(deedHTML).join('');
       if (!anim) el.querySelectorAll('.deed').forEach(x => x.style.animation = 'none');
+      renderPending();
     }
+
+    /* ---------- Time-Aware Pending Deeds Section ---------- */
+    function toMins(hm) { const [h, m] = String(hm || '00:00').split(':').map(Number); return h * 60 + m; }
+    function getTimePriority(d) {
+      const n = new Date();
+      const nowM = n.getHours() * 60 + n.getMinutes();
+      const fajrM = toMins(PRAYERS[0]?.[1] || '05:14');
+      const sunrM = toMins(PRAYERS[1]?.[1] || '06:46');
+      const duhrM = toMins(PRAYERS[2]?.[1] || '11:55');
+      const asrM  = toMins(PRAYERS[3]?.[1] || '14:40');
+      const magM  = toMins(PRAYERS[4]?.[1] || '17:00');
+      const ishaM = toMins(PRAYERS[5]?.[1] || '18:24');
+
+      if (d.id === 'prayers5') {
+        const doneArr = Array.isArray(state.prayers5) ? state.prayers5 : [];
+        const slots = [
+          ['الفجر', fajrM, sunrM, 'ابدأ يومك في ذمة الله — صلِّ الفجر في وقتها'],
+          ['الظهر', duhrM, asrM,  'توضأ وتجهّز لصلاة الظهر وأدّها في وقتها بخشوع'],
+          ['العصر', asrM,  magM,  'حافظ على الصلاة الوسطى — توضأ وتجهّز لصلاة العصر'],
+          ['المغرب', magM, ishaM, 'اقترب أو دخل وقت المغرب — توضأ وتجهّز للصلاة الآن'],
+          ['العشاء', ishaM, 1440, 'توضأ وتجهّز لصلاة العشاء لتختم فروض يومك في ذمة الله'],
+        ];
+        for (const [nm, start, end, tip] of slots) {
+          if (!doneArr.includes(nm) && nowM >= start - 35 && nowM <= end) {
+            return { score: 100, bucket: 'now', hint: `🕌 ${tip}` };
+          }
+        }
+        return { score: 70, bucket: 'later', hint: '🕌 حافظ على ما تبقى من الصلوات الخمس في أوقاتها' };
+      }
+      if (d.id === 'sabah') {
+        if (nowM >= fajrM && nowM < duhrM) return { score: 92, bucket: 'now', hint: '☀️ الآن وقت أذكار الصباح — حصنك طوال اليوم' };
+        return { score: 45, bucket: 'later', hint: '☀️ أذكار الصباح (يمكنك قراءتها قبل الظهر)' };
+      }
+      if (d.id === 'duha') {
+        if (nowM >= sunrM + 15 && nowM < duhrM - 15) return { score: 90, bucket: 'now', hint: '🌤️ الآن وقت صلاة الضحى! ركعتان تجزئان عن ٣٦٠ صدقة' };
+        return { score: 35, bucket: 'later', hint: '🌤️ صلاة الضحى من بعد الشروق بربع ساعة حتى قبل الظهر' };
+      }
+      if (d.id === 'masaa') {
+        if (nowM >= asrM && nowM < ishaM + 120) return { score: 92, bucket: 'now', hint: '🌆 الآن وقت أذكار المساء — حصّن نفسك قبل دخول الليل' };
+        return { score: 40, bucket: 'later', hint: '🌆 أذكار المساء تبدأ من بعد صلاة العصر' };
+      }
+      if (d.id === 'fri_dua') {
+        if (nowM >= asrM && nowM <= magM) return { score: 98, bucket: 'now', hint: '🤲 الآن ساعة الاستجابة يوم الجمعة! ألحّ في الدعاء قبل المغرب' };
+        return { score: 60, bucket: 'later', hint: '🤲 تحرَّ آخر ساعة قبل المغرب يوم الجمعة' };
+      }
+      if (d.id === 'witr' || d.id === 'mulk') {
+        if (nowM >= ishaM || nowM < fajrM) {
+          return {
+            score: d.id === 'witr' ? 91 : 88,
+            bucket: 'now',
+            hint: d.id === 'witr'
+              ? '🌙 هدأ الليل الآن — صلِّ ولو ركعتين قيام ليل واختم يومك بالوتر'
+              : '📖 قبل أن تنام اقرأ سورة الملك فهي المانعة من عذاب القبر'
+          };
+        }
+        return { score: 30, bucket: 'later', hint: '🌙 وقتها ليلاً بعد صلاة العشاء وقبل النوم' };
+      }
+      if (d.id === 'ram_tarawih' || d.id === 'ram_qadr') {
+        if (nowM >= ishaM || nowM < fajrM) return { score: 94, bucket: 'now', hint: '🌙 اغتنم ليل رمضان الآن بالقيام والدعاء' };
+        return { score: 35, bucket: 'later', hint: '🌙 وقتها بعد صلاة العشاء' };
+      }
+      if (d.id === 'ram_dua') {
+        if (nowM >= magM - 45 && nowM <= magM) return { score: 99, bucket: 'now', hint: '🤲 لحظات قبل الإفطار — للصائم عند فطره دعوة ما تُرد!' };
+        return { score: 50, bucket: 'later', hint: '🤲 قبل أذان المغرب مباشرة' };
+      }
+      if (d.id === 'gaze') return { score: 80, bucket: 'now', hint: '🛡️ جدّد نية غض البصر وحفظ العين في كل لحظة من يومك' };
+      if (d.id === 'wird' || d.id === 'listen_q') return { score: 72, bucket: 'later', hint: '📖 خصص ١٠ دقائق الآن مع القرآن تملأ يومك بركة' };
+      return { score: d.badge ? 68 : 55, bucket: 'later', hint: `✨ ${d.d}` };
+    }
+
+    function renderPending() {
+      const box = document.getElementById('pendingList');
+      const nextBox = document.getElementById('nextUpBox');
+      const badge = document.getElementById('pendBadge');
+      const sub = document.getElementById('pendSub');
+      if (!box) return;
+
+      const remaining = DEEDS
+        .filter(d => prog(d) < 1)
+        .map(d => ({ d, meta: getTimePriority(d) }))
+        .sort((a, b) => b.meta.score - a.meta.score);
+
+      badge.textContent = remaining.length ? `${ar(remaining.length)} متبقي` : 'مكتمل ✓';
+
+      if (remaining.length === 0) {
+        nextBox.innerHTML = '';
+        sub.textContent = 'ما شاء الله! لا توجد أعمال متبقية اليوم';
+        box.innerHTML = `<div class="all-done"><b>🏆 ما شاء الله! أتممت كل أعمالك اليوم</b><p>تقبّل الله منك وجعل ما قدّمت في ميزان حسناتك — استمر على هذه الهمّة غداً بإذن الله.</p></div>`;
+        return;
+      }
+
+      sub.textContent = remaining.length <= 3
+        ? `هانت! فاضل لك ${ar(remaining.length)} أعمال بس وتقفل يومك بالكامل 💪`
+        : `مرتّبة حسب الوقت الحالي — ابدأ بالأنسب لك الآن خطوة بخطوة ✨`;
+
+      const top = remaining[0];
+      nextBox.innerHTML = `
+        <div class="next-up">
+          <div style="flex:1;min-width:200px">
+            <span class="nu-tag">🎯 الأنسب لك الآن</span>
+            <h4>${top.d.t}</h4>
+            <p>${top.meta.hint}</p>
+          </div>
+          <button type="button" class="shuffle-btn" data-open="${top.d.id}" style="padding:10px 16px;font-size:13.5px">افتح العمل الآن ←</button>
+        </div>`;
+
+      const nowGroup = remaining.filter(x => x.meta.bucket === 'now');
+      const laterGroup = remaining.filter(x => x.meta.bucket !== 'now');
+
+      let html = '';
+      if (nowGroup.length) {
+        html += `<div class="nu-group-h">⏰ مناسب في هذا الوقت (${ar(nowGroup.length)})</div><div class="deeds">${nowGroup.map((x, i) => deedHTML(x.d, i)).join('')}</div>`;
+      }
+      if (laterGroup.length) {
+        html += `<div class="nu-group-h">📋 بقية أعمال اليوم (${ar(laterGroup.length)})</div><div class="deeds">${laterGroup.map((x, i) => deedHTML(x.d, i)).join('')}</div>`;
+      }
+      box.innerHTML = html;
+      box.querySelectorAll('.deed').forEach(x => x.style.animation = 'none');
+    }
+
+    document.getElementById('sec-pending').onclick = e => {
+      const t = e.target.closest('[data-toggle],[data-add],[data-prayer]');
+      if (t) { handleDeedAction(t); return; }
+      const card = e.target.closest('[data-open]');
+      if (card) openDeedModal(card.dataset.open);
+    };
     const LEVELS = [
       { name: 'مبتدئ', icon: '🌱' },
       { name: 'مثابر', icon: '⭐' },
@@ -3436,6 +3687,7 @@
       ];
       document.getElementById('locBtn').textContent = '📍 ' + label;
       tickPrayer();
+      renderPending();
     }
 
     async function loadPrayerTimes(lat, lon, label) {
@@ -3575,6 +3827,7 @@
       const el = document.getElementById('sinList');
       if (!list.length) {
         el.innerHTML = '<div class="sin-empty">اللهم احفظنا من الزلل — لو قصّرت في شيء اليوم سجّله هنا واستغفر الله منه بصدق 🌿</div>';
+        renderTawbaAdhkar();
         return;
       }
       el.innerHTML = '';
@@ -3582,29 +3835,87 @@
         const row = document.createElement('div');
         row.className = 'sin-item' + (item.count > 0 ? ' forgiven' : '');
         const info = document.createElement('div');
+        info.style.flex = '1';
+        info.style.minWidth = '200px';
         const b = document.createElement('b'); b.textContent = item.text;
+        const dua = document.createElement('div');
+        dua.className = 'sin-dua';
+        dua.textContent = `«اللهم إني أستغفرك وأتوب إليك من (${item.text}) وأعزم ألا أعود إليه»`;
         const sm = document.createElement('small');
-        sm.textContent = item.count > 0 ? `تُبتُ واستغفرت (${ar(item.count)} مرة) — غفر الله لي ✨` : 'لم أستغفر منها بعد';
-        info.append(b, sm);
+        sm.textContent = item.count > 0 ? `استغفرت عن هذا الذنب (${ar(item.count)} مرة) — غفر الله لي ✨` : 'لم أستغفر عن هذا الذنب بعد';
+        info.append(b, dua, sm);
         const act = document.createElement('div'); act.className = 'sin-actions';
-        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'istighfar-btn';
-        btn.textContent = item.count > 0 ? 'أستغفر الله +١ 🤲' : 'أستغفر الله وأتوب إليه 🤲';
-        btn.onclick = () => {
-          item.count = (item.count || 0) + 1;
+        const addCount = (n) => {
+          const was = item.count || 0;
+          item.count = was + n;
           save(); renderSins();
-          if (item.count === 1) toast('✨ «وَاللَّهُ يُرِيدُ أَن يَتُوبَ عَلَيْكُمْ» — تقبّل الله توبتك');
+          if (was === 0) toast('✨ «وَاللَّهُ يُرِيدُ أَن يَتُوبَ عَلَيْكُمْ» — تقبّل الله توبتك');
         };
+        const btn1 = document.createElement('button'); btn1.type = 'button'; btn1.className = 'istighfar-btn';
+        btn1.textContent = item.count > 0 ? `🤲 أستغفر الله (${ar(item.count)})` : '🤲 أستغفر الله وأتوب إليه';
+        btn1.onclick = () => addCount(1);
         const del = document.createElement('button'); del.type = 'button'; del.className = 'sin-del';
         del.textContent = '×'; del.title = 'حذف';
         del.onclick = () => {
           state._sins = state._sins.filter(x => x.id !== item.id);
           save(); renderSins();
         };
-        act.append(btn, del);
+        act.append(btn1, del);
         row.append(info, act);
         el.appendChild(row);
       }
+      renderTawbaAdhkar();
     }
+
+    const TAWBA_ADHKAR = [
+      {
+        id: 'sayyid',
+        title: 'سيد الاستغفار (رواه البخاري)',
+        text: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.',
+        note: 'من قالها موقناً بها فمات من يومه دخل الجنة'
+      },
+      {
+        id: 'azim',
+        title: 'الاستغفار الجامع',
+        text: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ.',
+        note: 'غُفر له وإن كان فرّ من الزحف'
+      },
+      {
+        id: 'yunus',
+        title: 'دعاء ذي النون (سيدنا يونس)',
+        text: 'لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ.',
+        note: 'لم يدعُ بها مسلم في شيء قط إلا استجاب الله له'
+      },
+      {
+        id: 'tawab',
+        title: 'دعاء التوبة المأثور',
+        text: 'رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ.',
+        note: 'كان النبي ﷺ يقولها في المجلس الواحد مائة مرة'
+      }
+    ];
+    function renderTawbaAdhkar() {
+      const box = document.getElementById('tawbaAdhkar');
+      if (!box) return;
+      const counts = (state._tawba && typeof state._tawba === 'object') ? state._tawba : {};
+      box.innerHTML = TAWBA_ADHKAR.map(a => {
+        const c = Number(counts[a.id] || 0);
+        return `<div class="ta-card ${c > 0 ? 'done' : ''}">
+          <span class="ta-t">${a.title}</span>
+          <div class="ta-q">${a.text}</div>
+          <div class="ta-f">
+            <small>${a.note}</small>
+            <button type="button" class="istighfar-btn" data-tawba="${a.id}">${c > 0 ? `✓ قلتها (${ar(c)})` : '✓ قلتها'}</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    document.getElementById('tawbaAdhkar').onclick = e => {
+      const b = e.target.closest('[data-tawba]'); if (!b) return;
+      const id = b.dataset.tawba;
+      if (!state._tawba || typeof state._tawba !== 'object') state._tawba = {};
+      state._tawba[id] = Number(state._tawba[id] || 0) + 1;
+      save(); renderTawbaAdhkar();
+    };
 
     /* ---------- Advice Section Data (Daily Random + Read Check) ---------- */
     const ADVICES = [
