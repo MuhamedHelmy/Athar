@@ -2114,6 +2114,113 @@
       color: var(--gold);
       font-weight: 700;
     }
+    .tm-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+      padding: 5px;
+      border-radius: 15px;
+      background: rgba(0, 0, 0, .25);
+      border: 1px solid var(--line2);
+    }
+    .tm-tab {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .18s ease;
+      text-align: center;
+    }
+    .tm-tab.active {
+      background: linear-gradient(135deg, rgba(232, 199, 122, .22), rgba(52, 199, 150, .14));
+      border-color: rgba(232, 199, 122, .45);
+      color: var(--gold);
+    }
+    .azkar-reader {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .az-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .az-card {
+      background: linear-gradient(155deg, rgba(16, 46, 36, .82), rgba(8, 25, 20, .92));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .az-title {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 99px;
+      background: rgba(232, 199, 122, .14);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .az-text {
+      font-family: "Amiri", "IBM Plex Sans Arabic", serif;
+      font-size: 22px;
+      line-height: 1.95;
+      color: #f6f3e8;
+      margin-bottom: 10px;
+    }
+    .az-virtue {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      padding-top: 10px;
+      border-top: 1px solid var(--line2);
+    }
+    .az-count-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 2px solid rgba(52, 199, 150, .45);
+      background: linear-gradient(135deg, rgba(52, 199, 150, .2), rgba(29, 143, 104, .32));
+      color: #fff;
+      font: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform .1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .az-count-btn:active { transform: scale(.97) }
+    .az-count-btn.done {
+      background: rgba(52, 199, 150, .14);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .az-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    @media (max-width:600px) {
+      .tm-tab { font-size: 11.5px; padding: 8px 4px }
+      .az-text { font-size: 19px; line-height: 1.85 }
+    }
     @media (max-width:900px) {
       .tasbih-shell { gap: 10px; padding: 2px 0 6px }
       .tasbih-top { padding: 11px 10px; gap: 7px; border-radius: 15px }
@@ -3394,16 +3501,23 @@
             <div class="advice-list" id="knowledgeList"></div>
           </section>
 
-          <!-- Electronic Animated Misbaha (Public + Synced per Day in Neon) -->
+          <!-- Electronic Animated Misbaha + Morning/Evening Adhkar (Public + Synced per Day in Neon) -->
           <section class="card view-pane hidden" id="sec-tasbih">
             <div class="card-h">
               <div>
                 <h3>📿 المسبحة والأذكار</h3>
-                <span style="font-size:12px;color:var(--muted)">سبّح واذكر الله براحتك — يتصفّر مع اليوم الجديد ويُحفظ تقدمك طوال اليوم</span>
+                <span style="font-size:12px;color:var(--muted)">اختر المسبحة الحرة أو أذكار الصباح والمساء كاملة مع العد التلقائي</span>
               </div>
               <span class="tag gold" id="tasbihTotalBadge">مجموع اليوم: ٠</span>
             </div>
-            <div class="tasbih-shell">
+
+            <div class="tm-tabs" id="tmTabs">
+              <button type="button" class="tm-tab active" data-tmode="misbaha">📿 المسبحة</button>
+              <button type="button" class="tm-tab" data-tmode="sabah">☀️ أذكار الصباح</button>
+              <button type="button" class="tm-tab" data-tmode="masaa">🌙 أذكار المساء</button>
+            </div>
+
+            <div class="tasbih-shell" id="tasbihPane">
               <div class="tasbih-top">
                 <button type="button" class="t-nav-btn" id="tPrevBtn" aria-label="الذكر السابق" title="الذكر السابق">▶</button>
                 <div class="t-dhikr-box">
@@ -3442,6 +3556,25 @@
               </div>
 
               <div class="tasbih-chips" id="tasbihChips"></div>
+            </div>
+
+            <div class="azkar-reader hidden" id="azkarPane">
+              <div class="az-head">
+                <span class="tag gold" id="azStepTxt">الذكر ١ من ١٤</span>
+                <span style="font-size:12px;color:var(--emerald);font-weight:700" id="azDoneTxt">مكتمل: ٠ / ١٤</span>
+              </div>
+              <div class="bar" style="margin:0"><i id="azBar" style="width:0%"></i></div>
+              <div class="az-card">
+                <div class="az-title" id="azTitle">—</div>
+                <div class="az-text" id="azText">—</div>
+                <div class="az-virtue" id="azVirtue">—</div>
+              </div>
+              <button type="button" class="az-count-btn" id="azCountBtn">اضغط للعد · ٠ / ٣</button>
+              <div class="az-nav">
+                <button type="button" class="shuffle-btn" id="azPrevBtn">▶ الذكر السابق</button>
+                <button type="button" class="shuffle-btn" id="azResetBtn">↺ إعادة</button>
+                <button type="button" class="shuffle-btn" id="azNextBtn">الذكر التالي ◀</button>
+              </div>
             </div>
           </section>
 
@@ -6345,6 +6478,7 @@
       if (map[item.id] === item.target) toast(`✨ ما شاء الله! أتممت ${ar(item.target)} من «${item.short}»`);
       save();
       renderTasbih();
+
     };
     document.getElementById('tNextBtn').onclick = () => { tasbihIdx = (tasbihIdx + 1) % TASBIH_LIST.length; renderTasbih(); };
     document.getElementById('tPrevBtn').onclick = () => { tasbihIdx = (tasbihIdx - 1 + TASBIH_LIST.length) % TASBIH_LIST.length; renderTasbih(); };
@@ -6354,14 +6488,136 @@
       map[item.id] = 0;
       save();
       renderTasbih();
+
       toast('↺ تم تصفير عدّاد هذا الذكر');
     };
     document.getElementById('tasbihChips').onclick = e => {
       const b = e.target.closest('[data-tidx]'); if (!b) return;
       tasbihIdx = Number(b.dataset.tidx);
       renderTasbih();
+
     };
     renderTasbih();
+
+    /* ---------- Complete Morning & Evening Adhkar (Auto-Advance + Neon Daily Sync) ---------- */
+    const AZKAR_COMMON_TOP = [
+      { id: 'kursi', title: 'آية الكرسي', count: 1, text: '﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾', virtue: 'من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح — رواه النسائي وصححه الألباني' },
+      { id: 'ikhlas', title: 'سورة الإخلاص', count: 3, text: '﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴾', virtue: 'من قالها مع المعوذتين ثلاثاً حين يصبح وحين يمسي كفته من كل شيء — رواه أبو داود والترمذي' },
+      { id: 'falaq', title: 'سورة الفلق', count: 3, text: '﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴾', virtue: 'ثلاث مرات صباحاً ومساءً — حصنٌ من الحسد والشرور' },
+      { id: 'nas', title: 'سورة الناس', count: 3, text: '﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ ﴾', virtue: 'ثلاث مرات صباحاً ومساءً — تكفيك من كل شيء بإذن الله' },
+    ];
+    const AZKAR_COMMON_MID = [
+      { id: 'sayyid', title: 'سيد الاستغفار', count: 1, text: 'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت.', virtue: 'من قالها موقناً بها فمات من يومه أو ليلته دخل الجنة — صحيح البخاري' },
+      { id: 'afiya_body', title: 'دعاء العافية في البدن', count: 3, text: 'اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت. اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت.', virtue: 'ثلاث مرات — رواه أبو داود وحسّنه الألباني' },
+      { id: 'afw_afiya', title: 'سؤال العفو والعافية', count: 1, text: 'اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي وآمن روعاتي، اللهم احفظني من بين يدي ومن خلفي وعن يميني وعن شمالي ومن فوقي، وأعوذ بعظمتك أن أُغتال من تحتي.', virtue: 'لم يكن النبي ﷺ يدع هؤلاء الدعوات حين يصبح وحين يمسي — رواه أبو داود وابن ماجه' },
+      { id: 'bismillah_3', title: 'التحصين بسم الله', count: 3, text: 'بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.', virtue: 'من قالها ثلاثاً لم يضره شيء — رواه أبو داود والترمذي' },
+      { id: 'raditu', title: 'الرضا بالله والإسلام', count: 3, text: 'رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.', virtue: 'كان حقاً على الله أن يرضيه يوم القيامة — رواه أبو داود وأحمد' },
+      { id: 'hayy_qayyum', title: 'دعاء يا حي يا قيوم', count: 1, text: 'يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين.', virtue: 'رواه النسائي والحاكم وحسّنه الألباني' },
+      { id: 'subhan_100', title: 'سبحان الله وبحمده', count: 100, text: 'سبحان الله وبحمده.', virtue: 'لم يأتِ أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثل ما قال أو زاد عليه — صحيح مسلم' },
+    ];
+    const AZKAR_SETS = {
+      sabah: [
+        ...AZKAR_COMMON_TOP,
+        { id: 's_mulk', title: 'أصبحنا وأصبح الملك لله', count: 1, text: 'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، ربِّ أعوذ بك من الكسل وسوء الكِبَر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر.', virtue: 'صحيح مسلم' },
+        { id: 's_bika', title: 'اللهم بك أصبحنا', count: 1, text: 'اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.', virtue: 'سنن الترمذي وأبي داود' },
+        ...AZKAR_COMMON_MID.slice(0, 6),
+        { id: 's_ilm', title: 'سؤال العلم النافع والرزق الطيب', count: 1, text: 'اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.', virtue: 'يُقال بعد صلاة الفجر وفي الصباح — رواه ابن ماجه وصححه الألباني' },
+        AZKAR_COMMON_MID[6],
+      ],
+      masaa: [
+        ...AZKAR_COMMON_TOP,
+        { id: 'm_mulk', title: 'أمسينا وأمسى الملك لله', count: 1, text: 'أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها، ربِّ أعوذ بك من الكسل وسوء الكِبَر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر.', virtue: 'صحيح مسلم' },
+        { id: 'm_bika', title: 'اللهم بك أمسينا', count: 1, text: 'اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.', virtue: 'سنن الترمذي وأبي داود' },
+        ...AZKAR_COMMON_MID.slice(0, 6),
+        { id: 'm_kalimat', title: 'أعوذ بكلمات الله التامات', count: 3, text: 'أعوذ بكلمات الله التامات من شر ما خلق.', virtue: 'من قالها حين يمسي ثلاثاً لم تضره حُمَة (لدغة) تلك الليلة — صحيح مسلم' },
+        AZKAR_COMMON_MID[6],
+      ],
+    };
+
+    let tasbihMode = 'misbaha'; // 'misbaha' | 'sabah' | 'masaa'
+    let azIdx = { sabah: 0, masaa: 0 };
+    function getAzMap(mode) {
+      const k = mode === 'sabah' ? '_azkar_sabah' : '_azkar_masaa';
+      if (!state[k] || typeof state[k] !== 'object') state[k] = {};
+      return state[k];
+    }
+    function setTasbihMode(mode) {
+      tasbihMode = mode;
+      document.querySelectorAll('#tmTabs .tm-tab').forEach(b => b.classList.toggle('active', b.dataset.tmode === mode));
+      document.getElementById('tasbihPane').classList.toggle('hidden', mode !== 'misbaha');
+      document.getElementById('azkarPane').classList.toggle('hidden', mode === 'misbaha');
+      if (mode !== 'misbaha') renderAzkar();
+      else renderTasbih();
+    }
+    document.getElementById('tmTabs').onclick = e => {
+      const b = e.target.closest('[data-tmode]'); if (b) setTasbihMode(b.dataset.tmode);
+    };
+    function renderAzkar() {
+      if (tasbihMode === 'misbaha') return;
+      const list = AZKAR_SETS[tasbihMode];
+      const map = getAzMap(tasbihMode);
+      const i = azIdx[tasbihMode] || 0;
+      const item = list[i];
+      const cur = Number(map[item.id] || 0);
+      const isDone = cur >= item.count;
+      const doneTotal = list.filter(x => Number(map[x.id] || 0) >= x.count).length;
+      document.getElementById('azStepTxt').textContent = `الذكر ${ar(i + 1)} من ${ar(list.length)}`;
+      document.getElementById('azDoneTxt').textContent = `مكتمل: ${ar(doneTotal)} / ${ar(list.length)}`;
+      document.getElementById('azBar').style.width = Math.round((doneTotal / list.length) * 100) + '%';
+      document.getElementById('azTitle').textContent = `${item.title} (${ar(item.count)} ${item.count === 1 ? 'مرة' : 'مرات'})`;
+      document.getElementById('azText').textContent = item.text;
+      document.getElementById('azVirtue').textContent = '📌 ' + item.virtue;
+      const btn = document.getElementById('azCountBtn');
+      btn.classList.toggle('done', isDone);
+      btn.textContent = isDone
+        ? (i < list.length - 1 ? '✓ اكتمل هذا الذكر — اضغط للتالي ◀' : '🎉 ما شاء الله! أتممت جميع الأذكار ✓')
+        : `اضغط للعد · ${ar(cur)} / ${ar(item.count)}`;
+    }
+    document.getElementById('azCountBtn').onclick = () => {
+      const list = AZKAR_SETS[tasbihMode];
+      const map = getAzMap(tasbihMode);
+      const i = azIdx[tasbihMode] || 0;
+      const item = list[i];
+      const cur = Number(map[item.id] || 0);
+      if (cur >= item.count) {
+        if (i < list.length - 1) { azIdx[tasbihMode] = i + 1; renderAzkar(); }
+        return;
+      }
+      map[item.id] = cur + 1;
+      if (navigator.vibrate) navigator.vibrate(15);
+      const finishedNow = map[item.id] >= item.count;
+      const allDone = list.every(x => Number(map[x.id] || 0) >= x.count);
+      if (allDone) {
+        if (tasbihMode === 'sabah' && !state.sabah) { state.sabah = true; renderDeeds(false); lastP = renderStats(); }
+        if (tasbihMode === 'masaa' && !state.masaa) { state.masaa = true; renderDeeds(false); lastP = renderStats(); }
+        confetti();
+        toast(tasbihMode === 'sabah' ? '☀️ ما شاء الله! أتممت أذكار الصباح كاملة وتم تسجيلها في يومك' : '🌙 ما شاء الله! أتممت أذكار المساء كاملة وتم تسجيلها في يومك');
+      } else if (finishedNow && i < list.length - 1) {
+        // Auto-advance smoothly to the next dhikr!
+        setTimeout(() => { azIdx[tasbihMode] = i + 1; renderAzkar(); }, 220);
+      }
+      save();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
+      renderAzkar();
+    };
+    document.getElementById('azNextBtn').onclick = () => {
+      const list = AZKAR_SETS[tasbihMode];
+      azIdx[tasbihMode] = ((azIdx[tasbihMode] || 0) + 1) % list.length;
+      renderAzkar();
+    };
+    document.getElementById('azPrevBtn').onclick = () => {
+      const list = AZKAR_SETS[tasbihMode];
+      azIdx[tasbihMode] = ((azIdx[tasbihMode] || 0) - 1 + list.length) % list.length;
+      renderAzkar();
+    };
+    document.getElementById('azResetBtn').onclick = () => {
+      const list = AZKAR_SETS[tasbihMode];
+      const map = getAzMap(tasbihMode);
+      const item = list[azIdx[tasbihMode] || 0];
+      map[item.id] = 0;
+      save();
+      renderAzkar();
+    };
 
     renderQada();
 
