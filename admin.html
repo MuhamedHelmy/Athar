@@ -191,6 +191,45 @@
       text-align: center;
       margin-top: 8px;
     }
+    .del-btn {
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(248, 113, 113, .4);
+      background: rgba(248, 113, 113, .12);
+      color: #fca5a5;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .del-btn:hover { background: rgba(248, 113, 113, .25); border-color: #f87171 }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 10, 8, .75);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: grid }
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(160deg, rgba(16, 46, 36, .96), rgba(7, 22, 18, .98));
+      border: 1px solid rgba(248, 113, 113, .4);
+      border-radius: 20px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+    }
+    .modal-card h3 { font-family: "Reem Kufi"; font-size: 19px; color: #fca5a5; margin: 6px 0 8px }
+    .modal-card p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 16px }
+    .modal-acts { display: flex; gap: 8px }
+    .modal-acts button { flex: 1; padding: 10px 12px; border-radius: 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer }
+    .m-cancel { border: 1px solid var(--line); background: rgba(255, 255, 255, .05); color: var(--text) }
+    .m-confirm { border: 0; background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff }
   </style>
 </head>
 
@@ -319,6 +358,7 @@
                 <th>البريد</th>
                 <th>الرسالة</th>
                 <th>الوقت</th>
+                <th>إجراء</th>
               </tr>
             </thead>
             <tbody id="fbTbody"></tbody>
@@ -327,6 +367,19 @@
       </section>
 
       <p class="note">🔒 الخصوصية محفوظة: هذه اللوحة تعرض أرقاماً وإحصائيات عامة فقط ولا تعرض أي ذنوب أو صلوات قضاء أو تفاصيل أعمال المستخدمين.</p>
+    </div>
+  </div>
+
+  <!-- Custom Delete Confirmation Modal -->
+  <div class="modal-bg" id="delModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="font-size:30px">🗑️</div>
+      <h3>تأكيد حذف الرسالة</h3>
+      <p>هل أنت متأكد أنك تريد حذف هذه الرسالة نهائياً من لوحة الإدارة وقاعدة البيانات؟</p>
+      <div class="modal-acts">
+        <button type="button" class="m-cancel" id="delCancelBtn">إلغاء</button>
+        <button type="button" class="m-confirm" id="delConfirmBtn">نعم، احذفها 🗑️</button>
+      </div>
     </div>
   </div>
 
@@ -432,9 +485,39 @@
             <td style="color:var(--muted)">${esc(f.email)}</td>
             <td style="white-space:normal;min-width:240px;line-height:1.6">${esc(f.message)}</td>
             <td>${fmtDate(f.created_at)}</td>
+            <td><button type="button" class="del-btn" data-del-fb="${f.id}">🗑️ مسح</button></td>
           </tr>`).join('')
-        : '<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا توجد رسائل أو مقترحات بعد</td></tr>';
+        : '<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد رسائل أو مقترحات بعد</td></tr>';
     }
+
+    let pendingDelId = null;
+    const delModal = document.getElementById('delModal');
+    document.getElementById('fbTbody').onclick = e => {
+      const btn = e.target.closest('[data-del-fb]'); if (!btn) return;
+      pendingDelId = Number(btn.dataset.delFb);
+      delModal.classList.add('open');
+    };
+    document.getElementById('delCancelBtn').onclick = () => { pendingDelId = null; delModal.classList.remove('open'); };
+    delModal.onclick = e => { if (e.target === delModal) { pendingDelId = null; delModal.classList.remove('open'); } };
+    document.getElementById('delConfirmBtn').onclick = async () => {
+      if (!pendingDelId) return;
+      const btn = document.getElementById('delConfirmBtn');
+      btn.disabled = true; btn.textContent = 'جاري الحذف…';
+      try {
+        const r = await fetch('/api/admin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'delete_feedback', id: pendingDelId }),
+        });
+        if (r.ok) {
+          pendingDelId = null;
+          delModal.classList.remove('open');
+          await loadDashboard();
+        }
+      } finally {
+        btn.disabled = false; btn.textContent = 'نعم، احذفها 🗑️';
+      }
+    };
 
     document.getElementById('loginForm').onsubmit = async e => {
       e.preventDefault();

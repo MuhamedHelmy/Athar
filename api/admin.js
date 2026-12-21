@@ -128,6 +128,18 @@ export async function POST(request) {
       return json({ ok: true });
     }
 
+    if (body.action === 'delete_feedback') {
+      const cookies = parseCookies(request);
+      const session = verifyToken(cookies[ADMIN_COOKIE]);
+      if (!session) return json({ error: 'غير مصرّح' }, 401);
+      const id = Number(body.id || 0);
+      if (!Number.isInteger(id) || id <= 0) return json({ error: 'معرّف غير صالح' }, 400);
+      await ensureSchema();
+      const sql = getSql();
+      await sql`DELETE FROM feedback_messages WHERE id = ${id}`;
+      return json({ ok: true });
+    }
+
     if (body.action === 'logout') {
       return json({ ok: true }, 200, { 'Set-Cookie': makeAdminCookie('', request) });
     }
