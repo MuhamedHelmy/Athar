@@ -203,6 +203,42 @@
       cursor: pointer;
     }
     .del-btn:hover { background: rgba(248, 113, 113, .25); border-color: #f87171 }
+    .view-btn {
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: rgba(232, 199, 122, .12);
+      color: var(--gold);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .view-btn:hover { background: rgba(232, 199, 122, .22); border-color: var(--gold) }
+    .fb-preview {
+      max-width: 320px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+      color: #e6f0ec;
+    }
+    .fb-preview:hover { color: var(--gold) }
+    .fb-full-body {
+      text-align: right;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, .28);
+      border: 1px solid var(--line2);
+      color: #f3f7f5;
+      font-size: 14.5px;
+      line-height: 1.9;
+      margin: 12px 0 16px;
+    }
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -370,6 +406,25 @@
     </div>
   </div>
 
+  <!-- Message Full Details Modal -->
+  <div class="modal-bg" id="viewFbModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:520px;border-color:var(--line);text-align:right">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+        <span class="badge gold" id="vFbType">—</span>
+        <small style="color:var(--muted)" id="vFbDate">—</small>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)">
+        <span>📧 البريد: <b id="vFbEmail" style="color:var(--text)">—</b></span>
+        <button type="button" class="view-btn" id="vFbCopyEmail">📋 نسخ البريد</button>
+      </div>
+      <div class="fb-full-body" id="vFbMsg">—</div>
+      <div class="modal-acts">
+        <button type="button" class="m-cancel" id="vFbClose">إغلاق</button>
+        <button type="button" class="m-confirm" id="vFbDel">🗑️ مسح الرسالة</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Custom Delete Confirmation Modal -->
   <div class="modal-bg" id="delModal" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -478,21 +533,52 @@
         : '<tr><td colspan="10" style="text-align:center;color:var(--muted)">لا يوجد مستخدمون مسجّلون بعد</td></tr>';
 
       const fbs = data.feedbackList || [];
+      window._fbList = fbs;
       const fbLabel = t => t === 'bug' ? '🛠️ مشكلة' : t === 'suggestion' ? '💡 اقتراح' : '💬 ملاحظة';
       document.getElementById('fbTbody').innerHTML = fbs.length
         ? fbs.map(f => `<tr>
             <td><span class="badge gold">${fbLabel(f.type)}</span></td>
             <td style="color:var(--muted)">${esc(f.email)}</td>
-            <td style="white-space:normal;min-width:240px;line-height:1.6">${esc(f.message)}</td>
+            <td><div class="fb-preview" data-view-fb="${f.id}" title="اضغط لعرض الرسالة كاملة">${esc(f.message)}</div></td>
             <td>${fmtDate(f.created_at)}</td>
-            <td><button type="button" class="del-btn" data-del-fb="${f.id}">🗑️ مسح</button></td>
+            <td><div style="display:flex;gap:6px"><button type="button" class="view-btn" data-view-fb="${f.id}">👁️ عرض</button><button type="button" class="del-btn" data-del-fb="${f.id}">🗑️ مسح</button></div></td>
           </tr>`).join('')
         : '<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد رسائل أو مقترحات بعد</td></tr>';
     }
 
     let pendingDelId = null;
+    let viewingFb = null;
     const delModal = document.getElementById('delModal');
+    const viewFbModal = document.getElementById('viewFbModal');
+    const fbLabelText = t => t === 'bug' ? '🛠️ إبلاغ عن مشكلة' : t === 'suggestion' ? '💡 اقتراح إضافة' : '💬 ملاحظة عامة';
+    function openFbView(id) {
+      const f = (window._fbList || []).find(x => Number(x.id) === Number(id));
+      if (!f) return;
+      viewingFb = f;
+      document.getElementById('vFbType').textContent = fbLabelText(f.type);
+      document.getElementById('vFbDate').textContent = fmtDate(f.created_at);
+      document.getElementById('vFbEmail').textContent = f.email || '—';
+      document.getElementById('vFbMsg').textContent = f.message || '';
+      viewFbModal.classList.add('open');
+    }
+    document.getElementById('vFbClose').onclick = () => viewFbModal.classList.remove('open');
+    viewFbModal.onclick = e => { if (e.target === viewFbModal) viewFbModal.classList.remove('open'); };
+    document.getElementById('vFbCopyEmail').onclick = () => {
+      if (!viewingFb?.email) return;
+      navigator.clipboard?.writeText(viewingFb.email).catch(() => {});
+      const b = document.getElementById('vFbCopyEmail');
+      b.textContent = '✓ تم النسخ';
+      setTimeout(() => b.textContent = '📋 نسخ البريد', 1600);
+    };
+    document.getElementById('vFbDel').onclick = () => {
+      if (!viewingFb) return;
+      pendingDelId = Number(viewingFb.id);
+      viewFbModal.classList.remove('open');
+      delModal.classList.add('open');
+    };
     document.getElementById('fbTbody').onclick = e => {
+      const vb = e.target.closest('[data-view-fb]');
+      if (vb) { openFbView(vb.dataset.viewFb); return; }
       const btn = e.target.closest('[data-del-fb]'); if (!btn) return;
       pendingDelId = Number(btn.dataset.delFb);
       delModal.classList.add('open');
