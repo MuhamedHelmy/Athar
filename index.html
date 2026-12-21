@@ -2309,25 +2309,65 @@
     }
     .adhan-float-stop {
       position: fixed;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: 0;
+      left: 0;
+      right: 0;
       z-index: 9999;
       display: none;
       align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 99px;
-      border: 1px solid rgba(255, 138, 122, .6);
-      background: linear-gradient(135deg, #7a1f18, #4d120e);
-      color: #fff;
-      font: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, .6);
-      cursor: pointer;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      padding-top: max(10px, env(safe-area-inset-top));
+      background: linear-gradient(135deg, rgba(13, 42, 33, .97), rgba(7, 22, 18, .98));
+      border-bottom: 1px solid rgba(232, 199, 122, .35);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .55);
+      color: var(--text);
     }
-    .adhan-float-stop.show { display: inline-flex }
+    .adhan-float-stop.show { display: flex }
+    .adhan-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .adhan-bar-info b {
+      font-size: 13px;
+      color: var(--gold);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .adhan-bar-info small {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+    .adhan-bar-acts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: none;
+    }
+    .adhan-bar-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .06);
+      color: var(--text);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .adhan-bar-btn.stop {
+      border-color: rgba(255, 138, 122, .45);
+      background: rgba(192, 57, 43, .25);
+      color: #ffb4a8;
+    }
 
     .confetti {
       position: fixed;
@@ -3398,7 +3438,19 @@
     </div>
   </div>
 
-  <button type="button" class="adhan-float-stop" id="adhanFloatStop">🔇 إيقاف صوت الأذان الآن</button>
+  <div class="adhan-float-stop" id="adhanFloatStop" role="region" aria-label="شريط التحكم في الأذان">
+    <div class="adhan-bar-info">
+      <span style="font-size:20px">🕌</span>
+      <div>
+        <b id="adhanBarTitle">جاري تشغيل الأذان</b>
+        <small>الشيخ حمد الدغريري</small>
+      </div>
+    </div>
+    <div class="adhan-bar-acts">
+      <button type="button" class="adhan-bar-btn" id="adhanBarOpen">📖 الأذكار</button>
+      <button type="button" class="adhan-bar-btn stop" id="adhanBarStop">🔇 إيقاف</button>
+    </div>
+  </div>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -4465,6 +4517,7 @@
         if (!user) return;
         currentUser = user;
         refreshAuthLocks();
+        if (typeof syncAdhanPrefForUser === 'function') syncAdhanPrefForUser();
         const firstName = user.name.trim().split(/\s+/)[0] || user.name;
         setGreet(firstName);
         const area = document.getElementById('authArea');
@@ -4627,9 +4680,15 @@
     adhanAudio.preload = 'none';
     adhanAudio.playsInline = true;
     adhanAudio.volume = 0.5;
-    let adhanEnabled = localStorage.getItem('baqiyat-adhan-on') !== '0';
+    let adhanEnabled = false;
     let lastFiredAdhan = '';
     let adhanIsActive = false;
+    function adhanStorageKey() { return currentUser ? ('baqiyat-adhan-u' + currentUser.id) : null; }
+    function syncAdhanPrefForUser() {
+      if (!currentUser) { adhanEnabled = false; }
+      else { adhanEnabled = localStorage.getItem(adhanStorageKey()) !== '0'; }
+      if (typeof updateAdhanUI === 'function') updateAdhanUI();
+    }
 
     (function initPrayers() {
       const savedLoc = JSON.parse(localStorage.getItem('baqiyat-loc') || 'null');
@@ -4647,21 +4706,29 @@
     const adhanFloatStop = document.getElementById('adhanFloatStop');
 
     function updateAdhanUI() {
+      if (!currentUser) {
+        adhanToggleBtn.textContent = '🔕 الأذان التلقائي (يتفعّل بتسجيل الدخول)';
+        adhanToggleBtn.classList.add('off');
+        return;
+      }
       adhanToggleBtn.textContent = adhanEnabled ? '🔔 الأذان التلقائي: مفعّل' : '🔕 الأذان التلقائي: مغلق';
       adhanToggleBtn.classList.toggle('off', !adhanEnabled);
     }
     updateAdhanUI();
 
     adhanToggleBtn.onclick = () => {
+      if (!currentUser) { toast('🔒 سجّل دخولك لتفعيل الأذان التلقائي'); return; }
       adhanEnabled = !adhanEnabled;
-      localStorage.setItem('baqiyat-adhan-on', adhanEnabled ? '1' : '0');
+      localStorage.setItem(adhanStorageKey(), adhanEnabled ? '1' : '0');
       updateAdhanUI();
       if (!adhanEnabled) stopAdhan();
       toast(adhanEnabled ? '🔔 تم تفعيل الأذان التلقائي' : '🔕 تم إيقاف الأذان التلقائي');
     };
     function startAdhan(prayerName) {
       adhanIsActive = true;
-      document.getElementById('adhanTitle').textContent = prayerName ? `🕌 حان الآن موعد أذان ${prayerName}` : '🕌 الأذان — ردّد مع المؤذن';
+      const t = prayerName ? `🕌 حان الآن موعد أذان ${prayerName}` : '🕌 الأذان — ردّد مع المؤذن';
+      document.getElementById('adhanTitle').textContent = t;
+      document.getElementById('adhanBarTitle').textContent = prayerName ? `جاري تشغيل أذان ${prayerName}` : 'جاري تشغيل الأذان';
       adhanManualBtn.style.display = 'none';
       adhanStatusTxt.textContent = 'جاري تشغيل الأذان الآن… استمع وردّد مع المؤذن';
       adhanModal.classList.add('open');
@@ -4690,7 +4757,8 @@
     };
     adhanAudio.onpause = () => { if (!adhanIsActive) adhanFloatStop.classList.remove('show'); };
     adhanAudio.onended = () => stopAdhan();
-    adhanFloatStop.onclick = stopAdhan;
+    document.getElementById('adhanBarStop').onclick = stopAdhan;
+    document.getElementById('adhanBarOpen').onclick = () => adhanModal.classList.add('open');
     adhanManualBtn.onclick = () => {
       adhanIsActive = true;
       if (!adhanAudio.src) adhanAudio.src = ADHAN_AUDIO_URL;
@@ -4711,7 +4779,7 @@
       document.getElementById('liveClock').textContent = '🕒 ' + fmtHM(n.getHours(), n.getMinutes(), n.getSeconds());
       // Auto-trigger Adhan ONLY after live timings load and at exact prayer minute (excluding Sunrise)
       const nowHM = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
-      if (adhanEnabled && prayersReady && n.getSeconds() <= 10) {
+      if (currentUser && adhanEnabled && prayersReady && n.getSeconds() <= 10) {
         const hit = PRAYERS.find(([nm, t]) => nm !== 'الشروق' && t === nowHM);
         if (hit) {
           const key = TODAY + '-' + hit[0];
