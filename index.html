@@ -2143,7 +2143,7 @@
       color: var(--gold);
     }
     .azkar-reader {
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -2157,28 +2157,28 @@
       flex-wrap: wrap;
     }
     .az-card {
-      background: linear-gradient(155deg, rgba(16, 46, 36, .82), rgba(8, 25, 20, .92));
+      background: linear-gradient(155deg, rgba(16, 46, 36, .85), rgba(8, 25, 20, .94));
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 18px 16px;
+      padding: 20px 18px;
       text-align: center;
     }
     .az-title {
       display: inline-block;
-      padding: 3px 11px;
+      padding: 4px 12px;
       border-radius: 99px;
       background: rgba(232, 199, 122, .14);
       color: var(--gold);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .az-text {
       font-family: "Amiri", "IBM Plex Sans Arabic", serif;
-      font-size: 22px;
-      line-height: 1.95;
+      font-size: 23px;
+      line-height: 2;
       color: #f6f3e8;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .az-virtue {
       font-size: 12.5px;
@@ -2191,8 +2191,8 @@
       width: 100%;
       padding: 15px 18px;
       border-radius: 16px;
-      border: 2px solid rgba(52, 199, 150, .45);
-      background: linear-gradient(135deg, rgba(52, 199, 150, .2), rgba(29, 143, 104, .32));
+      border: 2px solid rgba(52, 199, 150, .48);
+      background: linear-gradient(135deg, rgba(52, 199, 150, .22), rgba(29, 143, 104, .35));
       color: #fff;
       font: inherit;
       font-size: 17px;
@@ -2202,9 +2202,10 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      transition: transform .1s ease;
+      transition: transform .1s ease, box-shadow .18s ease;
       -webkit-tap-highlight-color: transparent;
     }
+    .az-count-btn:hover { box-shadow: 0 8px 24px rgba(52, 199, 150, .22) }
     .az-count-btn:active { transform: scale(.97) }
     .az-count-btn.done {
       background: rgba(52, 199, 150, .14);
@@ -2212,14 +2213,22 @@
       color: var(--emerald);
     }
     .az-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       gap: 8px;
+      align-items: center;
     }
+    .az-nav button { justify-content: center; width: 100% }
     @media (max-width:600px) {
-      .tm-tab { font-size: 11.5px; padding: 8px 4px }
-      .az-text { font-size: 19px; line-height: 1.85 }
+      .tm-tabs { gap: 4px; padding: 4px; margin-bottom: 10px }
+      .tm-tab { font-size: 11px; padding: 9px 4px; white-space: nowrap }
+      .azkar-reader { gap: 10px }
+      .az-card { padding: 14px 12px; border-radius: 15px }
+      .az-text { font-size: 18.5px; line-height: 1.85; max-height: 42vh; overflow-y: auto; padding-inline: 2px }
+      .az-virtue { font-size: 11.5px; padding-top: 8px }
+      .az-count-btn { padding: 14px 14px; font-size: 15.5px; border-radius: 14px }
+      .az-nav { gap: 6px }
+      .az-nav .shuffle-btn { padding: 8px 6px; font-size: 11.5px }
     }
     @media (max-width:900px) {
       .tasbih-shell { gap: 10px; padding: 2px 0 6px }
@@ -3554,8 +3563,6 @@
                 <button type="button" class="shuffle-btn" id="tResetBtn">↺ تصفير هذا الذكر</button>
                 <span style="font-size:12px;color:var(--muted)" id="tRoundHint"></span>
               </div>
-
-              <div class="tasbih-chips" id="tasbihChips"></div>
             </div>
 
             <div class="azkar-reader hidden" id="azkarPane">
@@ -4138,6 +4145,8 @@
       { id: 'witr', cat: 'salah', icon: 'moon', t: 'قيام الليل والوتر (ولو ركعتين)', d: 'ولو بركعتين على الأقل بعد العشاء، والأفضل في الثلث الأخير من الليل', pts: 20, badge: 'أساسي يومياً' },
       { id: 'wudu_dhikr', cat: 'dhikr', icon: 'star', t: 'التسمية قبل الوضوء والذكر بعده', d: '«أشهد أن لا إله إلا الله… اللهم اجعلني من التوابين واجعلني من المتطهرين»', pts: 15, badge: 'أساسي يومياً' },
       { id: 'exit_dua', cat: 'dhikr', icon: 'dawn', t: 'دعاء الخروج من المنزل', d: '«بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله»', pts: 10, badge: 'أساسي يومياً' },
+      { id: 'after_salah', cat: 'dhikr', icon: 'mosque', t: 'ختم الصلاة (أذكار بعد السلام)', d: 'الاستغفار ثلاثاً + التسبيح ٣٣/٣٣/٣٣ + آية الكرسي بعد كل فرض', pts: 15, badge: 'أساسي يومياً' },
+      { id: 'sleep_dua', cat: 'dhikr', icon: 'moon', t: 'أذكار ودعاء ما قبل النوم', d: '«باسمك اللهم أموت وأحيا» + آية الكرسي والمعوذات قبل النوم', pts: 15, badge: 'أساسي يومياً' },
       { id: 'sabah', cat: 'dhikr', icon: 'sun', t: 'أذكار الصباح', d: 'حصنك من أول اليوم', pts: 10 },
       { id: 'masaa', cat: 'dhikr', icon: 'moon', t: 'أذكار المساء', d: 'لا يضرك شيء بإذن الله', pts: 10 },
       { id: 'wird', cat: 'quran', icon: 'book', t: 'وِرد القرآن اليومي', d: 'صفحات اليوم من خطة الختمة', pts: 3, target: 6, step: 1, unit: 'صفحة', btnLabel: '📖 قرأت صفحة' },
@@ -4203,7 +4212,7 @@
 
     function buildTodayDeeds(lvlIdx = currentLvlIdx) {
       const cfg = getLevelConfig(lvlIdx);
-      const STAGE1_IDS = new Set(['prayers5', 'gaze', 'sabah', 'masaa', 'wird']);
+      const STAGE1_IDS = new Set(['prayers5', 'gaze', 'exit_dua', 'after_salah', 'sleep_dua', 'sabah', 'masaa', 'wird']);
       const STAGE2_HIDE = new Set(['witr', 'listen_q']);
       const scaledCore = CORE_DEEDS
         .filter(d => lvlIdx === 0 ? STAGE1_IDS.has(d.id) : (lvlIdx === 1 ? !STAGE2_HIDE.has(d.id) : true))
@@ -4544,6 +4553,28 @@
           { t: '«اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ».' }
         ]
       },
+      after_salah: {
+        quote: '«مَن سبَّحَ اللهَ في دُبُرِ كلِّ صلاةٍ ثلاثاً وثلاثين، وحمدَ اللهَ ثلاثاً وثلاثين، وكبَّرَ اللهَ ثلاثاً وثلاثين، فتلك تسعةٌ وتسعون، وقال تمامَ المائةِ: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير؛ غُفِرَتْ خطاياه وإن كانت مثلَ زبدِ البحرِ» — صحيح مسلم',
+        label: 'ختم الصلاة بالترتيب (أذكار بعد السلام من الفريضة)',
+        items: [
+          { t: '١) «أستغفر الله، أستغفر الله، أستغفر الله — اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام» (صحيح مسلم).' },
+          { t: '٢) «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد» (متفق عليه).' },
+          { t: '٣) سبحان الله (٣٣)، والحمد لله (٣٣)، والله أكبر (٣٣)، وتمام المائة: «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير» (صحيح مسلم).' },
+          { t: '٤) قراءة آية الكرسي دُبُر كل صلاة مكتوبة — «لم يمنعه من دخول الجنة إلا أن يموت» (رواه النسائي وصححه الألباني).' },
+          { t: '٥) قراءة سورة الإخلاص والفلق والناس (مرة بعد كل صلاة، وثلاث مرات بعد الفجر والمغرب).' }
+        ]
+      },
+      sleep_dua: {
+        quote: '«كان النبي ﷺ إذا أوى إلى فراشه كل ليلة جمع كفّيه ثم نفث فيهما فقرأ فيهما: قل هو الله أحد، وقل أعوذ برب الفلق، وقل أعوذ برب الناس، ثم يمسح بهما ما استطاع من جسده يفعل ذلك ثلاث مرات» — صحيح البخاري',
+        label: 'أذكار ودعاء ما قبل النوم',
+        items: [
+          { t: '١) «باسمك اللهم أموت وأحيا» (صحيح البخاري).' },
+          { t: '٢) «باسمك ربي وضعت جنبي وبك أرفعه، إن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين» (متفق عليه).' },
+          { t: '٣) قراءة آية الكرسي (لا يزال عليك من الله حافظ ولا يقربك شيطان حتى تصبح — البخاري) وآخر آيتين من سورة البقرة (كفتاه — متفق عليه).' },
+          { t: '٤) النفث في الكفين وقراءة الإخلاص والفلق والناس ومسح الجسد (٣ مرات — البخاري).' },
+          { t: '٥) التسبيح عند النوم: سبحان الله (٣٣)، الحمد لله (٣٣)، الله أكبر (٣٤) (متفق عليه).' }
+        ]
+      },
       gaze: {
         quote: '﴿ قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ وَيَحْفَظُوا فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ۗ إِنَّ اللَّهَ خَبِيرٌ بِمَا يَصْنَعُونَ ﴾',
         label: 'خطوات عملية ليومك',
@@ -4813,14 +4844,16 @@
         if (nowM >= asrM && nowM <= magM) return { score: 98, bucket: 'now', hint: '🤲 الآن ساعة الاستجابة يوم الجمعة! ألحّ في الدعاء قبل المغرب' };
         return { score: 60, bucket: 'later', hint: '🤲 تحرَّ آخر ساعة قبل المغرب يوم الجمعة' };
       }
-      if (d.id === 'witr' || d.id === 'mulk') {
+      if (d.id === 'witr' || d.id === 'mulk' || d.id === 'sleep_dua') {
         if (nowM >= ishaM || nowM < fajrM) {
           return {
-            score: d.id === 'witr' ? 91 : 88,
+            score: d.id === 'sleep_dua' ? 93 : (d.id === 'witr' ? 91 : 88),
             bucket: 'now',
-            hint: d.id === 'witr'
-              ? '🌙 هدأ الليل الآن — صلِّ ولو ركعتين قيام ليل واختم يومك بالوتر'
-              : '📖 قبل أن تنام اقرأ سورة الملك فهي المانعة من عذاب القبر'
+            hint: d.id === 'sleep_dua'
+              ? '🛏️ قبل أن تنام لا تنسَ أذكار النوم وآية الكرسي والمعوذات لتحفظك حتى الصباح'
+              : (d.id === 'witr'
+                ? '🌙 هدأ الليل الآن — صلِّ ولو ركعتين قيام ليل واختم يومك بالوتر'
+                : '📖 قبل أن تنام اقرأ سورة الملك فهي المانعة من عذاب القبر')
           };
         }
         return { score: 30, bucket: 'later', hint: '🌙 وقتها ليلاً بعد صلاة العشاء وقبل النوم' };
@@ -6453,18 +6486,13 @@
       document.getElementById('tDhikrSrc').textContent = '📌 ' + item.src;
       document.getElementById('tCountNum').textContent = ar(cnt);
       document.getElementById('tTargetTxt').textContent = cnt >= item.target ? `✓ أتممت ${ar(item.target)} · استمر ∞` : `الهدف: ${ar(item.target)}`;
-      document.getElementById('tRoundHint').textContent = cnt >= item.target ? `✨ ما شاء الله! عدّيت الهدف بـ ${ar(cnt - item.target)}` : `باقي ${ar(item.target - cnt)} لإتمام الورد`;
+      document.getElementById('tRoundHint').textContent = `الذكر ${ar(tasbihIdx + 1)} من ${ar(TASBIH_LIST.length)} · ` + (cnt >= item.target ? `✨ عدّيت الهدف بـ ${ar(cnt - item.target)}` : `باقي ${ar(item.target - cnt)}`);
 
       const C = 2 * Math.PI * 82;
       const pct = Math.min(1, cnt / item.target);
       const ring = document.getElementById('tRingFg');
       ring.style.strokeDasharray = C;
       ring.style.strokeDashoffset = C * (1 - pct);
-
-      document.getElementById('tasbihChips').innerHTML = TASBIH_LIST.map((x, i) => {
-        const c = Number(map[x.id] || 0);
-        return `<button type="button" class="t-chip ${i === tasbihIdx ? 'active' : ''}" data-tidx="${i}">${x.short}${c > 0 ? ` (${ar(c)})` : ''}</button>`;
-      }).join('');
     }
     document.getElementById('tasbihTapBtn').onclick = () => {
       const item = TASBIH_LIST[tasbihIdx];
@@ -6490,12 +6518,6 @@
       renderTasbih();
 
       toast('↺ تم تصفير عدّاد هذا الذكر');
-    };
-    document.getElementById('tasbihChips').onclick = e => {
-      const b = e.target.closest('[data-tidx]'); if (!b) return;
-      tasbihIdx = Number(b.dataset.tidx);
-      renderTasbih();
-
     };
     renderTasbih();
 
