@@ -3415,7 +3415,6 @@
       `<button type="button" class="${idx === 0 ? 'active' : ''}" data-view="${id}"><span class="mi">${ic}</span><span>${label}</span></button>`).join('');
 
     const AUTH_ONLY_VIEWS = {
-      'sec-pending':  { ic: '⏳', title: 'ما لم يُنجز اليوم', desc: 'تابع أعمالك المتبقية مرتّبة حسب الوقت الحالي واحفظ تقدمك على حسابك — متاح عند تسجيل الدخول.' },
       'sec-qada':     { ic: '🕌', title: 'قضاء الصلوات الفائتة', desc: 'احسب صلواتك الفائتة واقضِها بالتدريج مع حفظ آمن ورمز سري خاص بحسابك فقط.' },
       'sec-repent':   { ic: '🤲', title: 'محاسبة النفس والاستغفار', desc: 'مساحة سرية بينك وبين الله لتسجيل تقصيرك والاستغفار عنه يومياً — خاصة بحسابك فقط.' },
       'sec-levels':   { ic: '🏆', title: 'الترقيات والأوسمة', desc: 'اجمع النقاط التراكمية وتدرّج في المراحل المفتوحة واحفظ سلسلة أيامك المتواصلة على حسابك.' },
@@ -5560,9 +5559,18 @@
     (function startPing() {
       let vid = localStorage.getItem('baqiyat-vid');
       if (!vid) { vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('baqiyat-vid', vid); }
-      const send = () => { if (!document.hidden) fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ping', visitorId: vid, page: '/' }) }).catch(() => { }); };
-      send();
-      setInterval(send, 120000);
+      const send = (force) => { if (force || !document.hidden) fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ping', visitorId: vid, page: '/' }) }).catch(() => { }); };
+      send(true);
+      setInterval(() => send(false), 120000);
+    })();
+
+    /* ---------- Lightweight Anonymous Analytics Ping ---------- */
+    (function startPing() {
+      let vid = localStorage.getItem('baqiyat-vid');
+      if (!vid) { vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('baqiyat-vid', vid); }
+      const send = (force) => { if (force || !document.hidden) fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ping', visitorId: vid, page: '/' }) }).catch(() => { }); };
+      send(true);
+      setInterval(() => send(false), 120000);
     })();
   </script>
 </body>

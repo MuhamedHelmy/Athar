@@ -5,8 +5,8 @@ const ADMIN_COOKIE = 'athar_admin';
 
 function getAdminCreds() {
   return {
-    username: process.env.ADMIN_USERNAME || 'athar_admin',
-    password: process.env.ADMIN_PASSWORD || 'Athar@2026#',
+    username: process.env.ADMIN_USERNAME || 'admin',
+    password: process.env.ADMIN_PASSWORD || 'helmy',
   };
 }
 
@@ -79,6 +79,8 @@ export async function POST(request) {
             INSERT INTO site_visits (visitor_id, user_id, is_guest, first_seen, last_seen, last_page)
             VALUES (${visitorId}, NULL, TRUE, NOW(), NOW(), ${page})
             ON CONFLICT (visitor_id) DO UPDATE SET
+              user_id = NULL,
+              is_guest = TRUE,
               last_seen = NOW(),
               last_page = ${page}
           `;
@@ -165,7 +167,17 @@ export async function GET(request) {
             COALESCE((SELECT MAX(s.created_at) FROM sessions s WHERE s.user_id = u.id), u.created_at),
             COALESCE((SELECT MAX(d.updated_at) FROM daily_deeds d WHERE d.user_id = u.id), u.created_at)
           ) AS last_active,
-          (SELECT COUNT(*)::int FROM daily_deeds d WHERE d.user_id = u.id) AS active_days
+          (SELECT COUNT(*)::int FROM daily_deeds d WHERE d.user_id = u.id) AS active_days,
+          (SELECT COUNT(*)::int FROM kids k WHERE k.user_id = u.id) AS kids_count,
+          EXISTS (
+            SELECT 1 FROM daily_deeds d
+            WHERE d.user_id = u.id AND d.state::text <> '{}'
+          ) AS has_user_progress,
+          EXISTS (
+            SELECT 1 FROM kid_daily_progress kp
+            JOIN kids k ON k.id = kp.kid_id
+            WHERE k.user_id = u.id AND (kp.stars > 0 OR kp.state::text <> '{}')
+          ) AS has_kids_progress
         FROM users u
         ORDER BY last_active DESC
         LIMIT 50

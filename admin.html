@@ -293,6 +293,9 @@
                 <th>تاريخ التسجيل</th>
                 <th>آخر ظهور / دخول</th>
                 <th>أيام النشاط</th>
+                <th>تقدم المستخدم</th>
+                <th>عدد الأطفال</th>
+                <th>تقدم الأطفال</th>
               </tr>
             </thead>
             <tbody id="usersTbody"></tbody>
@@ -360,15 +363,29 @@
 
       const users = data.recentUsers || [];
       document.getElementById('usersTbody').innerHTML = users.length
-        ? users.map((u, idx) => `<tr>
-            <td>${ar(idx + 1)}</td>
-            <td><b>${esc(u.name)}</b></td>
-            <td style="color:var(--muted)">${esc(u.email)}</td>
-            <td>${fmtDate(u.created_at)}</td>
-            <td><span class="badge">${timeAgo(u.last_active)}</span> <small style="color:var(--muted)">(${fmtDate(u.last_active)})</small></td>
-            <td>${ar(u.active_days)} يوم</td>
-          </tr>`).join('')
-        : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">لا يوجد مستخدمون مسجّلون بعد</td></tr>';
+        ? users.map((u, idx) => {
+            const uProg = u.has_user_progress
+              ? '<span class="badge">✓ يوجد تقدم</span>'
+              : '<span style="color:var(--muted)">لا يوجد</span>';
+            const kCnt = Number(u.kids_count || 0);
+            const kProg = kCnt === 0
+              ? '<span style="color:var(--muted)">—</span>'
+              : (u.has_kids_progress
+                  ? '<span class="badge">✓ يوجد تقدم</span>'
+                  : '<span style="color:var(--muted)">لا يوجد</span>');
+            return `<tr>
+              <td>${ar(idx + 1)}</td>
+              <td><b>${esc(u.name)}</b></td>
+              <td style="color:var(--muted)">${esc(u.email)}</td>
+              <td>${fmtDate(u.created_at)}</td>
+              <td><span class="badge">${timeAgo(u.last_active)}</span> <small style="color:var(--muted)">(${fmtDate(u.last_active)})</small></td>
+              <td>${ar(u.active_days)} يوم</td>
+              <td>${uProg}</td>
+              <td><span class="badge gold">${ar(kCnt)}</span></td>
+              <td>${kProg}</td>
+            </tr>`;
+          }).join('')
+        : '<tr><td colspan="9" style="text-align:center;color:var(--muted)">لا يوجد مستخدمون مسجّلون بعد</td></tr>';
     }
 
     document.getElementById('loginForm').onsubmit = async e => {
