@@ -970,7 +970,7 @@
       qGuestEngaged = true;
       let vid = localStorage.getItem('baqiyat-vid');
       if (!vid) { vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('baqiyat-vid', vid); }
-      fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ action: 'ping', visitorId: vid, page: '/quran', hasProgress: true }) }).catch(() => { });
+      fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ action: 'ping', visitorId: vid, page: '/quran', hasProgress: true, section: 'quran' }) }).catch(() => { });
     }
     document.getElementById('nextBtn').onclick = () => { markQuranGuestProgress(); loadPage(curPage + 1); };
 

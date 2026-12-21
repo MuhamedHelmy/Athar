@@ -62,16 +62,24 @@ export async function POST(request) {
         const visitorId = String(body.visitorId || '').trim().slice(0, 64);
         const page = String(body.page || '/').trim().slice(0, 60);
         const hasProgress = !!body.hasProgress;
+        const ALLOWED_SECS = new Set(['deeds', 'tasbih', 'azkar', 'duas', 'stories', 'knowledge', 'guidance', 'quran']);
+        const sec = ALLOWED_SECS.has(body.section) ? body.section : '';
+        const secArr = sec ? JSON.stringify([sec]) : '[]';
         if (!visitorId) return json({ ok: true });
         const user = await getSessionUser(request);
         if (user) {
           await sql`
-            INSERT INTO site_visits (visitor_id, user_id, is_guest, has_progress, first_seen, last_seen, last_page)
-            VALUES (${visitorId}, ${user.id}, FALSE, ${hasProgress}, NOW(), NOW(), ${page})
+            INSERT INTO site_visits (visitor_id, user_id, is_guest, has_progress, used_sections, first_seen, last_seen, last_page)
+            VALUES (${visitorId}, ${user.id}, FALSE, ${hasProgress}, ${secArr}::jsonb, NOW(), NOW(), ${page})
             ON CONFLICT (visitor_id) DO UPDATE SET
               user_id = ${user.id},
               is_guest = FALSE,
               has_progress = site_visits.has_progress OR ${hasProgress},
+              used_sections = CASE
+                WHEN ${sec} <> '' AND NOT (COALESCE(site_visits.used_sections, '[]'::jsonb) ? ${sec})
+                THEN COALESCE(site_visits.used_sections, '[]'::jsonb) || ${secArr}::jsonb
+                ELSE COALESCE(site_visits.used_sections, '[]'::jsonb)
+              END,
               last_seen = NOW(),
               last_page = ${page}
           `;
@@ -81,12 +89,17 @@ export async function POST(request) {
           const cookies = parseCookies(request);
           if (cookies.athar_session) return json({ ok: true });
           await sql`
-            INSERT INTO site_visits (visitor_id, user_id, is_guest, has_progress, first_seen, last_seen, last_page)
-            VALUES (${visitorId}, NULL, TRUE, ${hasProgress}, NOW(), NOW(), ${page})
+            INSERT INTO site_visits (visitor_id, user_id, is_guest, has_progress, used_sections, first_seen, last_seen, last_page)
+            VALUES (${visitorId}, NULL, TRUE, ${hasProgress}, ${secArr}::jsonb, NOW(), NOW(), ${page})
             ON CONFLICT (visitor_id) DO UPDATE SET
               last_seen = NOW(),
               last_page = ${page},
-              has_progress = site_visits.has_progress OR ${hasProgress}
+              has_progress = site_visits.has_progress OR ${hasProgress},
+              used_sections = CASE
+                WHEN ${sec} <> '' AND NOT (COALESCE(site_visits.used_sections, '[]'::jsonb) ? ${sec})
+                THEN COALESCE(site_visits.used_sections, '[]'::jsonb) || ${secArr}::jsonb
+                ELSE COALESCE(site_visits.used_sections, '[]'::jsonb)
+              END
           `;
         }
         return json({ ok: true });
@@ -156,6 +169,7 @@ export async function GET(request) {
       recentUsers,
       dailyVisits,
       feedbackList,
+      guestSections,
     ] = await Promise.all([
       sql`
         SELECT
@@ -207,7 +221,17 @@ export async function GET(request) {
             SELECT 1 FROM kid_daily_progress kp
             JOIN kids k ON k.id = kp.kid_id
             WHERE k.user_id = u.id AND (kp.stars > 0 OR kp.state::text <> '{}')
-          ) AS has_kids_progress
+          ) AS has_kids_progress,
+          ARRAY_REMOVE(ARRAY[
+            CASE WHEN EXISTS (SELECT 1 FROM daily_deeds d WHERE d.user_id = u.id AND d.state::text <> '{}') THEN 'deeds' END,
+            CASE WHEN EXISTS (SELECT 1 FROM daily_deeds d WHERE d.user_id = u.id AND d.state ? '_tasbih') THEN 'tasbih' END,
+            CASE WHEN EXISTS (SELECT 1 FROM daily_deeds d WHERE d.user_id = u.id AND (d.state ? '_azkar_sabah' OR d.state ? '_azkar_masaa')) THEN 'azkar' END,
+            CASE WHEN EXISTS (SELECT 1 FROM daily_deeds d WHERE d.user_id = u.id AND d.state ? '_kread') THEN 'knowledge' END,
+            CASE WHEN EXISTS (SELECT 1 FROM daily_deeds d WHERE d.user_id = u.id AND d.state ? '_readAdvices') THEN 'guidance' END,
+            CASE WHEN EXISTS (SELECT 1 FROM quran_bookmarks qb WHERE qb.user_id = u.id) THEN 'quran' END,
+            CASE WHEN EXISTS (SELECT 1 FROM qada_prayers q WHERE q.user_id = u.id AND q.initial_total > 0) THEN 'qada' END,
+            CASE WHEN EXISTS (SELECT 1 FROM kids k WHERE k.user_id = u.id) THEN 'kids' END
+          ], NULL) AS used_sections
         FROM users u
         ORDER BY last_active DESC
         LIMIT 50
@@ -227,6 +251,13 @@ export async function GET(request) {
         FROM feedback_messages
         ORDER BY created_at DESC
         LIMIT 30
+      `,
+      sql`
+        SELECT sec, COUNT(*)::int AS c
+        FROM site_visits, jsonb_array_elements_text(COALESCE(used_sections, '[]'::jsonb)) AS sec
+        WHERE is_guest = TRUE
+        GROUP BY sec
+        ORDER BY c DESC
       `,
     ]);
 
@@ -250,6 +281,7 @@ export async function GET(request) {
       recentUsers,
       dailyVisits,
       feedbackList,
+      guestSections,
     });
   } catch (err) {
     return handleDbError(err);

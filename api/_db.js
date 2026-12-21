@@ -118,6 +118,7 @@ export async function ensureSchema() {
       await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS prefs JSONB NOT NULL DEFAULT '{}'::jsonb`;
       await sql`ALTER TABLE qada_prayers ADD COLUMN IF NOT EXISTS pin_code TEXT NOT NULL DEFAULT ''`;
       await sql`ALTER TABLE site_visits ADD COLUMN IF NOT EXISTS has_progress BOOLEAN NOT NULL DEFAULT FALSE`;
+      await sql`ALTER TABLE site_visits ADD COLUMN IF NOT EXISTS used_sections JSONB NOT NULL DEFAULT '[]'::jsonb`;
       await sql`
         CREATE TABLE IF NOT EXISTS site_visits (
           visitor_id TEXT PRIMARY KEY,

@@ -265,6 +265,11 @@
       </section>
 
       <section class="panel">
+        <h2><span>🧭 تفاعل الزوار حسب الأقسام</span><small>أي أقسام استخدمها الزوار بدون تسجيل</small></h2>
+        <div id="guestSecChips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      </section>
+
+      <section class="panel">
         <h2><span>📅 الزيارات خلال آخر ٧ أيام</span><small>مسجّلين مقابل زوار بدون تسجيل</small></h2>
         <div class="table-wrap">
           <table>
@@ -294,6 +299,7 @@
                 <th>آخر ظهور / دخول</th>
                 <th>أيام النشاط</th>
                 <th>تقدم المستخدم</th>
+                <th>الأقسام المستخدمة</th>
                 <th>عدد الأطفال</th>
                 <th>تقدم الأطفال</th>
               </tr>
@@ -378,12 +384,25 @@
           </tr>`).join('')
         : '<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا توجد زيارات مسجلة بعد</td></tr>';
 
+      const SEC_LABEL = {
+        deeds: '✨ أعمال', tasbih: '📿 مسبحة', azkar: '☀️ أذكار', duas: '🤲 أدعية',
+        stories: '📜 قصص', knowledge: '🧠 معلومات', guidance: '📖 تذكرة',
+        quran: '📖 مصحف', qada: '🕋 قضاء', kids: '🧸 أطفال'
+      };
+      const gSecs = data.guestSections || [];
+      document.getElementById('guestSecChips').innerHTML = gSecs.length
+        ? gSecs.map(x => `<span class="badge gold" style="padding:6px 12px;font-size:12.5px">${SEC_LABEL[x.sec] || esc(x.sec)}: <b>${ar(x.c)}</b> زائر</span>`).join('')
+        : '<span style="color:var(--muted);font-size:12.5px">لا يوجد تفاعل مسجل للزوار بعد</span>';
+
       const users = data.recentUsers || [];
       document.getElementById('usersTbody').innerHTML = users.length
         ? users.map((u, idx) => {
             const uProg = u.has_user_progress
               ? '<span class="badge">✓ يوجد تقدم</span>'
               : '<span style="color:var(--muted)">لا يوجد</span>';
+            const secs = Array.isArray(u.used_sections) && u.used_sections.length
+              ? u.used_sections.map(s => `<span class="badge gold" style="margin-inline-end:4px;margin-bottom:2px">${SEC_LABEL[s] || esc(s)}</span>`).join('')
+              : '<span style="color:var(--muted)">—</span>';
             const kCnt = Number(u.kids_count || 0);
             const kProg = kCnt === 0
               ? '<span style="color:var(--muted)">—</span>'
@@ -398,11 +417,12 @@
               <td><span class="badge">${timeAgo(u.last_active)}</span> <small style="color:var(--muted)">(${fmtDate(u.last_active)})</small></td>
               <td>${ar(u.active_days)} يوم</td>
               <td>${uProg}</td>
+              <td style="white-space:normal;min-width:170px">${secs}</td>
               <td><span class="badge gold">${ar(kCnt)}</span></td>
               <td>${kProg}</td>
             </tr>`;
           }).join('')
-        : '<tr><td colspan="9" style="text-align:center;color:var(--muted)">لا يوجد مستخدمون مسجّلون بعد</td></tr>';
+        : '<tr><td colspan="10" style="text-align:center;color:var(--muted)">لا يوجد مستخدمون مسجّلون بعد</td></tr>';
 
       const fbs = data.feedbackList || [];
       const fbLabel = t => t === 'bug' ? '🛠️ مشكلة' : t === 'suggestion' ? '💡 اقتراح' : '💬 ملاحظة';

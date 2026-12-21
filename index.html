@@ -5252,7 +5252,7 @@
       else if (d.infinite) state[id] = (state[id] || 0) + +t.dataset.n;
       else state[id] = Math.min((state[id] || 0) + +t.dataset.n, d.target);
       save(); renderDeeds(false);
-      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('deeds');
       if (!was && prog(d) >= 1) { toast(d.infinite ? `✨ ما شاء الله! استمر في «${d.t}» بلا توقف` : `✨ ما شاء الله! أتممت «${d.t}» · +${ar(d.target ? Math.round(d.target * d.pts) : d.pts)} نقطة`); if (navigator.vibrate) navigator.vibrate(30); }
       const p = renderStats();
       if (lastP < .7 && p >= .7) toast('🔥 يومك اتحسب في السلسلة! كمّل كده');
@@ -5884,7 +5884,7 @@
       if (idx >= 0) state._readAdvices.splice(idx, 1);
       else { state._readAdvices.push(id); toast('📖 بارك الله فيك — اللهم علمنا ما ينفعنا'); }
       save(); renderAdvices();
-      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('guidance');
     };
     renderAdvices();
 
@@ -6377,7 +6377,7 @@
       const card = e.target.closest('[data-story]');
       if (card) {
         openStoryModal(card.dataset.story);
-        if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
+        if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('stories');
       }
     };
 
@@ -6642,7 +6642,7 @@
         toast('🧠 ما شاء الله! معلومة جديدة في رصيدك');
       }
       save();
-      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('knowledge');
       renderKnowledge();
     };
     renderKnowledge();
@@ -6700,7 +6700,7 @@
       if (navigator.vibrate) navigator.vibrate(15);
       if (map[item.id] === item.target) toast(`✨ ما شاء الله! أتممت ${ar(item.target)} من «${item.short}»`);
       save();
-      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('tasbih');
       renderTasbih();
 
     };
@@ -6828,7 +6828,7 @@
         setTimeout(() => { azIdx[tasbihMode] = i + 1; renderAzkar(); }, 220);
       }
       save();
-      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('azkar');
       renderAzkar();
     };
     document.getElementById('azNextBtn').onclick = () => {
@@ -6908,7 +6908,7 @@
       if (cp) {
         const d = list[Number(cp.dataset.dcopy)];
         navigator.clipboard?.writeText(`${d.text}\n— ${d.src}\n(الباقيات الصالحات — أثر)`).catch(() => {});
-        if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
+        if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('duas');
         toast('📋 تم نسخ الدعاء');
         return;
       }
@@ -7325,19 +7325,21 @@
 
     /* ---------- Lightweight Throttled Visit Ping (1x per 15 min — Free-Tier Friendly) ---------- */
     let guestProgressSent = false;
+    const guestSentSecs = new Set();
     function getVisitorId() {
       let vid = localStorage.getItem('baqiyat-vid');
       if (!vid) { vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('baqiyat-vid', vid); }
       return vid;
     }
-    function markGuestProgress() {
-      if (guestProgressSent) return;
+    function markGuestProgress(sec = 'deeds') {
+      if (guestSentSecs.has(sec)) return;
+      guestSentSecs.add(sec);
       guestProgressSent = true;
       fetch('/api/admin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         keepalive: true,
-        body: JSON.stringify({ action: 'ping', visitorId: getVisitorId(), page: '/', hasProgress: true })
+        body: JSON.stringify({ action: 'ping', visitorId: getVisitorId(), page: '/', hasProgress: true, section: sec })
       }).catch(() => { });
     }
     function startGuestPingOnce() {
