@@ -2142,6 +2142,10 @@
       border-color: rgba(232, 199, 122, .45);
       color: var(--gold);
     }
+    .tasbih-shell.hidden,
+    .azkar-reader.hidden {
+      display: none !important;
+    }
     .azkar-reader {
       max-width: 660px;
       margin: 0 auto;
@@ -2222,7 +2226,11 @@
     @media (max-width:600px) {
       .tm-tabs { gap: 4px; padding: 4px; margin-bottom: 10px }
       .tm-tab { font-size: 11px; padding: 9px 4px; white-space: nowrap }
-      .azkar-reader { gap: 10px }
+      .tasbih-shell.hidden,
+    .azkar-reader.hidden {
+      display: none !important;
+    }
+    .azkar-reader { gap: 10px }
       .az-card { padding: 14px 12px; border-radius: 15px }
       .az-text { font-size: 18.5px; line-height: 1.85; max-height: 42vh; overflow-y: auto; padding-inline: 2px }
       .az-virtue { font-size: 11.5px; padding-top: 8px }
