@@ -2114,10 +2114,133 @@
       color: var(--gold);
       font-weight: 700;
     }
+    body.calm-mode {
+      filter: brightness(.84) sepia(.14);
+    }
+    body.calm-mode .card,
+    body.calm-mode .hero {
+      box-shadow: none !important;
+    }
+    .dt-click {
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .dt-click:hover {
+      border-color: var(--gold) !important;
+      background: rgba(232, 199, 122, .14) !important;
+    }
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .cal-title { text-align: center; flex: 1 }
+    .cal-title b { display: block; font-size: 16px; color: var(--gold) }
+    .cal-title small { display: block; font-size: 12px; color: var(--emerald); margin-top: 2px }
+    .cal-wk {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .cal-cell {
+      border-radius: 11px;
+      padding: 6px 3px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--line2);
+      text-align: center;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent }
+    .cal-cell .cg { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.1 }
+    .cal-cell .ch { font-size: 10px; color: var(--gold); line-height: 1.1 }
+    .cal-cell.is-white { background: rgba(232, 199, 122, .11); border-color: rgba(232, 199, 122, .32) }
+    .cal-cell.is-fri { background: rgba(52, 199, 150, .08); border-color: rgba(52, 199, 150, .24) }
+    .cal-cell.is-occ { background: rgba(124, 196, 255, .14); border-color: rgba(124, 196, 255, .45) }
+    .cal-cell.is-today {
+      background: linear-gradient(135deg, rgba(232, 199, 122, .3), rgba(52, 199, 150, .25));
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 14px rgba(232, 199, 122, .25);
+    }
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .cal-legend span { display: inline-flex; align-items: center; gap: 4px }
+    .cal-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block }
+    .cal-occ-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px }
+    .cal-occ-item {
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--line2);
+      color: #e4ede8;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .duas-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px }
+    .dua-card {
+      background: rgba(255, 255, 255, .035);
+      border: 1px solid var(--line2);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .dua-card .d-txt {
+      font-family: "Amiri", "IBM Plex Sans Arabic", serif;
+      font-size: 20px;
+      line-height: 1.9;
+      color: #f6f3e8;
+      margin: 8px 0;
+    }
+    .dua-card .d-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--line2);
+    }
+    .share-mini {
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: rgba(232, 199, 122, .1);
+      color: var(--gold);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .share-mini:hover { background: rgba(232, 199, 122, .22) }
     .tm-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-bottom: 14px;
       padding: 5px;
       border-radius: 15px;
@@ -3247,6 +3370,7 @@
         </label>
         <div class="top-actions">
           <button type="button" class="shuffle-btn" id="installBtn" title="تثبيت كتطبيق على جهازك">📲 ثبّت التطبيق</button>
+          <button type="button" class="icon-btn" id="calmBtn" aria-label="وضع الهدوء الليلي" title="وضع الهدوء الليلي">🌙</button>
           <button type="button" class="icon-btn" onclick="openFeedbackModal()" aria-label="اقتراح أو مشكلة" title="اقتراح أو إبلاغ عن مشكلة"><svg viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
@@ -3269,15 +3393,18 @@
             <div class="moon"></div>
             <div style="position:relative;z-index:1">
               <div class="datetime-bar">
-                <div class="date" id="hijri">—</div>
-                <div class="dt-pill" id="greg">📅 —</div>
+                <div class="date dt-click" id="hijri" title="اضغط لفتح التقويم الهجري والميلادي">—</div>
+                <div class="dt-pill dt-click" id="greg" title="اضغط لفتح التقويم الهجري والميلادي">📅 —</div>
                 <div class="dt-pill clock" id="liveClock">🕒 --:--:--</div>
               </div>
               <h2 id="greet">صباح الخير يا <span>صديقي</span></h2>
               <div class="wisdom">
                 <div class="wisdom-top">
                   <span class="wisdom-tag" id="wType">آية اليوم</span>
-                  <button type="button" class="wisdom-next" id="wNext">↻ إشراقة أخرى</button>
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <button type="button" class="wisdom-next" id="wShare" title="مشاركة كبطاقة شيك">📤 شارك</button>
+                    <button type="button" class="wisdom-next" id="wNext">↻ إشراقة أخرى</button>
+                  </div>
                 </div>
                 <p class="ayah" id="wText">﴿ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ
                   أَمَلًا ﴾<small id="wSrc">سورة الكهف · ٤٦</small></p>
@@ -3530,8 +3657,9 @@
 
             <div class="tm-tabs" id="tmTabs">
               <button type="button" class="tm-tab active" data-tmode="misbaha">📿 المسبحة</button>
-              <button type="button" class="tm-tab" data-tmode="sabah">☀️ أذكار الصباح</button>
-              <button type="button" class="tm-tab" data-tmode="masaa">🌙 أذكار المساء</button>
+              <button type="button" class="tm-tab" data-tmode="sabah">☀️ الصباح</button>
+              <button type="button" class="tm-tab" data-tmode="masaa">🌙 المساء</button>
+              <button type="button" class="tm-tab" data-tmode="duas">🤲 أدعية</button>
             </div>
 
             <div class="tasbih-shell" id="tasbihPane">
@@ -3590,6 +3718,11 @@
                 <button type="button" class="shuffle-btn" id="azResetBtn">↺ إعادة</button>
                 <button type="button" class="shuffle-btn" id="azNextBtn">الذكر التالي ◀</button>
               </div>
+            </div>
+
+            <div class="hidden" id="duasPane">
+              <div class="duas-cats" id="duasCats"></div>
+              <div id="duasList"></div>
             </div>
           </section>
 
@@ -3843,6 +3976,55 @@
       </div>
       <div class="modal-foot" style="flex-direction:column;gap:10px">
         <button type="button" class="adhan-stop" id="stopAdhanBtn">🔇 إيقاف صوت الأذان</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dual Hijri + Gregorian Calendar Modal -->
+  <div class="modal-bg" id="calModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:560px">
+      <div class="modal-h">
+        <div>
+          <h3>📅 التقويم الهجري والميلادي</h3>
+          <small style="color:var(--muted);font-size:12px">الأيام البيض والمناسبات الإسلامية في نظرة واحدة</small>
+        </div>
+        <button type="button" class="modal-close" id="closeCalModal" aria-label="إغلاق">×</button>
+      </div>
+      <div class="cal-head">
+        <button type="button" class="t-nav-btn" id="calPrev" aria-label="الشهر السابق">▶</button>
+        <div class="cal-title">
+          <b id="calGregTitle">—</b>
+          <small id="calHijriTitle">—</small>
+        </div>
+        <button type="button" class="t-nav-btn" id="calNext" aria-label="الشهر التالي">◀</button>
+      </div>
+      <div class="cal-wk"><span>السبت</span><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i class="cal-dot" style="background:var(--gold)"></i>اليوم</span>
+        <span><i class="cal-dot" style="background:#e8c77a88"></i>الأيام البيض (١٣-١٥)</span>
+        <span><i class="cal-dot" style="background:#34c79688"></i>الجمعة</span>
+        <span><i class="cal-dot" style="background:#7cc4ff"></i>مناسبة إسلامية</span>
+      </div>
+      <div class="cal-occ-list" id="calOccList"></div>
+      <div style="text-align:center;margin-top:12px">
+        <button type="button" class="shuffle-btn" id="calTodayBtn">↺ العودة لشهر اليوم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Branded Share Card Preview Modal -->
+  <div class="modal-bg" id="shareModal" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:440px;text-align:center">
+      <div class="modal-h">
+        <h3>✨ بطاقة مشاركة — أثر</h3>
+        <button type="button" class="modal-close" id="closeShareModal" aria-label="إغلاق">×</button>
+      </div>
+      <canvas id="shareCanvas" width="1080" height="1080" style="width:100%;max-width:360px;border-radius:18px;border:1px solid var(--line);margin:0 auto 12px;display:block"></canvas>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <button type="button" class="modal-act" id="shareNativeBtn" style="flex:1;min-width:130px">📤 مشاركة الصورة</button>
+        <button type="button" class="shuffle-btn" id="shareDlBtn">⬇️ حفظ الصورة</button>
+        <button type="button" class="shuffle-btn" id="shareCopyBtn">📋 نسخ النص</button>
       </div>
     </div>
   </div>
@@ -6586,8 +6768,10 @@
       tasbihMode = mode;
       document.querySelectorAll('#tmTabs .tm-tab').forEach(b => b.classList.toggle('active', b.dataset.tmode === mode));
       document.getElementById('tasbihPane').classList.toggle('hidden', mode !== 'misbaha');
-      document.getElementById('azkarPane').classList.toggle('hidden', mode === 'misbaha');
-      if (mode !== 'misbaha') renderAzkar();
+      document.getElementById('azkarPane').classList.toggle('hidden', mode !== 'sabah' && mode !== 'masaa');
+      document.getElementById('duasPane').classList.toggle('hidden', mode !== 'duas');
+      if (mode === 'sabah' || mode === 'masaa') renderAzkar();
+      else if (mode === 'duas') renderDuas();
       else renderTasbih();
     }
     document.getElementById('tmTabs').onclick = e => {
@@ -6658,6 +6842,230 @@
       map[item.id] = 0;
       save();
       renderAzkar();
+    };
+
+    /* ---------- Categorized Authentic Duas Library (Public) ---------- */
+    const DUA_CATS = {
+      all: 'الكل',
+      karb: 'تفريج الهم والكرب',
+      rizq: 'الرزق والبركة',
+      shifa: 'الشفاء والعافية',
+      family: 'الذرية والأهل',
+      tawfiq: 'التوفيق والاستخارة',
+      travel: 'السفر والحفظ'
+    };
+    const DUAS_DATA = [
+      { cat: 'karb', t: 'دعاء ذي النون عند الكرب', text: '«لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ»', src: 'سورة الأنبياء · ٨٧ · الترمذي (صححه الألباني)' },
+      { cat: 'karb', t: 'دعاء الهم والحزن', text: '«اللهم إني أعوذ بك من الهمِّ والحَزَن، والعجزِ والكسل، والبخلِ والجبن، وضَلَعِ الدَّينِ وغلبةِ الرجال»', src: 'صحيح البخاري' },
+      { cat: 'karb', t: 'دعاء الكرب العظيم', text: '«لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم»', src: 'متفق عليه (البخاري ومسلم)' },
+      { cat: 'karb', t: 'الاستغاثة برحمة الله', text: '«يا حيُّ يا قيومُ برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين»', src: 'النسائي والحاكم (حسّنه الألباني)' },
+      { cat: 'rizq', t: 'دعاء قضاء الدين وسعة الرزق', text: '«اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك»', src: 'سنن الترمذي (حسّنه الألباني)' },
+      { cat: 'rizq', t: 'دعاء سيدنا موسى للخير والرزق', text: '﴿ رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ ﴾', src: 'سورة القصص · ٢٤' },
+      { cat: 'rizq', t: 'سؤال العلم والرزق والعمل', text: '«اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً»', src: 'سنن ابن ماجه (صححه الألباني)' },
+      { cat: 'shifa', t: 'دعاء الشفاء للمريض', text: '«اللهم ربَّ الناس أذهبِ البأس، اشفِ أنت الشافي، لا شفاء إلا شفاؤك، شفاءً لا يغادر سقماً»', src: 'صحيح البخاري ومسلم' },
+      { cat: 'shifa', t: 'الرقية عند الألم في الجسد', text: 'ضع يدك على موضع الألم وقل: «بسم الله» (ثلاثاً)، ثم قل سبع مرات: «أعوذ بالله وقدرته من شر ما أجد وأحاذر»', src: 'صحيح مسلم' },
+      { cat: 'shifa', t: 'سؤال العافية التامة', text: '«اللهم إني أسألك العفو والعافية في الدنيا والآخرة»', src: 'أبو داود وابن ماجه (صححه الألباني)' },
+      { cat: 'family', t: 'دعاء صلاح الزوج والذرية', text: '﴿ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا ﴾', src: 'سورة الفرقان · ٧٤' },
+      { cat: 'family', t: 'دعاء للوالدين بالرحمة', text: '﴿ رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا ﴾ · ﴿ رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ ﴾', src: 'الإسراء · ٢٤ · إبراهيم · ٤١' },
+      { cat: 'family', t: 'دعاء المحافظة على الصلاة للذرية', text: '﴿ رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ ﴾', src: 'سورة إبراهيم · ٤٠' },
+      { cat: 'tawfiq', t: 'دعاء التيسير والمذاكرة والعمل', text: '«اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً»', src: 'صحيح ابن حبان (صححه الألباني)' },
+      { cat: 'tawfiq', t: 'دعاء انشراح الصدر', text: '﴿ رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي ۝ يَفْقَهُوا قَوْلِي ﴾', src: 'سورة طه · ٢٥–٢٨' },
+      { cat: 'tawfiq', t: 'دعاء الاستخارة (مختصر المعنى واللفظ)', text: '«اللهم إني أستخيرك بعلمك، وأستقدرك بقدرتك، وأسألك من فضلك العظيم… اللهم إن كنت تعلم أن هذا الأمر خير لي في ديني ومعاشي وعاقبة أمري فاقدره لي ويسره لي ثم بارك لي فيه، وإن كنت تعلم أنه شر لي فاصرفه عني واصرفني عنه واقدر لي الخير حيث كان ثم رضّني به»', src: 'صحيح البخاري' },
+      { cat: 'travel', t: 'دعاء السفر والركوب', text: '«سبحان الذي سخّر لنا هذا وما كنا له مقرنين وإنا إلى ربنا لمنقلبون، اللهم إنا نسألك في سفرنا هذا البر والتقوى ومن العمل ما ترضى، اللهم هوّن علينا سفرنا هذا واطوِ عنا بعده»', src: 'صحيح مسلم' },
+      { cat: 'travel', t: 'دعاء الحفظ في كل مكان', text: '«أعوذ بكلمات الله التامات من شر ما خلق»', src: 'صحيح مسلم' },
+    ];
+    let duaCat = 'all';
+    function renderDuas() {
+      document.getElementById('duasCats').innerHTML = Object.entries(DUA_CATS).map(([k, v]) =>
+        `<button type="button" class="f ${k === duaCat ? 'active' : ''}" data-dcat="${k}">${v}</button>`).join('');
+      const list = duaCat === 'all' ? DUAS_DATA : DUAS_DATA.filter(x => x.cat === duaCat);
+      document.getElementById('duasList').innerHTML = list.map((d, idx) => `
+        <article class="dua-card">
+          <span class="tag gold">${DUA_CATS[d.cat]} · ${d.t}</span>
+          <div class="d-txt">${d.text}</div>
+          <div class="d-foot">
+            <small style="color:var(--muted);font-size:11.5px">📌 ${d.src}</small>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="share-mini" data-dcopy="${idx}">📋 نسخ</button>
+              <button type="button" class="share-mini" data-dshare="${idx}">📤 بطاقة</button>
+            </div>
+          </div>
+        </article>`).join('');
+    }
+    document.getElementById('duasCats').onclick = e => {
+      const b = e.target.closest('[data-dcat]'); if (!b) return;
+      duaCat = b.dataset.dcat; renderDuas();
+    };
+    document.getElementById('duasList').onclick = e => {
+      const list = duaCat === 'all' ? DUAS_DATA : DUAS_DATA.filter(x => x.cat === duaCat);
+      const cp = e.target.closest('[data-dcopy]');
+      if (cp) {
+        const d = list[Number(cp.dataset.dcopy)];
+        navigator.clipboard?.writeText(`${d.text}\n— ${d.src}\n(الباقيات الصالحات — أثر)`).catch(() => {});
+        toast('📋 تم نسخ الدعاء');
+        return;
+      }
+      const sh = e.target.closest('[data-dshare]');
+      if (sh) {
+        const d = list[Number(sh.dataset.dshare)];
+        openShareCard(d.t, d.text, d.src);
+      }
+    };
+
+    /* ---------- Dual Hijri + Gregorian Calendar Modal ---------- */
+    const calModal = document.getElementById('calModal');
+    let calYear = nowDate.getFullYear(), calMonth = nowDate.getMonth();
+    const HIJRI_NUM_FMT = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' });
+    const HIJRI_MON_FMT = new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura', { month: 'long', year: 'numeric' });
+    function getHijriParts(dt) {
+      const ps = HIJRI_NUM_FMT.formatToParts(dt);
+      return {
+        d: Number(ps.find(p => p.type === 'day')?.value || 0),
+        m: Number(ps.find(p => p.type === 'month')?.value || 0),
+        y: Number(ps.find(p => p.type === 'year')?.value || 0),
+      };
+    }
+    function hijriOccasionName(m, d) {
+      if (m === 1 && d === 1) return 'رأس السنة الهجرية';
+      if (m === 1 && d === 10) return 'يوم عاشوراء';
+      if (m === 3 && d === 12) return 'ذكرى مولد النبي ﷺ';
+      if (m === 7 && d === 27) return 'ذكرى الإسراء والمعراج';
+      if (m === 9 && d === 1) return 'أول أيام رمضان المبارك';
+      if (m === 9 && d === 21) return 'بداية العشر الأواخر';
+      if (m === 10 && d === 1) return 'عيد الفطر المبارك';
+      if (m === 12 && d === 9) return 'يوم عرفة المبارك';
+      if (m === 12 && d === 10) return 'عيد الأضحى المبارك';
+      return '';
+    }
+    function renderCalendar() {
+      const first = new Date(calYear, calMonth, 1);
+      const last = new Date(calYear, calMonth + 1, 0);
+      document.getElementById('calGregTitle').textContent = new Intl.DateTimeFormat('ar-EG', { month: 'long', year: 'numeric' }).format(first);
+      const hStart = HIJRI_MON_FMT.format(first), hEnd = HIJRI_MON_FMT.format(last);
+      document.getElementById('calHijriTitle').textContent = hStart === hEnd ? hStart : `${hStart} — ${hEnd}`;
+      const startPad = (first.getDay() + 1) % 7; // Sat=0
+      let html = '';
+      for (let i = 0; i < startPad; i++) html += '<div class="cal-cell empty"></div>';
+      const occs = [];
+      for (let day = 1; day <= last.getDate(); day++) {
+        const dt = new Date(calYear, calMonth, day);
+        const iso = localISODate(dt);
+        const hp = getHijriParts(dt);
+        const occ = hijriOccasionName(hp.m, hp.d);
+        if (occ) occs.push({ g: `${ar(day)}`, h: `${ar(hp.d)}`, name: occ });
+        const cls = [
+          'cal-cell',
+          iso === TODAY ? 'is-today' : '',
+          occ ? 'is-occ' : (hp.d >= 13 && hp.d <= 15 ? 'is-white' : (dt.getDay() === 5 ? 'is-fri' : ''))
+        ].join(' ');
+        html += `<div class="${cls}" title="${occ || ''}">
+          <span class="cg">${ar(day)}</span>
+          <span class="ch">${ar(hp.d)} هـ</span>
+        </div>`;
+      }
+      document.getElementById('calGrid').innerHTML = html;
+      document.getElementById('calOccList').innerHTML = occs.map(o =>
+        `<div class="cal-occ-item"><span>✨ ${o.name}</span><span style="color:var(--gold)">${o.g} م · ${o.h} هـ</span></div>`).join('');
+    }
+    function openCalModal() { renderCalendar(); calModal.classList.add('open'); }
+    document.getElementById('hijri').onclick = openCalModal;
+    document.getElementById('greg').onclick = openCalModal;
+    document.getElementById('closeCalModal').onclick = () => calModal.classList.remove('open');
+    calModal.onclick = e => { if (e.target === calModal) calModal.classList.remove('open'); };
+    document.getElementById('calPrev').onclick = () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); };
+    document.getElementById('calNext').onclick = () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); };
+    document.getElementById('calTodayBtn').onclick = () => { calYear = nowDate.getFullYear(); calMonth = nowDate.getMonth(); renderCalendar(); };
+
+    /* ---------- Branded Share Card Generator (1080x1080 Canvas PNG) ---------- */
+    const shareModal = document.getElementById('shareModal');
+    let currentShareText = '';
+    function drawShareCard(tag, text, src) {
+      const cv = document.getElementById('shareCanvas');
+      const ctx = cv.getContext('2d');
+      const W = 1080, H = 1080;
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#0f382b'); g.addColorStop(0.55, '#071d16'); g.addColorStop(1, '#04100c');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // Decorative gold frame
+      ctx.strokeStyle = 'rgba(232,199,122,0.42)'; ctx.lineWidth = 4;
+      ctx.strokeRect(46, 46, W - 92, H - 92);
+      ctx.strokeStyle = 'rgba(52,199,150,0.22)'; ctx.lineWidth = 2;
+      ctx.strokeRect(64, 64, W - 128, H - 128);
+      // Tag pill
+      ctx.direction = 'rtl'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#e8c77a'; ctx.font = 'bold 34px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText(tag, W / 2, 165);
+      // Main wrapped text
+      ctx.fillStyle = '#f6f3e8'; ctx.font = 'bold 46px "Amiri", "IBM Plex Sans Arabic", serif';
+      const words = String(text || '').split(/\s+/);
+      const lines = []; let line = '';
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > W - 200 && line) { lines.push(line); line = w; }
+        else line = test;
+      }
+      if (line) lines.push(line);
+      const lh = 76;
+      let y = Math.max(290, (H / 2) - ((lines.length * lh) / 2) + 20);
+      for (const l of lines.slice(0, 8)) { ctx.fillText(l, W / 2, y); y += lh; }
+      // Source
+      ctx.fillStyle = '#34c796'; ctx.font = '600 30px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText(src || '', W / 2, H - 200);
+      // Brand footer
+      ctx.fillStyle = 'rgba(232,199,122,0.85)'; ctx.font = 'bold 32px "IBM Plex Sans Arabic", sans-serif';
+      ctx.fillText('🌙 الباقيات الصالحات — أثر', W / 2, H - 120);
+      ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.font = '24px sans-serif';
+      ctx.fillText('athar-green.vercel.app', W / 2, H - 78);
+    }
+    function openShareCard(tag, text, src) {
+      currentShareText = `${text}\n— ${src}\n\n🌙 الباقيات الصالحات — أثر\nhttps://athar-green.vercel.app`;
+      drawShareCard(tag, text, src);
+      shareModal.classList.add('open');
+    }
+    document.getElementById('wShare').onclick = () => {
+      const w = showingOccasionWisdom ? TODAY_OCCASION_WISDOM : WISDOMS[wIdx];
+      openShareCard(w.type, w.text, w.src);
+    };
+    document.getElementById('closeShareModal').onclick = () => shareModal.classList.remove('open');
+    shareModal.onclick = e => { if (e.target === shareModal) shareModal.classList.remove('open'); };
+    document.getElementById('shareCopyBtn').onclick = () => {
+      navigator.clipboard?.writeText(currentShareText).catch(() => {});
+      toast('📋 تم نسخ النص للمشاركة');
+    };
+    document.getElementById('shareDlBtn').onclick = () => {
+      const a = document.createElement('a');
+      a.download = 'athar-card.png';
+      a.href = document.getElementById('shareCanvas').toDataURL('image/png');
+      a.click();
+      toast('⬇️ تم حفظ البطاقة على جهازك');
+    };
+    document.getElementById('shareNativeBtn').onclick = async () => {
+      try {
+        const cv = document.getElementById('shareCanvas');
+        const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+        const file = new File([blob], 'athar-card.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text: currentShareText });
+          return;
+        }
+        if (navigator.share) { await navigator.share({ text: currentShareText }); return; }
+      } catch { }
+      document.getElementById('shareDlBtn').click();
+    };
+
+    /* ---------- Calm Night Comfort Mode (Public) ---------- */
+    let calmOn = localStorage.getItem('baqiyat-calm') === '1';
+    function applyCalmUI() {
+      document.body.classList.toggle('calm-mode', calmOn);
+      const cb = document.getElementById('calmBtn');
+      if (cb) { cb.textContent = calmOn ? '☀️' : '🌙'; cb.title = calmOn ? 'إيقاف وضع الهدوء الليلي' : 'تفعيل وضع الهدوء الليلي'; }
+    }
+    applyCalmUI();
+    document.getElementById('calmBtn').onclick = () => {
+      calmOn = !calmOn;
+      localStorage.setItem('baqiyat-calm', calmOn ? '1' : '0');
+      applyCalmUI();
+      toast(calmOn ? '🌙 تم تفعيل وضع الهدوء الليلي المريح للعين' : '☀️ تم العودة للإضاءة العادية');
     };
 
     renderQada();

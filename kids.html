@@ -789,7 +789,7 @@ function renderStats(popIdx){
   return done;
 }
 function renderWeek(done){
-  const names = ['سبت','أحد','إثنين','ثلاث','أربع','خميس','جمعة'], stk = ['🌟','🦄','🍎','🚀','🌈','🐝','🏆'];
+  const names = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'], stk = ['🌟','🦄','🍎','🚀','🌈','🐝','🏆'];
   const doneMap = new Map(historyRows.map(r => [r.date, r.doneCount]));
   const now = new Date();
   const offsetFromSat = (now.getDay() + 1) % 7;

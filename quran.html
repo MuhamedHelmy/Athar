@@ -636,6 +636,48 @@
         bottom: 96px
       }
     }
+    .khatma-bar {
+      max-width: 780px;
+      margin: 0 auto 14px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(232, 199, 122, .22);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+    .khatma-bar summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      user-select: none;
+    }
+    .khatma-bar summary::-webkit-details-marker { display: none }
+    .khatma-body { margin-top: 10px; display: flex; flex-direction: column; gap: 10px }
+    .khatma-opts { display: flex; gap: 6px; flex-wrap: wrap }
+    .khatma-opt {
+      padding: 6px 11px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: rgba(0, 0, 0, .25);
+      color: #c8d6cf;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .khatma-opt.active {
+      background: rgba(232, 199, 122, .2);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .khatma-prog { height: 7px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden }
+    .khatma-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), #34c796); transition: width .35s ease }
+    .khatma-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: #b7cbc1 }
   </style>
 </head>
 
@@ -694,6 +736,26 @@
           </div>
         </div>
       </section>
+
+      <details class="khatma-bar" id="khatmaBar">
+        <summary>
+          <span>🎯 خطة ختم القرآن الكريم</span>
+          <span id="khatmaSum" style="font-size:12px;color:#34c796">—</span>
+        </summary>
+        <div class="khatma-body">
+          <div class="khatma-opts" id="khatmaOpts">
+            <button type="button" class="khatma-opt" data-kdays="30">٣٠ يوم (٢٠ صفحة/يوم)</button>
+            <button type="button" class="khatma-opt" data-kdays="60">٦٠ يوم (١٠ صفحات/يوم)</button>
+            <button type="button" class="khatma-opt" data-kdays="90">٩٠ يوم (٧ صفحات/يوم)</button>
+            <button type="button" class="khatma-opt" data-kdays="120">١٢٠ يوم (٥ صفحات/يوم)</button>
+          </div>
+          <div class="khatma-prog"><i id="khatmaFill" style="width:0%"></i></div>
+          <div class="khatma-meta">
+            <span id="khatmaLeft">—</span>
+            <span id="khatmaPace">—</span>
+          </div>
+        </div>
+      </details>
 
       <div class="mushaf-wrap">
         <article class="mushaf" id="mushaf">
@@ -782,6 +844,28 @@
     let currentUser = null;
     const pageCache = new Map();
 
+    /* ---------- Khatma (Quran Completion) Planner ---------- */
+    let khatmaDays = Number(localStorage.getItem('baqiyat-khatma-days') || 30);
+    function renderKhatma() {
+      const donePages = Math.max(curPage, bookmarkPage || 0);
+      const pct = Math.min(100, Math.round((donePages / 604) * 100));
+      const remPages = Math.max(0, 604 - donePages);
+      const perDay = Math.ceil(604 / khatmaDays);
+      const remDays = Math.ceil(remPages / perDay);
+      const perSalah = (perDay / 5).toFixed(1).replace(/\.0$/, '');
+      document.getElementById('khatmaSum').textContent = `${ar(pct)}٪ · باقي ${ar(remDays)} يوم`;
+      document.getElementById('khatmaFill').style.width = pct + '%';
+      document.getElementById('khatmaLeft').textContent = `وصلت لصفحة ${ar(donePages)} من ٦٠٤ (متبقي ${ar(remPages)} صفحة)`;
+      document.getElementById('khatmaPace').textContent = `وردك اليومي: ${ar(perDay)} صفحة (≈ ${ar(perSalah)} صفحة بعد كل صلاة)`;
+      document.querySelectorAll('#khatmaOpts .khatma-opt').forEach(b => b.classList.toggle('active', Number(b.dataset.kdays) === khatmaDays));
+    }
+    document.getElementById('khatmaOpts').onclick = e => {
+      const b = e.target.closest('[data-kdays]'); if (!b) return;
+      khatmaDays = Number(b.dataset.kdays);
+      localStorage.setItem('baqiyat-khatma-days', String(khatmaDays));
+      renderKhatma();
+    };
+
     /* Theme & Font */
     let isNight = localStorage.getItem('baqiyat-qtheme') === 'night';
     let fontSize = Number(localStorage.getItem('baqiyat-qfont') || (window.innerWidth < 600 ? 22 : 26));
@@ -808,6 +892,7 @@
       p = Math.max(1, Math.min(604, Number(p) || 1));
       curPage = p;
       localStorage.setItem('baqiyat-qpage', String(p));
+      if (typeof renderKhatma === 'function') renderKhatma();
       document.getElementById('pageIn').value = p;
       document.getElementById('pInd').textContent = `${ar(p)} / ٦٠٤`;
       document.getElementById('mFoot').textContent = `— ${ar(p)} —`;
