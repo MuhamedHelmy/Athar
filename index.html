@@ -4246,12 +4246,12 @@
       const btn = e.target.closest('[data-view]'); if (btn) switchView(btn.dataset.view);
     };
 
-    /* ---------- Daily Wisdom (Ayah / Hadith / Hikma / Nasiha) ---------- */
+    /* ---------- Daily Wisdom (36 Verified General + Morning/Evening/Last-Third/Occasions) ---------- */
     const WISDOMS = [
       { type: 'آية اليوم', text: '﴿ قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ وَيَحْفَظُوا فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ﴾', src: 'سورة النور · ٣٠' },
       { type: 'آية اليوم', text: '﴿ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ أَمَلًا ﴾', src: 'سورة الكهف · ٤٦' },
       { type: 'حديث شريف', text: '«أحبُّ الأعمالِ إلى اللهِ أدومُها وإن قلَّ»', src: 'متفق عليه' },
-      { type: 'نصيحة اليوم', text: 'ابدأ يومك بركعتين خفيفتين ودعوة صادقة، فالبدايات الصالحة تبارك في اليوم كله.', src: 'همسة صباحية' },
+      { type: 'نصيحة اليوم', text: 'ابدأ يومك بركعتين خفيفتين ودعوة صادقة، فالبدايات الصالحة تبارك في اليوم كله.', src: 'همسة يومية' },
       { type: 'آية اليوم', text: '﴿ إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ ۚ ذَٰلِكَ ذِكْرَىٰ لِلذَّاكِرِينَ ﴾', src: 'سورة هود · ١١٤' },
       { type: 'حديث شريف', text: '«لا تحقرنَّ من المعروف شيئاً، ولو أن تلقى أخاك بوجهٍ طلق»', src: 'رواه مسلم' },
       { type: 'حكمة اليوم', text: 'لا تنتظر أن يكتمل وقتك للطاعة؛ بل اقتطع لها من زحمة يومك، يبارك الله لك فيما بقي.', src: 'حكمة' },
@@ -4260,6 +4260,30 @@
       { type: 'نصيحة اليوم', text: 'اجعل بينك وبين الله خبيئة عمل صالح لا يعلم بها أحد؛ فهي أرجى الأعمال قبولاً.', src: 'نصيحة عملية' },
       { type: 'آية اليوم', text: '﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾', src: 'سورة البقرة · ١٥٢' },
       { type: 'حكمة اليوم', text: 'العبرة ليست بكثرة البدايات، بل بالعودة الصادقة كلما فترت الهمّة.', src: 'حكمة' },
+      { type: 'آية اليوم', text: '﴿ وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ﴾', src: 'سورة الطلاق · ٢–٣' },
+      { type: 'حديث شريف', text: '«مَن سلكَ طريقاً يلتمسُ فيه علماً سهَّلَ اللهُ له به طريقاً إلى الجنةِ»', src: 'رواه مسلم' },
+      { type: 'آية اليوم', text: '﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾', src: 'سورة الرعد · ٢٨' },
+      { type: 'حديث شريف', text: '«ما نقصتْ صدقةٌ من مالٍ، وما زادَ اللهُ عبداً بعفوٍ إلا عزّاً، وما تواضعَ أحدٌ للهِ إلا رفعَهُ اللهُ»', src: 'رواه مسلم' },
+      { type: 'آية اليوم', text: '﴿ وَقُولُوا لِلنَّاسِ حُسْنًا ﴾', src: 'سورة البقرة · ٨٣' },
+      { type: 'حديث شريف', text: '«الكلمةُ الطيبةُ صدقةٌ»', src: 'متفق عليه' },
+      { type: 'آية اليوم', text: '﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾', src: 'سورة البقرة · ١٥٣' },
+      { type: 'حديث شريف', text: '«تَبَسُّمُكَ في وجْهِ أخيكَ لكَ صدقةٌ»', src: 'رواه الترمذي وصححه الألباني' },
+      { type: 'آية اليوم', text: '﴿ وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ ﴾', src: 'سورة البقرة · ٤٥' },
+      { type: 'حديث شريف', text: '«اتَّقِ اللهَ حيثما كنتَ، وأتبعِ السيئةَ الحسنةَ تمحُها، وخالقِ الناسَ بخُلقٍ حسنٍ»', src: 'رواه الترمذي وحسّنه الألباني' },
+      { type: 'آية اليوم', text: '﴿ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ﴾', src: 'سورة إبراهيم · ٧' },
+      { type: 'حديث شريف', text: '«أقربُ ما يكونُ العبدُ من ربِّه وهو ساجدٌ، فأكثروا الدعاءَ»', src: 'رواه مسلم' },
+      { type: 'آية اليوم', text: '﴿ وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ ﴾', src: 'سورة الضحى · ٥' },
+      { type: 'حديث شريف', text: '«مَن قرأَ حرفاً من كتابِ اللهِ فله به حسنةٌ، والحسنةُ بعشرِ أمثالِها»', src: 'رواه الترمذي وصححه الألباني' },
+      { type: 'آية اليوم', text: '﴿ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾', src: 'سورة الشرح · ٥–٦' },
+      { type: 'حديث شريف', text: '«خيرُكم مَن تعلَّمَ القرآنَ وعلَّمَهُ»', src: 'رواه البخاري' },
+      { type: 'آية اليوم', text: '﴿ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ ﴾', src: 'سورة البقرة · ٢٠١' },
+      { type: 'حديث شريف', text: '«مَن كان يؤمنُ باللهِ واليومِ الآخرِ فليقلْ خيراً أو ليصمتْ»', src: 'متفق عليه' },
+      { type: 'آية اليوم', text: '﴿ وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ ﴾', src: 'سورة المائدة · ٢' },
+      { type: 'حديث شريف', text: '«الراحمونَ يرحمُهم الرحمنُ، ارحموا مَن في الأرضِ يرحمْكم مَن في السماءِ»', src: 'رواه أبو داود والترمذي وصححه الألباني' },
+      { type: 'آية اليوم', text: '﴿ وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ ۚ وَاللَّهُ بِمَا تَعْمَلُونَ بَصِيرٌ ﴾', src: 'سورة الحديد · ٤' },
+      { type: 'حديث شريف', text: '«مَن نفَّسَ عن مؤمنٍ كربةً من كُرَبِ الدنيا نفَّسَ اللهُ عنه كربةً من كُرَبِ يومِ القيامةِ»', src: 'رواه مسلم' },
+      { type: 'نصيحة اليوم', text: 'لا تستقلّ خمس دقائق من القرآن أو الذكر؛ فالقليل المستمر يبني جبلاً من الحسنات.', src: 'نصيحة عملية' },
+      { type: 'حكمة اليوم', text: 'اطلب من الله التوفيق قبل كل عمل، فالتيسير والبركة بيده وحده سبحانه.', src: 'حكمة' },
     ];
     const localISODate = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const daySeed = (() => {
@@ -4286,6 +4310,20 @@
       { type: '🌙 تنبيه رمضاني', text: '«رَغِمَ أنفُ رجلٍ دخل عليه رمضانُ ثم انسلخ قبل أن يُغفر له» — اغتنم كل ساعة فيه!', src: 'رواه الترمذي وصححه الألباني' },
       { type: '🌙 نفحات رمضان', text: '«إنَّ لربِّكم في أيامِ دهرِكم نفحاتٍ، فتعرَّضوا لها»', src: 'رواه الطبراني' },
     ];
+    const MORNING_WISDOMS = [
+      { type: '🌅 إشراقة الصباح', text: '«اللهمَّ بارِكْ لأمَّتي في بُكورِها» — ابدأ صباحك بالذكر والتوكّل على الله', src: 'رواه الترمذي وأبو داود وصححه الألباني' },
+      { type: '🌅 إشراقة الصباح', text: '«مَن صلَّى الصبحَ فهو في ذمَّةِ اللهِ» — صباحك محفوظ بحفظ الله ورعايته', src: 'رواه مسلم' },
+      { type: '🌅 إشراقة الصباح', text: '﴿ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا ﴾ — لا تنسَ أذكار الصباح', src: 'سورة طه · ١٣٠' },
+      { type: '🌅 إشراقة الصباح', text: '«ركعتا الفجرِ خيرٌ من الدنيا وما فيها» — بارك الله لك في يومك وعملك', src: 'رواه مسلم' },
+    ];
+
+    const EVENING_WISDOMS = [
+      { type: '🌆 إشراقة المساء', text: '«الآيتانِ من آخرِ سورةِ البقرةِ مَن قرأَ بهما في ليلةٍ كفَتاهُ»', src: 'متفق عليه (البخاري ومسلم)' },
+      { type: '🌆 إشراقة المساء', text: '«إنَّ سورةً من القرآنِ ثلاثونَ آيةً شفعَتْ لرجلٍ حتى غُفرَ له، وهي: تباركَ الذي بيدِه الملكُ»', src: 'رواه الترمذي وأبو داود وحسّنه الألباني' },
+      { type: '🌆 إشراقة المساء', text: '﴿ وَاذْكُر رَّبَّكَ فِي نَفْسِكَ تَضَرُّعًا وَخِيفَةً وَدُونَ الْجَهْرِ مِنَ الْقَوْلِ بِالْغُدُوِّ وَالْآصَالِ ﴾ — لا تنسَ أذكار المساء', src: 'سورة الأعراف · ٢٠٥' },
+      { type: '🌆 إشراقة المساء', text: '«إذا أوى أحدُكم إلى فراشِه فليقل: باسمِكَ ربِّي وضعتُ جنبي وبِكَ أرفعُه، إن أمسكتَ نفسي فارحمْها، وإن أرسلتَها فاحفظْها بما تحفظُ به عبادَكَ الصالحينَ»', src: 'متفق عليه' },
+    ];
+
     const LAST_THIRD_WISDOMS = [
       {
         type: '🌌 الثلث الأخير من الليل',
@@ -4299,22 +4337,31 @@
       }
     ];
 
-    function isLastThirdOfNight() {
+    function getDayPeriod() {
       const parseM = s => {
         const parts = String(s || '').split(':').map(Number);
         return (parts.length >= 2 && !isNaN(parts[0]) && !isNaN(parts[1])) ? (parts[0] * 60 + parts[1]) : null;
       };
-      let fajrM = 5 * 60, maghribM = 18 * 60;
-      if (typeof PRAYERS !== 'undefined' && Array.isArray(PRAYERS) && PRAYERS.length >= 5) {
+      let fajrM = 5 * 60, dhuhrM = 12 * 60, maghribM = 18 * 60;
+      if (Array.isArray(PRAYERS) && PRAYERS.length >= 5) {
         const f = parseM(PRAYERS[0]?.[1]);
+        const d = parseM(PRAYERS[2]?.[1]);
         const m = parseM(PRAYERS[4]?.[1]);
-        if (f !== null && m !== null) { fajrM = f; maghribM = m; }
+        if (f !== null) fajrM = f;
+        if (d !== null) dhuhrM = d;
+        if (m !== null) maghribM = m;
       }
       const nightLen = (24 * 60 - maghribM) + fajrM;
-      const startM = (maghribM + Math.round(nightLen * 2 / 3)) % (24 * 60);
+      const lastThirdStart = (maghribM + Math.round(nightLen * 2 / 3)) % (24 * 60);
       const n = new Date();
       const curM = n.getHours() * 60 + n.getMinutes();
-      return startM < fajrM ? (curM >= startM && curM < fajrM) : (curM >= startM || curM < fajrM);
+      const inLastThird = lastThirdStart < fajrM
+        ? (curM >= lastThirdStart && curM < fajrM)
+        : (curM >= lastThirdStart || curM < fajrM);
+      if (inLastThird) return 'last_third';
+      if (curM >= fajrM && curM < dhuhrM) return 'morning';
+      if (curM >= maghribM || curM < fajrM) return 'evening';
+      return 'day';
     }
 
     function getOccasionWisdoms() {
@@ -4385,22 +4432,25 @@
     const WISDOM_ROTATE_MS = 3 * 60 * 1000; // كل ٣ دقائق
     let dailyWisdoms = [];
     let wIdx = 0;
-    let lastThirdActive = null;
+    let activeDayPeriod = null;
 
-    function buildDailyWisdoms() {
+    function buildDailyWisdoms(period) {
       const items = [];
-      if (isLastThirdOfNight()) items.push(...LAST_THIRD_WISDOMS);
+      if (period === 'last_third') items.push(...LAST_THIRD_WISDOMS);
+      else if (period === 'morning') items.push(MORNING_WISDOMS[daySeed % MORNING_WISDOMS.length]);
+      else if (period === 'evening') items.push(EVENING_WISDOMS[daySeed % EVENING_WISDOMS.length]);
       items.push(...getOccasionWisdoms());
-      const start = daySeed % WISDOMS.length;
+      const start = (daySeed * 5) % WISDOMS.length;
+      const stride = 7; // أولي مع 36 لتوزيع متنوع يومياً بدون تكرار متتالي
       for (let i = 0; i < WISDOMS.length && items.length < DAILY_WISDOM_COUNT; i++) {
-        const w = WISDOMS[(start + i) % WISDOMS.length];
+        const w = WISDOMS[(start + i * stride) % WISDOMS.length];
         if (!items.some(x => x.text === w.text)) items.push(w);
       }
       return items.slice(0, Math.max(DAILY_WISDOM_COUNT, items.length));
     }
 
     function getCurrentWisdom() {
-      if (!dailyWisdoms.length) dailyWisdoms = buildDailyWisdoms();
+      if (!dailyWisdoms.length) dailyWisdoms = buildDailyWisdoms(getDayPeriod());
       return dailyWisdoms[wIdx % dailyWisdoms.length];
     }
 
@@ -4423,10 +4473,10 @@
     }
 
     function refreshWisdomPlaylist(advance = false) {
-      const nowLastThird = isLastThirdOfNight();
-      if (lastThirdActive !== nowLastThird || !dailyWisdoms.length) {
-        lastThirdActive = nowLastThird;
-        dailyWisdoms = buildDailyWisdoms();
+      const period = getDayPeriod();
+      if (activeDayPeriod !== period || !dailyWisdoms.length) {
+        activeDayPeriod = period;
+        dailyWisdoms = buildDailyWisdoms(period);
         wIdx = 0;
         renderWisdom(advance);
       } else if (advance) {
