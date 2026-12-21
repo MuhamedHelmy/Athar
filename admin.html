@@ -303,6 +303,23 @@
         </div>
       </section>
 
+      <section class="panel">
+        <h2><span>💬 رسائل ومقترحات المستخدمين</span><small>تصل أيضاً على بريدك mohamedhelmy23796@gmail.com</small></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>النوع</th>
+                <th>البريد</th>
+                <th>الرسالة</th>
+                <th>الوقت</th>
+              </tr>
+            </thead>
+            <tbody id="fbTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
       <p class="note">🔒 الخصوصية محفوظة: هذه اللوحة تعرض أرقاماً وإحصائيات عامة فقط ولا تعرض أي ذنوب أو صلوات قضاء أو تفاصيل أعمال المستخدمين.</p>
     </div>
   </div>
@@ -386,6 +403,17 @@
             </tr>`;
           }).join('')
         : '<tr><td colspan="9" style="text-align:center;color:var(--muted)">لا يوجد مستخدمون مسجّلون بعد</td></tr>';
+
+      const fbs = data.feedbackList || [];
+      const fbLabel = t => t === 'bug' ? '🛠️ مشكلة' : t === 'suggestion' ? '💡 اقتراح' : '💬 ملاحظة';
+      document.getElementById('fbTbody').innerHTML = fbs.length
+        ? fbs.map(f => `<tr>
+            <td><span class="badge gold">${fbLabel(f.type)}</span></td>
+            <td style="color:var(--muted)">${esc(f.email)}</td>
+            <td style="white-space:normal;min-width:240px;line-height:1.6">${esc(f.message)}</td>
+            <td>${fmtDate(f.created_at)}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا توجد رسائل أو مقترحات بعد</td></tr>';
     }
 
     document.getElementById('loginForm').onsubmit = async e => {

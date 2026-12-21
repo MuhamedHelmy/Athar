@@ -125,6 +125,16 @@ export async function ensureSchema() {
           last_page TEXT NOT NULL DEFAULT '/'
         )
       `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS feedback_messages (
+          id SERIAL PRIMARY KEY,
+          user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+          type TEXT NOT NULL DEFAULT 'suggestion',
+          email TEXT NOT NULL,
+          message TEXT NOT NULL,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
     })().catch((err) => {
       _schemaPromise = null;
       throw err;
