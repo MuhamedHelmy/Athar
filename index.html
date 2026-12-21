@@ -2440,6 +2440,49 @@
       user-select: none;
     }
     .done-drawer summary::-webkit-details-marker { display: none }
+    .auth-gate-box {
+      text-align: center;
+      padding: 28px 18px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(16, 46, 36, .75), rgba(8, 25, 20, .88));
+      border: 1px solid rgba(232, 199, 122, .28);
+      max-width: 440px;
+      margin: 12px auto;
+    }
+    .auth-gate-box .ag-ic { font-size: 38px; margin-bottom: 8px }
+    .auth-gate-box h3 { font-family: "Reem Kufi"; font-size: 20px; color: var(--gold); margin-bottom: 8px }
+    .auth-gate-box p { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin-bottom: 16px }
+    .guest-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 13px;
+      background: rgba(232, 199, 122, .08);
+      border: 1px solid rgba(232, 199, 122, .25);
+      font-size: 12.5px;
+      color: #f3e4b8;
+    }
+    .guest-bar a {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .guest-bar.hidden { display: none }
+    .tab.is-locked::after, .sub-link.is-locked::after {
+      content: '🔒';
+      margin-inline-start: auto;
+      font-size: 11px;
+      opacity: .75;
+    }
     .done-drawer .done-inner {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -2871,9 +2914,24 @@
               <h3>أعمال اليوم المتجددة</h3>
               <button type="button" class="shuffle-btn" id="addDeedBtn">+ أضف عمل أساسي</button>
             </div>
+            <div class="guest-bar" id="guestBanner">
+              <span>👋 تتصفح كزائر — سجّل دخولك مجاناً لحفظ تقدمك وفتح القضاء، محاسبة النفس، الترقيات، العائلة وركن الأطفال.</span>
+              <a href="login.html">تسجيل الدخول ←</a>
+            </div>
             <div class="season-banner" id="seasonBanner"></div>
             <div class="filters" id="filters"></div>
             <div class="deeds" id="deeds"></div>
+          </section>
+
+          <!-- Members-Only Login Gate -->
+          <section class="card view-pane hidden" id="sec-auth-gate">
+            <div class="auth-gate-box">
+              <div class="ag-ic" id="authGateIc">🔒</div>
+              <h3 id="authGateTitle">هذا القسم للأعضاء المسجّلين</h3>
+              <p id="authGateDesc">سجّل دخولك أو أنشئ حساباً مجانياً في ثوانٍ لحفظ تقدمك وبياناتك بأمان على حسابك.</p>
+              <a class="modal-act" href="login.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%;margin-bottom:10px">تسجيل الدخول / إنشاء حساب مجاني ←</a>
+              <button type="button" class="qada-lock-sub" onclick="switchView('sec-deeds')">العودة إلى أعمال اليوم</button>
+            </div>
           </section>
 
           <!-- Pending / Time-Aware Remaining Deeds -->
@@ -3356,8 +3414,37 @@
     document.getElementById('mSubTabs').innerHTML = MOBILE_SUBS.map(([id, ic, label], idx) =>
       `<button type="button" class="${idx === 0 ? 'active' : ''}" data-view="${id}"><span class="mi">${ic}</span><span>${label}</span></button>`).join('');
 
+    const AUTH_ONLY_VIEWS = {
+      'sec-pending':  { ic: '⏳', title: 'ما لم يُنجز اليوم', desc: 'تابع أعمالك المتبقية مرتّبة حسب الوقت الحالي واحفظ تقدمك على حسابك — متاح عند تسجيل الدخول.' },
+      'sec-qada':     { ic: '🕌', title: 'قضاء الصلوات الفائتة', desc: 'احسب صلواتك الفائتة واقضِها بالتدريج مع حفظ آمن ورمز سري خاص بحسابك فقط.' },
+      'sec-repent':   { ic: '🤲', title: 'محاسبة النفس والاستغفار', desc: 'مساحة سرية بينك وبين الله لتسجيل تقصيرك والاستغفار عنه يومياً — خاصة بحسابك فقط.' },
+      'sec-levels':   { ic: '🏆', title: 'الترقيات والأوسمة', desc: 'اجمع النقاط التراكمية وتدرّج في المراحل المفتوحة واحفظ سلسلة أيامك المتواصلة على حسابك.' },
+      'sec-family':   { ic: '👨‍👩‍👧‍👦', title: 'العائلة والأصدقاء', desc: 'أنشئ مجموعة لأهلك أو أصحابك بكود دعوة وتابعوا تقدمكم في الطاعات معاً.' },
+      'sec-settings': { ic: '⚙️', title: 'الإعدادات الشخصية', desc: 'تحكّم في بيانات حسابك ومواقيت الصلاة وصوت الأذان المتزامن مع حسابك.' },
+    };
+
+    function refreshAuthLocks() {
+      const loggedIn = typeof currentUser !== 'undefined' && !!currentUser;
+      const gb = document.getElementById('guestBanner');
+      if (gb) gb.classList.toggle('hidden', loggedIn);
+      document.querySelectorAll('[data-view]').forEach(el => {
+        el.classList.toggle('is-locked', !loggedIn && !!AUTH_ONLY_VIEWS[el.dataset.view]);
+      });
+    }
+
     function switchView(viewId) {
       const gridEl = document.querySelector('.grid');
+      const loggedIn = typeof currentUser !== 'undefined' && !!currentUser;
+      if (!loggedIn && AUTH_ONLY_VIEWS[viewId]) {
+        const info = AUTH_ONLY_VIEWS[viewId];
+        gridEl.classList.remove('m-show-side');
+        document.querySelectorAll('.view-pane').forEach(sec => sec.classList.toggle('hidden', sec.id !== 'sec-auth-gate'));
+        document.getElementById('authGateIc').textContent = info.ic;
+        document.getElementById('authGateTitle').textContent = info.title;
+        document.getElementById('authGateDesc').textContent = info.desc;
+        document.querySelectorAll('[data-view]').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewId));
+        return;
+      }
       if (viewId === 'sec-side') {
         gridEl.classList.add('m-show-side');
         document.querySelectorAll('.view-pane').forEach(sec => sec.classList.add('hidden'));
@@ -3373,6 +3460,7 @@
         updateQadaLockUI();
       }
     }
+    refreshAuthLocks();
 
     document.getElementById('homeDropBtn').onclick = () => {
       document.getElementById('homeDropBtn').classList.toggle('open');
@@ -3658,7 +3746,16 @@
 
     /* ---------- Add Custom Core Deed Modal ---------- */
     const addDeedModal = document.getElementById('addDeedModal');
-    document.getElementById('addDeedBtn').onclick = () => addDeedModal.classList.add('open');
+    document.getElementById('addDeedBtn').onclick = () => {
+      if (!currentUser) {
+        switchView('sec-levels');
+        document.getElementById('authGateIc').textContent = '➕';
+        document.getElementById('authGateTitle').textContent = 'إضافة عمل أساسي خاص بك';
+        document.getElementById('authGateDesc').textContent = 'سجّل دخولك مجاناً عشان تضيف أعمالك اليومية الخاصة وتتحفظ على حسابك كل يوم.';
+        return;
+      }
+      addDeedModal.classList.add('open');
+    };
     document.getElementById('closeAddDeed').onclick = () => addDeedModal.classList.remove('open');
     addDeedModal.onclick = e => { if (e.target === addDeedModal) addDeedModal.classList.remove('open'); };
     document.getElementById('addDeedForm').onsubmit = async e => {
@@ -4297,6 +4394,7 @@
         const { user } = await r.json();
         if (!user) return;
         currentUser = user;
+        refreshAuthLocks();
         const firstName = user.name.trim().split(/\s+/)[0] || user.name;
         setGreet(firstName);
         const area = document.getElementById('authArea');
@@ -5457,6 +5555,15 @@
         }
       };
     }
+
+    /* ---------- Lightweight Anonymous Analytics Ping ---------- */
+    (function startPing() {
+      let vid = localStorage.getItem('baqiyat-vid');
+      if (!vid) { vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('baqiyat-vid', vid); }
+      const send = () => { if (!document.hidden) fetch('/api/ping', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitorId: vid, page: '/' }) }).catch(() => { }); };
+      send();
+      setInterval(send, 120000);
+    })();
   </script>
 </body>
 

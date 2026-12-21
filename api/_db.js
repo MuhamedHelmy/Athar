@@ -114,6 +114,17 @@ export async function ensureSchema() {
           PRIMARY KEY (group_code, user_id)
         )
       `;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS last_seen_at TIMESTAMPTZ DEFAULT NOW()`;
+      await sql`
+        CREATE TABLE IF NOT EXISTS site_visits (
+          visitor_id TEXT PRIMARY KEY,
+          user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+          is_guest BOOLEAN NOT NULL DEFAULT TRUE,
+          first_seen TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          last_seen TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          last_page TEXT NOT NULL DEFAULT '/'
+        )
+      `;
     })().catch((err) => {
       _schemaPromise = null;
       throw err;

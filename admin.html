@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06130f" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>الباقيات الصالحات — لوحة الإدارة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06130f;
+      --bg2: #0b211b;
+      --card: rgba(255, 255, 255, .04);
+      --line: rgba(232, 199, 122, .16);
+      --line2: rgba(255, 255, 255, .08);
+      --gold: #e8c77a;
+      --emerald: #34c796;
+      --text: #f3f7f5;
+      --muted: #9ab3a8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0 }
+    body {
+      font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #0f2f25, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto }
+    .hidden { display: none !important }
+
+    /* Login Card */
+    .login-shell {
+      min-height: 82vh;
+      display: grid;
+      place-items: center;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(160deg, rgba(16, 46, 36, .92), rgba(7, 22, 18, .96));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .brand .ic {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #f3dc9b);
+      color: #06130f;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .brand h1 { font-family: "Reem Kufi"; font-size: 20px; color: var(--gold) }
+    .brand small { display: block; font-size: 12px; color: var(--muted) }
+    .field { margin-bottom: 13px }
+    .field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px }
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line2);
+      background: rgba(6, 19, 15, .85);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--gold) }
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--gold), #f3dc9b);
+      color: #06130f;
+      font: inherit;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: .6; cursor: not-allowed }
+    .err { color: #f87171; font-size: 12.5px; min-height: 20px; margin: 8px 0 4px; text-align: center }
+
+    /* Dashboard */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .h-acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover { border-color: var(--gold); color: var(--gold) }
+    .pill-btn.danger { border-color: rgba(248, 113, 113, .35); color: #fca5a5 }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: linear-gradient(155deg, rgba(16, 46, 36, .75), rgba(8, 25, 20, .9));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 16px;
+    }
+    .kpi .k-top { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 8px }
+    .kpi b { font-family: "Reem Kufi"; font-size: 30px; color: var(--gold); display: block; line-height: 1.1 }
+    .kpi small { font-size: 12px; color: var(--muted); display: block; margin-top: 6px }
+    .live-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(52, 199, 150, .2);
+      margin-inline-end: 6px;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 50% { opacity: .45 } }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .panel h2 {
+      font-family: "Reem Kufi";
+      font-size: 17px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel h2 small { font-family: "IBM Plex Sans Arabic"; font-size: 12px; color: var(--muted); font-weight: 400 }
+
+    .table-wrap { overflow-x: auto }
+    table { width: 100%; border-collapse: collapse; font-size: 13px }
+    th, td { padding: 10px 10px; text-align: right; border-bottom: 1px solid var(--line2); white-space: nowrap }
+    th { color: var(--muted); font-weight: 600; font-size: 12px }
+    tr:last-child td { border-bottom: 0 }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(52, 199, 150, .14);
+      color: var(--emerald);
+    }
+    .badge.gold { background: rgba(232, 199, 122, .14); color: var(--gold) }
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <!-- Login Screen (Fixed Admin Credentials Only — No Signup) -->
+    <div class="login-shell" id="loginView">
+      <form class="login-card" id="loginForm" autocomplete="off">
+        <div class="brand">
+          <div class="ic">🛡️</div>
+          <div>
+            <h1>لوحة إدارة أثر</h1>
+            <small>إحصائيات الموقع العامة فقط — بدون تفاصيل المستخدمين</small>
+          </div>
+        </div>
+        <div class="field">
+          <label for="aUser">اسم المستخدم</label>
+          <input id="aUser" type="text" required placeholder="أدخل اسم المستخدم" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="aPass">كلمة المرور</label>
+          <input id="aPass" type="password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div class="err" id="loginErr"></div>
+        <button type="submit" class="btn" id="loginBtn">دخول للوحة الإدارة ←</button>
+      </form>
+    </div>
+
+    <!-- Admin Analytics Dashboard -->
+    <div id="dashView" class="hidden">
+      <header>
+        <div class="brand" style="margin:0">
+          <div class="ic">📊</div>
+          <div>
+            <h1>إحصائيات موقع الباقيات الصالحات</h1>
+            <small id="lastUpdated">جاري التحديث…</small>
+          </div>
+        </div>
+        <div class="h-acts">
+          <button type="button" class="pill-btn" id="refreshBtn">🔄 تحديث</button>
+          <a class="pill-btn" href="index.html" style="text-decoration:none">🌙 الموقع</a>
+          <button type="button" class="pill-btn danger" id="logoutBtn">تسجيل الخروج</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid">
+        <div class="kpi">
+          <div class="k-top"><span><span class="live-dot"></span>متصل الآن (آخر ٥ دقائق)</span><span>🟢</span></div>
+          <b id="kOnline">٠</b>
+          <small id="kOnlineSub">مسجّلين: ٠ · زوار: ٠</small>
+        </div>
+        <div class="kpi">
+          <div class="k-top"><span>إجمالي المسجّلين (لوجين)</span><span>👤</span></div>
+          <b id="kUsers">٠</b>
+          <small id="kUsersSub">جدد اليوم: ٠ · آخر ٧ أيام: ٠</small>
+        </div>
+        <div class="kpi">
+          <div class="k-top"><span>نشطين مسجّلين اليوم</span><span>✅</span></div>
+          <b id="kActiveToday">٠</b>
+          <small>مستخدمين فتحوا الموقع بحسابهم اليوم</small>
+        </div>
+        <div class="kpi">
+          <div class="k-top"><span>استخدموه بدون تسجيل (زوار)</span><span>👀</span></div>
+          <b id="kGuests">٠</b>
+          <small id="kGuestsSub">زوار اليوم: ٠</small>
+        </div>
+        <div class="kpi">
+          <div class="k-top"><span>الأطفال والعائلات</span><span>👨‍👩‍👧‍👦</span></div>
+          <b id="kKids">٠</b>
+          <small id="kFamSub">مجموعات العائلة: ٠</small>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span>📅 الزيارات خلال آخر ٧ أيام</span><small>مسجّلين مقابل زوار بدون تسجيل</small></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اليوم</th>
+                <th>مستخدمين مسجّلين</th>
+                <th>زوار بدون تسجيل</th>
+                <th>الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody id="dailyTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><span>🕒 آخر دخول وظهور للمستخدمين المسجّلين</span><small>بيانات عامة فقط (بدون أي تفاصيل شخصية)</small></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الاسم</th>
+                <th>البريد</th>
+                <th>تاريخ التسجيل</th>
+                <th>آخر ظهور / دخول</th>
+                <th>أيام النشاط</th>
+              </tr>
+            </thead>
+            <tbody id="usersTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="note">🔒 الخصوصية محفوظة: هذه اللوحة تعرض أرقاماً وإحصائيات عامة فقط ولا تعرض أي ذنوب أو صلوات قضاء أو تفاصيل أعمال المستخدمين.</p>
+    </div>
+  </div>
+
+  <script>
+    const ar = n => String(n ?? 0).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+    function fmtDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d)) return '—';
+      return d.toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
+    function timeAgo(iso) {
+      if (!iso) return '—';
+      const diff = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      if (diff < 60) return 'الآن';
+      if (diff < 3600) return `منذ ${ar(Math.floor(diff / 60))} دقيقة`;
+      if (diff < 86400) return `منذ ${ar(Math.floor(diff / 3600))} ساعة`;
+      return `منذ ${ar(Math.floor(diff / 86400))} يوم`;
+    }
+
+    async function loadDashboard() {
+      const r = await fetch('/api/admin');
+      if (r.status === 401) {
+        document.getElementById('loginView').classList.remove('hidden');
+        document.getElementById('dashView').classList.add('hidden');
+        return;
+      }
+      if (!r.ok) return;
+      const data = await r.json();
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('dashView').classList.remove('hidden');
+
+      const s = data.stats || {};
+      document.getElementById('kOnline').textContent = ar(s.onlineTotal);
+      document.getElementById('kOnlineSub').textContent = `مسجّلين: ${ar(s.onlineUsers)} · زوار: ${ar(s.onlineGuests)}`;
+      document.getElementById('kUsers').textContent = ar(s.totalUsers);
+      document.getElementById('kUsersSub').textContent = `جدد اليوم: ${ar(s.newToday)} · آخر ٧ أيام: ${ar(s.new7d)}`;
+      document.getElementById('kActiveToday').textContent = ar(s.activeToday);
+      document.getElementById('kGuests').textContent = ar(s.totalGuests);
+      document.getElementById('kGuestsSub').textContent = `زوار اليوم بدون تسجيل: ${ar(s.guestsToday)}`;
+      document.getElementById('kKids').textContent = ar(s.totalKids);
+      document.getElementById('kFamSub').textContent = `مجموعات العائلة: ${ar(s.totalFamilyGroups)}`;
+      document.getElementById('lastUpdated').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG');
+
+      const daily = data.dailyVisits || [];
+      document.getElementById('dailyTbody').innerHTML = daily.length
+        ? daily.map(d => `<tr>
+            <td>${esc(d.day)}</td>
+            <td><span class="badge">${ar(d.users_count)}</span></td>
+            <td><span class="badge gold">${ar(d.guests_count)}</span></td>
+            <td><b>${ar((d.users_count || 0) + (d.guests_count || 0))}</b></td>
+          </tr>`).join('')
+        : '<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا توجد زيارات مسجلة بعد</td></tr>';
+
+      const users = data.recentUsers || [];
+      document.getElementById('usersTbody').innerHTML = users.length
+        ? users.map((u, idx) => `<tr>
+            <td>${ar(idx + 1)}</td>
+            <td><b>${esc(u.name)}</b></td>
+            <td style="color:var(--muted)">${esc(u.email)}</td>
+            <td>${fmtDate(u.created_at)}</td>
+            <td><span class="badge">${timeAgo(u.last_active)}</span> <small style="color:var(--muted)">(${fmtDate(u.last_active)})</small></td>
+            <td>${ar(u.active_days)} يوم</td>
+          </tr>`).join('')
+        : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">لا يوجد مستخدمون مسجّلون بعد</td></tr>';
+    }
+
+    document.getElementById('loginForm').onsubmit = async e => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const err = document.getElementById('loginErr');
+      err.textContent = '';
+      btn.disabled = true;
+      try {
+        const r = await fetch('/api/admin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'login',
+            username: document.getElementById('aUser').value.trim(),
+            password: document.getElementById('aPass').value,
+          }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) { err.textContent = d.error || 'بيانات غير صحيحة'; return; }
+        await loadDashboard();
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById('refreshBtn').onclick = () => loadDashboard();
+    document.getElementById('logoutBtn').onclick = async () => {
+      await fetch('/api/admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'logout' }),
+      });
+      location.reload();
+    };
+
+    loadDashboard();
+    setInterval(() => {
+      if (!document.getElementById('dashView').classList.contains('hidden')) loadDashboard();
+    }, 30000);
+  </script>
+</body>
+
+</html>
