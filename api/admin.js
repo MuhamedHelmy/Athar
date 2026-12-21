@@ -261,20 +261,31 @@ export async function GET(request) {
         LIMIT 50
       `,
       sql`
+        WITH vdays AS (
+          SELECT
+            last_seen::date AS day_date,
+            COUNT(DISTINCT user_id) FILTER (WHERE is_guest = FALSE AND user_id IS NOT NULL)::int AS users_count,
+            COUNT(*) FILTER (WHERE is_guest = TRUE)::int AS guests_count,
+            COUNT(*) FILTER (WHERE is_guest = TRUE AND has_progress = TRUE)::int AS guests_engaged
+          FROM site_visits
+          WHERE last_seen >= CURRENT_DATE - INTERVAL '14 days'
+          GROUP BY last_seen::date
+        ),
+        ddays AS (
+          SELECT deed_date, COUNT(DISTINCT user_id)::int AS users_engaged
+          FROM daily_deeds
+          WHERE deed_date >= CURRENT_DATE - INTERVAL '14 days' AND state::text <> '{}'
+          GROUP BY deed_date
+        )
         SELECT
-          TO_CHAR(v.last_seen::date, 'YYYY-MM-DD') AS day,
-          COUNT(DISTINCT v.user_id) FILTER (WHERE v.is_guest = FALSE AND v.user_id IS NOT NULL)::int AS users_count,
-          (
-            SELECT COUNT(DISTINCT d.user_id)::int
-            FROM daily_deeds d
-            WHERE d.deed_date = v.last_seen::date AND d.state::text <> '{}'
-          ) AS users_engaged,
-          COUNT(*) FILTER (WHERE v.is_guest = TRUE)::int AS guests_count,
-          COUNT(*) FILTER (WHERE v.is_guest = TRUE AND v.has_progress = TRUE)::int AS guests_engaged
-        FROM site_visits v
-        WHERE v.last_seen >= CURRENT_DATE - INTERVAL '14 days'
-        GROUP BY v.last_seen::date
-        ORDER BY v.last_seen::date DESC
+          TO_CHAR(v.day_date, 'YYYY-MM-DD') AS day,
+          v.users_count,
+          COALESCE(d.users_engaged, 0)::int AS users_engaged,
+          v.guests_count,
+          v.guests_engaged
+        FROM vdays v
+        LEFT JOIN ddays d ON d.deed_date = v.day_date
+        ORDER BY v.day_date DESC
       `,
       sql`
         SELECT id, type, email, message, created_at
