@@ -5,6 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#06130f" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="الباقيات" />
@@ -2447,24 +2448,29 @@
     }
 
     @media (max-width:900px) {
-      .app { grid-template-columns: 1fr }
+      html, body { overflow-x: clip; max-width: 100% }
+      .app { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 100%; overflow-x: clip }
       aside.side { display: none }
-      main { padding: 10px 11px 94px }
+      main { padding: 10px 10px 94px; min-width: 0; max-width: 100%; width: 100% }
       .search, .me .txt { display: none }
       .m-only { display: flex }
-      header.top { margin-bottom: 10px; gap: 6px }
-      .col { gap: 10px }
-      .grid { gap: 10px }
-      .card { padding: 12px 11px; border-radius: 16px }
-      .card-h { margin-bottom: 8px }
+      header.top { margin-bottom: 10px; gap: 6px; width: 100%; max-width: 100%; min-width: 0; justify-content: space-between }
+      .m-brand { gap: 7px; min-width: 0; flex-shrink: 1 }
+      .m-brand .logo { width: 32px; height: 32px; border-radius: 10px; flex: none }
+      .m-brand b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+      .col { gap: 10px; min-width: 0; max-width: 100% }
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; max-width: 100% }
+      .card { padding: 12px 11px; border-radius: 16px; min-width: 0; max-width: 100%; overflow: hidden }
+      .card-h { margin-bottom: 8px; gap: 6px; flex-wrap: wrap }
       .card-h h3 { font-size: 15.5px }
 
       /* Compact, calm Hero on mobile */
-      .m-brand b { font-size: 14.5px; white-space: nowrap }
-      .top-actions { gap: 6px }
-      .top-actions .icon-btn { display: grid; width: 34px; height: 34px; border-radius: 10px }
-      #installBtn { padding: 5px 9px; font-size: 11px; white-space: nowrap }
-      .hero { grid-template-columns: 1fr; padding: 13px 12px; gap: 8px; border-radius: 18px }
+      .top-actions { gap: 5px; flex: none }
+      .top-actions .icon-btn { display: grid; width: 32px; height: 32px; border-radius: 10px }
+      .me { padding: 3px 6px; gap: 4px }
+      .me .av { width: 28px; height: 28px; font-size: 12px }
+      #installBtn { padding: 5px 8px; font-size: 10.5px; white-space: nowrap }
+      .hero { grid-template-columns: minmax(0, 1fr); padding: 13px 12px; gap: 8px; border-radius: 18px; min-width: 0; max-width: 100% }
       .hero > div:first-child { min-width: 0 }
       .hero .date, .dt-pill { font-size: 10.5px; padding: 3px 8px }
       .datetime-bar { gap: 4px; margin-bottom: 6px; padding-inline-end: 74px }
@@ -4447,15 +4453,6 @@
     }
     document.getElementById('locBtn').onclick = requestLocation;
 
-    (function initPrayers() {
-      const savedLoc = JSON.parse(localStorage.getItem('baqiyat-loc') || 'null');
-      if (savedLoc && typeof savedLoc.lat === 'number') {
-        loadPrayerTimes(savedLoc.lat, savedLoc.lon, 'موقعك الحالي');
-      } else {
-        loadPrayerTimes();
-      }
-    })();
-
     /* ---------- Adhan Audio (Hamad Al-Daghriri — Direct Audio, iOS/Android/Desktop) ---------- */
     const ADHAN_AUDIO_URL = 'https://archive.org/download/0482_20190923/0482%20%20%20%D8%A3%D8%B0%D8%A7%D9%86%20%D9%85%D8%AF%D9%86%D9%8A%20%D8%B1%D8%A7%D8%A6%D8%B9%20%D9%84%D9%80%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%AF%D8%BA%D8%B1%D9%8A%D8%B1%D9%8A%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85%20%20%D9%85%D8%BA%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1%20%D9%A2%D9%A2%20%D8%B5%D9%81%D8%B1%20%D9%A1%D9%A4%D9%A3%D9%A8%D9%87%D9%80.mp4';
     const adhanAudio = new Audio(ADHAN_AUDIO_URL);
@@ -4465,6 +4462,15 @@
     let adhanEnabled = localStorage.getItem('baqiyat-adhan-on') !== '0';
     let lastFiredAdhan = '';
     let adhanUnlocked = false;
+
+    (function initPrayers() {
+      const savedLoc = JSON.parse(localStorage.getItem('baqiyat-loc') || 'null');
+      if (savedLoc && typeof savedLoc.lat === 'number') {
+        loadPrayerTimes(savedLoc.lat, savedLoc.lon, 'موقعك الحالي');
+      } else {
+        loadPrayerTimes();
+      }
+    })();
 
     const adhanToggleBtn = document.getElementById('adhanToggle');
     const adhanModal = document.getElementById('adhanModal');
