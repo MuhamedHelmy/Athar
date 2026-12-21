@@ -3832,20 +3832,28 @@
     let state = {};
     let filter = 'all';
     const storageKey = () => currentUser ? `baqiyat-u${currentUser.id}-${TODAY}` : KEY;
+    let dirtyDeeds = false;
+    function flushDeedsNow() {
+      if (!currentUser || !dirtyDeeds) return;
+      dirtyDeeds = false;
+      clearTimeout(syncTimer);
+      fetch('/api/deeds', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({ date: TODAY, state })
+      }).catch(() => { });
+    }
+    window.addEventListener('pagehide', flushDeedsNow);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) flushDeedsNow(); });
     const save = () => {
       state._pct = Math.round(dayScore(state) * 100);
       state._pts = DEEDS.reduce((a, d) => a + pts(d), 0);
       if (!currentUser) return;
       localStorage.setItem(storageKey(), JSON.stringify(state));
-      if (!currentUser) return;
+      dirtyDeeds = true;
       clearTimeout(syncTimer);
-      syncTimer = setTimeout(() => {
-        fetch('/api/deeds', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ date: TODAY, state })
-        }).catch(() => { });
-      }, 350);
+      syncTimer = setTimeout(flushDeedsNow, 1800);
     };
     const progOf = (d, sObj) => {
       if (d.prayers) {
@@ -4509,14 +4517,20 @@
     };
     setGreet('صديقي');
 
-    /* ---------- Auth & Neon DB sync ---------- */
+    /* ---------- Auth & Neon DB sync (Single Bundled API Call!) ---------- */
     (async function initAuth() {
       try {
-        const r = await fetch('/api/auth/me');
+        const vid = (typeof getVisitorId === 'function') ? getVisitorId() : (localStorage.getItem('baqiyat-vid') || '');
+        const r = await fetch('/api/auth/me?init=1&date=' + encodeURIComponent(TODAY) + '&vid=' + encodeURIComponent(vid));
         if (!r.ok) return;
-        const { user } = await r.json();
-        if (!user) return;
+        const dd = await r.json();
+        const user = dd.user;
+        if (!user) {
+          if (typeof startGuestPingOnce === 'function') startGuestPingOnce();
+          return;
+        }
         currentUser = user;
+        sessionStorage.setItem('baqiyat-last-ping', String(Date.now()));
         refreshAuthLocks();
         if (typeof syncAdhanPrefForUser === 'function') syncAdhanPrefForUser();
         const firstName = user.name.trim().split(/\s+/)[0] || user.name;
@@ -4531,7 +4545,7 @@
         b.textContent = user.name;
         const sm = document.createElement('small');
         sm.id = 'meLvl';
-        sm.textContent = '★ المستوى ١ · مبتدئ';
+        sm.textContent = '★ المستوى ١';
         txt.append(b, sm);
         const av = document.createElement('div');
         av.className = 'avatar';
@@ -4542,57 +4556,42 @@
         out.setAttribute('aria-label', 'تسجيل الخروج');
         out.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
         out.onclick = async () => {
+          flushDeedsNow();
           await fetch('/api/auth/logout', { method: 'POST' }).catch(() => { });
           location.reload();
         };
         me.append(txt, av, out);
         area.appendChild(me);
 
-        const [dr, cr, qr] = await Promise.all([
-          fetch('/api/deeds?date=' + encodeURIComponent(TODAY)),
-          fetch('/api/custom-deeds'),
-          fetch('/api/qada')
-        ]);
-        if (qr.ok) {
-          const qd = await qr.json();
-          qadaState = (qd && qd.qada) ? qd.qada : null;
-          if (typeof qd.pinCode === 'string') {
-            qadaPinCloud = qd.pinCode;
-            if (qd.pinCode) localStorage.setItem(qadaPinStorageKey(), qd.pinCode);
-            else localStorage.removeItem(qadaPinStorageKey());
-          }
-          if (qadaState) localStorage.setItem('baqiyat-qada-u' + user.id, JSON.stringify(qadaState));
-          if (typeof renderQada === 'function') renderQada();
-          if (typeof updateQadaLockUI === 'function') updateQadaLockUI();
+        qadaState = dd.qada || null;
+        if (typeof dd.pinCode === 'string') {
+          qadaPinCloud = dd.pinCode;
+          if (dd.pinCode) localStorage.setItem(qadaPinStorageKey(), dd.pinCode);
+          else localStorage.removeItem(qadaPinStorageKey());
         }
-        if (cr.ok) {
-          const cd = await cr.json();
-          if (Array.isArray(cd.deeds)) {
-            customDeeds = cd.deeds;
-            DEEDS = buildTodayDeeds();
+        if (qadaState) localStorage.setItem('baqiyat-qada-u' + user.id, JSON.stringify(qadaState));
+        if (typeof renderQada === 'function') renderQada();
+        if (typeof updateQadaLockUI === 'function') updateQadaLockUI();
+
+        if (Array.isArray(dd.customDeeds)) customDeeds = dd.customDeeds;
+        prevTotalPts = Number(dd.prevTotalPts || 0);
+        totalDaysDone = Number(dd.totalDaysDone || 0);
+        completedDates = new Set();
+        if (Array.isArray(dd.history)) {
+          for (const row of dd.history) {
+            const pctVal = typeof row.state?._pct === 'number' ? row.state._pct / 100 : dayScore(row.state);
+            if (row.date !== TODAY && pctVal >= .7) completedDates.add(row.date);
           }
         }
-        if (dr.ok) {
-          const dd = await dr.json();
-          prevTotalPts = Number(dd.prevTotalPts || 0);
-          totalDaysDone = Number(dd.totalDaysDone || 0);
-          completedDates = new Set();
-          if (Array.isArray(dd.history)) {
-            for (const row of dd.history) {
-              const pctVal = typeof row.state?._pct === 'number' ? row.state._pct / 100 : dayScore(row.state);
-              if (row.date !== TODAY && pctVal >= .7) completedDates.add(row.date);
-            }
-          }
-          state = (dd && dd.state && typeof dd.state === 'object') ? dd.state : {};
-          const initPts = prevTotalPts + Number(state._pts || 0);
-          currentLvlIdx = levelIdxForPts(initPts);
-          DEEDS = buildTodayDeeds(currentLvlIdx);
-          localStorage.setItem(storageKey(), JSON.stringify(state));
-          renderDeeds(false);
-          renderSins();
-          renderAdvices();
-          lastP = renderStats();
-        }
+        state = (dd.state && typeof dd.state === 'object') ? dd.state : {};
+        const initPts = prevTotalPts + Number(state._pts || 0);
+        currentLvlIdx = levelIdxForPts(initPts);
+        DEEDS = buildTodayDeeds(currentLvlIdx);
+        localStorage.setItem(storageKey(), JSON.stringify(state));
+        renderDeeds(false);
+        renderSins();
+        renderAdvices();
+        lastP = renderStats();
       } catch { }
     })();
 
@@ -5781,7 +5780,7 @@
       }
     };
 
-    /* ---------- Lightweight Anonymous Analytics Ping ---------- */
+    /* ---------- Lightweight Throttled Visit Ping (1x per 15 min — Free-Tier Friendly) ---------- */
     let guestProgressSent = false;
     function getVisitorId() {
       let vid = localStorage.getItem('baqiyat-vid');
@@ -5798,12 +5797,16 @@
         body: JSON.stringify({ action: 'ping', visitorId: getVisitorId(), page: '/', hasProgress: true })
       }).catch(() => { });
     }
-    (function startPing() {
-      const vid = getVisitorId();
-      const send = (force) => { if (force || !document.hidden) fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ping', visitorId: vid, page: '/', hasProgress: guestProgressSent }) }).catch(() => { }); };
-      send(true);
-      setInterval(() => send(false), 120000);
-    })();
+    function startGuestPingOnce() {
+      const last = Number(sessionStorage.getItem('baqiyat-last-ping') || 0);
+      if (Date.now() - last < 15 * 60 * 1000) return;
+      sessionStorage.setItem('baqiyat-last-ping', String(Date.now()));
+      fetch('/api/admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'ping', visitorId: getVisitorId(), page: '/', hasProgress: guestProgressSent })
+      }).catch(() => { });
+    }
   </script>
 </body>
 
