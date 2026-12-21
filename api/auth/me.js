@@ -1,4 +1,4 @@
-import { ensureSchema, getSql, getSessionUser, json, handleDbError } from '../_db.js';
+import { ensureSchema, getSql, getSessionUser, verifyPassword, hashPassword, json, handleDbError } from '../_db.js';
 
 export async function GET(request) {
   try {
@@ -99,6 +99,25 @@ export async function POST(request) {
     const body = await request.json().catch(() => ({}));
     await ensureSchema();
     const sql = getSql();
+
+    // Change password securely (requires verifying current password)
+    if (body.action === 'change_password') {
+      const currentPassword = String(body.currentPassword || '');
+      const newPassword = String(body.newPassword || '');
+      if (!currentPassword || newPassword.length < 6) {
+        return json({ error: 'كلمة المرور الجديدة لازم تكون ٦ أحرف أو أكثر' }, 400);
+      }
+      if (newPassword.length > 100) {
+        return json({ error: 'كلمة المرور طويلة جداً' }, 400);
+      }
+      const rows = await sql`SELECT password_hash FROM users WHERE id = ${user.id} LIMIT 1`;
+      if (!rows[0] || !verifyPassword(currentPassword, rows[0].password_hash)) {
+        return json({ error: 'كلمة المرور الحالية غير صحيحة' }, 400);
+      }
+      const nextHash = hashPassword(newPassword);
+      await sql`UPDATE users SET password_hash = ${nextHash} WHERE id = ${user.id}`;
+      return json({ ok: true });
+    }
 
     // Save user preferences (adhanEnabled, timeFmt) in Neon
     if (body.prefs && typeof body.prefs === 'object') {
