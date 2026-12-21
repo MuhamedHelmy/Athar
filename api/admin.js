@@ -108,48 +108,6 @@ export async function POST(request) {
         INSERT INTO feedback_messages (user_id, type, email, message)
         VALUES (${user ? user.id : null}, ${type}, ${email}, ${message})
       `;
-
-      const typeLabel = type === 'bug' ? 'مشكلة في الموقع' : type === 'suggestion' ? 'اقتراح إضافة جديدة' : 'ملاحظة عامة';
-      const targetEmail = process.env.FEEDBACK_TO_EMAIL || 'mohamedhelmy23796@gmail.com';
-      try {
-        if (process.env.RESEND_API_KEY) {
-          await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              from: 'Athar Feedback <onboarding@resend.dev>',
-              to: [targetEmail],
-              reply_to: email,
-              subject: `[أثر] ${typeLabel} من ${email}`,
-              text: `النوع: ${typeLabel}\nالبريد: ${email}\nالمستخدم: ${user ? user.name : 'زائر'}\n\nالرسالة:\n${message}`,
-            }),
-          });
-        } else {
-          await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-              'Origin': 'https://athar-green.vercel.app',
-              'Referer': 'https://athar-green.vercel.app/',
-            },
-            body: JSON.stringify({
-              _subject: `[أثر] ${typeLabel} من ${email}`,
-              _replyto: email,
-              النوع: typeLabel,
-              البريد: email,
-              المستخدم: user ? user.name : 'زائر',
-              الرسالة: message,
-            }),
-          });
-        }
-      } catch (mailErr) {
-        console.error('[feedback-mail]', mailErr);
-      }
-
       return json({ ok: true });
     }
 

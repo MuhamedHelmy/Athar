@@ -2696,6 +2696,10 @@
         text-align: center;
       }
       .m-subtabs button .mi { font-size: 15px; line-height: 1 }
+      .modal-bg { padding: 12px }
+      .modal { padding: 18px 16px; border-radius: 20px; max-height: 90vh }
+      .modal-h h3 { font-size: 18px }
+      .cd-form input, .cd-form textarea, .cd-form select { font-size: 16px }
 
       .bottom-nav {
         display: flex;
@@ -3351,7 +3355,7 @@
         </div>
         <button type="button" class="modal-close" id="closeFbModal" aria-label="إغلاق">×</button>
       </div>
-      <form class="add-form" id="fbForm">
+      <form class="cd-form" id="fbForm">
         <div>
           <label for="fbType">نوع الرسالة</label>
           <select id="fbType">
@@ -3368,7 +3372,7 @@
           <label for="fbMsg">اكتب المشكلة أو الاقتراح *</label>
           <textarea id="fbMsg" required maxlength="1500" placeholder="اشرح لنا المشكلة أو الميزة اللي تحب نضيفها في الموقع…"></textarea>
         </div>
-        <button type="submit" class="modal-act" id="fbSubmit">إرسال الرسالة ✉️</button>
+        <button type="submit" class="modal-act" id="fbSubmit" style="width:100%">إرسال الرسالة ✉️</button>
       </form>
     </div>
   </div>
