@@ -445,7 +445,7 @@ let tt; function toast(m){ const t=document.getElementById('toast'); t.textConte
 (function startPing(){
   let vid = localStorage.getItem('baqiyat-vid');
   if(!vid){ vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('baqiyat-vid', vid); }
-  const send = () => { if(!document.hidden) fetch('/api/ping', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ visitorId:vid, page:'/quran' }) }).catch(()=>{}); };
+  const send = () => { if(!document.hidden) fetch('/api/admin', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:'ping', visitorId:vid, page:'/quran' }) }).catch(()=>{}); };
   send(); setInterval(send, 120000);
 })();
 </script>

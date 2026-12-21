@@ -962,7 +962,7 @@ function confetti(){ const cs=['#ffd54a','#ff7eb6','#5ee6b0','#6cc8ff','#9b7bff'
 (function startPing(){
   let vid = localStorage.getItem('baqiyat-vid');
   if(!vid){ vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('baqiyat-vid', vid); }
-  const send = () => { if(!document.hidden) fetch('/api/ping', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ visitorId:vid, page:'/kids' }) }).catch(()=>{}); };
+  const send = () => { if(!document.hidden) fetch('/api/admin', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action:'ping', visitorId:vid, page:'/kids' }) }).catch(()=>{}); };
   send(); setInterval(send, 120000);
 })();
 </script>

@@ -5493,7 +5493,7 @@
         document.getElementById('setNameForm').onsubmit = async e => {
           e.preventDefault();
           const nm = document.getElementById('setNameIn').value.trim(); if (nm.length < 2) return;
-          const r = await fetch('/api/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: nm }) });
+          const r = await fetch('/api/auth/me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: nm }) });
           const d = await r.json().catch(() => ({}));
           if (!r.ok) { toast(d.error || 'حصل خطأ'); return; }
           currentUser.name = d.user.name;
@@ -5560,7 +5560,7 @@
     (function startPing() {
       let vid = localStorage.getItem('baqiyat-vid');
       if (!vid) { vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('baqiyat-vid', vid); }
-      const send = () => { if (!document.hidden) fetch('/api/ping', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitorId: vid, page: '/' }) }).catch(() => { }); };
+      const send = () => { if (!document.hidden) fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ping', visitorId: vid, page: '/' }) }).catch(() => { }); };
       send();
       setInterval(send, 120000);
     })();
