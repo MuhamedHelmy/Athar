@@ -2348,7 +2348,7 @@
     .az-nav button { justify-content: center; width: 100% }
     @media (max-width:600px) {
       .tm-tabs { gap: 4px; padding: 4px; margin-bottom: 10px }
-      .tm-tab { font-size: 11px; padding: 9px 4px; white-space: nowrap }
+      .tm-tab { font-size: 10.5px; padding: 8px 2px; white-space: nowrap }
       .tasbih-shell.hidden,
     .azkar-reader.hidden {
       display: none !important;
@@ -3031,10 +3031,10 @@
       main { padding: 10px 10px 94px; min-width: 0; max-width: 100%; width: 100% }
       .search, .me .txt { display: none }
       .m-only { display: flex }
-      header.top { margin-bottom: 10px; gap: 6px; width: 100%; max-width: 100%; min-width: 0; justify-content: space-between }
-      .m-brand { gap: 7px; min-width: 0; flex-shrink: 1 }
+      header.top { margin-bottom: 10px; gap: 6px; row-gap: 8px; width: 100%; max-width: 100%; min-width: 0; justify-content: space-between; flex-wrap: wrap }
+      .m-brand { gap: 7px; min-width: 0; flex-shrink: 0 }
       .m-brand .logo { width: 32px; height: 32px; border-radius: 10px; flex: none }
-      .m-brand b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+      .m-brand b { font-size: 14px; white-space: nowrap }
       .col { gap: 10px; min-width: 0; max-width: 100% }
       .grid { grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; max-width: 100% }
       .card { padding: 12px 11px; border-radius: 16px; min-width: 0; max-width: 100%; overflow: hidden }
@@ -3042,8 +3042,16 @@
       .card-h h3 { font-size: 15.5px }
 
       /* Compact, calm Hero on mobile */
-      .top-actions { gap: 5px; flex: none }
-      .top-actions .icon-btn { display: grid; width: 32px; height: 32px; border-radius: 10px }
+      .top-actions { gap: 5px; flex: 1 1 auto; justify-content: flex-end; flex-wrap: wrap }
+      .top-actions .icon-btn { display: grid; width: 32px; height: 32px; border-radius: 10px; font-size: 14px }
+      .login-btn { padding: 7px 11px; font-size: 11.5px; border-radius: 10px }
+      .cal-wk { font-size: 9.5px; gap: 2px }
+      .cal-grid { gap: 3px }
+      .cal-cell { min-height: 44px; padding: 4px 1px; border-radius: 8px }
+      .cal-cell .cg { font-size: 12px }
+      .cal-cell .ch { font-size: 9px }
+      .dua-card { padding: 12px 11px }
+      .dua-card .d-txt { font-size: 18px; line-height: 1.8 }
       .me { padding: 3px 6px; gap: 4px }
       .me .av { width: 28px; height: 28px; font-size: 12px }
       #installBtn { padding: 5px 8px; font-size: 10.5px; white-space: nowrap }
@@ -5479,6 +5487,7 @@
     let adhanEnabled = false;
     let lastFiredAdhan = '';
     let adhanIsActive = false;
+    let adhanStartedAt = 0;
     function adhanStorageKey() { return currentUser ? ('baqiyat-adhan-u' + currentUser.id) : null; }
     function syncAdhanPrefForUser() {
       if (!currentUser) { adhanEnabled = false; }
@@ -5528,11 +5537,15 @@
       localStorage.setItem(adhanStorageKey(), adhanEnabled ? '1' : '0');
       saveUserPrefs({ adhanEnabled });
       updateAdhanUI();
+      if (adhanEnabled && 'Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(() => {});
+      }
       if (!adhanEnabled) stopAdhan();
       toast(adhanEnabled ? '🔔 تم تفعيل الأذان التلقائي' : '🔕 تم إيقاف الأذان التلقائي');
     };
     function startAdhan(prayerName) {
       adhanIsActive = true;
+      adhanStartedAt = Date.now();
       const t = prayerName ? `🕌 حان الآن موعد أذان ${prayerName}` : '🕌 الأذان — ردّد مع المؤذن';
       document.getElementById('adhanTitle').textContent = t;
       document.getElementById('adhanBarTitle').textContent = prayerName ? `جاري تشغيل أذان ${prayerName}` : 'جاري تشغيل الأذان';
@@ -5540,6 +5553,12 @@
       adhanStatusTxt.textContent = 'جاري تشغيل الأذان الآن… استمع وردّد مع المؤذن';
       adhanModal.classList.add('open');
       adhanFloatStop.classList.add('show');
+      if (prayerName && document.hidden && 'Notification' in window && Notification.permission === 'granted') {
+        try {
+          const nf = new Notification(t, { body: 'اضغط لفتح أثر وترديد الأذان والأذكار', icon: '/icon-192.png' });
+          nf.onclick = () => { window.focus(); nf.close(); };
+        } catch { }
+      }
       adhanAudio.src = ADHAN_AUDIO_URL;
       adhanAudio.muted = false;
       adhanAudio.currentTime = 0;
@@ -5551,6 +5570,7 @@
     }
     function stopAdhan() {
       adhanIsActive = false;
+      adhanStartedAt = 0;
       adhanAudio.pause();
       adhanAudio.removeAttribute('src');
       adhanAudio.load();
@@ -5558,6 +5578,11 @@
       adhanModal.classList.remove('open');
       adhanFloatStop.classList.remove('show');
     }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && adhanIsActive && adhanStartedAt && (Date.now() - adhanStartedAt > 4 * 60 * 1000)) {
+        stopAdhan();
+      }
+    });
     adhanAudio.onplay = () => {
       if (!adhanIsActive) { stopAdhan(); return; }
       adhanFloatStop.classList.add('show');
@@ -5581,14 +5606,20 @@
     document.getElementById('closeAdhan').onclick = stopAdhan;
     adhanModal.onclick = e => { if (e.target === adhanModal) stopAdhan(); };
 
+    const pageOpenSec = (() => { const d = new Date(); return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds(); })();
     function tickPrayer() {
       const n = new Date(), mins = n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60;
+      const nowSec = n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds();
       if (localISODate(n) !== TODAY) { flushDeedsNow(); location.reload(); return; }
       document.getElementById('liveClock').textContent = '🕒 ' + fmtHM(n.getHours(), n.getMinutes(), n.getSeconds());
-      // Auto-trigger Adhan ONLY after live timings load and at exact prayer minute (excluding Sunrise)
-      const nowHM = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
-      if (currentUser && adhanEnabled && prayersReady && n.getSeconds() <= 10) {
-        const hit = PRAYERS.find(([nm, t]) => nm !== 'الشروق' && t === nowHM);
+      // Auto-trigger Adhan even in throttled background tabs (2-min catch-up window, only for prayers arriving after page open)
+      if (currentUser && adhanEnabled && prayersReady) {
+        const hit = PRAYERS.find(([nm, t]) => {
+          if (nm === 'الشروق') return false;
+          const [ph, pm] = t.split(':').map(Number);
+          const pSec = ph * 3600 + pm * 60;
+          return pSec >= pageOpenSec - 5 && nowSec >= pSec && nowSec <= pSec + 120;
+        });
         if (hit) {
           const key = TODAY + '-' + hit[0];
           if (lastFiredAdhan !== key) {
@@ -5622,6 +5653,12 @@
       }).join('');
     }
     tickPrayer(); setInterval(tickPrayer, 1000);
+    // Unthrottled Web Worker heartbeat so Adhan fires ON TIME even when tab is in background
+    try {
+      const wBlob = new Blob(['setInterval(()=>postMessage(1),5000);'], { type: 'application/javascript' });
+      const ptWorker = new Worker(URL.createObjectURL(wBlob));
+      ptWorker.onmessage = () => tickPrayer();
+    } catch { }
 
     /* ---------- Self-Accountability & Repentance ---------- */
     const QUICK_SINS = ['عدم غض البصر', 'تأخير صلاة عن وقتها', 'غيبة أو كلمة غير طيبة', 'غضب أو تسرّع', 'إضاعة وقت طويل', 'تقصير في حق الأهل'];
