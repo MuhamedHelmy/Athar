@@ -330,10 +330,13 @@
           </section>
 
           <section class="card mem">
-            <div class="card-h"><h3>🧠 احفظ معايا</h3><span>سورة الإخلاص</span></div>
-            <div class="verse" id="verse"></div>
-            <div class="steps" id="vSteps"></div>
-            <div class="act"><button data-soon>🔊 اسمع</button><button class="pri" id="vNext">حفظتها! ✓</button></div>
+            <div class="card-h">
+              <h3>🧠 احفظ معايا</h3>
+              <select id="memSurahSel" style="padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);color:var(--yellow);font-weight:700;font-size:13px;outline:0;cursor:pointer"></select>
+            </div>
+            <div class="verse" id="verse">جاري تحميل السورة…</div>
+            <div class="steps" id="vSteps" style="flex-wrap:wrap"></div>
+            <div class="act"><button type="button" id="vListen">🔊 اسمع الآية</button><button type="button" class="pri" id="vNext">حفظتها! ✓</button></div>
           </section>
 
           <section class="card">
@@ -385,7 +388,7 @@ const IC = {
 };
 const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 document.getElementById('sideTabs').innerHTML = [
-  ['home','يومي','index.html'],['book','المصحف الشريف','quran.html'],['kids','ركن الأطفال',null,true],['trophy','الترقيات والأوسمة'],['chart','إحصائياتي'],['users','العائلة والأصدقاء'],['gear','الإعدادات']
+  ['home','يومي','index.html'],['book','المصحف الشريف','quran.html'],['kids','ركن الأطفال',null,true],['trophy','الترقيات والأوسمة','index.html'],['users','العائلة والأصدقاء','index.html'],['gear','الإعدادات','index.html']
 ].map(([i,t,href,a]) => href ? `<a class="tab" href="${href}">${ico(i)}${t}</a>` : `<button class="tab ${a?'active':''}" ${a?'':'data-soon'}>${ico(i)}${t}</button>`).join('');
 
 /* background floaters */
@@ -471,7 +474,16 @@ const REWARDS = [
   {e:'🦁', t:'الأسد الشجاع', c:10},{e:'🚀', t:'صاروخ الفضاء', c:25},{e:'🏰', t:'قلعة الأبطال', c:40},
   {e:'🐪', t:'جمل الصحراء', c:55},{e:'🎨', t:'علبة ألوان حقيقية', c:70},{e:'👑', t:'تاج الأبطال', c:100},
 ];
-const VERSES = ['قُلْ هُوَ اللَّهُ أَحَدٌ','اللَّهُ الصَّمَدُ','لَمْ يَلِدْ وَلَمْ يُولَدْ','وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ'];
+const MEM_SURAHS = [
+  [1,'سورة الفاتحة'],[112,'سورة الإخلاص'],[113,'سورة الفلق'],[114,'سورة الناس'],
+  [108,'سورة الكوثر'],[110,'سورة النصر'],[111,'سورة المسد'],[109,'سورة الكافرون'],
+  [106,'سورة قريش'],[107,'سورة الماعون'],[105,'سورة الفيل'],[103,'سورة العصر'],
+  [102,'سورة التكاثر'],[104,'سورة الهمزة'],[97,'سورة القدر'],[95,'سورة التين'],
+  [94,'سورة الشرح'],[93,'سورة الضحى']
+];
+const memCache = new Map();
+const memAudio = new Audio();
+let curMemAyahs = [];
 const BUBBLES = ['برافو عليك! 👏','ما شاء الله يا بطل! 🌟','شجرتك بتكبر! 🌳','كمان شوية وتخلص! 💪','أنت قدوة! 🏆'];
 const AVATARS = ['🦁','🦋','🐼','🐰','🦊','🚀','🦄','🐻'];
 const COLORS = ['#ffb547','#ff8fc7','#5ee6b0','#6cc8ff','#b08cff','#ff8a7a'];
@@ -487,17 +499,29 @@ let historyRows = [];
 let lastDone = 0;
 let saveTimer = null;
 
-const KID_LEVELS = [
-  {n:1, t:'المرحلة ١', icon:'🌱', minStars:0,   count:5, desc:'٥ مهام بسيطة وممتعة كل يوم'},
-  {n:2, t:'المرحلة ٢', icon:'⭐', minStars:25,  count:7, desc:'٧ مهام متنوعة يومياً (+ مهمتين جداد)'},
-  {n:3, t:'المرحلة ٣', icon:'🏅', minStars:60,  count:8, desc:'٨ مهام يومياً للأبطال'},
-  {n:4, t:'المرحلة ٤', icon:'👑', minStars:120, count:10, desc:'شجرة كاملة ١٠ مهام يومياً!'},
+const KID_BASE_LEVELS = [
+  {n:1, icon:'🌱', minStars:0,   count:5},
+  {n:2, icon:'⭐', minStars:25,  count:7},
+  {n:3, icon:'🏅', minStars:60,  count:8},
+  {n:4, icon:'🏆', minStars:120, count:10},
 ];
 let currentKidLvl = 1;
+function kidLevelConfig(n){
+  if(n <= KID_BASE_LEVELS.length){
+    const b = KID_BASE_LEVELS[n - 1];
+    return {...b, t:`المرحلة ${ar(n)}`};
+  }
+  const extra = n - KID_BASE_LEVELS.length;
+  return {n, icon:'🏆', minStars: 120 + extra * 50, count: 10, t:`المرحلة ${ar(n)}`};
+}
 function kidLevel(stars){
-  let lv = KID_LEVELS[0];
-  for(const x of KID_LEVELS) if(stars >= x.minStars) lv = x;
-  return lv;
+  if(stars >= 120){
+    const n = KID_BASE_LEVELS.length + Math.floor((stars - 120) / 50);
+    return kidLevelConfig(n);
+  }
+  let n = 1;
+  for(const x of KID_BASE_LEVELS) if(stars >= x.minStars) n = x.n;
+  return kidLevelConfig(n);
 }
 
 function buildMissionsForKid(kid, shuf, maxCount){
@@ -522,7 +546,7 @@ function buildMissionsForKid(kid, shuf, maxCount){
 
 const isDone = m => m.dots ? (st[m.id]||0) >= m.dots.length : !!st[m.id];
 const earned = m => m.dots ? (st[m.id]||0)*m.s : (st[m.id]?m.s:0);
-const todayStars = () => MISSIONS.reduce((a,m)=>a+earned(m),0) + (st.story?3:0) + ((st.verse||0)>=4?5:0);
+const todayStars = () => MISSIONS.reduce((a,m)=>a+earned(m),0) + (st.story?3:0) + (Array.isArray(st.memDone) ? st.memDone.length * 5 : 0);
 const totalStars = () => prevStars + todayStars();
 
 function saveProgress(){
@@ -642,10 +666,10 @@ function renderStats(popIdx){
     `<circle class="fruit ${i<done?'on':'off'} ${i===popIdx?'pop':''}" cx="${x}" cy="${y}" r="11"/>${i<done?`<path d="M${x} ${y-11} q3 -6 8 -6" stroke="#2f7a3a" stroke-width="2.5" fill="none"/>`:''}`).join('');
   document.getElementById('treeTxt').textContent = `${ar(done)} ${done>2&&done<11?'ثمرات':'ثمرة'} من ${ar(MISSIONS.length)}`;
   document.getElementById('mCount').textContent = `خلصت ${ar(done)} من ${ar(MISSIONS.length)}`;
-  const nextLv = KID_LEVELS.find(x => x.n === lv.n + 1);
-  document.getElementById('lvlNum').textContent = nextLv ? `${ar(t)} / ${ar(nextLv.minStars)} ⭐` : `${ar(t)} ⭐ (أعلى مستوى)`;
-  document.getElementById('lvlBar').style.width = nextLv ? Math.min(100, (t - lv.minStars) / (nextLv.minStars - lv.minStars) * 100) + '%' : '100%';
-  document.getElementById('lvlName').textContent = `${lv.icon} ${lv.t} · مستوى ${ar(lv.n)}`;
+  const nextLv = kidLevelConfig(lv.n + 1);
+  document.getElementById('lvlNum').textContent = `${ar(t)} / ${ar(nextLv.minStars)} ⭐`;
+  document.getElementById('lvlBar').style.width = Math.min(100, (t - lv.minStars) / Math.max(1, nextLv.minStars - lv.minStars) * 100) + '%';
+  document.getElementById('lvlName').textContent = `${lv.icon} ${lv.t}`;
   document.getElementById('stars').textContent = ar(t);
   document.getElementById('rewards').innerHTML = REWARDS.map(r=>`<div class="rw-it ${t>=r.c?'owned':'locked'}"><span class="e">${r.e}</span><b>${r.t}</b><small>${t>=r.c?'✓ اتفتحت':ar(r.c)+' ⭐'}</small></div>`).join('');
   renderWeek(done);
@@ -667,19 +691,76 @@ function renderWeek(done){
   }
   document.getElementById('week').innerHTML = h;
 }
-function renderVerse(){
-  const v = st.verse||0;
-  document.getElementById('verse').textContent = v>=4 ? '🎉 حفظت سورة الإخلاص كلها! ما شاء الله' : VERSES[v];
-  document.getElementById('vSteps').innerHTML = VERSES.map((_,i)=>`<button class="${i<v?'ok':''} ${i===v?'cur':''}">${ar(i+1)}</button>`).join('');
-  document.getElementById('vNext').textContent = v>=4 ? 'أحسنت يا بطل ✓' : 'حفظتها! ✓';
+const memSel = document.getElementById('memSurahSel');
+function renderMemDropdown(){
+  const doneSet = new Set(Array.isArray(st.memDone) ? st.memDone : []);
+  const curNum = Number(st.memSurah || 112);
+  memSel.innerHTML = MEM_SURAHS.map(([num, nm]) =>
+    `<option value="${num}" ${num===curNum?'selected':''} style="background:#1b1145;color:#fff">${doneSet.has(num)?'✓ ':''}${nm}</option>`).join('');
 }
+async function loadMemSurah(num){
+  num = Number(num || 112);
+  st.memSurah = num;
+  renderMemDropdown();
+  document.getElementById('verse').textContent = 'جاري تحميل الآيات…';
+  try{
+    let ayahs = memCache.get(num);
+    if(!ayahs){
+      const r = await fetch(`https://api.alquran.cloud/v1/surah/${num}/ar.alafasy`);
+      if(!r.ok) throw new Error();
+      const j = await r.json();
+      ayahs = (j.data?.ayahs || []).map(a => ({
+        text: (num !== 1 && num !== 9 && a.numberInSurah === 1)
+          ? a.text.replace(/^بِسْمِ\s+ٱللَّهِ\s+ٱلرَّحْمَٰنِ\s+ٱلرَّحِيمِ\s*/u, '').trim()
+          : a.text,
+        audio: a.audio
+      }));
+      memCache.set(num, ayahs);
+    }
+    curMemAyahs = ayahs;
+    renderVerse();
+  } catch {
+    curMemAyahs = [{text:'قُلْ هُوَ اللَّهُ أَحَدٌ',audio:''},{text:'اللَّهُ الصَّمَدُ',audio:''},{text:'لَمْ يَلِدْ وَلَمْ يُولَدْ',audio:''},{text:'وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ',audio:''}];
+    renderVerse();
+  }
+}
+function renderVerse(){
+  const total = curMemAyahs.length || 1;
+  const v = Math.min(Number(st.verse || 0), total);
+  const done = v >= total;
+  const sName = (MEM_SURAHS.find(x => x[0] === Number(st.memSurah || 112)) || [112,'السورة'])[1];
+  document.getElementById('verse').textContent = done
+    ? `🎉 أحسنت! حفظت ${sName} كلها — ما شاء الله!`
+    : (curMemAyahs[v]?.text || '');
+  document.getElementById('vSteps').innerHTML = curMemAyahs.map((_, i) =>
+    `<button type="button" data-vjump="${i}" class="${i < v ? 'ok' : ''} ${i === v ? 'cur' : ''}">${ar(i + 1)}</button>`).join('');
+  document.getElementById('vNext').textContent = done ? 'السورة الجاية ←' : 'حفظتها! ✓';
+  document.getElementById('vListen').style.display = done ? 'none' : 'inline-block';
+}
+memSel.onchange = () => {
+  st.memSurah = Number(memSel.value);
+  st.verse = 0;
+  saveProgress();
+  loadMemSurah(st.memSurah);
+};
+document.getElementById('vSteps').onclick = e => {
+  const b = e.target.closest('[data-vjump]'); if(!b) return;
+  st.verse = Number(b.dataset.vjump);
+  renderVerse();
+};
+document.getElementById('vListen').onclick = () => {
+  const cur = curMemAyahs[Number(st.verse || 0)];
+  if(!cur || !cur.audio){ toast('اضغط السورة لتحميل الصوت'); return; }
+  memAudio.src = cur.audio;
+  memAudio.play().catch(() => toast('اضغط مرة أخرى لتشغيل الصوت'));
+};
 
 async function selectKid(kidObj){
   activeKid = kidObj;
   localStorage.setItem('baqiyat-active-kid', String(kidObj.id));
   st = {}; prevStars = 0; historyRows = [];
   currentKidLvl = 1;
-  MISSIONS = buildMissionsForKid(activeKid, 0, KID_LEVELS[0].count);
+  MISSIONS = buildMissionsForKid(activeKid, 0, KID_BASE_LEVELS[0].count);
   renderKidsBar();
   try{
     const r = await fetch(`/api/kids-progress?kidId=${kidObj.id}&date=${encodeURIComponent(TODAY)}`);
@@ -700,7 +781,7 @@ async function selectKid(kidObj){
   } catch {}
   renderMissions(true);
   lastDone = renderStats();
-  renderVerse();
+  loadMemSurah(Number(st.memSurah || 112));
   storyOffset = 0;
   renderStory(false);
 }
@@ -756,10 +837,29 @@ document.getElementById('kidShuffle').onclick = () => {
 };
 
 document.getElementById('vNext').onclick = () => {
-  if(!activeKid) return;
-  st.verse = (st.verse||0)>=4 ? 4 : (st.verse||0)+1;
-  saveProgress(); renderVerse(); renderStats();
-  if(st.verse===4){ confetti(); toast('🎉 حفظت السورة! +٥ ⭐'); } else bubble();
+  if(!activeKid || !curMemAyahs.length) return;
+  const total = curMemAyahs.length;
+  const curNum = Number(st.memSurah || 112);
+  if(Number(st.verse || 0) >= total){
+    // Move to next Surah automatically!
+    const idx = MEM_SURAHS.findIndex(x => x[0] === curNum);
+    const nextNum = MEM_SURAHS[(idx + 1) % MEM_SURAHS.length][0];
+    st.memSurah = nextNum;
+    st.verse = 0;
+    saveProgress();
+    loadMemSurah(nextNum);
+    toast('📖 يلا نحفظ السورة الجديدة!');
+    return;
+  }
+  st.verse = Number(st.verse || 0) + 1;
+  if(st.verse >= total){
+    if(!Array.isArray(st.memDone)) st.memDone = [];
+    if(!st.memDone.includes(curNum)) st.memDone.push(curNum);
+    saveProgress(); renderMemDropdown(); renderVerse(); renderStats();
+    confetti(); toast('🎉 برافو! حفظت السورة كلها +٥ ⭐');
+  } else {
+    saveProgress(); renderVerse(); bubble();
+  }
 };
 
 /* ---------- Daily Random YouTube Stories (15 curated stories) ---------- */

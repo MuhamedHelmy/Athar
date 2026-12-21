@@ -98,6 +98,22 @@ export async function ensureSchema() {
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS family_groups (
+          code TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          created_by INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS family_members (
+          group_code TEXT NOT NULL REFERENCES family_groups(code) ON DELETE CASCADE,
+          user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          joined_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          PRIMARY KEY (group_code, user_id)
+        )
+      `;
     })().catch((err) => {
       _schemaPromise = null;
       throw err;

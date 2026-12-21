@@ -237,8 +237,7 @@ document.getElementById('sideTabs').innerHTML = [
   ['home','يومي','index.html'],
   ['book','المصحف الشريف',null,true],
   ['kids','ركن الأطفال','kids.html',false,'جديد'],
-  ['trophy','الترقيات والأوسمة'],
-  ['chart','إحصائياتي']
+  ['trophy','الترقيات والأوسمة','index.html']
 ].map(([i,t,href,a,p]) => href
   ? `<a class="tab" href="${href}">${ico(i)}${t}${p?`<span class="pill">${p}</span>`:''}</a>`
   : `<button class="tab ${a?'active':''}" ${a?'':'data-soon'}>${ico(i)}${t}</button>`).join('');
