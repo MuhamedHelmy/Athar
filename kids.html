@@ -222,6 +222,41 @@
     .bn.fab{width:56px;height:56px;margin-top:-30px;border-radius:18px;background:linear-gradient(135deg,var(--yellow),#ffe9a0);color:#2a1660;justify-content:center;font-size:26px}
     .toast{bottom:100px}
   }
+  .kfact-box {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 213, 74, .28);
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .kfact-emo { font-size: 36px; line-height: 1.1; margin-bottom: 6px }
+  .kfact-q { font-size: 15.5px; font-weight: 800; color: var(--yellow); margin-bottom: 6px; line-height: 1.5 }
+  .kfact-a { font-size: 14px; color: #f3f6ff; line-height: 1.7 }
+  .kfact-acts { display: flex; gap: 8px; flex-wrap: wrap }
+  .kfact-acts button {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .kfact-acts button.pri {
+    background: linear-gradient(135deg, var(--yellow), #ffad33);
+    color: #1c1330;
+    border: 0;
+  }
+  .kfact-acts button.done {
+    background: rgba(94, 230, 176, .2);
+    border-color: rgba(94, 230, 176, .5);
+    color: #5ee6b0;
+  }
 </style>
 </head>
 <body>
@@ -337,6 +372,22 @@
             <div class="verse" id="verse">جاري تحميل السورة…</div>
             <div class="steps" id="vSteps" style="flex-wrap:wrap"></div>
             <div class="act"><button type="button" id="vListen">🔊 اسمع الآية</button><button type="button" class="pri" id="vNext">حفظتها! ✓</button></div>
+          </section>
+
+          <section class="card" id="kidFactsCard">
+            <div class="card-h">
+              <h3>💡 معلومة حلوة النهارده</h3>
+              <span id="kfCount" style="font-size:12px;color:var(--yellow)">١ / ٢٠</span>
+            </div>
+            <div class="kfact-box">
+              <div class="kfact-emo" id="kfEmo">🕌</div>
+              <div class="kfact-q" id="kfQ">—</div>
+              <div class="kfact-a" id="kfA">—</div>
+            </div>
+            <div class="kfact-acts">
+              <button type="button" class="pri" id="kfLearnBtn">⭐ عرفتها! (+١ ⭐)</button>
+              <button type="button" id="kfNextBtn">➡️ معلومة تانية</button>
+            </div>
           </section>
 
           <section class="card">
@@ -784,6 +835,8 @@ async function selectKid(kidObj){
   loadMemSurah(Number(st.memSurah || 112));
   storyOffset = 0;
   renderStory(false);
+  kfIdx = kidFactDaySeed % KID_FACTS.length;
+  renderKidFact();
 }
 
 /* ---------- Modal helpers ---------- */
@@ -925,6 +978,67 @@ function flyStar(from){
   setTimeout(()=>s.remove(),850);
 }
 let tt; function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2600); }
+/* ---------- Kid-Friendly Verified Islamic Facts ---------- */
+const KID_FACTS = [
+  {id:'kf1',  e:'🕌', q:'كم صلاة نصليها كل يوم؟', a:'نصلي ٥ صلوات كل يوم: الفجر، الظهر، العصر، المغرب، والعشاء!'},
+  {id:'kf2',  e:'📖', q:'ما هو كتابنا الذي أنزله الله على نبينا ﷺ؟', a:'القرآن الكريم، وهو كلام الله عز وجل ونور لقلوبنا!'},
+  {id:'kf3',  e:'🌟', q:'من هو نبينا وحبيبنا ﷺ؟', a:'سيدنا محمد بن عبد الله ﷺ، خاتم الأنبياء والمرسلين!'},
+  {id:'kf4',  e:'🕋', q:'أين توجد الكعبة المشرفة؟', a:'في مكة المكرمة، وهي قِبلتنا التي نتجه إليها في كل صلاة!'},
+  {id:'kf5',  e:'🌙', q:'في أي شهر يصوم المسلمون؟', a:'في شهر رمضان المبارك، وهو الشهر التاسع في السنة الهجرية!'},
+  {id:'kf6',  e:'💧', q:'ماذا نقول قبل أن نتوضأ أو نأكل؟', a:'نقول «بسم الله» حتى يبارك الله لنا في طعامنا ووضوئنا!'},
+  {id:'kf7',  e:'🤲', q:'ماذا نقول عندما ننتهي من الأكل أو الشرب؟', a:'نقول «الحمد لله» شكراً لله على نعمه الكثيرة!'},
+  {id:'kf8',  e:'🤧', q:'ماذا نقول عندما نعطس؟', a:'نقول «الحمد لله»، ومن يسمعنا يقول لنا «يرحمك الله»!'},
+  {id:'kf9',  e:'🚪', q:'ماذا نقول عند الخروج من البيت؟', a:'«بسم الله، توكلتُ على الله، ولا حول ولا قوة إلا بالله»!'},
+  {id:'kf10', e:'🛏️', q:'ماذا نقول قبل أن ننام؟', a:'«باسمك اللهم أموت وأحيا»، ونقرأ سورة الإخلاص والفلق والناس!'},
+  {id:'kf11', e:'👋', q:'ما هي تحية الإسلام الجميلة؟', a:'«السلام عليكم ورحمة الله وبركاته» — وفيها ٣٠ حسنة!'},
+  {id:'kf12', e:'⭐', q:'ما هي أركان الإسلام الخمسة؟', a:'الشهادتان، إقام الصلاة، إيتاء الزكاة، صيام رمضان، وحج البيت لمن استطاع!'},
+  {id:'kf13', e:'👑', q:'ما هي أعظم سورة في القرآن الكريم؟', a:'سورة الفاتحة، ونقرأها في كل ركعة من صلواتنا!'},
+  {id:'kf14', e:'🌸', q:'ما هي أقصر سورة في القرآن الكريم؟', a:'سورة الكوثر، وتتكون من ٣ آيات قصيرة وجميلة!'},
+  {id:'kf15', e:'💎', q:'ما هما الكلمتان الحبيبتان إلى الرحمن؟', a:'«سبحان الله وبحمده، سبحان الله العظيم» — خفيفتان على اللسان ثقيلتان في الميزان!'},
+  {id:'kf16', e:'👼', q:'من هو الملك الذي نزل بالقرآن على النبي ﷺ؟', a:'سيدنا جبريل عليه السلام، أمين الوحي!'},
+  {id:'kf17', e:'🐋', q:'من هو النبي الذي ابتلعه الحوت ونجّاه الله؟', a:'سيدنا يونس عليه السلام لما دعا الله وقال: «لا إله إلا أنت سبحانك إني كنت من الظالمين»!'},
+  {id:'kf18', e:'⛵', q:'من هو النبي الذي بنى السفينة الكبيرة بأمر الله؟', a:'سيدنا نوح عليه السلام، ونجّاه الله ومن آمن معه من الطوفان!'},
+  {id:'kf19', e:'❤️', q:'من أحق الناس ببرّنا وصحبتنا؟', a:'أمي ثم أمي ثم أمي ثم أبي — كما علّمنا النبي ﷺ!'},
+  {id:'kf20', e:'😊', q:'هل الابتسامة في وجه غيرنا فيها أجر؟', a:'نعم! قال النبي ﷺ: «تبسمك في وجه أخيك لك صدقة»!'},
+];
+const kidFactDaySeed = (() => {
+  const s = new Date().toISOString().slice(0,10);
+  let h = 0; for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i))>>>0; return h;
+})();
+let kfIdx = kidFactDaySeed % KID_FACTS.length;
+function renderKidFact(){
+  const f = KID_FACTS[kfIdx];
+  const learned = Array.isArray(st.kfacts) ? st.kfacts : [];
+  const isLearned = learned.includes(f.id);
+  document.getElementById('kfCount').textContent = `${ar(kfIdx + 1)} / ${ar(KID_FACTS.length)}`;
+  document.getElementById('kfEmo').textContent = f.e;
+  document.getElementById('kfQ').textContent = f.q;
+  document.getElementById('kfA').textContent = f.a;
+  const btn = document.getElementById('kfLearnBtn');
+  btn.textContent = isLearned ? '✓ عرفتها يا بطل!' : '⭐ عرفتها! (+١ ⭐)';
+  btn.classList.toggle('done', isLearned);
+  btn.classList.toggle('pri', !isLearned);
+}
+document.getElementById('kfNextBtn').onclick = () => {
+  kfIdx = (kfIdx + 1) % KID_FACTS.length;
+  renderKidFact();
+};
+document.getElementById('kfLearnBtn').onclick = () => {
+  const f = KID_FACTS[kfIdx];
+  if(!Array.isArray(st.kfacts)) st.kfacts = [];
+  if(st.kfacts.includes(f.id)){
+    kfIdx = (kfIdx + 1) % KID_FACTS.length;
+    renderKidFact();
+    return;
+  }
+  st.kfacts.push(f.id);
+  st.bonus = (st.bonus || 0) + 1;
+  saveProgress();
+  renderStats();
+  renderKidFact();
+  toast('🧠 برافو يا بطل! اتعلمت معلومة جديدة (+١ ⭐)');
+};
+
 function confetti(){ const cs=['#ffd54a','#ff7eb6','#5ee6b0','#6cc8ff','#9b7bff'];
   for(let i=0;i<100;i++){ const c=document.createElement('div'); c.className='confetti'; c.style.left=Math.random()*100+'vw'; c.style.background=cs[i%5];
     c.style.animationDuration=(2+Math.random()*2.5)+'s'; c.style.animationDelay=Math.random()*.6+'s'; document.body.appendChild(c); setTimeout(()=>c.remove(),5200);} }
