@@ -345,15 +345,18 @@
       </section>
 
       <section class="panel">
-        <h2><span>📅 الزيارات خلال آخر ٧ أيام</span><small>مسجّلين مقابل زوار بدون تسجيل</small></h2>
+        <h2><span>📅 تفصيلة الزيارات والتفاعل يومياً</span><small>كل يوم على حدة (دخول + تفاعل للمسجلين والزوار)</small></h2>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>اليوم</th>
-                <th>مستخدمين مسجّلين</th>
-                <th>زوار بدون تسجيل</th>
+                <th>مسجّلين دخلوا</th>
+                <th>مسجّلين تفاعلوا</th>
+                <th>زوار دخلوا</th>
+                <th>زوار تفاعلوا</th>
                 <th>الإجمالي</th>
+                <th>إجراء</th>
               </tr>
             </thead>
             <tbody id="dailyTbody"></tbody>
@@ -429,11 +432,11 @@
   <div class="modal-bg" id="delModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div style="font-size:30px">🗑️</div>
-      <h3>تأكيد حذف الرسالة</h3>
-      <p>هل أنت متأكد أنك تريد حذف هذه الرسالة نهائياً من لوحة الإدارة وقاعدة البيانات؟</p>
+      <h3 id="delModalTitle">تأكيد الحذف</h3>
+      <p id="delModalDesc">هل أنت متأكد أنك تريد الحذف نهائياً من لوحة الإدارة وقاعدة البيانات؟</p>
       <div class="modal-acts">
         <button type="button" class="m-cancel" id="delCancelBtn">إلغاء</button>
-        <button type="button" class="m-confirm" id="delConfirmBtn">نعم، احذفها 🗑️</button>
+        <button type="button" class="m-confirm" id="delConfirmBtn">نعم، احذف 🗑️</button>
       </div>
     </div>
   </div>
@@ -485,12 +488,15 @@
       const daily = data.dailyVisits || [];
       document.getElementById('dailyTbody').innerHTML = daily.length
         ? daily.map(d => `<tr>
-            <td>${esc(d.day)}</td>
+            <td><b>${esc(d.day)}</b></td>
             <td><span class="badge">${ar(d.users_count)}</span></td>
+            <td><span class="badge">${ar(d.users_engaged || 0)} تفاعل</span></td>
             <td><span class="badge gold">${ar(d.guests_count)}</span></td>
+            <td><span class="badge gold">${ar(d.guests_engaged || 0)} تفاعل</span></td>
             <td><b>${ar((d.users_count || 0) + (d.guests_count || 0))}</b></td>
+            <td><button type="button" class="del-btn" data-del-day="${esc(d.day)}">🗑️ مسح اليوم</button></td>
           </tr>`).join('')
-        : '<tr><td colspan="4" style="text-align:center;color:var(--muted)">لا توجد زيارات مسجلة بعد</td></tr>';
+        : '<tr><td colspan="7" style="text-align:center;color:var(--muted)">لا توجد زيارات مسجلة بعد</td></tr>';
 
       const SEC_LABEL = {
         deeds: '✨ أعمال', tasbih: '📿 مسبحة', azkar: '☀️ أذكار', duas: '🤲 أدعية',
@@ -547,10 +553,18 @@
     }
 
     let pendingDelId = null;
+    let pendingDelDay = null;
     let viewingFb = null;
     const delModal = document.getElementById('delModal');
     const viewFbModal = document.getElementById('viewFbModal');
     const fbLabelText = t => t === 'bug' ? '🛠️ إبلاغ عن مشكلة' : t === 'suggestion' ? '💡 اقتراح إضافة' : '💬 ملاحظة عامة';
+    function openConfirmDelete({ id = null, day = null, title, desc }) {
+      pendingDelId = id;
+      pendingDelDay = day;
+      document.getElementById('delModalTitle').textContent = title;
+      document.getElementById('delModalDesc').textContent = desc;
+      delModal.classList.add('open');
+    }
     function openFbView(id) {
       const f = (window._fbList || []).find(x => Number(x.id) === Number(id));
       if (!f) return;
@@ -572,36 +586,55 @@
     };
     document.getElementById('vFbDel').onclick = () => {
       if (!viewingFb) return;
-      pendingDelId = Number(viewingFb.id);
       viewFbModal.classList.remove('open');
-      delModal.classList.add('open');
+      openConfirmDelete({
+        id: Number(viewingFb.id),
+        title: 'تأكيد حذف الرسالة',
+        desc: 'هل أنت متأكد أنك تريد حذف هذه الرسالة نهائياً من لوحة الإدارة وقاعدة البيانات؟'
+      });
+    };
+    document.getElementById('dailyTbody').onclick = e => {
+      const btn = e.target.closest('[data-del-day]'); if (!btn) return;
+      const day = btn.dataset.delDay;
+      openConfirmDelete({
+        day,
+        title: `تأكيد مسح إحصائيات يوم ${day}`,
+        desc: 'سيتم حذف سجل الزيارات والإحصائيات لهذا اليوم من قاعدة البيانات (بدون المساس بحسابات أو أعمال المستخدمين).'
+      });
     };
     document.getElementById('fbTbody').onclick = e => {
       const vb = e.target.closest('[data-view-fb]');
       if (vb) { openFbView(vb.dataset.viewFb); return; }
       const btn = e.target.closest('[data-del-fb]'); if (!btn) return;
-      pendingDelId = Number(btn.dataset.delFb);
-      delModal.classList.add('open');
+      openConfirmDelete({
+        id: Number(btn.dataset.delFb),
+        title: 'تأكيد حذف الرسالة',
+        desc: 'هل أنت متأكد أنك تريد حذف هذه الرسالة نهائياً من لوحة الإدارة وقاعدة البيانات؟'
+      });
     };
-    document.getElementById('delCancelBtn').onclick = () => { pendingDelId = null; delModal.classList.remove('open'); };
-    delModal.onclick = e => { if (e.target === delModal) { pendingDelId = null; delModal.classList.remove('open'); } };
+    document.getElementById('delCancelBtn').onclick = () => { pendingDelId = null; pendingDelDay = null; delModal.classList.remove('open'); };
+    delModal.onclick = e => { if (e.target === delModal) { pendingDelId = null; pendingDelDay = null; delModal.classList.remove('open'); } };
     document.getElementById('delConfirmBtn').onclick = async () => {
-      if (!pendingDelId) return;
+      if (!pendingDelId && !pendingDelDay) return;
       const btn = document.getElementById('delConfirmBtn');
       btn.disabled = true; btn.textContent = 'جاري الحذف…';
       try {
+        const payload = pendingDelDay
+          ? { action: 'delete_day', day: pendingDelDay }
+          : { action: 'delete_feedback', id: pendingDelId };
         const r = await fetch('/api/admin', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'delete_feedback', id: pendingDelId }),
+          body: JSON.stringify(payload),
         });
         if (r.ok) {
           pendingDelId = null;
+          pendingDelDay = null;
           delModal.classList.remove('open');
           await loadDashboard();
         }
       } finally {
-        btn.disabled = false; btn.textContent = 'نعم، احذفها 🗑️';
+        btn.disabled = false; btn.textContent = 'نعم، احذف 🗑️';
       }
     };
 

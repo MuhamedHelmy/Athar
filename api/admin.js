@@ -128,6 +128,18 @@ export async function POST(request) {
       return json({ ok: true });
     }
 
+    if (body.action === 'delete_day') {
+      const cookies = parseCookies(request);
+      const session = verifyToken(cookies[ADMIN_COOKIE]);
+      if (!session) return json({ error: 'غير مصرّح' }, 401);
+      const day = String(body.day || '').trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return json({ error: 'تاريخ غير صالح' }, 400);
+      await ensureSchema();
+      const sql = getSql();
+      await sql`DELETE FROM site_visits WHERE last_seen::date = ${day}::date`;
+      return json({ ok: true });
+    }
+
     if (body.action === 'delete_feedback') {
       const cookies = parseCookies(request);
       const session = verifyToken(cookies[ADMIN_COOKIE]);
@@ -250,13 +262,19 @@ export async function GET(request) {
       `,
       sql`
         SELECT
-          TO_CHAR(last_seen::date, 'YYYY-MM-DD') AS day,
-          COUNT(DISTINCT user_id) FILTER (WHERE is_guest = FALSE AND user_id IS NOT NULL)::int AS users_count,
-          COUNT(*) FILTER (WHERE is_guest = TRUE)::int AS guests_count
-        FROM site_visits
-        WHERE last_seen >= CURRENT_DATE - INTERVAL '6 days'
-        GROUP BY last_seen::date
-        ORDER BY last_seen::date DESC
+          TO_CHAR(v.last_seen::date, 'YYYY-MM-DD') AS day,
+          COUNT(DISTINCT v.user_id) FILTER (WHERE v.is_guest = FALSE AND v.user_id IS NOT NULL)::int AS users_count,
+          (
+            SELECT COUNT(DISTINCT d.user_id)::int
+            FROM daily_deeds d
+            WHERE d.deed_date = v.last_seen::date AND d.state::text <> '{}'
+          ) AS users_engaged,
+          COUNT(*) FILTER (WHERE v.is_guest = TRUE)::int AS guests_count,
+          COUNT(*) FILTER (WHERE v.is_guest = TRUE AND v.has_progress = TRUE)::int AS guests_engaged
+        FROM site_visits v
+        WHERE v.last_seen >= CURRENT_DATE - INTERVAL '14 days'
+        GROUP BY v.last_seen::date
+        ORDER BY v.last_seen::date DESC
       `,
       sql`
         SELECT id, type, email, message, created_at
