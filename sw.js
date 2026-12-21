@@ -50,6 +50,7 @@ self.addEventListener('push', (e) => {
       lang: 'ar',
       vibrate: [180, 80, 180],
       silent: false,
+      requireInteraction: true,
       tag: data.tag || 'athar-dhikr',
       renotify: true,
       data: { url: data.url || '/' },
