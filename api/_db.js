@@ -86,6 +86,18 @@ export async function ensureSchema() {
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS qada_prayers (
+          user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+          fajr INTEGER NOT NULL DEFAULT 0,
+          dhuhr INTEGER NOT NULL DEFAULT 0,
+          asr INTEGER NOT NULL DEFAULT 0,
+          maghrib INTEGER NOT NULL DEFAULT 0,
+          isha INTEGER NOT NULL DEFAULT 0,
+          initial_total INTEGER NOT NULL DEFAULT 0,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
     })().catch((err) => {
       _schemaPromise = null;
       throw err;

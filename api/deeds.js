@@ -17,16 +17,27 @@ export async function GET(request) {
 
     await ensureSchema();
     const sql = getSql();
-    const rows = await sql`
-      SELECT TO_CHAR(deed_date, 'YYYY-MM-DD') AS deed_date, state
-      FROM daily_deeds
-      WHERE user_id = ${user.id}
-      ORDER BY deed_date DESC
-      LIMIT 60
-    `;
+    const [rows, totals] = await Promise.all([
+      sql`
+        SELECT TO_CHAR(deed_date, 'YYYY-MM-DD') AS deed_date, state
+        FROM daily_deeds
+        WHERE user_id = ${user.id}
+        ORDER BY deed_date DESC
+        LIMIT 60
+      `,
+      sql`
+        SELECT
+          COALESCE(SUM(CASE WHEN deed_date <> ${deedDate}::date THEN COALESCE((state->>'_pts')::int, 0) ELSE 0 END), 0)::int AS prev_pts,
+          COALESCE(COUNT(*) FILTER (WHERE COALESCE((state->>'_pct')::int, 0) >= 70), 0)::int AS days_done
+        FROM daily_deeds
+        WHERE user_id = ${user.id}
+      `,
+    ]);
     const todayRow = rows.find((r) => r.deed_date === deedDate);
     return json({
       state: todayRow ? todayRow.state : {},
+      prevTotalPts: totals[0]?.prev_pts || 0,
+      totalDaysDone: totals[0]?.days_done || 0,
       history: rows.map((r) => ({ date: r.deed_date, state: r.state })),
     });
   } catch (err) {

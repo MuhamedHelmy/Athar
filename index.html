@@ -434,6 +434,50 @@
       font-size: 14px
     }
 
+    /* ---------- Levels & Badges Page ---------- */
+    .lvl-hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+    .lvl-stat{padding:16px;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid var(--line2);text-align:center}
+    .lvl-stat b{font-family:"Reem Kufi";font-size:28px;color:var(--gold);display:block;line-height:1.1}
+    .lvl-stat small{font-size:12px;color:var(--muted)}
+    .lvl-road{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+    .lr-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line2);flex-wrap:wrap}
+    .lr-item.now{border-color:var(--gold);background:rgba(232,199,122,.1)}
+    .lr-item.done{border-color:rgba(52,199,150,.35);background:rgba(52,199,150,.08)}
+    .lr-item.locked{opacity:.65}
+    .lr-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.06);flex:none}
+    .lr-body{flex:1;min-width:180px}
+    .lr-body h4{font-family:"Reem Kufi";font-size:16px;margin-bottom:3px}
+    .lr-body p{font-size:12.5px;color:var(--muted);line-height:1.6}
+    .badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+    .bg-card{padding:14px 12px;border-radius:16px;text-align:center;background:rgba(0,0,0,.22);border:1px solid var(--line2);transition:.2s}
+    .bg-card.earned{border-color:var(--gold);background:linear-gradient(150deg,rgba(232,199,122,.14),rgba(52,199,150,.06))}
+    .bg-card.locked{opacity:.5;filter:grayscale(.8)}
+    .bg-card .bi{font-size:32px;display:block;margin-bottom:6px}
+    .bg-card b{font-size:13.5px;display:block;margin-bottom:3px}
+    .bg-card small{font-size:11.5px;color:var(--muted);line-height:1.5;display:block}
+
+    /* ---------- Qada (Missed Prayers) Section ---------- */
+    .qada-calc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+    .qada-calc label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
+    .qada-calc input{width:100%;padding:11px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid var(--line2);color:var(--text);font:inherit;font-size:16px;font-weight:700;text-align:center;outline:0}
+    .qada-calc input:focus{border-color:var(--gold)}
+    .qada-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
+    .q-card{padding:15px 12px;border-radius:18px;background:rgba(0,0,0,.24);border:1px solid var(--line2);text-align:center;display:flex;flex-direction:column;gap:8px;transition:.2s}
+    .q-card.zero{border-color:rgba(52,199,150,.4);background:rgba(52,199,150,.09)}
+    .q-card h4{font-family:"Reem Kufi";font-size:17px;color:var(--gold)}
+    .q-card .q-num{font-family:"Reem Kufi";font-size:30px;line-height:1;color:var(--text)}
+    .q-card.zero .q-num{color:var(--emerald)}
+    .q-card small{font-size:11.5px;color:var(--muted)}
+    .q-acts{display:flex;gap:6px;margin-top:4px}
+    .q-done{flex:1;border:0;padding:9px 8px;border-radius:12px;background:linear-gradient(135deg,var(--emerald),#5ee6b0);color:#04261b;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}
+    .q-done:active{transform:scale(.95)}
+    .q-done:disabled{opacity:.4;cursor:default}
+    .q-undo{width:34px;border:1px solid var(--line2);background:var(--card);color:var(--muted);border-radius:11px;cursor:pointer;font-size:14px}
+    .q-undo:hover{color:var(--gold);border-color:var(--gold)}
+    .qada-fiqh{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line2);display:flex;flex-direction:column;gap:10px}
+    .qf-card{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line2);font-size:13px;line-height:1.85;color:#d6dfd9}
+    .qf-card b{color:var(--gold)}
+
     @media (max-width:900px) {
       .m-subtabs {
         display: flex
@@ -2296,19 +2340,24 @@
       .card-h h3 { font-size: 16.5px }
 
       /* Compact, eye-friendly Hero on mobile */
-      .hero { grid-template-columns: 1fr auto; padding: 16px 14px; gap: 10px; border-radius: 20px; align-items: start }
+      .m-brand b { font-size: 15px; white-space: nowrap }
+      .top-actions { gap: 6px }
+      .top-actions .icon-btn { display: none }
+      #installBtn { padding: 6px 10px; font-size: 11.5px; white-space: nowrap }
+      .hero { grid-template-columns: 1fr; padding: 16px 14px; gap: 10px; border-radius: 20px }
+      .hero > div:first-child { min-width: 0 }
       .hero .date, .dt-pill { font-size: 11px; padding: 4px 9px }
-      .datetime-bar { gap: 5px; margin-bottom: 8px }
-      .hero h2 { font-size: 20px; margin-bottom: 4px }
-      .wisdom { margin-top: 8px; padding: 10px 12px; border-radius: 14px; grid-column: 1 / -1 }
-      .ayah { font-size: 15px; line-height: 1.7 }
+      .datetime-bar { gap: 5px; margin-bottom: 8px; padding-inline-end: 82px }
+      .hero h2 { font-size: 19px; margin-bottom: 4px; padding-inline-end: 82px }
+      .wisdom { margin-top: 10px; padding: 11px 12px; border-radius: 14px; max-width: 100% }
+      .ayah { font-size: 14.5px; line-height: 1.75 }
       .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px }
-      .chip { padding: 7px 6px; font-size: 11px; border-radius: 11px; justify-content: center; flex-direction: column; gap: 2px; text-align: center }
-      .chip b { font-size: 14px }
-      .chip svg { width: 14px; height: 14px }
-      .ring-wrap { width: 84px; height: 84px; order: 0; align-self: start }
-      .ring-center b { font-size: 22px }
-      .ring-center small { font-size: 9px; margin-top: 2px }
+      .chip { padding: 8px 6px; font-size: 11px; border-radius: 12px; justify-content: center; flex-direction: row; flex-wrap: wrap; gap: 4px; text-align: center }
+      .chip b { font-size: 13.5px; white-space: nowrap }
+      .chip svg { width: 14px; height: 14px; flex: none }
+      .ring-wrap { position: absolute; left: 14px; top: 14px; width: 72px; height: 72px; z-index: 2 }
+      .ring-center b { font-size: 19px }
+      .ring-center small { font-size: 8.5px; margin-top: 1px }
       .moon { display: none }
 
       /* Compact deed cards on mobile (less scrolling!) */
@@ -2331,8 +2380,8 @@
       /* Hide side column on mobile unless "الصلاة والتقدم" tab is selected */
       .grid:not(.m-show-side) .side-col { display: none !important }
       .grid.m-show-side .side-col { display: flex !important; flex-direction: column; gap: 12px }
-      .m-subtabs { position: sticky; top: 8px; z-index: 25; background: rgba(6, 19, 15, .86); backdrop-filter: blur(12px); padding: 6px 4px; border-radius: 16px; border: 1px solid var(--line2) }
-      .m-subtabs button { padding: 7px 12px; font-size: 12px; border-radius: 11px }
+      .m-subtabs { position: sticky; top: 8px; z-index: 25; background: rgba(6, 19, 15, .9); backdrop-filter: blur(12px); padding: 6px 8px; border-radius: 16px; border: 1px solid var(--line2); justify-content: flex-start; scroll-padding-inline: 8px }
+      .m-subtabs button { padding: 7px 12px; font-size: 12px; border-radius: 11px; flex: 0 0 auto }
 
       .bottom-nav {
         display: flex;
@@ -2599,6 +2648,65 @@
             <div class="s-tabs" id="seasonTabs"></div>
             <div class="s-box" id="seasonBox"></div>
           </section>
+
+          <!-- Levels, Score & Badges -->
+          <section class="card view-pane hidden" id="sec-levels">
+            <div class="card-h">
+              <div>
+                <h3>🏆 الترقيات والأوسمة</h3>
+                <span style="font-size:12px;color:var(--muted)">تبدأ بأعمال خفيفة وتكبر همّتك مع كل مستوى</span>
+              </div>
+              <span class="tag gold" id="lvlTopBadge">المستوى ١ · مبتدئ</span>
+            </div>
+            <div class="lvl-hero">
+              <div class="lvl-stat"><b id="totalScoreNum">٠</b><small>مجموع نقاطك التراكمي</small></div>
+              <div class="lvl-stat"><b id="todayScoreNum">٠</b><small>نقاطك اليوم</small></div>
+            </div>
+            <div class="nu-group-h">📈 خريطة المستويات (تزداد الأعمال والأعداد تدريجياً)</div>
+            <div class="lvl-road" id="lvlRoad"></div>
+            <div class="nu-group-h">🎖️ أوسمة الإنجاز</div>
+            <div class="badges-grid" id="badgesGrid"></div>
+          </section>
+
+          <!-- Qada (Missed Prayers) Calculator & Tracker -->
+          <section class="card view-pane hidden" id="sec-qada">
+            <div class="card-h">
+              <div>
+                <h3>🕌 قضاء الصلوات الفائتة</h3>
+                <span style="font-size:12px;color:var(--muted)">احسب الفوائت واقضِها بالتدريج بدون مشقة — محفوظة على حسابك</span>
+              </div>
+              <button type="button" class="shuffle-btn" id="qadaResetBtn" style="display:none">↺ تعديل المدة</button>
+            </div>
+
+            <div id="qadaSetup">
+              <p style="font-size:13.5px;color:#d6dfd9;margin-bottom:12px;line-height:1.7">أدخل المدة التقريبية التي فاتتك فيها الصلاة (سنوات، شهور، أو أيام) وسنحسب لك عدد الصلوات الخمس الفائتة لتقضيها واحدة واحدة:</p>
+              <form id="qadaForm">
+                <div class="qada-calc">
+                  <div><label for="qYears">سنوات</label><input id="qYears" type="number" min="0" max="80" value="0" /></div>
+                  <div><label for="qMonths">شهور</label><input id="qMonths" type="number" min="0" max="11" value="0" /></div>
+                  <div><label for="qDays">أيام</label><input id="qDays" type="number" min="0" max="365" value="0" /></div>
+                </div>
+                <button type="submit" class="modal-act" style="width:100%">احسب الصلوات الفائتة وابدأ القضاء ✓</button>
+              </form>
+            </div>
+
+            <div id="qadaBoard" class="hidden">
+              <div class="lvl-hero">
+                <div class="lvl-stat"><b id="qRemTotal">٠</b><small>صلاة متبقية</small></div>
+                <div class="lvl-stat"><b id="qDoneTotal" style="color:var(--emerald)">٠</b><small>صلاة قضيتها بحمد الله</small></div>
+              </div>
+              <div class="bar" style="margin:6px 0 8px"><i id="qBar" style="width:0"></i></div>
+              <div class="bar-l" style="margin-bottom:14px"><span id="qPctTxt">٠٪ مكتمل</span><button type="button" class="shuffle-btn" id="qadaFullDayBtn">✓ قضيت يوم كامل (٥ صلوات)</button></div>
+              <div class="qada-grid" id="qadaGrid"></div>
+            </div>
+
+            <div class="qada-fiqh">
+              <div class="advice-quote" style="margin-bottom:4px">«فَدَيْنُ اللَّهِ أَحَقُّ أَنْ يُقْضَى» — متفق عليه · «مَن نسي صلاةً أو نام عنها فكفارتها أن يصليها إذا ذكرها» — رواه مسلم</div>
+              <div class="qf-card"><b>١) قول الجمهور (المذاهب الأربعة):</b> يجب قضاء الصلوات الفائتة ولو كثرت، ويجوز قضاؤها بالتدريج دون مشقة؛ كأن يصلي مع كل صلاة حاضرة صلاةً فائتةً من جنسها (فجر مع الفجر، وظهر مع الظهر…) حتى يغلب على ظنه براءة ذمته.</div>
+              <div class="qf-card"><b>٢) قول شيخ الإسلام ابن تيمية وطائفة من أهل العلم:</b> من ترك الصلاة عمداً زمناً طويلاً ثم تاب توبةً صادقة؛ لا يجب عليه قضاء ما مضى لأن الصلاة عبادة مؤقتة بوقتها، بل يُكثر من التوبة النصوح والنوافل والاستغفار والعمل الصالح.</div>
+              <div class="qf-card"><b>💡 الخلاصة العملية:</b> إن استطعت القضاء بالتدريج مع التوبة الصادقة فذلك <b>أحوط وأبرأ للذمة</b> خروجاً من الخلاف، وإن شقّ عليك العدد الكبير فلا تيأس أبداً — استمر على قدر طاقتك وأكثر من النوافل والتوبة فرحمة الله واسعة.</div>
+            </div>
+          </section>
         </div>
 
         <!-- Side column -->
@@ -2688,7 +2796,7 @@
         <circle cx="12" cy="12" r="9" />
         <path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01" />
       </svg>الأطفال</button>
-    <button class="bn" data-soon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+    <button class="bn" data-view="sec-levels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
         stroke-linejoin="round">
         <path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6" />
       </svg>الترقيات</button>
@@ -2810,25 +2918,38 @@
     const HOME_SUBS = [
       ['sec-deeds', '✨ أعمال اليوم'],
       ['sec-pending', '⏳ ما لم يُنجز اليوم'],
+      ['sec-qada', '🕌 قضاء الفوائت'],
       ['sec-repent', '🤲 محاسبة النفس'],
       ['sec-guidance', '📖 تذكرة من الكتاب والسنة'],
       ['sec-seasons', '🌙 مواسم الخير الهجرية'],
     ];
-    const tabs = [['book', 'المصحف الشريف', '', false, 'quran.html'], ['kids', 'ركن الأطفال', 'جديد', false, 'kids.html'], ['trophy', 'الترقيات والأوسمة'], ['chart', 'إحصائياتي'], ['users', 'العائلة والأصدقاء'], ['gear', 'الإعدادات']];
+    const tabs = [['book', 'المصحف الشريف', '', false, 'quran.html'], ['kids', 'ركن الأطفال', 'جديد', false, 'kids.html'], ['trophy', 'الترقيات والأوسمة', '', false, null, 'sec-levels'], ['chart', 'إحصائياتي'], ['users', 'العائلة والأصدقاء'], ['gear', 'الإعدادات']];
     const chevSvg = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
     document.getElementById('sideTabs').innerHTML =
       `<button type="button" class="tab active open" id="homeDropBtn">${svg('home', '')}يومي${chevSvg}</button>
    <div class="sub-nav" id="homeSubNav">
      ${HOME_SUBS.map(([id, label], idx) => `<button type="button" class="sub-link ${idx === 0 ? 'active' : ''}" data-view="${id}">${label}</button>`).join('')}
    </div>`
-      + tabs.map(([i, t, p, a, href]) => href
+      + tabs.map(([i, t, p, a, href, view]) => href
         ? `<a class="tab" href="${href}" style="text-decoration:none">${svg(i, '')}${t}${p ? `<span class="pill">${p}</span>` : ''}</a>`
-        : `<button class="tab ${a ? 'active' : ''}" ${a ? '' : 'data-soon'}>${svg(i, '')}${t}${p ? `<span class="pill">${p}</span>` : ''}</button>`).join('');
+        : view
+          ? `<button type="button" class="tab" data-view="${view}">${svg(i, '')}${t}</button>`
+          : `<button class="tab ${a ? 'active' : ''}" ${a ? '' : 'data-soon'}>${svg(i, '')}${t}${p ? `<span class="pill">${p}</span>` : ''}</button>`).join('');
+
+    document.getElementById('sideTabs').addEventListener('click', e => {
+      const btn = e.target.closest('button.tab[data-view]');
+      if (btn) switchView(btn.dataset.view);
+    });
+    document.querySelector('.bottom-nav').addEventListener('click', e => {
+      const btn = e.target.closest('[data-view]');
+      if (btn) switchView(btn.dataset.view);
+    });
 
     const MOBILE_SUBS = [
       ['sec-deeds', '✨ أعمال اليوم'],
       ['sec-pending', '⏳ المتبقي'],
       ['sec-side', '🕌 الصلاة والتقدم'],
+      ['sec-qada', '🕌 قضاء الفوائت'],
       ['sec-repent', '🤲 محاسبة النفس'],
       ['sec-guidance', '📖 تذكرة'],
       ['sec-seasons', '🌙 المواسم'],
@@ -2936,13 +3057,37 @@
       { id: 'suqya', cat: 'akhlaq', icon: 'gift', t: 'سقيا ماء أو إطعام طائر', d: 'في كل كبد رطبة أجر', pts: 10 },
     ];
 
+    /* ---------- Progressive Levels Configuration ---------- */
+    const LEVELS = [
+      { name: 'مبتدئ', icon: '🌱', minPts: 0,    wird: 2,  dhikr: 15,  sunan: 4,  randomCount: 2, summary: 'بداية خفيفة: الأساسيات + ورد صفحتين + ١٥ تسبيحة + عملين عشوائيين' },
+      { name: 'مثابر', icon: '⭐', minPts: 300,  wird: 4,  dhikr: 33,  sunan: 6,  randomCount: 3, summary: 'يُفتح قيام الليل والاستماع للقرآن + ورد ٤ صفحات + ٣٣ تسبيحة + ٣ أعمال عشوائية' },
+      { name: 'مجتهد', icon: '🌙', minPts: 900,  wird: 6,  dhikr: 50,  sunan: 8,  randomCount: 4, summary: 'ورد ٦ صفحات + ٥٠ تسبيحة + ٨ ركعات سنن + ٤ أعمال عشوائية' },
+      { name: 'سابق بالخيرات', icon: '💎', minPts: 2000, wird: 10, dhikr: 100, sunan: 12, randomCount: 5, summary: 'ورد ١٠ صفحات (نصف جزء) + ١٠٠ تسبيحة + السنن الرواتب كاملة + ٥ أعمال عشوائية' },
+      { name: 'المحسنين', icon: '👑', minPts: 4000, wird: 20, dhikr: 200, sunan: 12, randomCount: 6, summary: 'جزء قرآن يومياً (٢٠ صفحة) + ٢٠٠ تسبيحة + كل الأعمال و٦ أعمال عشوائية' },
+    ];
+    let prevTotalPts = 0;
+    let totalDaysDone = 0;
+    let currentLvlIdx = 0;
+    function levelIdxForPts(total) {
+      let idx = 0;
+      for (let i = 0; i < LEVELS.length; i++) if (total >= LEVELS[i].minPts) idx = i;
+      return idx;
+    }
+
     const esc = s => String(s || '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
     const CAT_ICON = { salah: 'mosque', dhikr: 'star', quran: 'book', akhlaq: 'heart' };
     let customDeeds = JSON.parse(localStorage.getItem('baqiyat-custom-guest') || '[]');
 
-    function buildTodayDeeds() {
+    function buildTodayDeeds(lvlIdx = currentLvlIdx) {
+      const cfg = LEVELS[lvlIdx] || LEVELS[0];
+      const scaledCore = CORE_DEEDS
+        .filter(d => lvlIdx >= 1 || (d.id !== 'witr' && d.id !== 'listen_q'))
+        .map(d => {
+          if (d.id === 'wird') return { ...d, target: cfg.wird, pts: Math.max(2, Math.round(18 / cfg.wird)), d: `${ar(cfg.wird)} صفحات يومياً (تزداد مع ترقي مستواك)` };
+          return { ...d };
+        });
       const list = [
-        ...CORE_DEEDS,
+        ...scaledCore,
         ...customDeeds.map(cd => ({
           id: 'custom_' + cd.id,
           customId: cd.id,
@@ -3027,15 +3172,20 @@
         list.push({ id: 'shawwal_fast', cat: 'salah', icon: 'moon', t: 'صيام يوم من الست من شوال', d: 'كصيام الدهر كله', pts: 25, badge: 'شوال' });
       }
 
-      // Deterministic daily random pick (5 varied deeds) — auto-rotates every new day
-      const pool = [...RANDOM_POOL];
+      // Deterministic daily random pick — count & targets scale with user level!
+      const pool = RANDOM_POOL.map(d => {
+        if (d.id === 'tasbih') return { ...d, target: cfg.dhikr, pts: Number((15 / cfg.dhikr).toFixed(2)) };
+        if (d.id === 'hawqala') return { ...d, target: Math.max(10, Math.round(cfg.dhikr / 2)), pts: Number((12 / Math.max(10, Math.round(cfg.dhikr / 2))).toFixed(2)) };
+        if (d.id === 'sunan') return { ...d, target: cfg.sunan, pts: Number((18 / cfg.sunan).toFixed(2)) };
+        return { ...d };
+      });
       let seed = daySeed >>> 0;
       for (let i = pool.length - 1; i > 0; i--) {
         seed = (seed * 1664525 + 1013904223) >>> 0;
         const j = seed % (i + 1);
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      for (const d of pool.slice(0, 5)) list.push({ ...d, random: true });
+      for (const d of pool.slice(0, cfg.randomCount)) list.push({ ...d, random: true });
 
       document.getElementById('seasonBanner').innerHTML = `<i>✨</i><div>${banners.join('<br/>')}</div>`;
       return list;
@@ -3053,6 +3203,7 @@
     const storageKey = () => currentUser ? `baqiyat-u${currentUser.id}-${TODAY}` : KEY;
     const save = () => {
       state._pct = Math.round(dayScore(state) * 100);
+      state._pts = DEEDS.reduce((a, d) => a + pts(d), 0);
       localStorage.setItem(storageKey(), JSON.stringify(state));
       if (!currentUser) return;
       clearTimeout(syncTimer);
@@ -3524,13 +3675,6 @@
       const card = e.target.closest('[data-open]');
       if (card) openDeedModal(card.dataset.open);
     };
-    const LEVELS = [
-      { name: 'مبتدئ', icon: '🌱' },
-      { name: 'مثابر', icon: '⭐' },
-      { name: 'مجتهد', icon: '🌙' },
-      { name: 'سابق بالخيرات', icon: '💎' },
-      { name: 'المحسنين', icon: '👑' },
-    ];
     function calcStreak(todayDone) {
       let s = todayDone ? 1 : 0;
       const d = new Date();
@@ -3541,43 +3685,90 @@
       }
       return s;
     }
+    function renderLevelsPage(todayPts, totalPts, lvlIdx, streak, doneCount) {
+      const cur = LEVELS[lvlIdx];
+      document.getElementById('lvlTopBadge').textContent = `المستوى ${ar(lvlIdx + 1)} · ${cur.name} ${cur.icon}`;
+      document.getElementById('totalScoreNum').textContent = ar(totalPts);
+      document.getElementById('todayScoreNum').textContent = ar(todayPts);
+
+      document.getElementById('lvlRoad').innerHTML = LEVELS.map((lv, i) => {
+        const cls = i < lvlIdx ? 'done' : i === lvlIdx ? 'now' : 'locked';
+        const status = i < lvlIdx ? '✓ مكتمل' : i === lvlIdx ? 'مستواك الحالي' : `يُفتح عند ${ar(lv.minPts)} نقطة 🔒`;
+        return `<div class="lr-item ${cls}">
+          <div class="lr-ic">${lv.icon}</div>
+          <div class="lr-body">
+            <h4>المستوى ${ar(i + 1)}: ${lv.name}</h4>
+            <p>${lv.summary}</p>
+          </div>
+          <span class="tag ${i <= lvlIdx ? 'gold' : ''}">${status}</span>
+        </div>`;
+      }).join('');
+
+      const badges = [
+        { ic: '🌱', t: 'أول خطوة', d: 'أتممت أول عمل صالح', ok: doneCount >= 1 || totalPts > 0 },
+        { ic: '🔥', t: 'بداية السلسلة', d: 'أتممت يوماً كاملاً (٧٠٪+)', ok: streak >= 1 || totalDaysDone >= 1 },
+        { ic: '📅', t: 'أسبوع من النور', d: '٧ أيام متواصلة', ok: streak >= 7 },
+        { ic: '💯', t: 'همّة عالية', d: 'جمعت ١٠٠ نقطة في يوم واحد', ok: todayPts >= 100 },
+        { ic: '🕌', t: 'المحافظ على الصلاة', d: 'أتممت الصلوات الخمس في يومك', ok: Array.isArray(state.prayers5) && state.prayers5.length >= 5 },
+        { ic: '🛡️', t: 'القلب النقي', d: 'حافظت على غض البصر اليوم', ok: !!state.gaze },
+        { ic: '📖', t: 'رفيق القرآن', d: 'أتممت ورد القرآن اليومي', ok: (state.wird || 0) >= cur.wird },
+        { ic: '👑', t: 'نجم الباقيات', d: 'وصلت ١٠٠٠ نقطة تراكمية', ok: totalPts >= 1000 },
+      ];
+      document.getElementById('badgesGrid').innerHTML = badges.map(b =>
+        `<div class="bg-card ${b.ok ? 'earned' : 'locked'}"><span class="bi">${b.ic}</span><b>${b.t}</b><small>${b.ok ? '✓ مفتوح' : b.d}</small></div>`
+      ).join('');
+    }
     function renderStats() {
       const total = DEEDS.length, done = DEEDS.filter(d => prog(d) >= 1).length;
       const p = DEEDS.reduce((a, d) => a + prog(d), 0) / total;
+      const todayPts = DEEDS.reduce((a, d) => a + pts(d), 0);
+      const totalPts = prevTotalPts + todayPts;
+      const newLvlIdx = levelIdxForPts(totalPts);
+
+      if (newLvlIdx > currentLvlIdx) {
+        currentLvlIdx = newLvlIdx;
+        DEEDS = buildTodayDeeds(currentLvlIdx);
+        confetti();
+        toast(`🎉 مبروك! ترقّيت إلى المستوى ${ar(currentLvlIdx + 1)} (${LEVELS[currentLvlIdx].name}) وزادت أعمالك!`);
+        renderDeeds(true);
+      }
+
       const r = document.getElementById('ring'), C = 2 * Math.PI * 86;
       r.style.strokeDasharray = C; r.style.strokeDashoffset = C * (1 - p);
       document.getElementById('pct').textContent = ar(Math.round(p * 100)) + '٪';
       document.getElementById('hDone').textContent = ar(done);
       document.getElementById('hTotal').textContent = ar(total);
-      document.getElementById('hPts').textContent = ar(DEEDS.reduce((a, d) => a + pts(d), 0));
+      document.getElementById('hPts').textContent = ar(todayPts);
       const todayOk = p >= .7;
       const s = calcStreak(todayOk);
-      const lvlIdx = Math.min(Math.floor(s / 7), LEVELS.length - 1);
-      const inLvl = s % 7;
-      const leftDays = lvlIdx < LEVELS.length - 1 ? 7 - inLvl : 0;
+      const cur = LEVELS[newLvlIdx];
       document.getElementById('hStreak').textContent = ar(s);
       document.getElementById('sBig').textContent = ar(s) + (s === 1 ? ' يوم' : ' أيام');
-      document.getElementById('sSub').textContent = s > 0 ? `سلسلة متواصلة · كمّل ٧٠٪ يومياً للحفاظ عليها` : `سلسلة متواصلة · كمّل ٧٠٪ اليوم لتبدأ سلسلتك`;
-      document.getElementById('lvlBadge').textContent = ar(lvlIdx + 1);
-      document.getElementById('lvlTitle').textContent = LEVELS[lvlIdx].name;
+      document.getElementById('sSub').textContent = s > 0 ? `سلسلة متواصلة · مجموعك ${ar(totalPts)} نقطة` : `سلسلة متواصلة · كمّل ٧٠٪ اليوم لتبدأ سلسلتك`;
+      document.getElementById('lvlBadge').textContent = ar(newLvlIdx + 1);
+      document.getElementById('lvlTitle').textContent = cur.name;
       const meLvl = document.getElementById('meLvl');
-      if (meLvl) meLvl.textContent = `★ المستوى ${ar(lvlIdx + 1)} · ${LEVELS[lvlIdx].name}`;
-      if (lvlIdx < LEVELS.length - 1) {
-        const next = LEVELS[lvlIdx + 1];
-        document.getElementById('lvlDesc').innerHTML = `كمّل <b style="color:var(--gold)">${ar(leftDays)} ${leftDays > 2 ? 'أيام' : 'يوم'}</b> متواصلة وتترقى لـ <b style="color:var(--text)">${next.name}</b> ${next.icon}`;
-        document.getElementById('lvlBar').style.width = (inLvl / 7 * 100) + '%';
-        document.getElementById('lvlTxt').textContent = `${ar(inLvl)} / ${ar(7)} أيام`;
-        document.getElementById('lvlNextNum').textContent = `المستوى ${ar(lvlIdx + 2)}`;
+      if (meLvl) meLvl.textContent = `★ المستوى ${ar(newLvlIdx + 1)} · ${cur.name}`;
+      if (newLvlIdx < LEVELS.length - 1) {
+        const next = LEVELS[newLvlIdx + 1];
+        const span = next.minPts - cur.minPts;
+        const gained = totalPts - cur.minPts;
+        const leftPts = Math.max(0, next.minPts - totalPts);
+        document.getElementById('lvlDesc').innerHTML = `باقي <b style="color:var(--gold)">${ar(leftPts)} نقطة</b> وتترقى لـ <b style="color:var(--text)">${next.name}</b> ${next.icon}`;
+        document.getElementById('lvlBar').style.width = Math.min(100, Math.round(gained / span * 100)) + '%';
+        document.getElementById('lvlTxt').textContent = `${ar(totalPts)} / ${ar(next.minPts)} نقطة`;
+        document.getElementById('lvlNextNum').textContent = `المستوى ${ar(newLvlIdx + 2)}`;
       } else {
-        document.getElementById('lvlDesc').innerHTML = `ما شاء الله! وصلت لأعلى مستوى <b style="color:var(--gold)">${LEVELS[lvlIdx].name}</b> 👑`;
+        document.getElementById('lvlDesc').innerHTML = `ما شاء الله! وصلت لأعلى مستوى <b style="color:var(--gold)">${cur.name}</b> 👑`;
         document.getElementById('lvlBar').style.width = '100%';
-        document.getElementById('lvlTxt').textContent = `${ar(s)} يوم متواصل`;
+        document.getElementById('lvlTxt').textContent = `${ar(totalPts)} نقطة تراكمية`;
         document.getElementById('lvlNextNum').textContent = 'أعلى مستوى';
       }
       document.querySelectorAll('#lvlPath .step').forEach((el, i) => {
-        el.classList.toggle('on', i <= lvlIdx);
-        el.classList.toggle('now', i === lvlIdx);
+        el.classList.toggle('on', i <= newLvlIdx);
+        el.classList.toggle('now', i === newLvlIdx);
       });
+      renderLevelsPage(todayPts, totalPts, newLvlIdx, s, done);
       renderWeek(p);
       return p;
     }
@@ -3689,10 +3880,19 @@
         me.append(txt, av, out);
         area.appendChild(me);
 
-        const [dr, cr] = await Promise.all([
+        const [dr, cr, qr] = await Promise.all([
           fetch('/api/deeds?date=' + encodeURIComponent(TODAY)),
-          fetch('/api/custom-deeds')
+          fetch('/api/custom-deeds'),
+          fetch('/api/qada')
         ]);
+        if (qr.ok) {
+          const qd = await qr.json();
+          if (qd && qd.qada) {
+            qadaState = qd.qada;
+            localStorage.setItem('baqiyat-qada', JSON.stringify(qadaState));
+            renderQada();
+          }
+        }
         if (cr.ok) {
           const cd = await cr.json();
           if (Array.isArray(cd.deeds)) {
@@ -3702,6 +3902,8 @@
         }
         if (dr.ok) {
           const dd = await dr.json();
+          prevTotalPts = Number(dd.prevTotalPts || 0);
+          totalDaysDone = Number(dd.totalDaysDone || 0);
           completedDates = new Set();
           if (Array.isArray(dd.history)) {
             for (const row of dd.history) {
@@ -3710,6 +3912,9 @@
             }
           }
           state = (dd && dd.state && typeof dd.state === 'object') ? dd.state : {};
+          const initPts = prevTotalPts + Number(state._pts || 0);
+          currentLvlIdx = levelIdxForPts(initPts);
+          DEEDS = buildTodayDeeds(currentLvlIdx);
           localStorage.setItem(storageKey(), JSON.stringify(state));
           renderDeeds(false);
           renderSins();
@@ -4265,6 +4470,100 @@
     };
     renderRamadanCountdown();
     renderSeasons();
+
+    /* ---------- Qada (Missed Prayers) Tracker ---------- */
+    const QADA_KEYS = [['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+    let qadaState = JSON.parse(localStorage.getItem('baqiyat-qada') || 'null');
+    let qadaSyncTimer = null;
+    function saveQada() {
+      localStorage.setItem('baqiyat-qada', JSON.stringify(qadaState));
+      if (!currentUser || !qadaState) return;
+      clearTimeout(qadaSyncTimer);
+      qadaSyncTimer = setTimeout(() => {
+        fetch('/api/qada', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(qadaState)
+        }).catch(() => {});
+      }, 300);
+    }
+    function renderQada() {
+      const setup = document.getElementById('qadaSetup');
+      const board = document.getElementById('qadaBoard');
+      const resetBtn = document.getElementById('qadaResetBtn');
+      if (!qadaState || !qadaState.initial_total) {
+        setup.classList.remove('hidden');
+        board.classList.add('hidden');
+        resetBtn.style.display = 'none';
+        return;
+      }
+      setup.classList.add('hidden');
+      board.classList.remove('hidden');
+      resetBtn.style.display = 'inline-flex';
+      const rem = QADA_KEYS.reduce((a, [k]) => a + Number(qadaState[k] || 0), 0);
+      const init = Math.max(rem, Number(qadaState.initial_total || rem));
+      const done = Math.max(0, init - rem);
+      const pct = init ? Math.round(done / init * 100) : 100;
+      document.getElementById('qRemTotal').textContent = ar(rem);
+      document.getElementById('qDoneTotal').textContent = ar(done);
+      document.getElementById('qBar').style.width = pct + '%';
+      document.getElementById('qPctTxt').textContent = `${ar(pct)}٪ تم قضاؤها`;
+      document.getElementById('qadaGrid').innerHTML = QADA_KEYS.map(([k, label]) => {
+        const n = Number(qadaState[k] || 0);
+        return `<div class="q-card ${n === 0 ? 'zero' : ''}">
+          <h4>${label}</h4>
+          <div class="q-num">${ar(n)}</div>
+          <small>${n === 0 ? '✓ اكتمل قضاؤها' : 'صلاة فائتة متبقية'}</small>
+          <div class="q-acts">
+            <button type="button" class="q-done" data-qdec="${k}" ${n === 0 ? 'disabled' : ''}>✓ قضيت صلاة</button>
+            <button type="button" class="q-undo" data-qinc="${k}" title="تراجع (+١)">↩</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    document.getElementById('qadaForm').onsubmit = e => {
+      e.preventDefault();
+      const y = Math.max(0, Number(document.getElementById('qYears').value || 0));
+      const m = Math.max(0, Number(document.getElementById('qMonths').value || 0));
+      const d = Math.max(0, Number(document.getElementById('qDays').value || 0));
+      const totalDays = y * 365 + m * 30 + d;
+      if (totalDays <= 0) { toast('اكتب عدد الأيام أو الشهور أو السنوات أولاً'); return; }
+      qadaState = { fajr: totalDays, dhuhr: totalDays, asr: totalDays, maghrib: totalDays, isha: totalDays, initial_total: totalDays * 5 };
+      saveQada(); renderQada();
+      toast(`🕌 تم حساب ${ar(totalDays * 5)} صلاة (${ar(totalDays)} يوم) — أعانك الله على القضاء`);
+    };
+    document.getElementById('qadaResetBtn').onclick = () => {
+      document.getElementById('qadaSetup').classList.toggle('hidden');
+    };
+    document.getElementById('qadaFullDayBtn').onclick = () => {
+      if (!qadaState) return;
+      let changed = false;
+      for (const [k] of QADA_KEYS) {
+        if (qadaState[k] > 0) { qadaState[k]--; changed = true; }
+      }
+      if (changed) { saveQada(); renderQada(); toast('✨ ما شاء الله! قضيت يوماً كاملاً من الفوائت — تقبّل الله'); }
+    };
+    document.getElementById('qadaGrid').onclick = e => {
+      const dec = e.target.closest('[data-qdec]');
+      if (dec && qadaState) {
+        const k = dec.dataset.qdec;
+        if (qadaState[k] > 0) {
+          qadaState[k]--;
+          saveQada(); renderQada();
+          const rem = QADA_KEYS.reduce((a, [kk]) => a + Number(qadaState[kk] || 0), 0);
+          if (rem === 0) { confetti(); toast('🏆 الحمد لله! أتممت قضاء كل الصلوات المسجّلة'); }
+          else toast('✨ تقبّل الله — نقصت صلاة من الفوائت');
+        }
+        return;
+      }
+      const inc = e.target.closest('[data-qinc]');
+      if (inc && qadaState) {
+        const k = inc.dataset.qinc;
+        qadaState[k] = Number(qadaState[k] || 0) + 1;
+        qadaState.initial_total = Math.max(qadaState.initial_total, QADA_KEYS.reduce((a, [kk]) => a + Number(qadaState[kk] || 0), 0));
+        saveQada(); renderQada();
+      }
+    };
+    renderQada();
 
     renderDeeds(true); renderSins(); lastP = renderStats();
 

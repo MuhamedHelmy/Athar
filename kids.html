@@ -487,9 +487,23 @@ let historyRows = [];
 let lastDone = 0;
 let saveTimer = null;
 
-function buildMissionsForKid(kid, shuf){
+const KID_LEVELS = [
+  {n:1, t:'برعم صغير', icon:'🌱', minStars:0,   count:5, desc:'٥ مهام بسيطة وممتعة كل يوم'},
+  {n:2, t:'نجم مجتهد', icon:'⭐', minStars:25,  count:7, desc:'٧ مهام متنوعة يومياً (+ مهمتين جداد)'},
+  {n:3, t:'بطل الخير', icon:'🏅', minStars:60,  count:8, desc:'٨ مهام يومياً للأبطال'},
+  {n:4, t:'قدوة الصالحين', icon:'👑', minStars:120, count:10, desc:'شجرة كاملة ١٠ مهام يومياً!'},
+];
+let currentKidLvl = 1;
+function kidLevel(stars){
+  let lv = KID_LEVELS[0];
+  for(const x of KID_LEVELS) if(stars >= x.minStars) lv = x;
+  return lv;
+}
+
+function buildMissionsForKid(kid, shuf, maxCount){
   const tier = MISSIONS_BY_TIER[tierForAge(kid.age)];
   const list = [...tier.core];
+  const limit = maxCount || 5;
   if(K_WD === 5){
     list.push({id:'k_fri_salat', type:'rel', e:'💚', t:'صلّيت على النبي ﷺ كتير (الجمعة)', s:3, c:'#b8f0d8'});
   } else if(K_WD === 4){
@@ -502,7 +516,7 @@ function buildMissionsForKid(kid, shuf){
     const j = seed % (i + 1);
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  while(list.length < 10 && pool.length) list.push(pool.shift());
+  while(list.length < limit && pool.length) list.push(pool.shift());
   return list;
 }
 
@@ -510,13 +524,6 @@ const isDone = m => m.dots ? (st[m.id]||0) >= m.dots.length : !!st[m.id];
 const earned = m => m.dots ? (st[m.id]||0)*m.s : (st[m.id]?m.s:0);
 const todayStars = () => MISSIONS.reduce((a,m)=>a+earned(m),0) + (st.story?3:0) + ((st.verse||0)>=4?5:0);
 const totalStars = () => prevStars + todayStars();
-
-function kidLevel(stars){
-  if(stars >= 100) return {n:4, t:'قدوة الصالحين'};
-  if(stars >= 50) return {n:3, t:'بطل الخير'};
-  if(stars >= 20) return {n:2, t:'نجم مجتهد'};
-  return {n:1, t:'برعم صغير'};
-}
 
 function saveProgress(){
   if(!activeKid) return;
@@ -620,16 +627,25 @@ function renderMissions(anim){
 }
 const FRUIT_POS = [[110,70],[150,48],[192,72],[80,112],[124,104],[176,100],[220,118],[104,140],[150,136],[196,146]];
 function renderStats(popIdx){
+  const t = totalStars();
+  const lv = kidLevel(t);
+  if(activeKid && lv.n > currentKidLvl){
+    currentKidLvl = lv.n;
+    MISSIONS = buildMissionsForKid(activeKid, Number(st._shuf || 0), lv.count);
+    confetti();
+    toast(`🎉 برافو يا ${activeKid.name}! ترقّيت لمستوى ${ar(lv.n)} (${lv.t}) واتفتحتلك مهام جديدة!`);
+    renderMissions(true);
+  }
   const done = MISSIONS.filter(isDone).length;
-  document.getElementById('fruits').innerHTML = FRUIT_POS.map(([x,y],i)=>
+  const activeFruits = FRUIT_POS.slice(0, MISSIONS.length);
+  document.getElementById('fruits').innerHTML = activeFruits.map(([x,y],i)=>
     `<circle class="fruit ${i<done?'on':'off'} ${i===popIdx?'pop':''}" cx="${x}" cy="${y}" r="11"/>${i<done?`<path d="M${x} ${y-11} q3 -6 8 -6" stroke="#2f7a3a" stroke-width="2.5" fill="none"/>`:''}`).join('');
   document.getElementById('treeTxt').textContent = `${ar(done)} ${done>2&&done<11?'ثمرات':'ثمرة'} من ${ar(MISSIONS.length)}`;
   document.getElementById('mCount').textContent = `خلصت ${ar(done)} من ${ar(MISSIONS.length)}`;
-  document.getElementById('lvlNum').textContent = `${ar(done)} / ${ar(MISSIONS.length)}`;
-  document.getElementById('lvlBar').style.width = done/MISSIONS.length*100 + '%';
-  const t = totalStars();
-  const lv = kidLevel(t);
-  document.getElementById('lvlName').textContent = `🏅 ${lv.t} · مستوى ${ar(lv.n)}`;
+  const nextLv = KID_LEVELS.find(x => x.n === lv.n + 1);
+  document.getElementById('lvlNum').textContent = nextLv ? `${ar(t)} / ${ar(nextLv.minStars)} ⭐` : `${ar(t)} ⭐ (أعلى مستوى)`;
+  document.getElementById('lvlBar').style.width = nextLv ? Math.min(100, (t - lv.minStars) / (nextLv.minStars - lv.minStars) * 100) + '%' : '100%';
+  document.getElementById('lvlName').textContent = `${lv.icon} ${lv.t} · مستوى ${ar(lv.n)}`;
   document.getElementById('stars').textContent = ar(t);
   document.getElementById('rewards').innerHTML = REWARDS.map(r=>`<div class="rw-it ${t>=r.c?'owned':'locked'}"><span class="e">${r.e}</span><b>${r.t}</b><small>${t>=r.c?'✓ اتفتحت':ar(r.c)+' ⭐'}</small></div>`).join('');
   renderWeek(done);
@@ -641,11 +657,12 @@ function renderWeek(done){
   const now = new Date();
   const offsetFromSat = (now.getDay() + 1) % 7;
   const sat = new Date(now); sat.setDate(now.getDate() - offsetFromSat);
+  const need = Math.max(3, Math.ceil(MISSIONS.length * 0.7));
   let h='';
   for(let i=0;i<7;i++){
     const d=new Date(sat); d.setDate(sat.getDate()+i);
     const iso = d.toISOString().slice(0,10);
-    const today = iso === TODAY, ok = today ? done>=7 : (doneMap.get(iso)||0) >= 7;
+    const today = iso === TODAY, ok = today ? done>=need : (doneMap.get(iso)||0) >= 4;
     h += `<div class="wd ${ok?'ok':''} ${today?'today':''}" style="--rot:${(i%3-1)*8}deg"><div class="st">${ok?stk[i%7]:(today?'❔':'')}</div>${today?'اليوم':names[i]}</div>`;
   }
   document.getElementById('week').innerHTML = h;
@@ -661,7 +678,8 @@ async function selectKid(kidObj){
   activeKid = kidObj;
   localStorage.setItem('baqiyat-active-kid', String(kidObj.id));
   st = {}; prevStars = 0; historyRows = [];
-  MISSIONS = buildMissionsForKid(activeKid, 0);
+  currentKidLvl = 1;
+  MISSIONS = buildMissionsForKid(activeKid, 0, KID_LEVELS[0].count);
   renderKidsBar();
   try{
     const r = await fetch(`/api/kids-progress?kidId=${kidObj.id}&date=${encodeURIComponent(TODAY)}`);
@@ -670,7 +688,14 @@ async function selectKid(kidObj){
       st = (d.state && typeof d.state === 'object') ? d.state : {};
       prevStars = Number(d.prevStars || 0);
       historyRows = Array.isArray(d.history) ? d.history : [];
-      MISSIONS = buildMissionsForKid(activeKid, Number(st._shuf || 0));
+      const initLv = kidLevel(prevStars + Number(kidObj.total_stars ? 0 : 0));
+      currentKidLvl = initLv.n;
+      MISSIONS = buildMissionsForKid(activeKid, Number(st._shuf || 0), initLv.count);
+      const afterLv = kidLevel(totalStars());
+      if(afterLv.n > currentKidLvl){
+        currentKidLvl = afterLv.n;
+        MISSIONS = buildMissionsForKid(activeKid, Number(st._shuf || 0), afterLv.count);
+      }
     }
   } catch {}
   renderMissions(true);
@@ -722,7 +747,8 @@ document.addEventListener('click', e => {
 document.getElementById('kidShuffle').onclick = () => {
   if(!activeKid) return;
   st._shuf = Number(st._shuf || 0) + 1;
-  MISSIONS = buildMissionsForKid(activeKid, st._shuf);
+  const lv = kidLevel(totalStars());
+  MISSIONS = buildMissionsForKid(activeKid, st._shuf, lv.count);
   saveProgress();
   renderMissions(true);
   lastDone = renderStats();
