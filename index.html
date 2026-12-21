@@ -4556,6 +4556,7 @@
           const qd = await qr.json();
           qadaState = (qd && qd.qada) ? qd.qada : null;
           if (qadaState) localStorage.setItem('baqiyat-qada-u' + user.id, JSON.stringify(qadaState));
+          if (typeof renderQada === 'function') renderQada();
         }
         if (cr.ok) {
           const cd = await cr.json();
@@ -5174,16 +5175,20 @@
     const QADA_KEYS = [['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
     let qadaState = null;
     let qadaSyncTimer = null;
-    function saveQada() {
+    function saveQada(immediate = false) {
       if (!currentUser || !qadaState) return;
       localStorage.setItem('baqiyat-qada-u' + currentUser.id, JSON.stringify(qadaState));
       clearTimeout(qadaSyncTimer);
-      qadaSyncTimer = setTimeout(() => {
+      const send = () => {
         fetch('/api/qada', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
           body: JSON.stringify(qadaState)
-        }).catch(() => {});
-      }, 300);
+        }).then(r => { if (!r.ok) toast('⚠️ تعذّر حفظ القضاء — تأكد من الاتصال'); }).catch(() => { });
+      };
+      if (immediate) send();
+      else qadaSyncTimer = setTimeout(send, 150);
     }
     function renderQada() {
       const setup = document.getElementById('qadaSetup');
@@ -5227,7 +5232,7 @@
       const totalDays = y * 365 + m * 30 + d;
       if (totalDays <= 0) { toast('اكتب عدد الأيام أو الشهور أو السنوات أولاً'); return; }
       qadaState = { fajr: totalDays, dhuhr: totalDays, asr: totalDays, maghrib: totalDays, isha: totalDays, initial_total: totalDays * 5 };
-      saveQada(); renderQada();
+      saveQada(true); renderQada();
       toast(`🕌 تم حساب ${ar(totalDays * 5)} صلاة (${ar(totalDays)} يوم) — أعانك الله على القضاء`);
     };
     document.getElementById('qadaResetBtn').onclick = () => {
