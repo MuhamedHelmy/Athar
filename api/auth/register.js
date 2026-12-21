@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import {
   getSql,
   ensureSchema,
@@ -14,6 +15,7 @@ export async function POST(request) {
     const name = String(body.name || '').trim();
     const email = String(body.email || '').trim().toLowerCase();
     const password = String(body.password || '');
+    const refCode = String(body.ref || '').trim().toUpperCase().slice(0, 16);
 
     if (name.length < 2 || name.length > 80) {
       return json({ error: 'من فضلك اكتب اسم صحيح (حرفين على الأقل).' }, 400);
@@ -33,10 +35,17 @@ export async function POST(request) {
       return json({ error: 'البريد الإلكتروني ده مسجل بالفعل. جرّب تسجيل الدخول.' }, 409);
     }
 
+    let referredBy = null;
+    if (refCode && refCode.length >= 4) {
+      const refRows = await sql`SELECT id FROM users WHERE referral_code = ${refCode} LIMIT 1`;
+      if (refRows[0]) referredBy = refRows[0].id;
+    }
+
+    const myRefCode = 'ATH-' + crypto.randomBytes(3).toString('hex').toUpperCase().slice(0, 5);
     const passwordHash = hashPassword(password);
     const inserted = await sql`
-      INSERT INTO users (name, email, password_hash)
-      VALUES (${name}, ${email}, ${passwordHash})
+      INSERT INTO users (name, email, password_hash, referral_code, referred_by)
+      VALUES (${name}, ${email}, ${passwordHash}, ${myRefCode}, ${referredBy})
       RETURNING id, name, email, created_at
     `;
     const user = inserted[0];

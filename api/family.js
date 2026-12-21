@@ -36,7 +36,48 @@ export async function GET(request) {
       result.push({ ...g, members });
     }
 
-    return json({ groups: result });
+    // Ensure user has a permanent personal referral code & compute Sadaqah Jariyah ripple stats
+    const uRows = await sql`SELECT referral_code FROM users WHERE id = ${user.id} LIMIT 1`;
+    let myRefCode = uRows[0]?.referral_code || '';
+    if (!myRefCode) {
+      myRefCode = 'ATH-' + crypto.randomBytes(3).toString('hex').toUpperCase().slice(0, 5);
+      await sql`UPDATE users SET referral_code = ${myRefCode} WHERE id = ${user.id} AND referral_code IS NULL`;
+    }
+
+    const refStatsRows = await sql`
+      WITH RECURSIVE chain AS (
+        SELECT id, 1 AS depth FROM users WHERE referred_by = ${user.id}
+        UNION ALL
+        SELECT u.id, c.depth + 1
+        FROM users u
+        JOIN chain c ON u.referred_by = c.id
+        WHERE c.depth < 5
+      )
+      SELECT
+        (SELECT COUNT(*)::int FROM chain WHERE depth = 1) AS direct_count,
+        (SELECT COUNT(*)::int FROM chain) AS chain_count,
+        COALESCE((
+          SELECT COUNT(*)::int FROM daily_deeds d
+          WHERE d.user_id IN (SELECT id FROM chain)
+            AND COALESCE((d.state->>'_pts')::int, 0) > 0
+        ), 0) AS chain_days,
+        COALESCE((
+          SELECT SUM(COALESCE((d.state->>'_pts')::int, 0))::int FROM daily_deeds d
+          WHERE d.user_id IN (SELECT id FROM chain)
+        ), 0) AS chain_pts
+    `;
+    const rs = refStatsRows[0] || {};
+
+    return json({
+      groups: result,
+      referral: {
+        code: myRefCode,
+        directCount: Number(rs.direct_count || 0),
+        chainCount: Number(rs.chain_count || 0),
+        chainDays: Number(rs.chain_days || 0),
+        chainPts: Number(rs.chain_pts || 0),
+      },
+    });
   } catch (err) {
     return handleDbError(err);
   }

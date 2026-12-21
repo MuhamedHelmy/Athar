@@ -570,6 +570,135 @@
       font-weight: 800;
     }
 
+    .ref-box {
+      background: linear-gradient(145deg, rgba(52, 199, 150, .12), rgba(232, 199, 122, .1));
+      border: 1px solid rgba(232, 199, 122, .35);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px
+    }
+
+    .ref-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px
+    }
+
+    .ref-head h4 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--gold)
+    }
+
+    .ref-hadith {
+      font-size: 12.5px;
+      color: #d6dfd9;
+      margin: 4px 0 0;
+      line-height: 1.7
+    }
+
+    .ref-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0
+    }
+
+    .ref-stat {
+      background: rgba(0, 0, 0, .24);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center
+    }
+
+    .ref-stat b {
+      display: block;
+      font-size: 20px;
+      color: var(--gold);
+      line-height: 1.2
+    }
+
+    .ref-stat small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px
+    }
+
+    .ref-link-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: rgba(0, 0, 0, .28);
+      border: 1px dashed rgba(232, 199, 122, .4);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px
+    }
+
+    .ref-link-txt {
+      flex: 1;
+      min-width: 170px;
+      font-family: monospace;
+      font-size: 12.5px;
+      color: var(--text);
+      direction: ltr;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .ref-acts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .ref-btn {
+      flex: 1;
+      min-width: 120px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .06);
+      color: var(--text);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: .2s;
+      text-align: center;
+      text-decoration: none
+    }
+
+    .ref-btn:hover {
+      background: rgba(255, 255, 255, .13)
+    }
+
+    .ref-btn.wa {
+      background: linear-gradient(135deg, #1b7f4c, #25a564);
+      border-color: rgba(52, 199, 150, .5);
+      color: #fff
+    }
+
+    .ref-btn.primary {
+      background: linear-gradient(135deg, var(--gold), #f3d997);
+      border-color: transparent;
+      color: #0b2019
+    }
+
+    @media (max-width: 520px) {
+      .ref-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
+      .ref-stat b { font-size: 17px }
+      .ref-stat small { font-size: 10px }
+    }
+
     main {
       padding: 26px 34px 60px;
       max-width: 1400px;
@@ -3786,6 +3915,28 @@
               </div>
               <a class="shuffle-btn" href="kids.html" style="text-decoration:none">🧸 ركن الأطفال ←</a>
             </div>
+            <div class="ref-box" id="refBox">
+              <div class="ref-head">
+                <div>
+                  <h4>🌱 الدالّ على الخير كفاعله — شارك أثرك</h4>
+                  <p class="ref-hadith">«مَن دلَّ على خيرٍ فله مثلُ أجرِ فاعلِه» (رواه مسلم) — كل من يسجّل من رابطك أو من رابط من دعوتهم يمتد أثره كصدقة جارية في سلسلتك</p>
+                </div>
+                <span class="tag gold" id="refMilestone">🌱 بداية الأثر</span>
+              </div>
+              <div class="ref-stats">
+                <div class="ref-stat"><b id="refDirect">٠</b><small>سجّلوا من رابطك</small></div>
+                <div class="ref-stat"><b id="refChain" style="color:var(--emerald)">٠</b><small>سلسلة أثرك الممتدّة</small></div>
+                <div class="ref-stat"><b id="refDays">٠</b><small id="refPtsSub">أيام طاعة في سلسلتك</small></div>
+              </div>
+              <div class="ref-link-row">
+                <span class="ref-link-txt" id="refLinkTxt">جاري تجهيز رابطك الخاص…</span>
+                <button type="button" class="shuffle-btn" id="refCopyBtn">📋 نسخ</button>
+              </div>
+              <div class="ref-acts">
+                <a class="ref-btn wa" id="refWaBtn" href="#" target="_blank" rel="noopener">💬 مشاركة واتساب</a>
+                <button type="button" class="ref-btn primary" id="refShareBtn">📤 مشاركة سريعة</button>
+              </div>
+            </div>
             <div class="fam-box">
               <h4><span>🧸 أطفالي في ركن الأطفال</span><a href="kids.html" style="font-size:12px;color:var(--emerald)">إدارة الأطفال ←</a></h4>
               <div id="famKidsList"><div class="sin-empty">جاري التحميل…</div></div>
@@ -4128,6 +4279,10 @@
 
   <script>
     let currentUser = null;
+    try {
+      const urlRef = new URLSearchParams(location.search).get('ref');
+      if (urlRef && urlRef.trim().length >= 4) localStorage.setItem('athar-ref', urlRef.trim().toUpperCase().slice(0, 16));
+    } catch {}
     let PRAYERS = [['الفجر', '05:14'], ['الشروق', '06:46'], ['الظهر', '11:55'], ['العصر', '14:40'], ['المغرب', '17:00'], ['العشاء', '18:24']];
     let authChecked = false;
     const ar = n => Number(n).toLocaleString('ar-EG');
@@ -7413,6 +7568,36 @@
         }
         if (fr.ok) {
           const fd = await fr.json();
+          if (fd.referral && fd.referral.code) {
+            const rf = fd.referral;
+            const refUrl = `${location.origin}/?ref=${encodeURIComponent(rf.code)}`;
+            const shareMsg = `بستخدم موقع مجاني اسمه «الباقيات الصالحات — أثر» بيساعدني أنظّم أذكاري ووردي وصلواتي يومياً، جرّبه معايا لعلّ الله ينفعنا بيه 🌿\n${refUrl}`;
+            document.getElementById('refDirect').textContent = ar(rf.directCount || 0);
+            document.getElementById('refChain').textContent = ar(rf.chainCount || 0);
+            document.getElementById('refDays').textContent = ar(rf.chainDays || 0);
+            document.getElementById('refPtsSub').textContent = rf.chainPts > 0
+              ? `أيام طاعة (${ar(rf.chainPts)} نقطة خير)`
+              : 'أيام طاعة في سلسلتك';
+            const cc = Number(rf.chainCount || 0);
+            document.getElementById('refMilestone').textContent =
+              cc >= 25 ? '✨ صدقة جارية ممتدة' :
+              cc >= 10 ? '🌳 أثر ممتد' :
+              cc >= 3 ? '🌿 ناشر خير' :
+              cc >= 1 ? '🌱 أول أثر' : '🌱 ابدأ بسلسلة أثرك';
+            document.getElementById('refLinkTxt').textContent = refUrl;
+            document.getElementById('refWaBtn').href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
+            document.getElementById('refCopyBtn').onclick = () => {
+              navigator.clipboard?.writeText(refUrl).catch(() => {});
+              toast('📋 تم نسخ رابطك الشخصي — شاركه واحتسب الأجر 🌿');
+            };
+            document.getElementById('refShareBtn').onclick = async () => {
+              if (navigator.share) {
+                try { await navigator.share({ title: 'الباقيات الصالحات — أثر', text: 'جرّب معايا تطبيق الباقيات الصالحات لتنظيم الأذكار والورد والصلوات 🌿', url: refUrl }); return; } catch {}
+              }
+              navigator.clipboard?.writeText(shareMsg).catch(() => {});
+              toast('📋 تم نسخ رسالة الدعوة بالرابط — الصقها وابعتها لأحبابك 🌿');
+            };
+          }
           const groups = Array.isArray(fd.groups) ? fd.groups : [];
           grpEl.innerHTML = groups.length
             ? groups.map(g => `<div class="fam-box" style="margin-top:12px;margin-bottom:0">

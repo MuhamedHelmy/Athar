@@ -274,6 +274,10 @@
 <script>
 const st = document.getElementById('stars');
 for(let i=0;i<36;i++){ const s=document.createElement('span'); s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%'; s.style.animationDelay=Math.random()*4+'s'; st.appendChild(s); }
+try {
+  const urlRef = new URLSearchParams(location.search).get('ref');
+  if (urlRef && urlRef.trim().length >= 4) localStorage.setItem('athar-ref', urlRef.trim().toUpperCase().slice(0, 16));
+} catch {}
 
 let mode = new URLSearchParams(location.search).get('mode') === 'register' ? 'register' : 'login';
 const segBtns = document.querySelectorAll('.seg button');
@@ -428,15 +432,17 @@ document.getElementById('authForm').onsubmit = async (e) => {
 
   submitBtn.disabled = true; submitBtn.classList.add('loading');
   try{
+    const storedRef = localStorage.getItem('athar-ref') || '';
     const res = await fetch(mode === 'register' ? '/api/auth/register' : '/api/auth/login', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(mode === 'register' ? {name, email, password} : {email, password})
+      body: JSON.stringify(mode === 'register' ? {name, email, password, ref: storedRef} : {email, password})
     });
     const data = await res.json().catch(() => ({}));
     if(!res.ok){
       showMsg('err', data.error || 'حصل خطأ غير متوقع، جرّب تاني.');
     } else {
+      if (mode === 'register') localStorage.removeItem('athar-ref');
       showMsg('ok', mode === 'register' ? 'تم إنشاء حسابك بنجاح! جاري تحويلك…' : 'أهلاً بيك! جاري تحويلك…');
       setTimeout(() => { location.href = 'index.html'; }, 700);
     }
