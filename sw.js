@@ -1,4 +1,4 @@
-const CACHE = 'baqiyat-v1';
+const CACHE = 'baqiyat-v2';
 const SHELL = ['/', '/index.html', '/quran.html', '/kids.html', '/login.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {
