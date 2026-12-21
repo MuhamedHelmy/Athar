@@ -1938,8 +1938,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       padding: 6px 4px 10px;
+      max-width: 640px;
+      margin: 0 auto;
     }
     .tasbih-top {
       width: 100%;
@@ -1947,10 +1949,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: linear-gradient(155deg, rgba(16, 46, 36, .75), rgba(8, 25, 20, .88));
+      background: linear-gradient(155deg, rgba(16, 46, 36, .82), rgba(8, 25, 20, .92));
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 14px 14px;
+      padding: 16px 14px;
     }
     .t-nav-btn {
       width: 40px;
@@ -1959,7 +1961,7 @@
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, .05);
       color: var(--gold);
-      font-size: 18px;
+      font-size: 16px;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -1979,54 +1981,57 @@
     .bead-track {
       position: relative;
       width: 100%;
-      max-width: 360px;
-      height: 54px;
+      max-width: 340px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 11px;
       overflow: hidden;
     }
     .bead-track::before {
       content: '';
       position: absolute;
-      left: 10%;
-      right: 10%;
-      top: 50%;
+      left: 8%;
+      right: 8%;
+      top: 52%;
       height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(232, 199, 122, .45), transparent);
+      background: linear-gradient(90deg, transparent, rgba(232, 199, 122, .5), transparent);
       z-index: 0;
     }
     .t-bead {
       position: relative;
       z-index: 1;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 30%, #f6e2ae, #b8913f 55%, #5c4514);
       box-shadow: 0 4px 12px rgba(0, 0, 0, .55), inset 0 1px 2px rgba(255, 255, 255, .6);
       transition: transform .22s cubic-bezier(.22, 1, .36, 1);
     }
+    .t-bead:nth-child(1), .t-bead:nth-child(7) { transform: translateY(7px) scale(.82); opacity: .65 }
+    .t-bead:nth-child(2), .t-bead:nth-child(6) { transform: translateY(3px) scale(.92); opacity: .85 }
     .t-bead.big {
       width: 34px;
       height: 34px;
+      transform: translateY(-2px);
       background: radial-gradient(circle at 32% 30%, #6ef2c4, #1d8f68 58%, #0a3a2a);
-      box-shadow: 0 0 18px rgba(52, 199, 150, .45), inset 0 1px 3px rgba(255, 255, 255, .65);
+      box-shadow: 0 0 18px rgba(52, 199, 150, .48), inset 0 1px 3px rgba(255, 255, 255, .65);
     }
     .bead-track.shift .t-bead { animation: beadSlide .24s ease }
     @keyframes beadSlide {
       0% { transform: translateX(0) scale(1) }
-      45% { transform: translateX(-14px) scale(1.12) }
+      45% { transform: translateX(-16px) scale(1.12) }
       100% { transform: translateX(0) scale(1) }
     }
-    .tasbih-btn-wrap { position: relative; width: 196px; height: 196px; display: grid; place-items: center }
+    .tasbih-btn-wrap { position: relative; width: 204px; height: 204px; display: grid; place-items: center }
     .tasbih-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none }
     .tasbih-ring circle { fill: none; stroke-width: 7 }
     .tasbih-ring .bg { stroke: rgba(255, 255, 255, .08) }
     .tasbih-ring .fg { stroke: var(--emerald); stroke-linecap: round; transition: stroke-dashoffset .25s ease }
     .tasbih-tap {
-      width: 164px;
-      height: 164px;
+      width: 170px;
+      height: 170px;
       border-radius: 50%;
       border: 2px solid rgba(232, 199, 122, .45);
       background: radial-gradient(circle at 35% 28%, #164b3a, #0a251d 70%, #061510);
@@ -2046,8 +2051,8 @@
       transform: scale(.94);
       box-shadow: 0 8px 20px rgba(0, 0, 0, .6), 0 0 26px rgba(52, 199, 150, .4);
     }
-    .tasbih-tap b { font-size: 44px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums }
-    .tasbih-tap span { font-size: 12px; color: var(--emerald); font-weight: 700 }
+    .tasbih-tap b { font-size: 46px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums }
+    .tasbih-tap span { font-size: 12.5px; color: var(--emerald); font-weight: 700 }
     .tasbih-tap small { font-size: 11px; color: var(--muted) }
     .tasbih-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100% }
     .t-chip {
@@ -2059,6 +2064,7 @@
       font: inherit;
       font-size: 11.5px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .t-chip.active {
       background: rgba(232, 199, 122, .16);
@@ -2067,10 +2073,26 @@
       font-weight: 700;
     }
     @media (max-width:600px) {
-      .t-dhikr-box h4 { font-size: 20px }
-      .tasbih-btn-wrap { width: 178px; height: 178px }
-      .tasbih-tap { width: 148px; height: 148px }
-      .tasbih-tap b { font-size: 38px }
+      .tasbih-shell { gap: 10px; padding: 2px 0 6px }
+      .tasbih-top { padding: 11px 10px; gap: 7px; border-radius: 15px }
+      .t-nav-btn { width: 34px; height: 34px; font-size: 14px }
+      .t-dhikr-box h4 { font-size: 19px; line-height: 1.45; margin-bottom: 4px }
+      .t-dhikr-box p { font-size: 12px; line-height: 1.55 }
+      .t-dhikr-box small { font-size: 10.5px; margin-top: 3px }
+      .bead-track { height: 44px; gap: 8px }
+      .t-bead { width: 18px; height: 18px }
+      .t-bead.big { width: 28px; height: 28px }
+      .tasbih-btn-wrap { width: 182px; height: 182px }
+      .tasbih-tap { width: 154px; height: 154px }
+      .tasbih-tap b { font-size: 40px }
+      .tasbih-chips {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 2px 2px 6px;
+        scrollbar-width: none;
+      }
+      .tasbih-chips::-webkit-scrollbar { display: none }
     }
 
     .modal-del {
@@ -6277,8 +6299,15 @@
       if (navigator.vibrate) navigator.vibrate(15);
       if (map[item.id] === item.target) toast(`✨ ما شاء الله! أتممت ${ar(item.target)} من «${item.short}»`);
       save();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
       renderTasbih();
     };
+    document.addEventListener('keydown', e => {
+      if (e.code === 'Space' && !document.getElementById('sec-tasbih').classList.contains('hidden') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
+        e.preventDefault();
+        document.getElementById('tasbihTapBtn').click();
+      }
+    });
     document.getElementById('tNextBtn').onclick = () => { tasbihIdx = (tasbihIdx + 1) % TASBIH_LIST.length; renderTasbih(); };
     document.getElementById('tPrevBtn').onclick = () => { tasbihIdx = (tasbihIdx - 1 + TASBIH_LIST.length) % TASBIH_LIST.length; renderTasbih(); };
     document.getElementById('tResetBtn').onclick = () => {
