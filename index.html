@@ -3943,14 +3943,22 @@
             </div>
             <div class="fam-box">
               <h4>🤝 مجموعات التشجيع في الخير</h4>
+              <div style="font-size:12.5px;color:#d6dfd9;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;line-height:1.8">
+                <b style="color:var(--gold)">إزاي تشتغل المجموعة في ٣ خطوات بسيطة؟</b><br>
+                ١) اكتب اسم مجموعة تحت ودوس <b>+ إنشاء</b> هيطلعلك <b>كود من ٦ أحرف</b>.<br>
+                ٢) ابعت الكود لأهلك أو أصحابك (بزرار واتساب أو النسخ).<br>
+                ٣) هما يكتبوا الكود في خانة <b>«انضمام»</b> عندهم، فتظهروا سوا وتتابعوا نقاط بعض اليومية للتشجيع في الخير 🌿
+              </div>
               <div id="famLoginNote" class="sin-empty hidden">سجّل دخولك أولاً عشان تنشئ مجموعة عائلة أو أصدقاء أو تنضم بكود دعوة — <a href="login.html" style="color:var(--gold)">تسجيل الدخول ←</a></div>
               <div id="famControls">
-                <form class="sin-form" id="famCreateForm" style="margin-bottom:10px">
-                  <input id="famNewName" placeholder="أنشئ مجموعة جديدة (مثال: عائلتنا / أصدقاء الخير)…" maxlength="50" />
+                <div style="font-size:12px;color:var(--muted);margin-bottom:5px">✨ إنشاء مجموعة جديدة:</div>
+                <form class="sin-form" id="famCreateForm" style="margin-bottom:12px">
+                  <input id="famNewName" placeholder="اكتب اسم المجموعة (مثال: عائلتنا / أصدقاء الخير)…" maxlength="50" />
                   <button type="submit">+ إنشاء</button>
                 </form>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:5px">🔑 عندك كود دعوة من حد؟ اكتبه هنا عشان تنضم لمجموعته:</div>
                 <form class="sin-form" id="famJoinForm">
-                  <input id="famJoinCode" placeholder="أو اكتب كود دعوة للانضمام (٦ أحرف)…" maxlength="12" dir="ltr" style="text-align:right;text-transform:uppercase" />
+                  <input id="famJoinCode" placeholder="اكتب الكود هنا (٦ أحرف)…" maxlength="12" dir="ltr" style="text-align:right;text-transform:uppercase" />
                   <button type="submit">انضمام ✓</button>
                 </form>
                 <div id="famGroupsList"></div>
@@ -7600,20 +7608,25 @@
           }
           const groups = Array.isArray(fd.groups) ? fd.groups : [];
           grpEl.innerHTML = groups.length
-            ? groups.map(g => `<div class="fam-box" style="margin-top:12px;margin-bottom:0">
-                <h4>
+            ? groups.map(g => {
+              const waInvite = encodeURIComponent(`انضم معايا في مجموعة «${g.name}» للتشجيع في الخير على موقع الباقيات الصالحات 🌿\nادخل على قسم «العائلة والأصدقاء» واكتب الكود ده في خانة الانضمام:\n🔑 ${g.code}\n${location.origin}`);
+              return `<div class="fam-box" style="margin-top:12px;margin-bottom:0">
+                <h4 style="flex-wrap:wrap;gap:8px">
                   <span>🏠 ${esc(g.name)}</span>
-                  <div style="display:flex;gap:8px;align-items:center">
-                    <button type="button" class="fam-code" data-copy-code="${g.code}" title="اضغط لنسخ كود الدعوة">📋 ${g.code}</button>
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                    <button type="button" class="fam-code" data-copy-code="${g.code}" title="اضغط لنسخ كود الدعوة">📋 نسخ الكود: ${g.code}</button>
+                    <a class="fam-code" href="https://wa.me/?text=${waInvite}" target="_blank" rel="noopener" style="text-decoration:none;background:rgba(37,165,100,.2);border-color:rgba(52,199,150,.45);color:#7ff0c2">💬 ابعت واتساب</a>
                     <button type="button" class="sin-del" data-leave-code="${g.code}" title="مغادرة المجموعة">خروج</button>
                   </div>
                 </h4>
+                <div style="font-size:11.5px;color:var(--muted);margin:-4px 0 8px">👆 انسخ الكود أو ابعته واتساب لأهلك وأصحابك عشان يكتبوه في خانة «انضمام» ويدخلوا معاك هنا</div>
                 ${(g.members || []).map((m, i) => `<div class="fam-row">
                   <div><b>${ar(i + 1)}. ${esc(m.name)}${m.id === currentUser.id ? ' (أنت)' : ''}</b><small style="display:block;color:var(--muted);font-size:11.5px">اليوم: +${ar(m.today_pts)} نقطة</small></div>
                   <span class="tag gold">${ar(m.total_pts)} نقطة</span>
                 </div>`).join('')}
-              </div>`).join('')
-            : '<div class="sin-empty">أنشئ مجموعة وابعت الكود لعائلتك أو أصحابك عشان تتنافسوا في الخير 🌿</div>';
+              </div>`;
+            }).join('')
+            : '<div class="sin-empty">لسه معندكش مجموعات — أنشئ أول مجموعة فوق أو اكتب كود دعوة للانضمام 🌿</div>';
         }
       } catch {}
     }
