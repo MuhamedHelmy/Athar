@@ -2307,6 +2307,27 @@
       opacity: 1;
       transform: translate(-50%, 0)
     }
+    .adhan-float-stop {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 138, 122, .6);
+      background: linear-gradient(135deg, #7a1f18, #4d120e);
+      color: #fff;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .6);
+      cursor: pointer;
+    }
+    .adhan-float-stop.show { display: inline-flex }
 
     .confetti {
       position: fixed;
@@ -3377,6 +3398,7 @@
     </div>
   </div>
 
+  <button type="button" class="adhan-float-stop" id="adhanFloatStop">🔇 إيقاف صوت الأذان الآن</button>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -3628,7 +3650,7 @@
 
     const esc = s => String(s || '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
     const CAT_ICON = { salah: 'mosque', dhikr: 'star', quran: 'book', akhlaq: 'heart' };
-    let customDeeds = JSON.parse(localStorage.getItem('baqiyat-custom-guest') || '[]');
+    let customDeeds = [];
 
     function buildTodayDeeds(lvlIdx = currentLvlIdx) {
       const cfg = getLevelConfig(lvlIdx);
@@ -4479,10 +4501,8 @@
         ]);
         if (qr.ok) {
           const qd = await qr.json();
-          if (qd && qd.qada) {
-            qadaState = qd.qada;
-            localStorage.setItem('baqiyat-qada', JSON.stringify(qadaState));
-          }
+          qadaState = (qd && qd.qada) ? qd.qada : null;
+          if (qadaState) localStorage.setItem('baqiyat-qada-u' + user.id, JSON.stringify(qadaState));
         }
         if (cr.ok) {
           const cd = await cr.json();
@@ -4542,6 +4562,7 @@
       document.getElementById('greg').textContent = '📅 ' + new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
     } catch (e) { }
 
+    let prayersReady = false;
     function applyTimings(t, label) {
       const clean = s => String(s || '').slice(0, 5);
       PRAYERS = [
@@ -4552,6 +4573,7 @@
         ['المغرب', clean(t.Maghrib)],
         ['العشاء', clean(t.Isha)],
       ];
+      prayersReady = true;
       document.getElementById('locBtn').textContent = '📍 ' + label;
       tickPrayer();
       renderPending();
@@ -4599,15 +4621,15 @@
     }
     document.getElementById('locBtn').onclick = requestLocation;
 
-    /* ---------- Adhan Audio (Hamad Al-Daghriri — Direct Audio, iOS/Android/Desktop) ---------- */
+    /* ---------- Adhan Audio (Hamad Al-Daghriri — Strict On-Demand, No Background Leak) ---------- */
     const ADHAN_AUDIO_URL = 'https://archive.org/download/0482_20190923/0482%20%20%20%D8%A3%D8%B0%D8%A7%D9%86%20%D9%85%D8%AF%D9%86%D9%8A%20%D8%B1%D8%A7%D8%A6%D8%B9%20%D9%84%D9%80%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%20%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%AF%D8%BA%D8%B1%D9%8A%D8%B1%D9%8A%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85%20%20%D9%85%D8%BA%D8%B1%D8%A8%20%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1%20%D9%A2%D9%A2%20%D8%B5%D9%81%D8%B1%20%D9%A1%D9%A4%D9%A3%D9%A8%D9%87%D9%80.mp4';
-    const adhanAudio = new Audio(ADHAN_AUDIO_URL);
+    const adhanAudio = new Audio();
     adhanAudio.preload = 'none';
     adhanAudio.playsInline = true;
     adhanAudio.volume = 0.5;
     let adhanEnabled = localStorage.getItem('baqiyat-adhan-on') !== '0';
     let lastFiredAdhan = '';
-    let adhanUnlocked = false;
+    let adhanIsActive = false;
 
     (function initPrayers() {
       const savedLoc = JSON.parse(localStorage.getItem('baqiyat-loc') || 'null');
@@ -4622,19 +4644,7 @@
     const adhanModal = document.getElementById('adhanModal');
     const adhanManualBtn = document.getElementById('adhanManualPlay');
     const adhanStatusTxt = document.getElementById('adhanStatusTxt');
-
-    // Silently unlock audio on first user tap so iOS Safari allows autoplay later
-    function unlockAdhanAudio() {
-      if (adhanUnlocked) return;
-      adhanUnlocked = true;
-      adhanAudio.muted = true;
-      adhanAudio.play().then(() => {
-        adhanAudio.pause();
-        adhanAudio.currentTime = 0;
-        adhanAudio.muted = false;
-      }).catch(() => { adhanAudio.muted = false; adhanUnlocked = false; });
-    }
-    document.addEventListener('pointerdown', unlockAdhanAudio, { once: true, passive: true });
+    const adhanFloatStop = document.getElementById('adhanFloatStop');
 
     function updateAdhanUI() {
       adhanToggleBtn.textContent = adhanEnabled ? '🔔 الأذان التلقائي: مفعّل' : '🔕 الأذان التلقائي: مغلق';
@@ -4643,35 +4653,51 @@
     updateAdhanUI();
 
     adhanToggleBtn.onclick = () => {
-      unlockAdhanAudio();
       adhanEnabled = !adhanEnabled;
       localStorage.setItem('baqiyat-adhan-on', adhanEnabled ? '1' : '0');
       updateAdhanUI();
+      if (!adhanEnabled) stopAdhan();
       toast(adhanEnabled ? '🔔 تم تفعيل الأذان التلقائي' : '🔕 تم إيقاف الأذان التلقائي');
     };
     function startAdhan(prayerName) {
+      adhanIsActive = true;
       document.getElementById('adhanTitle').textContent = prayerName ? `🕌 حان الآن موعد أذان ${prayerName}` : '🕌 الأذان — ردّد مع المؤذن';
       adhanManualBtn.style.display = 'none';
       adhanStatusTxt.textContent = 'جاري تشغيل الأذان الآن… استمع وردّد مع المؤذن';
       adhanModal.classList.add('open');
+      adhanFloatStop.classList.add('show');
+      adhanAudio.src = ADHAN_AUDIO_URL;
       adhanAudio.muted = false;
       adhanAudio.currentTime = 0;
       adhanAudio.play().catch(() => {
         adhanStatusTxt.textContent = 'اضغط الزر بالأسفل لتشغيل صوت الأذان';
         adhanManualBtn.style.display = 'block';
+        adhanFloatStop.classList.remove('show');
       });
     }
     function stopAdhan() {
+      adhanIsActive = false;
       adhanAudio.pause();
-      adhanAudio.currentTime = 0;
+      adhanAudio.removeAttribute('src');
+      adhanAudio.load();
       adhanManualBtn.style.display = 'none';
       adhanModal.classList.remove('open');
+      adhanFloatStop.classList.remove('show');
     }
+    adhanAudio.onplay = () => {
+      if (!adhanIsActive) { stopAdhan(); return; }
+      adhanFloatStop.classList.add('show');
+    };
+    adhanAudio.onpause = () => { if (!adhanIsActive) adhanFloatStop.classList.remove('show'); };
     adhanAudio.onended = () => stopAdhan();
+    adhanFloatStop.onclick = stopAdhan;
     adhanManualBtn.onclick = () => {
+      adhanIsActive = true;
+      if (!adhanAudio.src) adhanAudio.src = ADHAN_AUDIO_URL;
       adhanAudio.muted = false;
       adhanAudio.play().then(() => {
         adhanManualBtn.style.display = 'none';
+        adhanFloatStop.classList.add('show');
         adhanStatusTxt.textContent = 'جاري تشغيل الأذان الآن… استمع وردّد مع المؤذن';
       }).catch(() => {});
     };
@@ -4683,9 +4709,9 @@
     function tickPrayer() {
       const n = new Date(), mins = n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60;
       document.getElementById('liveClock').textContent = '🕒 ' + fmtHM(n.getHours(), n.getMinutes(), n.getSeconds());
-      // Auto-trigger Adhan at exact prayer minute (excluding Sunrise)
+      // Auto-trigger Adhan ONLY after live timings load and at exact prayer minute (excluding Sunrise)
       const nowHM = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
-      if (adhanEnabled) {
+      if (adhanEnabled && prayersReady && n.getSeconds() <= 10) {
         const hit = PRAYERS.find(([nm, t]) => nm !== 'الشروق' && t === nowHM);
         if (hit) {
           const key = TODAY + '-' + hit[0];
@@ -5078,11 +5104,11 @@
 
     /* ---------- Qada (Missed Prayers) Tracker ---------- */
     const QADA_KEYS = [['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
-    let qadaState = JSON.parse(localStorage.getItem('baqiyat-qada') || 'null');
+    let qadaState = null;
     let qadaSyncTimer = null;
     function saveQada() {
-      localStorage.setItem('baqiyat-qada', JSON.stringify(qadaState));
       if (!currentUser || !qadaState) return;
+      localStorage.setItem('baqiyat-qada-u' + currentUser.id, JSON.stringify(qadaState));
       clearTimeout(qadaSyncTimer);
       qadaSyncTimer = setTimeout(() => {
         fetch('/api/qada', {
