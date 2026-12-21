@@ -964,7 +964,15 @@
     juzSel.onchange = () => loadPage(Number(juzSel.value));
     document.getElementById('pageIn').onchange = e => loadPage(Number(e.target.value));
     document.getElementById('prevBtn').onclick = () => loadPage(curPage - 1);
-    document.getElementById('nextBtn').onclick = () => loadPage(curPage + 1);
+    let qGuestEngaged = false;
+    function markQuranGuestProgress() {
+      if (currentUser || qGuestEngaged) return;
+      qGuestEngaged = true;
+      let vid = localStorage.getItem('baqiyat-vid');
+      if (!vid) { vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('baqiyat-vid', vid); }
+      fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ action: 'ping', visitorId: vid, page: '/quran', hasProgress: true }) }).catch(() => { });
+    }
+    document.getElementById('nextBtn').onclick = () => { markQuranGuestProgress(); loadPage(curPage + 1); };
 
     /* Keyboard arrows */
     document.addEventListener('keydown', e => {

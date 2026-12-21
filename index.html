@@ -5884,6 +5884,7 @@
       if (idx >= 0) state._readAdvices.splice(idx, 1);
       else { state._readAdvices.push(id); toast('📖 بارك الله فيك — اللهم علمنا ما ينفعنا'); }
       save(); renderAdvices();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
     };
     renderAdvices();
 
@@ -6374,7 +6375,10 @@
     `).join('');
     document.getElementById('storiesList').onclick = e => {
       const card = e.target.closest('[data-story]');
-      if (card) openStoryModal(card.dataset.story);
+      if (card) {
+        openStoryModal(card.dataset.story);
+        if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
+      }
     };
 
     /* ---------- Islamic Knowledge Section (Public, Daily Random + Neon Sync) ---------- */
@@ -6638,6 +6642,7 @@
         toast('🧠 ما شاء الله! معلومة جديدة في رصيدك');
       }
       save();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
       renderKnowledge();
     };
     renderKnowledge();
@@ -6695,6 +6700,7 @@
       if (navigator.vibrate) navigator.vibrate(15);
       if (map[item.id] === item.target) toast(`✨ ما شاء الله! أتممت ${ar(item.target)} من «${item.short}»`);
       save();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
       renderTasbih();
 
     };
@@ -6902,6 +6908,7 @@
       if (cp) {
         const d = list[Number(cp.dataset.dcopy)];
         navigator.clipboard?.writeText(`${d.text}\n— ${d.src}\n(الباقيات الصالحات — أثر)`).catch(() => {});
+        if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
         toast('📋 تم نسخ الدعاء');
         return;
       }
