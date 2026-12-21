@@ -3608,16 +3608,27 @@
       const s = new Date().toISOString().slice(0, 10);
       let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h;
     })();
+    const FRIDAY_WISDOM = {
+      type: '🕌 حديث يوم الجمعة',
+      text: '«مَن غسَّل يومَ الجمعةِ واغتسل، ثم بكَّر وابتكر، ومشى ولم يركب، ودنا من الإمام فاستمع ولم يلغُ، كان له بكلِّ خطوةٍ عملُ سنةٍ أجرُ صيامِها وقيامِها»',
+      src: 'حديث صحيح · رواه أبو داود والترمذي والنسائي عن أوس بن أوس رضي الله عنه'
+    };
+    const isFridayToday = new Date().getDay() === 5;
+    let showingFridayWisdom = isFridayToday;
     let wIdx = daySeed % WISDOMS.length;
     function renderWisdom() {
-      const w = WISDOMS[wIdx];
+      const w = showingFridayWisdom ? FRIDAY_WISDOM : WISDOMS[wIdx];
       document.getElementById('wType').textContent = w.type;
       const wt = document.getElementById('wText');
       wt.textContent = w.text;
       const sm = document.createElement('small'); sm.textContent = w.src; wt.appendChild(sm);
     }
     renderWisdom();
-    document.getElementById('wNext').onclick = () => { wIdx = (wIdx + 1) % WISDOMS.length; renderWisdom(); };
+    document.getElementById('wNext').onclick = () => {
+      if (showingFridayWisdom) { showingFridayWisdom = false; }
+      else { wIdx = (wIdx + 1) % WISDOMS.length; }
+      renderWisdom();
+    };
 
     /* ---------- Hijri & Weekday Context ---------- */
     const nowDate = new Date();
@@ -3651,6 +3662,8 @@
     ];
 
     const RANDOM_POOL = [
+      { id: 'jamaah', cat: 'salah', icon: 'mosque', t: 'صلاة الجماعة في المسجد', d: '«صلاة الجماعة تفضل صلاة الفذ بسبع وعشرين درجة» — متفق عليه', pts: 20 },
+      { id: 'first_row', cat: 'salah', icon: 'mosque', t: 'الحرص على الصف الأول في الصلاة', d: '«لو يعلم الناس ما في النداء والصف الأول لاستهموا عليه» — متفق عليه', pts: 20 },
       { id: 'duha', cat: 'salah', icon: 'sun', t: 'صلاة الضحى', d: 'تُجزئ عن صدقة ٣٦٠ مفصلاً', pts: 15 },
       { id: 'sunan', cat: 'salah', icon: 'mosque', t: 'السنن الرواتب', d: 'بُني له بيتٌ في الجنة', pts: 2, target: 12, step: 2, unit: 'ركعة', btnLabel: '🕌 صليت ركعتين' },
       { id: 'tawba2', cat: 'salah', icon: 'dawn', t: 'ركعتا توبة وشكر', d: 'تجديد للعهد مع الله', pts: 15 },
@@ -4117,6 +4130,22 @@
         items: [
           { t: 'أحيِ الليل بالتهجد والقرآن والدعاء، خصوصاً في الليالي الوترية (٢١، ٢٣، ٢٥، ٢٧، ٢٩).' },
           { t: 'أكثر من دعاء العفو، وتصدّق ولو بالقليل كل ليلة لعلّها توافق ليلة القدر خير من ألف شهر.' }
+        ]
+      },
+      jamaah: {
+        quote: 'عن ابن عمر رضي الله عنهما أن رسول الله ﷺ قال: «صَلاةُ الجَماعَةِ تَفْضُلُ صَلاةَ الفَذِّ بِسَبْعٍ وعِشْرِينَ دَرَجَةً» — متفق عليه (البخاري ومسلم)',
+        label: 'فضل صلاة الجماعة في المسجد',
+        items: [
+          { t: 'كل خطوة تمشيها إلى المسجد ترفعك درجة وتحطّ عنك خطيئة.' },
+          { t: 'احرص اليوم على أداء صلاة أو أكثر جماعةً في المسجد وبإدراك تكبيرة الإحرام.' }
+        ]
+      },
+      first_row: {
+        quote: 'عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: «لو يَعْلَمُ النَّاسُ ما في النِّداءِ والصَّفِّ الأوَّلِ، ثُمَّ لَمْ يَجِدُوا إلَّا أنْ يَسْتَهِمُوا عليه لَاسْتَهَمُوا» — متفق عليه (البخاري ومسلم)',
+        label: 'فضل التبكير والصف الأول',
+        items: [
+          { t: '«إن الله وملائكته يصلّون على الصفوف الأُوَل» — رواه أبو داود والنسائي وصححه الألباني.' },
+          { t: 'بكّر إلى المسجد قبل الإقامة بدقائق لتظفر بالصف الأول والخشوع قبل الصلاة.' }
         ]
       }
     };
