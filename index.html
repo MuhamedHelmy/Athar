@@ -1931,6 +1931,48 @@
     .pwd-box summary::-webkit-details-marker { display: none }
     .pwd-box[open] summary { margin-bottom: 12px }
     .pwd-err { font-size: 12px; color: #f87171; min-height: 16px }
+    .read-btn {
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .05);
+      color: var(--gold);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: none;
+      transition: .18s ease;
+    }
+    .read-btn:hover { border-color: var(--gold); background: rgba(232, 199, 122, .12) }
+    .read-btn.on {
+      border-color: rgba(52, 199, 150, .55);
+      background: rgba(52, 199, 150, .18);
+      color: var(--emerald);
+    }
+    @media (max-width:600px) { .cd-row { grid-template-columns: 1fr; gap: 10px } }
+    .pwd-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, .2);
+      border: 1px solid var(--line2);
+    }
+    .pwd-box summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      user-select: none;
+    }
+    .pwd-box summary::-webkit-details-marker { display: none }
+    .pwd-box[open] summary { margin-bottom: 12px }
+    .pwd-err { font-size: 12px; color: #f87171; min-height: 16px }
     @media (max-width:600px) { .cd-row { grid-template-columns: 1fr; gap: 10px } }
 
     /* ---------- Animated Electronic Misbaha (Tasbih) ---------- */
@@ -2072,7 +2114,7 @@
       color: var(--gold);
       font-weight: 700;
     }
-    @media (max-width:600px) {
+    @media (max-width:900px) {
       .tasbih-shell { gap: 10px; padding: 2px 0 6px }
       .tasbih-top { padding: 11px 10px; gap: 7px; border-radius: 15px }
       .t-nav-btn { width: 34px; height: 34px; font-size: 14px }
@@ -6258,6 +6300,9 @@
       { id: 't_la_ilaha', short: 'لا إله إلا الله', text: 'لا إله إلا الله', desc: '«أفضلُ الذِّكرِ لا إلهَ إلا اللهُ»', src: 'سنن الترمذي (حسّنه الألباني)', target: 100 },
       { id: 't_sayyid', short: 'سيد الاستغفار', text: 'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت', desc: '«مَن قالها من النهار موقناً بها فمات من يومه قبل أن يمسي فهو من أهل الجنة»', src: 'صحيح البخاري', target: 3 },
       { id: 't_hayy', short: 'يا حي يا قيوم', text: 'يا حيُّ يا قيومُ برحمتك أستغيث', desc: 'كان النبي ﷺ إذا كربه أمرٌ قال: «يا حي يا قيوم برحمتك أستغيث»', src: 'سنن الترمذي (حسّنه الألباني)', target: 33 },
+      { id: 't_adad_khalq', short: 'عدد خلقه ورضا نفسه', text: 'سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته', desc: '«لقد قلتُ بعدك أربع كلماتٍ ثلاث مراتٍ لو وُزنت بما قلتِ منذ اليوم لوزنتهن»', src: 'صحيح مسلم', target: 3 },
+      { id: 't_yunus', short: 'دعاء ذي النون', text: 'لا إله إلا أنت سبحانك إني كنت من الظالمين', desc: '«دعوة ذي النون لم يدعُ بها رجلٌ مسلم في شيءٍ قط إلا استجاب الله له»', src: 'سورة الأنبياء · ٨٧ · سنن الترمذي (صححه الألباني)', target: 33 },
+      { id: 't_musa', short: 'رب إني لما أنزلت', text: 'ربِّ إني لما أنزلتَ إليَّ من خيرٍ فقير', desc: 'دعاء سيدنا موسى عليه السلام في الافتقار إلى الله وطلب الخير والرزق', src: 'سورة القصص · ٢٤', target: 33 },
     ];
     let tasbihIdx = 0;
     function getTasbihMap() {
@@ -6299,15 +6344,8 @@
       if (navigator.vibrate) navigator.vibrate(15);
       if (map[item.id] === item.target) toast(`✨ ما شاء الله! أتممت ${ar(item.target)} من «${item.short}»`);
       save();
-      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
       renderTasbih();
     };
-    document.addEventListener('keydown', e => {
-      if (e.code === 'Space' && !document.getElementById('sec-tasbih').classList.contains('hidden') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
-        e.preventDefault();
-        document.getElementById('tasbihTapBtn').click();
-      }
-    });
     document.getElementById('tNextBtn').onclick = () => { tasbihIdx = (tasbihIdx + 1) % TASBIH_LIST.length; renderTasbih(); };
     document.getElementById('tPrevBtn').onclick = () => { tasbihIdx = (tasbihIdx - 1 + TASBIH_LIST.length) % TASBIH_LIST.length; renderTasbih(); };
     document.getElementById('tResetBtn').onclick = () => {
