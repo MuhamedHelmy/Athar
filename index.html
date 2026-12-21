@@ -3554,11 +3554,11 @@
 
     /* ---------- Progressive Infinite Levels (Neutral Stages — Never Hits a Dead End) ---------- */
     const BASE_LEVELS = [
-      { minPts: 0,    icon: '🌱', wird: 2,  dhikr: 15,  sunan: 4,  randomCount: 2, summary: 'بداية خفيفة: الأساسيات + ورد صفحتين + ١٥ تسبيحة + عملين عشوائيين' },
-      { minPts: 300,  icon: '⭐', wird: 4,  dhikr: 33,  sunan: 6,  randomCount: 3, summary: 'يُفتح قيام الليل والاستماع للقرآن + ورد ٤ صفحات + ٣٣ تسبيحة + ٣ أعمال عشوائية' },
-      { minPts: 900,  icon: '🌙', wird: 6,  dhikr: 50,  sunan: 8,  randomCount: 4, summary: 'ورد ٦ صفحات + ٥٠ تسبيحة + ٨ ركعات سنن + ٤ أعمال عشوائية' },
-      { minPts: 2000, icon: '💎', wird: 10, dhikr: 100, sunan: 12, randomCount: 5, summary: 'ورد ١٠ صفحات (نصف جزء) + ١٠٠ تسبيحة + السنن الرواتب كاملة + ٥ أعمال عشوائية' },
-      { minPts: 4000, icon: '🏆', wird: 20, dhikr: 200, sunan: 12, randomCount: 6, summary: 'جزء قرآن يومياً (٢٠ صفحة) + ٢٠٠ تسبيحة + كل الأعمال و٦ أعمال عشوائية' },
+      { minPts: 0,    icon: '🌱', wird: 2,  dhikr: 15,  sunan: 4,  randomCount: 1, maxSpecial: 1, summary: 'بداية خفيفة (٧ أعمال): الصلوات الخمس، غض البصر، أذكار الصباح والمساء، ورد صفحتين + عمل متجدد' },
+      { minPts: 300,  icon: '⭐', wird: 4,  dhikr: 33,  sunan: 6,  randomCount: 2, maxSpecial: 2, summary: 'يُفتح ذكر الوضوء ودعاء الخروج وسبحان الله وبحمده + ورد ٤ صفحات + عملين متجددين' },
+      { minPts: 900,  icon: '🌙', wird: 6,  dhikr: 50,  sunan: 8,  randomCount: 3, maxSpecial: 3, summary: 'يُفتح قيام الليل والاستماع للقرآن ٣٠ دقيقة + ورد ٦ صفحات + ٣ أعمال متجددة' },
+      { minPts: 2000, icon: '💎', wird: 10, dhikr: 100, sunan: 12, randomCount: 4, maxSpecial: 9, summary: 'ورد ١٠ صفحات (نصف جزء) + ١٠٠ تسبيحة + السنن الرواتب كاملة + ٤ أعمال متجددة' },
+      { minPts: 4000, icon: '🏆', wird: 20, dhikr: 200, sunan: 12, randomCount: 5, maxSpecial: 9, summary: 'جزء قرآن يومياً (٢٠ صفحة) + ٢٠٠ تسبيحة + كل الأعمال و٥ أعمال متجددة' },
     ];
     function getLevelConfig(lvlIdx) {
       if (lvlIdx < BASE_LEVELS.length) {
@@ -3590,8 +3590,10 @@
 
     function buildTodayDeeds(lvlIdx = currentLvlIdx) {
       const cfg = getLevelConfig(lvlIdx);
+      const STAGE1_IDS = new Set(['prayers5', 'gaze', 'sabah', 'masaa', 'wird']);
+      const STAGE2_HIDE = new Set(['witr', 'listen_q']);
       const scaledCore = CORE_DEEDS
-        .filter(d => lvlIdx >= 1 || (d.id !== 'witr' && d.id !== 'listen_q'))
+        .filter(d => lvlIdx === 0 ? STAGE1_IDS.has(d.id) : (lvlIdx === 1 ? !STAGE2_HIDE.has(d.id) : true))
         .map(d => {
           if (d.id === 'wird') return { ...d, target: cfg.wird, pts: Math.max(2, Math.round(18 / cfg.wird)), d: `${ar(cfg.wird)} صفحات يومياً (تزداد مع ترقي مستواك)` };
           return { ...d };
@@ -3610,24 +3612,25 @@
         }))
       ];
       const banners = [];
+      const specials = [];
 
       // Weekday special deeds
       if (WEEKDAY === 5) {
         banners.push('🕌 <b>يوم الجمعة:</b> أكثر من الصلاة على النبي ﷺ بلا عدد محدد، ولا تنسَ سورة الكهف وساعة الاستجابة.');
-        list.push(
+        specials.push(
           { id: 'fri_salat', cat: 'dhikr', icon: 'heart', t: 'الإكثار من الصلاة على النبي ﷺ', d: 'يوم الجمعة — سبحة مفتوحة بلا سقف', pts: 15, infinite: true, step: 1, unit: 'مرة', btnLabel: '💚 اللهم صلِّ على محمد ﷺ', badge: 'يوم الجمعة · ∞' },
           { id: 'fri_kahf', cat: 'quran', icon: 'book', t: 'قراءة سورة الكهف', d: 'نورٌ ما بين الجمعتين', pts: 25, badge: 'يوم الجمعة' },
           { id: 'fri_dua', cat: 'dhikr', icon: 'star', t: 'الدعاء في ساعة الاستجابة', d: 'آخر ساعة قبل المغرب يوم الجمعة', pts: 15, badge: 'يوم الجمعة' }
         );
       } else if (WEEKDAY === 4) {
         banners.push('🤲 <b>يوم الخميس:</b> تُرفع فيه الأعمال إلى الله — استغفر من ذنوب الأسبوع واحرص على صيام السنة.');
-        list.push(
+        specials.push(
           { id: 'thu_istigh', cat: 'dhikr', icon: 'star', t: 'الاستغفار من ذنوب الأسبوع', d: 'تُرفع الأعمال يوم الخميس — سبحة مفتوحة', pts: 15, infinite: true, step: 1, unit: 'مرة', btnLabel: '🤲 أستغفر الله', badge: 'يوم الخميس · ∞' },
           { id: 'thu_fast', cat: 'salah', icon: 'moon', t: 'صيام سنة الخميس', d: '«أحب أن يُرفع عملي وأنا صائم»', pts: 25, badge: 'يوم الخميس' }
         );
       } else if (WEEKDAY === 1) {
         banners.push('🌙 <b>يوم الاثنين:</b> يوم تُرفع فيه الأعمال — جدّد نيتك لبداية الأسبوع وصُم إن استطعت.');
-        list.push(
+        specials.push(
           { id: 'mon_fast', cat: 'salah', icon: 'moon', t: 'صيام سنة الاثنين', d: 'تُعرض الأعمال يومي الاثنين والخميس', pts: 25, badge: 'يوم الاثنين' },
           { id: 'mon_open', cat: 'dhikr', icon: 'star', t: 'الاستغفار المفتوح', d: 'بداية أسبوع بقلب نقي — سبحة مفتوحة', pts: 15, infinite: true, step: 1, unit: 'مرة', btnLabel: '🤲 أستغفر الله', badge: 'مفتوح ∞' }
         );
@@ -3639,23 +3642,23 @@
           6: '📖 <b>السبت:</b> خذ نفساً هادئاً مع القرآن وتدبّر معانيه.'
         }[WEEKDAY];
         if (dayMsg) banners.push(dayMsg);
-        list.push({ id: 'open_istigh', cat: 'dhikr', icon: 'star', t: 'الاستغفار المفتوح', d: '«والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة» — البخاري', pts: 15, infinite: true, step: 1, unit: 'مرة', btnLabel: '🤲 أستغفر الله', badge: 'مفتوح ∞' });
+        specials.push({ id: 'open_istigh', cat: 'dhikr', icon: 'star', t: 'الاستغفار المفتوح', d: '«والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة» — البخاري', pts: 15, infinite: true, step: 1, unit: 'مرة', btnLabel: '🤲 أستغفر الله', badge: 'مفتوح ∞' });
       }
 
       // Hijri seasonal deeds
       if (isSacred) {
         banners.push(`🕋 <b>شهر ${hMonthName} من الأشهر الحُرُم:</b> تعظم فيه الحسنات وتُجتنب فيه الذنوب.`);
-        list.push({ id: 'sacred_guard', cat: 'akhlaq', icon: 'heart', t: `تعظيم شهر ${hMonthName} الحرام`, d: 'حفظ اللسان واجتناب الظلم والمشاحنة اليوم', pts: 20, badge: 'شهر حرام' });
+        specials.push({ id: 'sacred_guard', cat: 'akhlaq', icon: 'heart', t: `تعظيم شهر ${hMonthName} الحرام`, d: 'حفظ اللسان واجتناب الظلم والمشاحنة اليوم', pts: 20, badge: 'شهر حرام' });
       }
       if (isWhiteDay) {
         banners.push(`🌕 <b>الأيام البيض (${ar(hDay)} ${hMonthName}):</b> صيامها كصيام الدهر كله.`);
-        list.push({ id: 'white_fast', cat: 'salah', icon: 'moon', t: `صيام اليوم الأبيض (${ar(hDay)} ${hMonthName})`, d: 'صيام ١٣ و١٤ و١٥ من كل شهر هجري', pts: 25, badge: 'الأيام البيض' });
+        specials.push({ id: 'white_fast', cat: 'salah', icon: 'moon', t: `صيام اليوم الأبيض (${ar(hDay)} ${hMonthName})`, d: 'صيام ١٣ و١٤ و١٥ من كل شهر هجري', pts: 25, badge: 'الأيام البيض' });
       } else if (hDay === 12) {
         banners.push(`🌕 <b>تذكير:</b> غداً تبدأ الأيام البيض (١٣، ١٤، ١٥ ${hMonthName}) — انوِ الصيام!`);
       }
       if (hMonth === 9) {
         banners.push('🌙 <b>رمضان مبارك:</b> شهر القرآن والرحمة والعتق من النار — اغتنم كل لحظة فيه.');
-        list.push(
+        specials.push(
           { id: 'ram_fast', cat: 'salah', icon: 'moon', t: 'صيام يوم من رمضان', d: '«من صام رمضان إيماناً واحتساباً غُفر له ما تقدم من ذنبه»', pts: 30, badge: 'رمضان' },
           { id: 'ram_tarawih', cat: 'salah', icon: 'mosque', t: 'صلاة التراويح والقيام', d: '«من قام رمضان إيماناً واحتساباً غُفر له ما تقدم من ذنبه»', pts: 25, badge: 'رمضان' },
           { id: 'ram_juz', cat: 'quran', icon: 'book', t: 'وِرد ختمة رمضان (جزء يومياً)', d: '٢٠ صفحة في اليوم لتختم القرآن كاملاً في رمضان', pts: 2, target: 20, step: 2, unit: 'صفحة', btnLabel: '📖 قرأت صفحتين', badge: 'رمضان' },
@@ -3664,23 +3667,25 @@
         );
         if (hDay >= 21) {
           banners.push('✨ <b>العشر الأواخر من رمضان:</b> تحرَّ ليلة القدر وأكثر من «اللهم إنك عفو تحب العفو فاعف عني».');
-          list.push(
+          specials.push(
             { id: 'ram_qadr', cat: 'dhikr', icon: 'moon', t: 'دعاء ليلة القدر والتهجد', d: '«اللهم إنك عفوٌّ تحب العفو فاعفُ عني» — سبحة مفتوحة', pts: 25, infinite: true, step: 1, unit: 'مرة', btnLabel: '🌙 اللهم إنك عفو فاعف عني', badge: 'العشر الأواخر · ∞' },
             { id: 'ram_fitr', cat: 'akhlaq', icon: 'gift', t: 'إخراج زكاة الفطر قبل صلاة العيد', d: 'طُهرة للصائم وطُعمة للمساكين', pts: 25, badge: 'العشر الأواخر' }
           );
         }
       } else if (hMonth === 8) {
         banners.push('🌿 <b>شهر شعبان:</b> شهر تُرفع فيه الأعمال — أكثر من الصيام والاستعداد لرمضان.');
-        list.push({ id: 'shaban_fast', cat: 'salah', icon: 'moon', t: 'صيام تطوع في شعبان', d: 'كان النبي ﷺ يكثر الصيام في شعبان', pts: 25, badge: 'شعبان' });
+        specials.push({ id: 'shaban_fast', cat: 'salah', icon: 'moon', t: 'صيام تطوع في شعبان', d: 'كان النبي ﷺ يكثر الصيام في شعبان', pts: 25, badge: 'شعبان' });
       } else if (hMonth === 12 && hDay <= 10) {
         banners.push('🕋 <b>العشر من ذي الحجة:</b> ما من أيام العمل الصالح فيها أحب إلى الله من هذه الأيام.');
-        list.push({ id: 'hajj_takbir', cat: 'dhikr', icon: 'beads', t: 'التكبير والتهليل والتحميد', d: 'الله أكبر الله أكبر لا إله إلا الله — سبحة مفتوحة', pts: 20, infinite: true, step: 1, unit: 'مرة', btnLabel: '🕋 الله أكبر', badge: 'عشر ذي الحجة · ∞' });
-        if (hDay === 9) list.push({ id: 'arafah', cat: 'salah', icon: 'moon', t: 'صيام يوم عرفة', d: 'يكفّر السنة الماضية والباقية', pts: 40, badge: 'يوم عرفة' });
+        specials.push({ id: 'hajj_takbir', cat: 'dhikr', icon: 'beads', t: 'التكبير والتهليل والتحميد', d: 'الله أكبر الله أكبر لا إله إلا الله — سبحة مفتوحة', pts: 20, infinite: true, step: 1, unit: 'مرة', btnLabel: '🕋 الله أكبر', badge: 'عشر ذي الحجة · ∞' });
+        if (hDay === 9) specials.push({ id: 'arafah', cat: 'salah', icon: 'moon', t: 'صيام يوم عرفة', d: 'يكفّر السنة الماضية والباقية', pts: 40, badge: 'يوم عرفة' });
       } else if (hMonth === 1 && (hDay === 9 || hDay === 10)) {
-        list.push({ id: 'ashura', cat: 'salah', icon: 'moon', t: hDay === 10 ? 'صيام يوم عاشوراء' : 'صيام يوم تاسوعاء', d: 'يكفّر السنة الماضية', pts: 30, badge: 'عاشوراء' });
+        specials.push({ id: 'ashura', cat: 'salah', icon: 'moon', t: hDay === 10 ? 'صيام يوم عاشوراء' : 'صيام يوم تاسوعاء', d: 'يكفّر السنة الماضية', pts: 30, badge: 'عاشوراء' });
       } else if (hMonth === 10) {
-        list.push({ id: 'shawwal_fast', cat: 'salah', icon: 'moon', t: 'صيام يوم من الست من شوال', d: 'كصيام الدهر كله', pts: 25, badge: 'شوال' });
+        specials.push({ id: 'shawwal_fast', cat: 'salah', icon: 'moon', t: 'صيام يوم من الست من شوال', d: 'كصيام الدهر كله', pts: 25, badge: 'شوال' });
       }
+      const spLimit = hMonth === 9 ? specials.length : (cfg.maxSpecial || 9);
+      for (const sp of specials.slice(0, spLimit)) list.push(sp);
 
       // Deterministic daily random pick — count & targets scale with user level!
       const pool = RANDOM_POOL.map(d => {
@@ -3707,12 +3712,14 @@
     const KEY = 'baqiyat-guest-' + TODAY;
     let syncTimer = null;
     let completedDates = new Set();
-    let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
+    // Guests always start clean at 0 points / 0 done (never leak stale localStorage points)
+    let state = {};
     let filter = 'all';
     const storageKey = () => currentUser ? `baqiyat-u${currentUser.id}-${TODAY}` : KEY;
     const save = () => {
       state._pct = Math.round(dayScore(state) * 100);
       state._pts = DEEDS.reduce((a, d) => a + pts(d), 0);
+      if (!currentUser) return;
       localStorage.setItem(storageKey(), JSON.stringify(state));
       if (!currentUser) return;
       clearTimeout(syncTimer);
