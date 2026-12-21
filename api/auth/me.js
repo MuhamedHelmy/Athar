@@ -1,4 +1,4 @@
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import { ensureSchema, getSql, getSessionUser, verifyPassword, hashPassword, json, handleDbError } from '../_db.js';
 
 const PUSH_MESSAGES = [
