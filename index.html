@@ -103,11 +103,14 @@
       position: sticky;
       top: 0;
       height: 100vh;
-      padding: 26px 20px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(232, 199, 122, .25) transparent;
+      padding: 20px 16px;
       border-inline-start: 1px solid var(--line2);
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 16px;
       background: linear-gradient(180deg, rgba(255, 255, 255, .02), transparent)
     }
 
@@ -501,10 +504,11 @@
 
     .kids-promo {
       margin-top: auto;
+      flex-shrink: 0;
       position: relative;
       overflow: hidden;
       border-radius: var(--r);
-      padding: 18px;
+      padding: 16px;
       background: linear-gradient(150deg, #2a2160, #5b3fa8 60%, #f08bb4);
     }
 
@@ -4103,6 +4107,7 @@
 
   <script>
     let currentUser = null;
+    let PRAYERS = [['الفجر', '05:14'], ['الشروق', '06:46'], ['الظهر', '11:55'], ['العصر', '14:40'], ['المغرب', '17:00'], ['العشاء', '18:24']];
     let authChecked = false;
     const ar = n => Number(n).toLocaleString('ar-EG');
     const I = {
@@ -5482,7 +5487,7 @@
       } catch { }
     })();
 
-    let PRAYERS = [['الفجر', '05:14'], ['الشروق', '06:46'], ['الظهر', '11:55'], ['العصر', '14:40'], ['المغرب', '17:00'], ['العشاء', '18:24']];
+    // PRAYERS declared at top of script to avoid TDZ before prayer init
     let timeFmt = localStorage.getItem('baqiyat-timefmt') || '12';
     function fmtHM(h24, m, sec) {
       const mm = String(m).padStart(2, '0');
