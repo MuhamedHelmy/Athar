@@ -152,6 +152,20 @@ export async function ensureSchema() {
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         )
       `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS push_subscriptions (
+          id SERIAL PRIMARY KEY,
+          user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          endpoint TEXT NOT NULL UNIQUE,
+          p256dh TEXT NOT NULL,
+          auth TEXT NOT NULL,
+          interval_hours INTEGER NOT NULL DEFAULT 3,
+          enabled BOOLEAN NOT NULL DEFAULT TRUE,
+          last_sent_at TIMESTAMPTZ,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `;
+      await sql`CREATE INDEX IF NOT EXISTS idx_push_user ON push_subscriptions(user_id)`;
       await sql`CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id)`;
       await sql`CREATE INDEX IF NOT EXISTS idx_kids_user ON kids(user_id)`;
       await sql`CREATE INDEX IF NOT EXISTS idx_visits_seen ON site_visits(last_seen DESC)`;

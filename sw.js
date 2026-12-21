@@ -1,4 +1,4 @@
-const CACHE = 'baqiyat-v2';
+const CACHE = 'baqiyat-v3';
 const SHELL = ['/', '/index.html', '/quran.html', '/kids.html', '/login.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -30,5 +30,42 @@ self.addEventListener('fetch', (e) => {
         return res;
       })
       .catch(() => caches.match(req))
+  );
+});
+
+// Real Web Push Notifications (works even when app/mobile is closed)
+self.addEventListener('push', (e) => {
+  let data = { title: '🌙 الباقيات الصالحات — أثر', body: 'سبحان الله وبحمده، سبحان الله العظيم', url: '/' };
+  try {
+    if (e.data) data = { ...data, ...e.data.json() };
+  } catch {
+    try { if (e.data) data.body = e.data.text(); } catch {}
+  }
+  e.waitUntil(
+    self.registration.showNotification(data.title || '🌙 الباقيات الصالحات', {
+      body: data.body || 'اذكر الله يذكرك 🌿',
+      icon: '/icon-192.png',
+      badge: '/icon-192.png',
+      dir: 'rtl',
+      lang: 'ar',
+      vibrate: [180, 80, 180],
+      silent: false,
+      tag: data.tag || 'athar-dhikr',
+      renotify: true,
+      data: { url: data.url || '/' },
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const targetUrl = (e.notification.data && e.notification.data.url) || '/';
+  e.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const c of list) {
+        if (c.url.includes(location.origin) && 'focus' in c) return c.focus();
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
+    })
   );
 });

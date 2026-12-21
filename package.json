@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@neondatabase/serverless": "^1.0.2",
-    "nodemailer": "^10.6.10"
+    "nodemailer": "^10.6.10",
+    "web-push": "^4.0.0"
   }
 }

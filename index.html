@@ -3992,6 +3992,24 @@
                 <button type="button" class="adhan-btn" id="setAdhanTest">▶ جرّب</button>
               </div>
             </div>
+            <div class="set-row" style="align-items:flex-start;flex-wrap:wrap;gap:10px">
+              <div style="flex:1;min-width:210px">
+                <b>📲 إشعارات الأذكار والتسبيح (تصل حتى والموبايل مغلق)</b>
+                <small id="pushStatusSub">مغلقة افتراضياً — فعّلها لتصلك تسبيحة أو حديث أو آية حسب الوقت الذي تختاره</small>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <select id="pushIntervalSel" aria-label="تكرار الإشعارات" style="background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--text);font:inherit;font-size:12.5px;padding:7px 10px;border-radius:10px;cursor:pointer">
+                  <option value="1">كل ساعة</option>
+                  <option value="2">كل ساعتين</option>
+                  <option value="3" selected>كل ٣ ساعات</option>
+                  <option value="4">كل ٤ ساعات</option>
+                  <option value="6">كل ٦ ساعات</option>
+                  <option value="12">كل ١٢ ساعة</option>
+                </select>
+                <button type="button" class="adhan-btn off" id="pushToggleBtn">🔕 مغلقة — اضغط للتفعيل</button>
+                <button type="button" class="adhan-btn hidden" id="pushTestBtn">🔔 جرّب إشعار</button>
+              </div>
+            </div>
             <div class="set-row">
               <div><b>📍 موقع مواقيت الصلاة</b><small>تحديث مواعيد الصلاة بدقة حسب موقعك الحالي</small></div>
               <button type="button" class="shuffle-btn" id="setLocBtn">📍 تحديث موقعي</button>
@@ -7669,6 +7687,7 @@
     };
 
     function renderSettingsView() {
+      if (typeof loadPushSettings === 'function') loadPushSettings();
       const acc = document.getElementById('setAccountBox');
       if (!currentUser) {
         acc.innerHTML = '<div class="sin-empty">أنت تتصفح كزائر حالياً — <a href="login.html" style="color:var(--gold)">سجّل دخولك لحفظ بياناتك ←</a></div>';
@@ -7858,6 +7877,135 @@
         body: JSON.stringify({ action: 'ping', visitorId: getVisitorId(), page: '/', hasProgress: guestProgressSent })
       }).catch(() => { });
     }
+    /* ---------- Real Web Push Notifications (Opt-in for Logged-in Users) ---------- */
+    let pushPublicKey = '';
+    let pushEnabledState = false;
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const raw = atob(base64);
+      const out = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+      return out;
+    }
+    function updatePushUI() {
+      const btn = document.getElementById('pushToggleBtn');
+      const testBtn = document.getElementById('pushTestBtn');
+      const sub = document.getElementById('pushStatusSub');
+      const sel = document.getElementById('pushIntervalSel');
+      if (!btn) return;
+      if (pushEnabledState) {
+        btn.classList.remove('off');
+        btn.textContent = '🔔 مفعّلة (اضغط للإيقاف)';
+        if (testBtn) testBtn.classList.remove('hidden');
+        const h = Number(sel?.value || 3);
+        const hTxt = h === 1 ? 'كل ساعة' : h === 2 ? 'كل ساعتين' : `كل ${ar(h)} ساعات`;
+        if (sub) sub.textContent = `مفعّلة الآن — سيصلك ذكر أو حديث قصير ${hTxt} حتى لو التطبيق مغلق 🌿`;
+      } else {
+        btn.classList.add('off');
+        btn.textContent = '🔕 مغلقة — اضغط للتفعيل';
+        if (testBtn) testBtn.classList.add('hidden');
+        if (sub) sub.textContent = 'مغلقة افتراضياً — فعّلها لتصلك تسبيحة أو حديث أو آية حسب الوقت الذي تختاره (على الآيفون: ثبّت التطبيق أولاً)';
+      }
+    }
+    async function loadPushSettings() {
+      if (!currentUser) return;
+      try {
+        const r = await fetch('/api/auth/me?pushKey=1');
+        if (!r.ok) return;
+        const d = await r.json();
+        pushPublicKey = d.publicKey || '';
+        pushEnabledState = !!d.enabled;
+        const sel = document.getElementById('pushIntervalSel');
+        if (sel && d.intervalHours) sel.value = String(d.intervalHours);
+        updatePushUI();
+      } catch {}
+    }
+    document.getElementById('pushToggleBtn')?.addEventListener('click', async () => {
+      if (!currentUser) { toast('سجّل دخولك أولاً لتفعيل إشعارات الأذكار'); return; }
+      const btn = document.getElementById('pushToggleBtn');
+      const sel = document.getElementById('pushIntervalSel');
+      if (pushEnabledState) {
+        btn.disabled = true;
+        try {
+          const reg = await navigator.serviceWorker?.ready;
+          const sub = await reg?.pushManager?.getSubscription();
+          if (sub) await sub.unsubscribe().catch(() => {});
+          await fetch('/api/auth/me', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'push_update', enabled: false })
+          });
+          pushEnabledState = false;
+          updatePushUI();
+          toast('🔕 تم إيقاف إشعارات الأذكار');
+        } finally { btn.disabled = false; }
+        return;
+      }
+      if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+        toast('متصفحك لا يدعم الإشعارات — على الآيفون ثبّت التطبيق على الشاشة الرئيسية أولاً');
+        return;
+      }
+      if (!pushPublicKey) {
+        await loadPushSettings();
+        if (!pushPublicKey) {
+          toast('⚠️ مفاتيح الإشعارات (VAPID) لسه مش مضافة في إعدادات Vercel');
+          return;
+        }
+      }
+      btn.disabled = true;
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') {
+          toast('لم يتم السماح بالإشعارات من المتصفح');
+          return;
+        }
+        const reg = await navigator.serviceWorker.ready;
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(pushPublicKey)
+          });
+        }
+        const intervalHours = Number(sel?.value || 3);
+        const r = await fetch('/api/auth/me', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'push_subscribe', subscription: sub.toJSON(), intervalHours })
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) { toast(d.error || 'تعذر تفعيل الإشعارات'); return; }
+        pushEnabledState = true;
+        updatePushUI();
+        toast('🔔 تم تفعيل إشعارات الأذكار بنجاح!');
+      } catch (err) {
+        toast('تعذر تفعيل الإشعارات — تأكد إن التطبيق مفتوح من رابط HTTPS');
+      } finally { btn.disabled = false; }
+    });
+    document.getElementById('pushIntervalSel')?.addEventListener('change', async e => {
+      if (!currentUser || !pushEnabledState) return;
+      const intervalHours = Number(e.target.value || 3);
+      const r = await fetch('/api/auth/me', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'push_update', intervalHours })
+      }).catch(() => null);
+      if (r && r.ok) {
+        updatePushUI();
+        toast('✅ تم تحديث تكرار إشعارات الأذكار في حسابك');
+      }
+    });
+    document.getElementById('pushTestBtn')?.addEventListener('click', async () => {
+      const r = await fetch('/api/auth/me', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'push_test' })
+      }).catch(() => null);
+      const d = r ? await r.json().catch(() => ({})) : {};
+      if (r && r.ok) toast('🔔 تم إرسال إشعار تجريبي لجهازك الآن!');
+      else toast(d.error || 'تعذر إرسال الإشعار التجريبي');
+    });
   </script>
 </body>
 
