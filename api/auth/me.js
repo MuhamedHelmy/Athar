@@ -7,6 +7,11 @@ export async function GET(request) {
 
     const url = new URL(request.url);
     if (url.searchParams.get('init') !== '1') {
+      const sql = getSql();
+      await sql`
+        UPDATE users SET last_seen_at = NOW()
+        WHERE id = ${user.id} AND (last_seen_at IS NULL OR last_seen_at < NOW() - INTERVAL '60 seconds')
+      `.catch(() => {});
       return json({ user });
     }
 

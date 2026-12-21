@@ -190,7 +190,11 @@ export async function GET(request) {
           GREATEST(
             COALESCE(u.last_seen_at, u.created_at),
             COALESCE((SELECT MAX(s.created_at) FROM sessions s WHERE s.user_id = u.id), u.created_at),
-            COALESCE((SELECT MAX(d.updated_at) FROM daily_deeds d WHERE d.user_id = u.id), u.created_at)
+            COALESCE((SELECT MAX(d.updated_at) FROM daily_deeds d WHERE d.user_id = u.id), u.created_at),
+            COALESCE((SELECT MAX(q.updated_at) FROM qada_prayers q WHERE q.user_id = u.id), u.created_at),
+            COALESCE((SELECT MAX(qb.updated_at) FROM quran_bookmarks qb WHERE qb.user_id = u.id), u.created_at),
+            COALESCE((SELECT MAX(kp.updated_at) FROM kid_daily_progress kp JOIN kids k ON k.id = kp.kid_id WHERE k.user_id = u.id), u.created_at),
+            COALESCE((SELECT MAX(v.last_seen) FROM site_visits v WHERE v.user_id = u.id), u.created_at)
           ) AS last_active,
           (SELECT COUNT(*)::int FROM daily_deeds d WHERE d.user_id = u.id) AS active_days,
           (SELECT COUNT(*)::int FROM kids k WHERE k.user_id = u.id) AS kids_count,
