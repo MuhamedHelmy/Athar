@@ -898,6 +898,24 @@
       background: rgba(255, 255, 255, .14)
     }
 
+    .wisdom-idx {
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .wisdom .ayah {
+      transition: opacity .35s ease
+    }
+
+    .wisdom .ayah.fading {
+      opacity: 0
+    }
+
     .season-banner {
       display: flex;
       align-items: center;
@@ -3410,8 +3428,8 @@
                 <div class="wisdom-top">
                   <span class="wisdom-tag" id="wType">آية اليوم</span>
                   <div style="display:flex;gap:6px;align-items:center">
+                    <span class="wisdom-idx" id="wIdxBadge" title="تتبدّل الإشراقات تلقائياً كل ٣ دقائق">١ / ٥</span>
                     <button type="button" class="wisdom-next" id="wShare" title="مشاركة كبطاقة شيك">📤 شارك</button>
-                    <button type="button" class="wisdom-next" id="wNext">↻ إشراقة أخرى</button>
                   </div>
                 </div>
                 <p class="ayah" id="wText">﴿ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ
@@ -4263,75 +4281,157 @@
       { type: '🌙 تنبيه رمضاني', text: '«رَغِمَ أنفُ رجلٍ دخل عليه رمضانُ ثم انسلخ قبل أن يُغفر له» — اغتنم كل ساعة فيه!', src: 'رواه الترمذي وصححه الألباني' },
       { type: '🌙 نفحات رمضان', text: '«إنَّ لربِّكم في أيامِ دهرِكم نفحاتٍ، فتعرَّضوا لها»', src: 'رواه الطبراني' },
     ];
-    function getOccasionWisdom() {
+    const LAST_THIRD_WISDOMS = [
+      {
+        type: '🌌 الثلث الأخير من الليل',
+        text: '«يَنزِلُ ربُّنا تباركَ وتعالى كلَّ ليلةٍ إلى السماءِ الدنيا حينَ يَبقَى ثُلُثُ الليلِ الآخِرُ يقولُ: مَن يدعوني فأستجيبَ له، مَن يسألُني فأُعطِيَه، مَن يستغفرُني فأغفرَ له»',
+        src: 'متفق عليه (البخاري ومسلم)'
+      },
+      {
+        type: '🌙 قيام الليل',
+        text: '«أفضلُ الصلاةِ بعدَ الفريضةِ صلاةُ الليلِ» — اغتنم سكون الثلث الأخير ولو بركعتين ودعوة صادقة',
+        src: 'رواه مسلم'
+      }
+    ];
+
+    function isLastThirdOfNight() {
+      const parseM = s => {
+        const parts = String(s || '').split(':').map(Number);
+        return (parts.length >= 2 && !isNaN(parts[0]) && !isNaN(parts[1])) ? (parts[0] * 60 + parts[1]) : null;
+      };
+      let fajrM = 5 * 60, maghribM = 18 * 60;
+      if (typeof PRAYERS !== 'undefined' && Array.isArray(PRAYERS) && PRAYERS.length >= 5) {
+        const f = parseM(PRAYERS[0]?.[1]);
+        const m = parseM(PRAYERS[4]?.[1]);
+        if (f !== null && m !== null) { fajrM = f; maghribM = m; }
+      }
+      const nightLen = (24 * 60 - maghribM) + fajrM;
+      const startM = (maghribM + Math.round(nightLen * 2 / 3)) % (24 * 60);
+      const n = new Date();
+      const curM = n.getHours() * 60 + n.getMinutes();
+      return startM < fajrM ? (curM >= startM && curM < fajrM) : (curM >= startM || curM < fajrM);
+    }
+
+    function getOccasionWisdoms() {
+      const list = [];
       if (hMonth === 9) {
         if (hDay >= 21) {
           if (hDay % 2 === 1) {
-            return {
+            list.push({
               type: `✨ ليلة وترية (${ar(hDay)} رمضان) — العشر الأواخر`,
               text: 'عن عائشة رضي الله عنها: يا رسول الله، أرأيتَ إن علمتُ أيُّ ليلةٍ ليلةُ القدر ما أقول فيها؟ قال: «قولي: اللهم إنك عفوٌّ تحبُّ العفوَ فاعفُ عني»',
               src: 'رواه الترمذي وابن ماجه وصححه الألباني'
-            };
+            });
+          } else {
+            list.push({
+              type: `🌙 العشر الأواخر (${ar(hDay)} رمضان) — أيام العتق من النار`,
+              text: '«كان رسولُ اللهِ ﷺ إذا دخل العشرُ شدَّ مِئزرَه، وأحيا ليلَه، وأيقظَ أهلَه»',
+              src: 'متفق عليه (البخاري ومسلم عن عائشة رضي الله عنها)'
+            });
           }
-          return {
-            type: `🌙 العشر الأواخر (${ar(hDay)} رمضان) — أيام العتق من النار`,
-            text: '«كان رسولُ اللهِ ﷺ إذا دخل العشرُ شدَّ مِئزرَه، وأحيا ليلَه، وأيقظَ أهلَه»',
-            src: 'متفق عليه (البخاري ومسلم عن عائشة رضي الله عنها)'
-          };
+        } else {
+          const phase = hDay <= 10 ? 'العشر الأوائل · أيام الرحمة' : 'العشر الأواسط · أيام المغفرة';
+          const rw = RAMADAN_OPEN_WISDOMS[(hDay - 1) % RAMADAN_OPEN_WISDOMS.length];
+          list.push({ type: `🌙 ${ar(hDay)} رمضان — ${phase}`, text: rw.text, src: rw.src });
         }
-        const phase = hDay <= 10 ? 'العشر الأوائل · أيام الرحمة' : 'العشر الأواسط · أيام المغفرة';
-        const rw = RAMADAN_OPEN_WISDOMS[(hDay - 1) % RAMADAN_OPEN_WISDOMS.length];
-        return { type: `🌙 ${ar(hDay)} رمضان — ${phase}`, text: rw.text, src: rw.src };
+      }
+      if (hMonth === 8) {
+        list.push({
+          type: '🌙 شهر شعبان المبارك',
+          text: '«ذلك شهرٌ يغفُلُ الناسُ عنه بين رجبٍ ورمضان، وهو شهرٌ تُرفعُ فيه الأعمالُ إلى ربِّ العالمين، فأحبُّ أن يُرفعَ عملي وأنا صائمٌ»',
+          src: 'حديث حسن · رواه النسائي عن أسامة بن زيد رضي الله عنهما'
+        });
       }
       if (hMonth === 10 && hDay === 1) {
-        return { type: '🎉 عيد الفطر المبارك (١ شوال)', text: 'تقبَّل اللهُ منّا ومنكم صالحَ الأعمال — يوم فرحٍ وشكرٍ وصلةِ أرحام', src: 'عيدكم مبارك' };
+        list.push({ type: '🎉 عيد الفطر المبارك (١ شوال)', text: 'تقبَّل اللهُ منّا ومنكم صالحَ الأعمال — يوم فرحٍ وشكرٍ وصلةِ أرحام', src: 'عيدكم مبارك' });
       }
       if (hMonth === 10 && hDay >= 2 && hDay <= 7) {
-        return { type: `🌙 صيام الست من شوال (${ar(hDay)} شوال)`, text: '«مَن صامَ رمضانَ ثم أتبعَهُ سِتّاً من شوّالٍ، كان كصيامِ الدَّهرِ»', src: 'رواه مسلم' };
+        list.push({ type: `🌙 صيام الست من شوال (${ar(hDay)} شوال)`, text: '«مَن صامَ رمضانَ ثم أتبعَهُ سِتّاً من شوّالٍ، كان كصيامِ الدَّهرِ»', src: 'رواه مسلم' });
       }
       if (hMonth === 12 && hDay === 9) {
-        return { type: '🕋 يوم عرفة المبارك (٩ ذو الحجة)', text: '«صيامُ يومِ عرفةَ أحتسبُ على اللهِ أن يُكفِّرَ السنةَ التي قبلَهُ والسنةَ التي بعدَهُ» · «خيرُ الدعاءِ دعاءُ يومِ عرفةَ: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير»', src: 'صحيح مسلم · سنن الترمذي' };
+        list.push({ type: '🕋 يوم عرفة المبارك (٩ ذو الحجة)', text: '«صيامُ يومِ عرفةَ أحتسبُ على اللهِ أن يُكفِّرَ السنةَ التي قبلَهُ والسنةَ التي بعدَهُ» · «خيرُ الدعاءِ دعاءُ يومِ عرفةَ: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير»', src: 'صحيح مسلم · سنن الترمذي' });
       }
       if (hMonth === 12 && hDay === 10) {
-        return { type: '🎉 عيد الأضحى المبارك (١٠ ذو الحجة)', text: '«أعظمُ الأيامِ عند اللهِ يومُ النحرِ» — تقبَّل الله منا ومنكم', src: 'رواه أبو داود وصححه الألباني' };
+        list.push({ type: '🎉 عيد الأضحى المبارك (١٠ ذو الحجة)', text: '«أعظمُ الأيامِ عند اللهِ يومُ النحرِ» — تقبَّل الله منا ومنكم', src: 'رواه أبو داود وصححه الألباني' });
       }
       if (hMonth === 12 && hDay >= 28) {
-        return { type: '⏳ ختام العام الهجري', text: '«إنما الأعمالُ بالخواتيمِ» — اختم عامك الهجري بتوبةٍ صادقة واستغفارٍ وشكرٍ لله', src: 'رواه البخاري' };
+        list.push({ type: '⏳ ختام العام الهجري', text: '«إنما الأعمالُ بالخواتيمِ» — اختم عامك الهجري بتوبةٍ صادقة واستغفارٍ وشكرٍ لله', src: 'رواه البخاري' });
       }
       if (hMonth === 1 && hDay === 1) {
-        return { type: '🌙 عام هجري جديد — ذكرى الهجرة النبوية (١ محرّم)', text: '«المسلمُ مَن سَلِمَ المسلمون من لسانِه ويدِه، والمُهاجرُ مَن هَجَرَ ما نهى اللهُ عنهُ»', src: 'رواه البخاري' };
+        list.push({ type: '🌙 عام هجري جديد — ذكرى الهجرة النبوية (١ محرّم)', text: '«المسلمُ مَن سَلِمَ المسلمون من لسانِه ويدِه، والمُهاجرُ مَن هَجَرَ ما نهى اللهُ عنهُ»', src: 'رواه البخاري' });
       }
       if (hMonth === 7 && hDay === 27) {
-        return { type: '✨ ذكرى الإسراء والمعراج (٢٧ رجب)', text: '﴿ سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ ﴾ — فيها فُرضت الصلوات الخمس', src: 'سورة الإسراء · ١' };
+        list.push({ type: '✨ ذكرى الإسراء والمعراج (٢٧ رجب)', text: '﴿ سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ ﴾ — فيها فُرضت الصلوات الخمس', src: 'سورة الإسراء · ١' });
       }
       if (hMonth === 3 && hDay === 12) {
-        return { type: '💚 ذكرى مولد المصطفى ﷺ (١٢ ربيع الأول)', text: '﴿ وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ ﴾ · «مَن صلَّى عليَّ واحدةً صلَّى اللهُ عليه عشراً»', src: 'سورة الأنبياء · ١٠٧ · صحيح مسلم' };
+        list.push({ type: '💚 ذكرى مولد المصطفى ﷺ (١٢ ربيع الأول)', text: '﴿ وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ ﴾ · «مَن صلَّى عليَّ واحدةً صلَّى اللهُ عليه عشراً»', src: 'سورة الأنبياء · ١٠٧ · صحيح مسلم' });
       }
       if (WEEKDAY === 5) {
-        return {
+        list.push({
           type: '🕌 حديث يوم الجمعة',
           text: '«مَن غسَّل يومَ الجمعةِ واغتسل، ثم بكَّر وابتكر، ومشى ولم يركب، ودنا من الإمام فاستمع ولم يلغُ، كان له بكلِّ خطوةٍ عملُ سنةٍ أجرُ صيامِها وقيامِها»',
           src: 'حديث صحيح · رواه أبو داود والترمذي والنسائي عن أوس بن أوس رضي الله عنه'
-        };
+        });
       }
-      return null;
+      return list;
     }
-    const TODAY_OCCASION_WISDOM = getOccasionWisdom();
-    let showingOccasionWisdom = !!TODAY_OCCASION_WISDOM;
-    let wIdx = daySeed % WISDOMS.length;
-    function renderWisdom() {
-      const w = showingOccasionWisdom ? TODAY_OCCASION_WISDOM : WISDOMS[wIdx];
-      document.getElementById('wType').textContent = w.type;
+
+    const DAILY_WISDOM_COUNT = 5;
+    const WISDOM_ROTATE_MS = 3 * 60 * 1000; // كل ٣ دقائق
+    let dailyWisdoms = [];
+    let wIdx = 0;
+    let lastThirdActive = null;
+
+    function buildDailyWisdoms() {
+      const items = [];
+      if (isLastThirdOfNight()) items.push(...LAST_THIRD_WISDOMS);
+      items.push(...getOccasionWisdoms());
+      const start = daySeed % WISDOMS.length;
+      for (let i = 0; i < WISDOMS.length && items.length < DAILY_WISDOM_COUNT; i++) {
+        const w = WISDOMS[(start + i) % WISDOMS.length];
+        if (!items.some(x => x.text === w.text)) items.push(w);
+      }
+      return items.slice(0, Math.max(DAILY_WISDOM_COUNT, items.length));
+    }
+
+    function getCurrentWisdom() {
+      if (!dailyWisdoms.length) dailyWisdoms = buildDailyWisdoms();
+      return dailyWisdoms[wIdx % dailyWisdoms.length];
+    }
+
+    function renderWisdom(animate = false) {
+      const w = getCurrentWisdom();
       const wt = document.getElementById('wText');
-      wt.textContent = w.text;
-      const sm = document.createElement('small'); sm.textContent = w.src; wt.appendChild(sm);
+      const apply = () => {
+        document.getElementById('wType').textContent = w.type;
+        wt.textContent = w.text;
+        const sm = document.createElement('small'); sm.textContent = w.src; wt.appendChild(sm);
+        const badge = document.getElementById('wIdxBadge');
+        if (badge) badge.textContent = `${ar((wIdx % dailyWisdoms.length) + 1)} / ${ar(dailyWisdoms.length)}`;
+      };
+      if (animate && wt) {
+        wt.classList.add('fading');
+        setTimeout(() => { apply(); wt.classList.remove('fading'); }, 220);
+      } else {
+        apply();
+      }
     }
-    renderWisdom();
-    document.getElementById('wNext').onclick = () => {
-      if (showingOccasionWisdom) { showingOccasionWisdom = false; }
-      else { wIdx = (wIdx + 1) % WISDOMS.length; }
-      renderWisdom();
-    };
+
+    function refreshWisdomPlaylist(advance = false) {
+      const nowLastThird = isLastThirdOfNight();
+      if (lastThirdActive !== nowLastThird || !dailyWisdoms.length) {
+        lastThirdActive = nowLastThird;
+        dailyWisdoms = buildDailyWisdoms();
+        wIdx = 0;
+        renderWisdom(advance);
+      } else if (advance) {
+        wIdx = (wIdx + 1) % dailyWisdoms.length;
+        renderWisdom(true);
+      }
+    }
+
+    refreshWisdomPlaylist(false);
+    setInterval(() => refreshWisdomPlaylist(true), WISDOM_ROTATE_MS);
 
     /* ---------- Dynamic Deeds Engine ---------- */
     const CATS = { all: 'الكل', special: 'خاص باليوم', salah: 'الصلاة', dhikr: 'الأذكار', quran: 'القرآن', akhlaq: 'أعمال البر' };
@@ -5434,6 +5534,7 @@
       document.getElementById('locBtn').textContent = '📍 ' + label;
       tickPrayer();
       renderPending();
+      if (typeof refreshWisdomPlaylist === 'function') refreshWisdomPlaylist(false);
     }
 
     async function loadPrayerTimes(lat, lon, label) {
@@ -7067,7 +7168,7 @@
       shareModal.classList.add('open');
     }
     document.getElementById('wShare').onclick = () => {
-      const w = showingOccasionWisdom ? TODAY_OCCASION_WISDOM : WISDOMS[wIdx];
+      const w = getCurrentWisdom();
       openShareCard(w.type, w.text, w.src);
     };
     document.getElementById('closeShareModal').onclick = () => shareModal.classList.remove('open');
