@@ -63,7 +63,7 @@ export async function POST(request) {
         const page = String(body.page || '/').trim().slice(0, 60);
         const hasProgress = !!body.hasProgress;
         if (!visitorId) return json({ ok: true });
-        const user = await getSessionUser(request).catch(() => null);
+        const user = await getSessionUser(request);
         if (user) {
           await sql`
             INSERT INTO site_visits (visitor_id, user_id, is_guest, has_progress, first_seen, last_seen, last_page)
@@ -77,15 +77,16 @@ export async function POST(request) {
           `;
           await sql`UPDATE users SET last_seen_at = NOW() WHERE id = ${user.id}`;
         } else {
+          // Only record as guest if no valid session; never downgrade a logged-in visitor_id on transient checks
+          const cookies = parseCookies(request);
+          if (cookies.athar_session) return json({ ok: true });
           await sql`
             INSERT INTO site_visits (visitor_id, user_id, is_guest, has_progress, first_seen, last_seen, last_page)
             VALUES (${visitorId}, NULL, TRUE, ${hasProgress}, NOW(), NOW(), ${page})
             ON CONFLICT (visitor_id) DO UPDATE SET
-              user_id = NULL,
-              is_guest = TRUE,
-              has_progress = site_visits.has_progress OR ${hasProgress},
               last_seen = NOW(),
-              last_page = ${page}
+              last_page = ${page},
+              has_progress = site_visits.has_progress OR ${hasProgress}
           `;
         }
         return json({ ok: true });

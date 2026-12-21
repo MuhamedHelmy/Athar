@@ -3470,6 +3470,7 @@
 
   <script>
     let currentUser = null;
+    let authChecked = false;
     const ar = n => Number(n).toLocaleString('ar-EG');
     const I = {
       home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -4522,7 +4523,7 @@
       else if (d.infinite) state[id] = (state[id] || 0) + +t.dataset.n;
       else state[id] = Math.min((state[id] || 0) + +t.dataset.n, d.target);
       save(); renderDeeds(false);
-      if (!currentUser && typeof markGuestProgress === 'function') markGuestProgress();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress();
       if (!was && prog(d) >= 1) { toast(d.infinite ? `✨ ما شاء الله! استمر في «${d.t}» بلا توقف` : `✨ ما شاء الله! أتممت «${d.t}» · +${ar(d.target ? Math.round(d.target * d.pts) : d.pts)} نقطة`); if (navigator.vibrate) navigator.vibrate(30); }
       const p = renderStats();
       if (lastP < .7 && p >= .7) toast('🔥 يومك اتحسب في السلسلة! كمّل كده');
@@ -4570,6 +4571,7 @@
         const r = await fetch('/api/auth/me?init=1&date=' + encodeURIComponent(TODAY) + '&vid=' + encodeURIComponent(vid));
         if (!r.ok) return;
         const dd = await r.json();
+        authChecked = true;
         const user = dd.user;
         if (!user) {
           if (typeof startGuestPingOnce === 'function') startGuestPingOnce();
