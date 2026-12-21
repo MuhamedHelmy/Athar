@@ -155,8 +155,7 @@ export async function GET(request) {
     ] = await Promise.all([
       sql`
         SELECT
-          COUNT(*) FILTER (WHERE last_seen >= NOW() - INTERVAL '5 minutes')::int AS online_total,
-          COUNT(*) FILTER (WHERE last_seen >= NOW() - INTERVAL '5 minutes' AND is_guest = FALSE)::int AS online_users,
+          COUNT(DISTINCT user_id) FILTER (WHERE last_seen >= NOW() - INTERVAL '5 minutes' AND is_guest = FALSE AND user_id IS NOT NULL)::int AS online_users,
           COUNT(*) FILTER (WHERE last_seen >= NOW() - INTERVAL '5 minutes' AND is_guest = TRUE)::int AS online_guests
         FROM site_visits
       `,
@@ -172,7 +171,7 @@ export async function GET(request) {
         SELECT
           COUNT(*) FILTER (WHERE is_guest = TRUE)::int AS total_guests,
           COUNT(*) FILTER (WHERE is_guest = TRUE AND last_seen >= CURRENT_DATE)::int AS guests_today,
-          COUNT(*) FILTER (WHERE is_guest = FALSE AND last_seen >= CURRENT_DATE)::int AS logged_visits_today
+          COUNT(DISTINCT user_id) FILTER (WHERE is_guest = FALSE AND user_id IS NOT NULL AND last_seen >= CURRENT_DATE)::int AS logged_visits_today
         FROM site_visits
       `,
       sql`SELECT COUNT(*)::int AS c FROM kids`,
@@ -206,7 +205,7 @@ export async function GET(request) {
       sql`
         SELECT
           TO_CHAR(last_seen::date, 'YYYY-MM-DD') AS day,
-          COUNT(*) FILTER (WHERE is_guest = FALSE)::int AS users_count,
+          COUNT(DISTINCT user_id) FILTER (WHERE is_guest = FALSE AND user_id IS NOT NULL)::int AS users_count,
           COUNT(*) FILTER (WHERE is_guest = TRUE)::int AS guests_count
         FROM site_visits
         WHERE last_seen >= CURRENT_DATE - INTERVAL '6 days'
@@ -224,7 +223,7 @@ export async function GET(request) {
     return json({
       admin: session.u,
       stats: {
-        onlineTotal: onlineRows[0]?.online_total || 0,
+        onlineTotal: (onlineRows[0]?.online_users || 0) + (onlineRows[0]?.online_guests || 0),
         onlineUsers: onlineRows[0]?.online_users || 0,
         onlineGuests: onlineRows[0]?.online_guests || 0,
         totalUsers: userCounts[0]?.total_users || 0,
