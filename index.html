@@ -332,6 +332,10 @@
       font-weight: 700
     }
 
+    .hidden {
+      display: none !important
+    }
+
     .view-pane.hidden {
       display: none !important
     }
@@ -3623,9 +3627,9 @@
                   <p style="font-size:13.5px;color:#d6dfd9;margin-bottom:12px;line-height:1.7">أدخل المدة التقريبية التي فاتتك فيها الصلاة (سنوات، شهور، أو أيام) وسنحسب لك عدد الصلوات الخمس الفائتة لتقضيها واحدة واحدة:</p>
                   <form id="qadaForm">
                     <div class="qada-calc">
-                      <div><label for="qYears">سنوات</label><input id="qYears" type="number" min="0" max="80" value="0" /></div>
-                      <div><label for="qMonths">شهور</label><input id="qMonths" type="number" min="0" max="11" value="0" /></div>
-                      <div><label for="qDays">أيام</label><input id="qDays" type="number" min="0" max="365" value="0" /></div>
+                      <div><label for="qYears">سنوات</label><input id="qYears" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="0" value="0" /></div>
+                      <div><label for="qMonths">شهور</label><input id="qMonths" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="0" value="0" /></div>
+                      <div><label for="qDays">أيام</label><input id="qDays" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="0" value="0" /></div>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap">
                       <button type="submit" class="modal-act" style="flex:1;min-width:190px">احسب الصلوات الفائتة وابدأ القضاء ✓</button>
@@ -4310,14 +4314,40 @@
     /* ---------- Hijri & Weekday Context (Umm al-Qura Verified) ---------- */
     const nowDate = new Date();
     const WEEKDAY = nowDate.getDay(); // 0=Sun..4=Thu,5=Fri,6=Sat
-    let hMonth = 0, hDay = 0, hMonthName = '';
+    let hMonth = 0, hDay = 0, hYear = 0, hMonthName = '';
     try {
-      const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric' }).formatToParts(nowDate);
+      const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(nowDate);
       const pm = Number(parts.find(p => p.type === 'month')?.value || 0);
       const pd = Number(parts.find(p => p.type === 'day')?.value || 0);
+      const py = Number(parts.find(p => p.type === 'year')?.value || 0);
       if (pm >= 1 && pm <= 12 && pd >= 1 && pd <= 30) { hMonth = pm; hDay = pd; }
+      if (py >= 1440 && py <= 1600) hYear = py;
       hMonthName = new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura', { month: 'long' }).format(nowDate);
     } catch { }
+    function isZakatFitrWindow() {
+      return (hMonth === 9 && hDay >= 28) || (hMonth === 10 && hDay === 1);
+    }
+    function isZakatFitrDoneThisYear() {
+      if (!hYear) return false;
+      if (currentUser && Number(currentUser.prefs?.zakatFitrYear || 0) === hYear) return true;
+      const k = 'baqiyat-zfitr-' + (currentUser ? ('u' + currentUser.id) : 'g');
+      return localStorage.getItem(k) === String(hYear);
+    }
+    function markZakatFitrDoneThisYear() {
+      if (!hYear) return;
+      const k = 'baqiyat-zfitr-' + (currentUser ? ('u' + currentUser.id) : 'g');
+      localStorage.setItem(k, String(hYear));
+      if (currentUser) {
+        currentUser.prefs = { ...(currentUser.prefs || {}), zakatFitrYear: hYear };
+        if (typeof saveUserPrefs === 'function') saveUserPrefs({ zakatFitrYear: hYear });
+      }
+      if (typeof buildTodayDeeds === 'function') {
+        DEEDS = buildTodayDeeds(typeof currentLvlIdx === 'number' ? currentLvlIdx : undefined);
+        if (typeof renderDeeds === 'function') renderDeeds(false);
+      }
+      activeDayPeriod = null;
+      refreshWisdomPlaylist(false);
+    }
     const SACRED_MONTHS = new Set([1, 7, 11, 12]); // المحرم، رجب، ذو القعدة، ذو الحجة
     const isSacred = SACRED_MONTHS.has(hMonth);
     const isWhiteDay = hDay >= 13 && hDay <= 15;
@@ -4383,6 +4413,13 @@
 
     function getOccasionWisdoms() {
       const list = [];
+      if (isZakatFitrWindow() && !isZakatFitrDoneThisYear()) {
+        list.push({
+          type: '🌾 زكاة الفطر (قبل صلاة العيد)',
+          text: '«فرضَ رسولُ اللهِ ﷺ زكاةَ الفطرِ طُهرةً للصائمِ من اللغوِ والرفثِ، وطُعمةً للمساكينِ؛ مَن أدّاها قبل الصلاةِ فهي زكاةٌ مقبولةٌ»',
+          src: 'حديث حسن · رواه أبو داود وابن ماجه عن ابن عباس رضي الله عنهما'
+        });
+      }
       if (hMonth === 9) {
         if (hDay >= 21) {
           if (hDay % 2 === 1) {
@@ -4682,8 +4719,7 @@
             ? '✨ <b>ليلة وترية من العشر الأواخر:</b> تحرَّ ليلة القدر وأكثر من «اللهم إنك عفوٌّ تحب العفو فاعفُ عني».'
             : '✨ <b>العشر الأواخر من رمضان:</b> كان النبي ﷺ إذا دخل العشر شدّ مئزره وأحيا ليله وأيقظ أهله.');
           fixedOccasions.push(
-            { id: 'ram_qadr', cat: 'dhikr', icon: 'moon', t: 'دعاء ليلة القدر والتهجد', d: '«اللهم إنك عفوٌّ تحب العفو فاعفُ عني» — سبحة مفتوحة', pts: 25, infinite: true, step: 1, unit: 'مرة', btnLabel: '🌙 اللهم إنك عفو فاعف عني', badge: 'العشر الأواخر · ∞' },
-            { id: 'ram_fitr', cat: 'akhlaq', icon: 'gift', t: 'إخراج زكاة الفطر قبل صلاة العيد', d: 'طُهرة للصائم وطُعمة للمساكين', pts: 25, badge: 'العشر الأواخر' }
+            { id: 'ram_qadr', cat: 'dhikr', icon: 'moon', t: 'دعاء ليلة القدر والتهجد', d: '«اللهم إنك عفوٌّ تحب العفو فاعفُ عني» — سبحة مفتوحة', pts: 25, infinite: true, step: 1, unit: 'مرة', btnLabel: '🌙 اللهم إنك عفو فاعف عني', badge: 'العشر الأواخر · ∞' }
           );
         }
       } else if (hMonth === 8) {
@@ -4714,6 +4750,10 @@
         } else {
           specials.push({ id: 'shawwal_fast', cat: 'salah', icon: 'moon', t: 'صيام يوم من الست من شوال', d: 'كصيام الدهر كله — رواه مسلم', pts: 25, badge: 'شوال' });
         }
+      }
+      if (isZakatFitrWindow() && !isZakatFitrDoneThisYear()) {
+        banners.push('🌾 <b>تذكير بزكاة الفطر:</b> بادر بإخراجها قبل صلاة العيد — طُهرةٌ للصائم وطُعمةٌ للمساكين (تختفي تلقائياً بعد إتمامها).');
+        fixedOccasions.push({ id: 'ram_fitr', cat: 'akhlaq', icon: 'gift', t: 'إخراج زكاة الفطر قبل صلاة العيد', d: '«طُهرةٌ للصائم من اللغو والرفث، وطُعمةٌ للمساكين» — تُؤدّى مرة واحدة وتختفي بعد إتمامها', pts: 30, badge: 'مرة واحدة في رمضان' });
       }
       for (const fo of fixedOccasions) list.push(fo);
       const spLimit = hMonth === 9 ? specials.length : (cfg.maxSpecial || 9);
@@ -5353,6 +5393,7 @@
       if (newLvlIdx > currentLvlIdx) {
         currentLvlIdx = newLvlIdx;
         DEEDS = buildTodayDeeds(currentLvlIdx);
+        if (isZakatFitrWindow()) { activeDayPeriod = null; refreshWisdomPlaylist(false); }
         confetti();
         toast(`🎉 مبروك! انتقلت إلى ${getLevelConfig(currentLvlIdx).name} وتحدّثت أعمالك!`);
         renderDeeds(true);
@@ -5431,7 +5472,14 @@
       } else if (t.dataset.toggle) state[id] = !state[id];
       else if (d.infinite) state[id] = (state[id] || 0) + +t.dataset.n;
       else state[id] = Math.min((state[id] || 0) + +t.dataset.n, d.target);
-      save(); renderDeeds(false);
+      save();
+      if (id === 'ram_fitr' && state.ram_fitr) {
+        markZakatFitrDoneThisYear();
+        toast('🌾 تقبّل الله زكاة الفطر — طُهرةٌ لصيامك وطُعمةٌ للمساكين (لن تظهر مجدداً هذا العام)');
+        lastP = renderStats();
+        return;
+      }
+      renderDeeds(false);
       if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('deeds');
       if (!was && prog(d) >= 1) { toast(d.infinite ? `✨ ما شاء الله! استمر في «${d.t}» بلا توقف` : `✨ ما شاء الله! أتممت «${d.t}» · +${ar(d.target ? Math.round(d.target * d.pts) : d.pts)} نقطة`); if (navigator.vibrate) navigator.vibrate(30); }
       const p = renderStats();
@@ -5544,6 +5592,7 @@
         const initPts = prevTotalPts + Number(state._pts || 0);
         currentLvlIdx = levelIdxForPts(initPts);
         DEEDS = buildTodayDeeds(currentLvlIdx);
+        if (isZakatFitrWindow()) { activeDayPeriod = null; refreshWisdomPlaylist(false); }
         localStorage.setItem(storageKey(), JSON.stringify(state));
         renderDeeds(false);
         renderSins();
@@ -6240,6 +6289,10 @@
       document.getElementById('qDoneTotal').textContent = ar(done);
       document.getElementById('qBar').style.width = pct + '%';
       document.getElementById('qPctTxt').textContent = `${ar(pct)}٪ تم قضاؤها`;
+      const approxDays = Math.round(rem / 5);
+      document.getElementById('qYears').value = Math.floor(approxDays / 365);
+      document.getElementById('qMonths').value = Math.floor((approxDays % 365) / 30);
+      document.getElementById('qDays').value = (approxDays % 365) % 30;
       document.getElementById('qadaGrid').innerHTML = QADA_KEYS.map(([k, label]) => {
         const n = Number(qadaState[k] || 0);
         return `<div class="q-card ${n === 0 ? 'zero' : ''}">
@@ -6253,6 +6306,17 @@
         </div>`;
       }).join('');
     }
+    [['qYears', 80], ['qMonths', 11], ['qDays', 365]].forEach(([id, max]) => {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      inp.addEventListener('focus', () => { if (inp.value === '0') inp.value = ''; else inp.select(); });
+      inp.addEventListener('input', () => {
+        const clean = inp.value.replace(/\D/g, '');
+        if (!clean) { inp.value = ''; return; }
+        inp.value = String(Math.min(max, Number(clean)));
+      });
+      inp.addEventListener('blur', () => { if (inp.value.trim() === '') inp.value = '0'; });
+    });
     document.getElementById('qadaForm').onsubmit = e => {
       e.preventDefault();
       const y = Math.max(0, Number(document.getElementById('qYears').value || 0));
