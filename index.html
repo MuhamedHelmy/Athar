@@ -3341,6 +3341,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    let currentUser = null;
     const ar = n => Number(n).toLocaleString('ar-EG');
     const I = {
       home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -3704,7 +3705,6 @@
 
     const TODAY = new Date().toISOString().slice(0, 10);
     const KEY = 'baqiyat-guest-' + TODAY;
-    let currentUser = null;
     let syncTimer = null;
     let completedDates = new Set();
     let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
