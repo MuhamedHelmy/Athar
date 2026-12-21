@@ -546,6 +546,26 @@
       opacity: .95
     }
 
+    .tab.tab-kids {
+      background: linear-gradient(135deg, rgba(91, 63, 168, .36), rgba(240, 139, 180, .24));
+      border: 1px solid rgba(240, 139, 180, .45);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 6px 18px -8px rgba(155, 108, 240, .55);
+    }
+
+    .tab.tab-kids:hover {
+      background: linear-gradient(135deg, rgba(91, 63, 168, .5), rgba(240, 139, 180, .34));
+      border-color: rgba(240, 139, 180, .75);
+      transform: translateX(-2px);
+    }
+
+    .tab.tab-kids .pill {
+      background: linear-gradient(135deg, #f08bb4, #ffb547);
+      color: #1c1038;
+      font-weight: 800;
+    }
+
     main {
       padding: 26px 34px 60px;
       max-width: 1400px;
@@ -3373,12 +3393,6 @@
         </div>
       </div>
       <nav class="tabs" id="sideTabs"></nav>
-      <div class="kids-promo">
-        <h4>ركن الأطفال ✨</h4>
-        <p>مهام مصورة وقصص ونجوم وجوائز… خلّي ولادك ينافسوك في الخير!</p>
-        <button onclick="location.href='kids.html'">افتح ركن الأطفال</button>
-        <div class="blob">🧸</div>
-      </div>
     </aside>
 
     <!-- ============ Main ============ -->
@@ -3613,7 +3627,10 @@
                       <div><label for="qMonths">شهور</label><input id="qMonths" type="number" min="0" max="11" value="0" /></div>
                       <div><label for="qDays">أيام</label><input id="qDays" type="number" min="0" max="365" value="0" /></div>
                     </div>
-                    <button type="submit" class="modal-act" style="width:100%">احسب الصلوات الفائتة وابدأ القضاء ✓</button>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                      <button type="submit" class="modal-act" style="flex:1;min-width:190px">احسب الصلوات الفائتة وابدأ القضاء ✓</button>
+                      <button type="button" class="shuffle-btn hidden" id="qadaClearAllBtn" style="border-color:rgba(255,107,107,.45);color:#ff9b9b;padding:10px 14px">🗑️ تصفير الكل</button>
+                    </div>
                   </form>
                 </div>
 
@@ -4145,7 +4162,7 @@
     const tabs = [
       ['beads', 'المسبحة والأذكار', '', false, null, 'sec-tasbih'],
       ['book', 'المصحف الشريف', '', false, 'quran.html'],
-      ['kids', 'ركن الأطفال', 'جديد', false, 'kids.html'],
+      ['kids', '🧸 ركن الأطفال', '✨ جديد', false, 'kids.html'],
       ['trophy', 'الترقيات والأوسمة', '', false, null, 'sec-levels'],
       ['users', 'العائلة والأصدقاء', '', false, null, 'sec-family'],
       ['gear', 'الإعدادات', '', false, null, 'sec-settings'],
@@ -4158,7 +4175,7 @@
      ${HOME_SUBS.map(([id, label], idx) => `<button type="button" class="sub-link ${idx === 0 ? 'active' : ''}" data-view="${id}">${label}</button>`).join('')}
    </div>`
       + tabs.map(([i, t, p, a, href, view]) => href
-        ? `<a class="tab" href="${href}" style="text-decoration:none">${svg(i, '')}${t}${p ? `<span class="pill">${p}</span>` : ''}</a>`
+        ? `<a class="tab ${i === 'kids' ? 'tab-kids' : ''}" href="${href}" style="text-decoration:none">${i === 'kids' ? '' : svg(i, '')}${t}${p ? `<span class="pill">${p}</span>` : ''}</a>`
         : view
           ? `<button type="button" class="tab" data-view="${view}">${svg(i, '')}${t}</button>`
           : `<button class="tab ${a ? 'active' : ''}" ${a ? '' : 'data-soon'}>${svg(i, '')}${t}${p ? `<span class="pill">${p}</span>` : ''}</button>`).join('');
@@ -6029,6 +6046,13 @@
         title: 'تقرّب إلى الله بالنوافل حتى يحبك الله',
         quote: '«وما يزال عبدي يتقرّب إليّ بالنوافل حتى أحبَّه، فإذا أحببتُه كنتُ سمعَه الذي يسمع به، وبصرَه الذي يبصر به…» — حديث قدسي (رواه البخاري)',
         exp: '<b>التأصيل والشرح:</b> الفرائض هي رأس المال وأساس النجاة، ثم تأتي النوافل (كالسنن الرواتب، وصلاة الضحى، وقيام الليل، وصيام التطوع، والصدقة) لتجبر ما نقص من الفرائض يوم القيامة، وترفع العبد إلى أعظم منزلة: <b>محبة الله تعالى</b> وتوفيقه وحفظه لجوارحه وإجابة دعائه.'
+      },
+      {
+        id: 'adv_masah_socks',
+        tag: 'فقه الوضوء',
+        title: 'المسح على الجوربين (الشراب) في الوضوء: كيفيته وشروطه',
+        quote: 'قال الإمام علي بن أبي طالب رضي الله عنه: «لو كان الدينُ بالرأي لكان أسفلُ الخُفِّ أولى بالمسحِ من أعلاه، وقد رأيتُ رسولَ اللهِ ﷺ يمسحُ على ظاهرِ خُفَّيْهِ» — حديث صحيح (رواه أبو داود وصححه الألباني)',
+        exp: '<b>أولاً: كيفية المسح الصحيحة:</b> تبلّ يديك بالماء ثم تمسح على <b>أعلى (ظاهر) الشراب فقط</b> من أطراف الأصابع باتجاه الساق مرةً واحدة (اليمنى باليمنى واليسرى باليسرى، أو تبدأ باليمنى ثم اليسرى)، <b>ولا تمسح أسفل الشراب ولا عقبه</b>؛ اتباعاً للسنة كما بيّن الإمام علي رضي الله عنه.<br><br><b>ثانياً: شروط المسح على الشراب (الجورب):</b><br>١) <b>اللبس على طهارة كاملة:</b> أن تلبسه بعد وضوءٍ كاملٍ غسلت فيه قدميك (لحديث المغيرة رضي الله عنه: «دعهما فإني أدخلتهما طاهرتين» — متفق عليه).<br>٢) <b>الطهارة وستر محل الفرض:</b> أن يكون الشراب طاهراً ومغطياً للقدم حتى الكعبين.<br>٣) <b>الحدث الأصغر فقط:</b> يُمسح في الوضوء العادي، أما عند ما يوجب الغسل (كالجنابة) فيُخلع وتُغسل القدمان.<br>٤) <b>الالتزام بالمدة الشرعية:</b> <b>يوم وليلة (٢٤ ساعة) للمقيم</b>، و<b>ثلاثة أيام بلياليهن (٧٢ ساعة) للمسافر</b> (رواه مسلم عن علي رضي الله عنه) — وتبدأ المدة من <b>أول مسحة بعد الحدث</b> على الراجح، ويبطل المسح بانتهاء المدة أو بخلع الشراب (عند جمهور العلماء).'
       }
     ];
 
@@ -6195,15 +6219,19 @@
       const setup = document.getElementById('qadaSetup');
       const board = document.getElementById('qadaBoard');
       const resetBtn = document.getElementById('qadaResetBtn');
+      const clearBtn = document.getElementById('qadaClearAllBtn');
       if (!qadaState || !qadaState.initial_total) {
         setup.classList.remove('hidden');
         board.classList.add('hidden');
         resetBtn.style.display = 'none';
+        if (clearBtn) clearBtn.classList.add('hidden');
         return;
       }
       setup.classList.add('hidden');
       board.classList.remove('hidden');
       resetBtn.style.display = 'inline-flex';
+      resetBtn.textContent = '↺ تعديل المدة';
+      if (clearBtn) clearBtn.classList.remove('hidden');
       const rem = QADA_KEYS.reduce((a, [k]) => a + Number(qadaState[k] || 0), 0);
       const init = Math.max(rem, Number(qadaState.initial_total || rem));
       const done = Math.max(0, init - rem);
@@ -6237,7 +6265,30 @@
       toast(`🕌 تم حساب ${ar(totalDays * 5)} صلاة (${ar(totalDays)} يوم) — أعانك الله على القضاء`);
     };
     document.getElementById('qadaResetBtn').onclick = () => {
-      document.getElementById('qadaSetup').classList.toggle('hidden');
+      const setup = document.getElementById('qadaSetup');
+      const willOpen = setup.classList.contains('hidden');
+      if (willOpen && qadaState) {
+        const rem = QADA_KEYS.reduce((a, [k]) => a + Number(qadaState[k] || 0), 0);
+        const approxDays = Math.round(rem / 5);
+        const y = Math.floor(approxDays / 365);
+        const remAfterY = approxDays % 365;
+        const m = Math.floor(remAfterY / 30);
+        const d = remAfterY % 30;
+        document.getElementById('qYears').value = y;
+        document.getElementById('qMonths').value = m;
+        document.getElementById('qDays').value = d;
+      }
+      setup.classList.toggle('hidden');
+      document.getElementById('qadaResetBtn').textContent = willOpen ? '✕ إغلاق التعديل' : '↺ تعديل المدة';
+    };
+    document.getElementById('qadaClearAllBtn').onclick = () => {
+      qadaState = { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, initial_total: 0 };
+      document.getElementById('qYears').value = 0;
+      document.getElementById('qMonths').value = 0;
+      document.getElementById('qDays').value = 0;
+      saveQada(true);
+      renderQada();
+      toast('🗑️ تم تصفير الصلوات الفائتة وحفظها في قاعدة البيانات');
     };
     document.getElementById('qadaFullDayBtn').onclick = () => {
       if (!qadaState) return;
