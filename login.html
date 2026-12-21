@@ -119,6 +119,11 @@
   .foot a:hover{text-decoration:underline}
 
   .hidden{display:none !important}
+  .forgot-row{display:flex;justify-content:flex-end;margin:-6px 0 14px}
+  .link-btn{background:none;border:0;color:var(--gold);font:inherit;font-size:12.5px;cursor:pointer;padding:2px 0;text-decoration:none;opacity:.9;transition:.2s}
+  .link-btn:hover{opacity:1;text-decoration:underline}
+  .otp-in{letter-spacing:6px;text-align:center !important;font-size:18px !important;font-weight:700;padding-inline:14px !important}
+  .forgot-actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
 
   @media (max-width:840px){
     .shell{grid-template-columns:1fr;max-width:460px}
@@ -197,10 +202,66 @@
         </div>
       </div>
 
+      <div class="forgot-row" id="forgotRow">
+        <button type="button" class="link-btn" id="openForgotBtn">نسيت كلمة المرور؟</button>
+      </div>
+
       <button type="submit" class="submit" id="submitBtn">
         <span class="spin"></span>
         <span id="submitTxt">دخول</span>
       </button>
+    </form>
+
+    <!-- Forgot Password Flow -->
+    <form id="forgotForm1" class="hidden" novalidate>
+      <div class="field">
+        <label for="fEmail">البريد الإلكتروني المسجّل</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+          <input id="fEmail" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr" style="text-align:right" required />
+        </div>
+      </div>
+      <button type="submit" class="submit" id="fSendBtn">
+        <span class="spin"></span>
+        <span>إرسال كود الاستعادة</span>
+      </button>
+      <div class="forgot-actions">
+        <button type="button" class="link-btn" id="backToLogin1">← العودة لتسجيل الدخول</button>
+      </div>
+    </form>
+
+    <form id="forgotForm2" class="hidden" novalidate>
+      <div class="field">
+        <label for="fCode">كود التحقق (٦ أرقام)</label>
+        <div class="input-wrap">
+          <input id="fCode" class="otp-in" type="text" inputmode="numeric" maxlength="6" placeholder="123456" dir="ltr" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNewPw">كلمة المرور الجديدة</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input id="fNewPw" type="password" autocomplete="new-password" placeholder="٦ أحرف على الأقل" dir="ltr" style="text-align:right" required minlength="6" />
+          <button type="button" class="eye" id="toggleFPw" aria-label="إظهار كلمة المرور">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNewPw2">تأكيد كلمة المرور الجديدة</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input id="fNewPw2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" dir="ltr" style="text-align:right" required minlength="6" />
+        </div>
+      </div>
+      <button type="submit" class="submit" id="fVerifyBtn">
+        <span class="spin"></span>
+        <span>حفظ كلمة المرور والدخول</span>
+      </button>
+      <div class="forgot-actions">
+        <button type="button" class="link-btn" id="backToLogin2">← العودة لتسجيل الدخول</button>
+        <button type="button" class="link-btn" id="resendCodeBtn">↻ إعادة إرسال الكود</button>
+      </div>
     </form>
 
     <div class="foot">
@@ -226,11 +287,31 @@ const submitBtn = document.getElementById('submitBtn');
 const submitTxt = document.getElementById('submitTxt');
 const msgEl = document.getElementById('msg');
 
+const authForm = document.getElementById('authForm');
+const forgotRow = document.getElementById('forgotRow');
+const forgotForm1 = document.getElementById('forgotForm1');
+const forgotForm2 = document.getElementById('forgotForm2');
+const fEmailIn = document.getElementById('fEmail');
+const fCodeIn = document.getElementById('fCode');
+const fNewPwIn = document.getElementById('fNewPw');
+const fNewPw2In = document.getElementById('fNewPw2');
+const fSendBtn = document.getElementById('fSendBtn');
+const fVerifyBtn = document.getElementById('fVerifyBtn');
+let resetEmail = '';
+
+function showAuthPanel(){
+  authForm.classList.remove('hidden');
+  forgotForm1.classList.add('hidden');
+  forgotForm2.classList.add('hidden');
+}
+
 function setMode(m){
   mode = m;
+  showAuthPanel();
   segBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === m));
   const isReg = m === 'register';
   nameWrap.classList.toggle('hidden', !isReg);
+  forgotRow.classList.toggle('hidden', isReg);
   nameIn.required = isReg;
   pwIn.autocomplete = isReg ? 'new-password' : 'current-password';
   titleEl.textContent = isReg ? 'أنشئ حسابك الجديد ✨' : 'أهلاً بعودتك 👋';
@@ -240,6 +321,90 @@ function setMode(m){
 }
 segBtns.forEach(b => b.onclick = () => setMode(b.dataset.mode));
 setMode(mode);
+
+document.getElementById('openForgotBtn').onclick = () => {
+  authForm.classList.add('hidden');
+  forgotForm2.classList.add('hidden');
+  forgotForm1.classList.remove('hidden');
+  fEmailIn.value = emailIn.value.trim();
+  titleEl.textContent = 'استعادة كلمة المرور 🔑';
+  subEl.textContent = 'اكتب البريد الإلكتروني المسجّل وهنبعتلك كود تغيير مكوّن من ٦ أرقام';
+  showMsg('', '');
+  fEmailIn.focus();
+};
+document.getElementById('backToLogin1').onclick = () => setMode('login');
+document.getElementById('backToLogin2').onclick = () => setMode('login');
+document.getElementById('toggleFPw').onclick = () => {
+  const next = fNewPwIn.type === 'password' ? 'text' : 'password';
+  fNewPwIn.type = next;
+  fNewPw2In.type = next;
+};
+
+async function requestResetCode(email){
+  showMsg('', '');
+  if(!email || !email.includes('@')) return showMsg('err', 'من فضلك اكتب بريد إلكتروني صحيح.');
+  fSendBtn.disabled = true; fSendBtn.classList.add('loading');
+  try{
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ action: 'forgot_request', email })
+    });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok){
+      showMsg('err', data.error || 'تعذر إرسال الكود حالياً.');
+    } else {
+      resetEmail = email;
+      forgotForm1.classList.add('hidden');
+      forgotForm2.classList.remove('hidden');
+      titleEl.textContent = 'أدخل كود التحقق 🔐';
+      subEl.textContent = `أرسلنا كوداً من ٦ أرقام إلى ${email}`;
+      showMsg('ok', data.message || 'تم إرسال الكود إلى بريدك الإلكتروني.');
+      fCodeIn.value = ''; fNewPwIn.value = ''; fNewPw2In.value = '';
+      fCodeIn.focus();
+    }
+  } catch {
+    showMsg('err', 'تعذر الاتصال بالخادم، جرّب تاني.');
+  } finally {
+    fSendBtn.disabled = false; fSendBtn.classList.remove('loading');
+  }
+}
+
+forgotForm1.onsubmit = (e) => {
+  e.preventDefault();
+  requestResetCode(fEmailIn.value.trim());
+};
+document.getElementById('resendCodeBtn').onclick = () => requestResetCode(resetEmail || fEmailIn.value.trim());
+
+forgotForm2.onsubmit = async (e) => {
+  e.preventDefault();
+  showMsg('', '');
+  const code = fCodeIn.value.replace(/\s+/g, '');
+  const newPassword = fNewPwIn.value;
+  if(!/^\d{6}$/.test(code)) return showMsg('err', 'من فضلك اكتب الكود المكوّن من ٦ أرقام.');
+  if(newPassword.length < 6) return showMsg('err', 'كلمة المرور الجديدة لازم تكون ٦ أحرف على الأقل.');
+  if(newPassword !== fNewPw2In.value) return showMsg('err', 'كلمتا المرور غير متطابقتين.');
+
+  fVerifyBtn.disabled = true; fVerifyBtn.classList.add('loading');
+  try{
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ action: 'forgot_verify', email: resetEmail, code, newPassword })
+    });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok){
+      showMsg('err', data.error || 'تعذر تحديث كلمة المرور.');
+    } else {
+      showMsg('ok', 'تم تغيير كلمة المرور بنجاح! جاري تحويلك لحسابك…');
+      setTimeout(() => { location.href = 'index.html'; }, 800);
+    }
+  } catch {
+    showMsg('err', 'تعذر الاتصال بالخادم، جرّب تاني.');
+  } finally {
+    fVerifyBtn.disabled = false; fVerifyBtn.classList.remove('loading');
+  }
+};
 
 document.getElementById('togglePw').onclick = () => {
   pwIn.type = pwIn.type === 'password' ? 'text' : 'password';
