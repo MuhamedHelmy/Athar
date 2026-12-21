@@ -61,26 +61,29 @@ export async function POST(request) {
         const sql = getSql();
         const visitorId = String(body.visitorId || '').trim().slice(0, 64);
         const page = String(body.page || '/').trim().slice(0, 60);
+        const hasProgress = !!body.hasProgress;
         if (!visitorId) return json({ ok: true });
         const user = await getSessionUser(request).catch(() => null);
         if (user) {
           await sql`
-            INSERT INTO site_visits (visitor_id, user_id, is_guest, first_seen, last_seen, last_page)
-            VALUES (${visitorId}, ${user.id}, FALSE, NOW(), NOW(), ${page})
+            INSERT INTO site_visits (visitor_id, user_id, is_guest, has_progress, first_seen, last_seen, last_page)
+            VALUES (${visitorId}, ${user.id}, FALSE, ${hasProgress}, NOW(), NOW(), ${page})
             ON CONFLICT (visitor_id) DO UPDATE SET
               user_id = ${user.id},
               is_guest = FALSE,
+              has_progress = site_visits.has_progress OR ${hasProgress},
               last_seen = NOW(),
               last_page = ${page}
           `;
           await sql`UPDATE users SET last_seen_at = NOW() WHERE id = ${user.id}`;
         } else {
           await sql`
-            INSERT INTO site_visits (visitor_id, user_id, is_guest, first_seen, last_seen, last_page)
-            VALUES (${visitorId}, NULL, TRUE, NOW(), NOW(), ${page})
+            INSERT INTO site_visits (visitor_id, user_id, is_guest, has_progress, first_seen, last_seen, last_page)
+            VALUES (${visitorId}, NULL, TRUE, ${hasProgress}, NOW(), NOW(), ${page})
             ON CONFLICT (visitor_id) DO UPDATE SET
               user_id = NULL,
               is_guest = TRUE,
+              has_progress = site_visits.has_progress OR ${hasProgress},
               last_seen = NOW(),
               last_page = ${page}
           `;
@@ -171,6 +174,8 @@ export async function GET(request) {
         SELECT
           COUNT(*) FILTER (WHERE is_guest = TRUE)::int AS total_guests,
           COUNT(*) FILTER (WHERE is_guest = TRUE AND last_seen >= CURRENT_DATE)::int AS guests_today,
+          COUNT(*) FILTER (WHERE is_guest = TRUE AND has_progress = TRUE)::int AS guests_with_progress,
+          COUNT(*) FILTER (WHERE is_guest = TRUE AND has_progress = TRUE AND last_seen >= CURRENT_DATE)::int AS guests_with_progress_today,
           COUNT(DISTINCT user_id) FILTER (WHERE is_guest = FALSE AND user_id IS NOT NULL AND last_seen >= CURRENT_DATE)::int AS logged_visits_today
         FROM site_visits
       `,
@@ -232,6 +237,8 @@ export async function GET(request) {
         activeToday: Math.max(userCounts[0]?.active_today || 0, guestCounts[0]?.logged_visits_today || 0),
         totalGuests: guestCounts[0]?.total_guests || 0,
         guestsToday: guestCounts[0]?.guests_today || 0,
+        guestsWithProgress: guestCounts[0]?.guests_with_progress || 0,
+        guestsWithProgressToday: guestCounts[0]?.guests_with_progress_today || 0,
         totalKids: kidsCount[0]?.c || 0,
         totalFamilyGroups: famCount[0]?.c || 0,
       },

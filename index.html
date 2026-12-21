@@ -4468,6 +4468,7 @@
       else if (d.infinite) state[id] = (state[id] || 0) + +t.dataset.n;
       else state[id] = Math.min((state[id] || 0) + +t.dataset.n, d.target);
       save(); renderDeeds(false);
+      if (!currentUser && typeof markGuestProgress === 'function') markGuestProgress();
       if (!was && prog(d) >= 1) { toast(d.infinite ? `✨ ما شاء الله! استمر في «${d.t}» بلا توقف` : `✨ ما شاء الله! أتممت «${d.t}» · +${ar(d.target ? Math.round(d.target * d.pts) : d.pts)} نقطة`); if (navigator.vibrate) navigator.vibrate(30); }
       const p = renderStats();
       if (lastP < .7 && p >= .7) toast('🔥 يومك اتحسب في السلسلة! كمّل كده');
@@ -4555,8 +4556,14 @@
         if (qr.ok) {
           const qd = await qr.json();
           qadaState = (qd && qd.qada) ? qd.qada : null;
+          if (typeof qd.pinCode === 'string') {
+            qadaPinCloud = qd.pinCode;
+            if (qd.pinCode) localStorage.setItem(qadaPinStorageKey(), qd.pinCode);
+            else localStorage.removeItem(qadaPinStorageKey());
+          }
           if (qadaState) localStorage.setItem('baqiyat-qada-u' + user.id, JSON.stringify(qadaState));
           if (typeof renderQada === 'function') renderQada();
+          if (typeof updateQadaLockUI === 'function') updateQadaLockUI();
         }
         if (cr.ok) {
           const cd = await cr.json();
@@ -4604,10 +4611,20 @@
     function updateFmtUI() {
       document.querySelectorAll('#fmtToggle button').forEach(b => b.classList.toggle('active', b.dataset.fmt === timeFmt));
     }
+    function saveUserPrefs(partial) {
+      if (!currentUser) return;
+      fetch('/api/auth/me', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({ prefs: partial })
+      }).catch(() => { });
+    }
     document.getElementById('fmtToggle').onclick = e => {
       const b = e.target.closest('[data-fmt]'); if (!b) return;
       timeFmt = b.dataset.fmt;
       localStorage.setItem('baqiyat-timefmt', timeFmt);
+      saveUserPrefs({ timeFmt });
       updateFmtUI();
       tickPrayer();
     };
@@ -4687,7 +4704,17 @@
     function adhanStorageKey() { return currentUser ? ('baqiyat-adhan-u' + currentUser.id) : null; }
     function syncAdhanPrefForUser() {
       if (!currentUser) { adhanEnabled = false; }
-      else { adhanEnabled = localStorage.getItem(adhanStorageKey()) !== '0'; }
+      else {
+        const p = currentUser.prefs || {};
+        if (typeof p.adhanEnabled === 'boolean') adhanEnabled = p.adhanEnabled;
+        else adhanEnabled = localStorage.getItem(adhanStorageKey()) !== '0';
+        if (p.timeFmt === '12' || p.timeFmt === '24') {
+          timeFmt = p.timeFmt;
+          localStorage.setItem('baqiyat-timefmt', timeFmt);
+          if (typeof updateFmtUI === 'function') updateFmtUI();
+          if (typeof tickPrayer === 'function') tickPrayer();
+        }
+      }
       if (typeof updateAdhanUI === 'function') updateAdhanUI();
     }
 
@@ -4721,6 +4748,7 @@
       if (!currentUser) { toast('🔒 سجّل دخولك لتفعيل الأذان التلقائي'); return; }
       adhanEnabled = !adhanEnabled;
       localStorage.setItem(adhanStorageKey(), adhanEnabled ? '1' : '0');
+      saveUserPrefs({ adhanEnabled });
       updateAdhanUI();
       if (!adhanEnabled) stopAdhan();
       toast(adhanEnabled ? '🔔 تم تفعيل الأذان التلقائي' : '🔕 تم إيقاف الأذان التلقائي');
@@ -5268,11 +5296,27 @@
       }
     };
 
-    /* ---------- Qada Privacy Blur & 4-Digit PIN Lock (Custom Green Box Only) ---------- */
+    /* ---------- Qada Privacy Blur & 4-Digit PIN Lock (Synced with Neon DB) ---------- */
     let qadaUnlocked = false;
     let qadaPinMode = null; // null | 'set'
+    let qadaPinCloud = null;
     function qadaPinStorageKey() { return 'baqiyat-qada-pin-' + (currentUser ? currentUser.id : 'guest'); }
-    function getQadaPin() { return localStorage.getItem(qadaPinStorageKey()) || ''; }
+    function getQadaPin() {
+      if (qadaPinCloud !== null) return qadaPinCloud;
+      return localStorage.getItem(qadaPinStorageKey()) || '';
+    }
+    function saveQadaPinToCloud(pinVal) {
+      qadaPinCloud = pinVal;
+      if (pinVal) localStorage.setItem(qadaPinStorageKey(), pinVal);
+      else localStorage.removeItem(qadaPinStorageKey());
+      if (!currentUser) return;
+      fetch('/api/qada', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({ pinOnly: true, pinCode: pinVal })
+      }).catch(() => { });
+    }
     function updateQadaLockUI() {
       const pin = getQadaPin();
       const body = document.getElementById('qadaBlurBody');
@@ -5339,11 +5383,11 @@
       const err = document.getElementById('qadaLockErr');
       if (val.length !== 4) { err.textContent = 'اكتب ٤ أرقام بالضبط'; return; }
       if (qadaPinMode === 'set') {
-        localStorage.setItem(qadaPinStorageKey(), val);
+        saveQadaPinToCloud(val);
         qadaPinMode = null;
         qadaUnlocked = false;
         updateQadaLockUI();
-        toast('🔒 تم حفظ الرمز السري وإخفاء القسم بالبلور');
+        toast('🔒 تم حفظ الرمز السري في حسابك وإخفاء القسم بالبلور');
       } else if (val === pin) {
         qadaUnlocked = true;
         updateQadaLockUI();
@@ -5361,11 +5405,11 @@
     document.getElementById('qadaPinAltBtn').onclick = () => {
       if (qadaPinMode === 'set') {
         if (getQadaPin()) {
-          localStorage.removeItem(qadaPinStorageKey());
+          saveQadaPinToCloud('');
           qadaPinMode = null;
           qadaUnlocked = true;
           updateQadaLockUI();
-          toast('🔓 تم إلغاء القفل السري');
+          toast('🔓 تم إلغاء القفل السري من حسابك');
         } else {
           qadaPinMode = null;
           updateQadaLockUI();
@@ -5661,6 +5705,7 @@
       const b = e.target.closest('[data-sfmt]'); if (!b) return;
       timeFmt = b.dataset.sfmt;
       localStorage.setItem('baqiyat-timefmt', timeFmt);
+      saveUserPrefs({ timeFmt });
       updateFmtUI(); tickPrayer(); renderSettingsView();
     };
     document.getElementById('setAdhanToggle').onclick = () => { adhanToggleBtn.click(); renderSettingsView(); };
@@ -5737,10 +5782,25 @@
     };
 
     /* ---------- Lightweight Anonymous Analytics Ping ---------- */
-    (function startPing() {
+    let guestProgressSent = false;
+    function getVisitorId() {
       let vid = localStorage.getItem('baqiyat-vid');
       if (!vid) { vid = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('baqiyat-vid', vid); }
-      const send = (force) => { if (force || !document.hidden) fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ping', visitorId: vid, page: '/' }) }).catch(() => { }); };
+      return vid;
+    }
+    function markGuestProgress() {
+      if (guestProgressSent) return;
+      guestProgressSent = true;
+      fetch('/api/admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({ action: 'ping', visitorId: getVisitorId(), page: '/', hasProgress: true })
+      }).catch(() => { });
+    }
+    (function startPing() {
+      const vid = getVisitorId();
+      const send = (force) => { if (force || !document.hidden) fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ping', visitorId: vid, page: '/', hasProgress: guestProgressSent }) }).catch(() => { }); };
       send(true);
       setInterval(() => send(false), 120000);
     })();

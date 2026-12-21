@@ -115,6 +115,9 @@ export async function ensureSchema() {
         )
       `;
       await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS last_seen_at TIMESTAMPTZ DEFAULT NOW()`;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS prefs JSONB NOT NULL DEFAULT '{}'::jsonb`;
+      await sql`ALTER TABLE qada_prayers ADD COLUMN IF NOT EXISTS pin_code TEXT NOT NULL DEFAULT ''`;
+      await sql`ALTER TABLE site_visits ADD COLUMN IF NOT EXISTS has_progress BOOLEAN NOT NULL DEFAULT FALSE`;
       await sql`
         CREATE TABLE IF NOT EXISTS site_visits (
           visitor_id TEXT PRIMARY KEY,
@@ -206,7 +209,7 @@ export async function getSessionUser(request) {
   await ensureSchema();
   const sql = getSql();
   const rows = await sql`
-    SELECT u.id, u.name, u.email, u.created_at
+    SELECT u.id, u.name, u.email, u.created_at, COALESCE(u.prefs, '{}'::jsonb) AS prefs
     FROM sessions s
     JOIN users u ON u.id = s.user_id
     WHERE s.token = ${token} AND s.expires_at > NOW()

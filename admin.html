@@ -363,7 +363,7 @@
       document.getElementById('kUsersSub').textContent = `جدد اليوم: ${ar(s.newToday)} · آخر ٧ أيام: ${ar(s.new7d)}`;
       document.getElementById('kActiveToday').textContent = ar(s.activeToday);
       document.getElementById('kGuests').textContent = ar(s.totalGuests);
-      document.getElementById('kGuestsSub').textContent = `زوار اليوم بدون تسجيل: ${ar(s.guestsToday)}`;
+      document.getElementById('kGuestsSub').textContent = `اليوم: ${ar(s.guestsToday)} · أنجزوا أعمالاً: ${ar(s.guestsWithProgress)} (اليوم: ${ar(s.guestsWithProgressToday)})`;
       document.getElementById('kKids').textContent = ar(s.totalKids);
       document.getElementById('kFamSub').textContent = `مجموعات العائلة: ${ar(s.totalFamilyGroups)}`;
       document.getElementById('lastUpdated').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG');
