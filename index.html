@@ -3369,7 +3369,7 @@
       if (viewId === 'sec-family') loadFamilyData();
       if (viewId === 'sec-settings') renderSettingsView();
       if (typeof updateQadaLockUI === 'function') {
-        if (viewId !== 'sec-qada') qadaUnlocked = false;
+        if (viewId !== 'sec-qada') { qadaUnlocked = false; qadaPinMode = null; }
         updateQadaLockUI();
       }
     }
@@ -5023,8 +5023,9 @@
       }
     };
 
-    /* ---------- Qada Privacy Blur & 4-Digit PIN Lock ---------- */
+    /* ---------- Qada Privacy Blur & 4-Digit PIN Lock (Custom Green Box Only) ---------- */
     let qadaUnlocked = false;
+    let qadaPinMode = null; // null | 'set'
     function qadaPinStorageKey() { return 'baqiyat-qada-pin-' + (currentUser ? currentUser.id : 'guest'); }
     function getQadaPin() { return localStorage.getItem(qadaPinStorageKey()) || ''; }
     function updateQadaLockUI() {
@@ -5035,42 +5036,69 @@
       const cfgBtn = document.getElementById('qadaPinCfgBtn');
       const inp = document.getElementById('qadaPinInput');
       const err = document.getElementById('qadaLockErr');
+      const altBtn = document.getElementById('qadaPinAltBtn');
       if (!body || !ov) return;
+
+      // Mode 1: User clicked "قفل برمز سري" or "تغيير الرمز" -> show green box to set PIN
+      if (qadaPinMode === 'set') {
+        body.classList.add('locked');
+        ov.classList.remove('hidden');
+        lockBtn.style.display = 'none';
+        cfgBtn.style.display = 'none';
+        err.textContent = '';
+        inp.value = '';
+        document.getElementById('qadaLockTitle').textContent = pin ? '🔑 تغيير الرمز السري' : '🔒 إنشاء رمز سري للقضاء';
+        document.getElementById('qadaLockDesc').textContent = 'اكتب ٤ أرقام كرمز سري لإخفاء صلواتك الفائتة بالبلور عن أي شخص بجانبك';
+        document.getElementById('qadaPinSubmit').textContent = 'حفظ الرمز السري 🔒';
+        altBtn.style.display = 'inline-block';
+        altBtn.textContent = pin ? 'إزالة القفل نهائياً أو إلغاء' : 'إلغاء';
+        setTimeout(() => inp.focus(), 50);
+        return;
+      }
+
+      // Mode 2: No PIN set yet -> show section normally, with "قفل برمز سري" button in header
+      if (!pin) {
+        body.classList.remove('locked');
+        ov.classList.add('hidden');
+        lockBtn.style.display = 'none';
+        cfgBtn.style.display = 'inline-flex';
+        cfgBtn.textContent = '🔒 قفل برمز سري';
+        return;
+      }
+
+      // Mode 3: PIN is set and currently unlocked -> show section + "إخفاء" & "تغيير الرمز"
       if (qadaUnlocked) {
         body.classList.remove('locked');
         ov.classList.add('hidden');
         lockBtn.style.display = 'inline-flex';
         cfgBtn.style.display = 'inline-flex';
+        cfgBtn.textContent = '🔑 تغيير الرمز';
         return;
       }
+
+      // Mode 4: PIN is set and locked -> blur content & require 4-digit PIN (no bypass!)
       body.classList.add('locked');
       ov.classList.remove('hidden');
       lockBtn.style.display = 'none';
       cfgBtn.style.display = 'none';
       err.textContent = '';
       inp.value = '';
-      if (!pin) {
-        document.getElementById('qadaLockTitle').textContent = '🔒 قفل خصوصية القضاء';
-        document.getElementById('qadaLockDesc').textContent = 'ضع رمزاً سرياً من ٤ أرقام عشان محدش يشوف عدد صلواتك الفائتة (القسم يظل ببلور لحد ما تكتب الرمز)';
-        document.getElementById('qadaPinSubmit').textContent = 'حفظ الرمز وفتح القسم 🔓';
-        document.getElementById('qadaPinAltBtn').textContent = '👁️ عرض مؤقت بدون رمز الآن';
-      } else {
-        document.getElementById('qadaLockTitle').textContent = '🔒 قسم القضاء محمي بالبلور';
-        document.getElementById('qadaLockDesc').textContent = 'اكتب رمزك السري (٤ أرقام) لإزالة البلور وعرض صلواتك الفائتة';
-        document.getElementById('qadaPinSubmit').textContent = 'إزالة البلور 🔓';
-        document.getElementById('qadaPinAltBtn').textContent = 'نسيت الرمز؟ إعادة تعيين';
-      }
+      document.getElementById('qadaLockTitle').textContent = '🔒 قسم القضاء محمي بالبلور';
+      document.getElementById('qadaLockDesc').textContent = 'اكتب رمزك السري (٤ أرقام) لإزالة البلور وعرض صلواتك الفائتة';
+      document.getElementById('qadaPinSubmit').textContent = 'إزالة البلور 🔓';
+      altBtn.style.display = 'none';
     }
     function tryQadaPinSubmit() {
       const pin = getQadaPin();
       const val = document.getElementById('qadaPinInput').value.replace(/\D/g, '');
       const err = document.getElementById('qadaLockErr');
       if (val.length !== 4) { err.textContent = 'اكتب ٤ أرقام بالضبط'; return; }
-      if (!pin) {
+      if (qadaPinMode === 'set') {
         localStorage.setItem(qadaPinStorageKey(), val);
-        qadaUnlocked = true;
+        qadaPinMode = null;
+        qadaUnlocked = false;
         updateQadaLockUI();
-        toast('🔒 تم حفظ رمز الخصوصية — القسم هيتقفل ببلور تلقائياً');
+        toast('🔒 تم حفظ الرمز السري وإخفاء القسم بالبلور');
       } else if (val === pin) {
         qadaUnlocked = true;
         updateQadaLockUI();
@@ -5083,31 +5111,31 @@
     document.getElementById('qadaPinInput').oninput = e => {
       e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
       document.getElementById('qadaLockErr').textContent = '';
-      if (getQadaPin() && e.target.value.length === 4) tryQadaPinSubmit();
+      if (qadaPinMode !== 'set' && getQadaPin() && e.target.value.length === 4) tryQadaPinSubmit();
     };
     document.getElementById('qadaPinAltBtn').onclick = () => {
-      if (!getQadaPin()) {
-        qadaUnlocked = true;
-        updateQadaLockUI();
-        toast('👁️ تم الفتح مؤقتاً — يمكنك وضع رمز سري من زر «🔑 الرمز»');
-      } else if (confirm('هل تريد مسح الرمز السري القديم ووضع رمز جديد؟')) {
-        localStorage.removeItem(qadaPinStorageKey());
-        qadaUnlocked = false;
-        updateQadaLockUI();
+      if (qadaPinMode === 'set') {
+        if (getQadaPin()) {
+          localStorage.removeItem(qadaPinStorageKey());
+          qadaPinMode = null;
+          qadaUnlocked = true;
+          updateQadaLockUI();
+          toast('🔓 تم إلغاء القفل السري');
+        } else {
+          qadaPinMode = null;
+          updateQadaLockUI();
+        }
       }
     };
     document.getElementById('qadaLockNowBtn').onclick = () => {
       qadaUnlocked = false;
+      qadaPinMode = null;
       updateQadaLockUI();
       toast('🔒 تم إخفاء قسم القضاء بالبلور');
     };
     document.getElementById('qadaPinCfgBtn').onclick = () => {
-      const np = prompt('اكتب الرمز السري الجديد (٤ أرقام):');
-      if (np === null) return;
-      const clean = np.replace(/\D/g, '');
-      if (clean.length !== 4) { toast('لازم الرمز يكون ٤ أرقام بالضبط'); return; }
-      localStorage.setItem(qadaPinStorageKey(), clean);
-      toast('🔑 تم تحديث الرمز السري بنجاح');
+      qadaPinMode = 'set';
+      updateQadaLockUI();
     };
     updateQadaLockUI();
     /* ---------- Verified Stories & Lessons (Full Authentic Narratives) ---------- */
