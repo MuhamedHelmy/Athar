@@ -1910,6 +1910,168 @@
       grid-template-columns: 1fr 1fr;
       gap: 12px
     }
+    .pwd-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, .2);
+      border: 1px solid var(--line2);
+    }
+    .pwd-box summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      user-select: none;
+    }
+    .pwd-box summary::-webkit-details-marker { display: none }
+    .pwd-box[open] summary { margin-bottom: 12px }
+    .pwd-err { font-size: 12px; color: #f87171; min-height: 16px }
+    @media (max-width:600px) { .cd-row { grid-template-columns: 1fr; gap: 10px } }
+
+    /* ---------- Animated Electronic Misbaha (Tasbih) ---------- */
+    .tasbih-shell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 6px 4px 10px;
+    }
+    .tasbih-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(155deg, rgba(16, 46, 36, .75), rgba(8, 25, 20, .88));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 14px;
+    }
+    .t-nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .05);
+      color: var(--gold);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .t-nav-btn:hover { background: rgba(232, 199, 122, .15); border-color: var(--gold) }
+    .t-dhikr-box { flex: 1; text-align: center; min-width: 0 }
+    .t-dhikr-box h4 {
+      font-family: "Amiri", "IBM Plex Sans Arabic", serif;
+      font-size: 24px;
+      line-height: 1.55;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .t-dhikr-box p { font-size: 13px; color: #d6dfd9; line-height: 1.7 }
+    .t-dhikr-box small { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted) }
+    .bead-track {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .bead-track::before {
+      content: '';
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 50%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(232, 199, 122, .45), transparent);
+      z-index: 0;
+    }
+    .t-bead {
+      position: relative;
+      z-index: 1;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #f6e2ae, #b8913f 55%, #5c4514);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .55), inset 0 1px 2px rgba(255, 255, 255, .6);
+      transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+    }
+    .t-bead.big {
+      width: 34px;
+      height: 34px;
+      background: radial-gradient(circle at 32% 30%, #6ef2c4, #1d8f68 58%, #0a3a2a);
+      box-shadow: 0 0 18px rgba(52, 199, 150, .45), inset 0 1px 3px rgba(255, 255, 255, .65);
+    }
+    .bead-track.shift .t-bead { animation: beadSlide .24s ease }
+    @keyframes beadSlide {
+      0% { transform: translateX(0) scale(1) }
+      45% { transform: translateX(-14px) scale(1.12) }
+      100% { transform: translateX(0) scale(1) }
+    }
+    .tasbih-btn-wrap { position: relative; width: 196px; height: 196px; display: grid; place-items: center }
+    .tasbih-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none }
+    .tasbih-ring circle { fill: none; stroke-width: 7 }
+    .tasbih-ring .bg { stroke: rgba(255, 255, 255, .08) }
+    .tasbih-ring .fg { stroke: var(--emerald); stroke-linecap: round; transition: stroke-dashoffset .25s ease }
+    .tasbih-tap {
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      border: 2px solid rgba(232, 199, 122, .45);
+      background: radial-gradient(circle at 35% 28%, #164b3a, #0a251d 70%, #061510);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .55), inset 0 2px 12px rgba(52, 199, 150, .18);
+      transition: transform .1s ease, box-shadow .15s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tasbih-tap:active {
+      transform: scale(.94);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .6), 0 0 26px rgba(52, 199, 150, .4);
+    }
+    .tasbih-tap b { font-size: 44px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums }
+    .tasbih-tap span { font-size: 12px; color: var(--emerald); font-weight: 700 }
+    .tasbih-tap small { font-size: 11px; color: var(--muted) }
+    .tasbih-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100% }
+    .t-chip {
+      padding: 6px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--line2);
+      background: rgba(255, 255, 255, .04);
+      color: var(--muted);
+      font: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .t-chip.active {
+      background: rgba(232, 199, 122, .16);
+      border-color: rgba(232, 199, 122, .5);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    @media (max-width:600px) {
+      .t-dhikr-box h4 { font-size: 20px }
+      .tasbih-btn-wrap { width: 178px; height: 178px }
+      .tasbih-tap { width: 148px; height: 148px }
+      .tasbih-tap b { font-size: 38px }
+    }
 
     .modal-del {
       border: 1px solid rgba(255, 138, 122, .35);
@@ -3168,6 +3330,57 @@
             <div class="advice-list" id="knowledgeList"></div>
           </section>
 
+          <!-- Electronic Animated Misbaha (Public + Synced per Day in Neon) -->
+          <section class="card view-pane hidden" id="sec-tasbih">
+            <div class="card-h">
+              <div>
+                <h3>📿 المسبحة والأذكار</h3>
+                <span style="font-size:12px;color:var(--muted)">سبّح واذكر الله براحتك — يتصفّر مع اليوم الجديد ويُحفظ تقدمك طوال اليوم</span>
+              </div>
+              <span class="tag gold" id="tasbihTotalBadge">مجموع اليوم: ٠</span>
+            </div>
+            <div class="tasbih-shell">
+              <div class="tasbih-top">
+                <button type="button" class="t-nav-btn" id="tPrevBtn" aria-label="الذكر السابق" title="الذكر السابق">▶</button>
+                <div class="t-dhikr-box">
+                  <h4 id="tDhikrTitle">—</h4>
+                  <p id="tDhikrDesc">—</p>
+                  <small id="tDhikrSrc">—</small>
+                </div>
+                <button type="button" class="t-nav-btn" id="tNextBtn" aria-label="الذكر التالي" title="الذكر التالي">◀</button>
+              </div>
+
+              <div class="bead-track" id="beadTrack" aria-hidden="true">
+                <span class="t-bead"></span>
+                <span class="t-bead"></span>
+                <span class="t-bead"></span>
+                <span class="t-bead big"></span>
+                <span class="t-bead"></span>
+                <span class="t-bead"></span>
+                <span class="t-bead"></span>
+              </div>
+
+              <div class="tasbih-btn-wrap">
+                <svg class="tasbih-ring" viewBox="0 0 180 180">
+                  <circle class="bg" cx="90" cy="90" r="82" />
+                  <circle class="fg" id="tRingFg" cx="90" cy="90" r="82" />
+                </svg>
+                <button type="button" class="tasbih-tap" id="tasbihTapBtn">
+                  <b id="tCountNum">٠</b>
+                  <span>اضغط للتسبيح 📿</span>
+                  <small id="tTargetTxt">الهدف: ٣٣</small>
+                </button>
+              </div>
+
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center">
+                <button type="button" class="shuffle-btn" id="tResetBtn">↺ تصفير هذا الذكر</button>
+                <span style="font-size:12px;color:var(--muted)" id="tRoundHint"></span>
+              </div>
+
+              <div class="tasbih-chips" id="tasbihChips"></div>
+            </div>
+          </section>
+
           <!-- Family & Friends -->
           <section class="card view-pane hidden" id="sec-family">
             <div class="card-h">
@@ -3505,6 +3718,7 @@
       ['sec-knowledge', '🧠 زوّد معلوماتك'],
     ];
     const tabs = [
+      ['beads', 'المسبحة والأذكار', '', false, null, 'sec-tasbih'],
       ['book', 'المصحف الشريف', '', false, 'quran.html'],
       ['kids', 'ركن الأطفال', 'جديد', false, 'kids.html'],
       ['trophy', 'الترقيات والأوسمة', '', false, null, 'sec-levels'],
@@ -3543,7 +3757,7 @@
       ['sec-repent',   '🤲', 'المحاسبة'],
       ['sec-guidance', '📖', 'تذكرة'],
       ['sec-stories',  '📜', 'قصص وعِظة'],
-      ['sec-seasons',  '🌙', 'المواسم'],
+      ['sec-tasbih',   '📿', 'المسبحة'],
       ['sec-knowledge','🧠', 'معلوماتك'],
     ];
     document.getElementById('mSubTabs').innerHTML = MOBILE_SUBS.map(([id, ic, label], idx) =>
@@ -3622,8 +3836,9 @@
       { type: 'آية اليوم', text: '﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾', src: 'سورة البقرة · ١٥٢' },
       { type: 'حكمة اليوم', text: 'العبرة ليست بكثرة البدايات، بل بالعودة الصادقة كلما فترت الهمّة.', src: 'حكمة' },
     ];
+    const localISODate = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const daySeed = (() => {
-      const s = new Date().toISOString().slice(0, 10);
+      const s = localISODate();
       let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h;
     })();
     /* ---------- Hijri & Weekday Context (Umm al-Qura Verified) ---------- */
@@ -3949,7 +4164,7 @@
 
     let DEEDS = buildTodayDeeds();
 
-    const TODAY = new Date().toISOString().slice(0, 10);
+    const TODAY = localISODate();
     const KEY = 'baqiyat-guest-' + TODAY;
     let syncTimer = null;
     let completedDates = new Set();
@@ -4487,7 +4702,7 @@
       const d = new Date();
       for (let k = 1; k <= 60; k++) {
         const dt = new Date(d); dt.setDate(d.getDate() - k);
-        const iso = dt.toISOString().slice(0, 10);
+        const iso = localISODate(dt);
         if (completedDates.has(iso)) s++; else break;
       }
       return s;
@@ -4593,7 +4808,7 @@
       let html = '';
       for (let i = 0; i < 7; i++) {
         const d = new Date(sat); d.setDate(sat.getDate() + i);
-        const iso = d.toISOString().slice(0, 10);
+        const iso = localISODate(d);
         const isToday = iso === TODAY;
         const ok = isToday ? p >= .7 : completedDates.has(iso);
         html += `<div class="day ${ok ? 'ok' : ''} ${isToday && !ok ? 'today' : ''}"><div class="c">${ok ? svg('check', '') : (isToday ? ar(Math.round(p * 100)) + '٪' : '')}</div>${isToday ? 'اليوم' : order[i][1]}</div>`;
@@ -4734,6 +4949,7 @@
         renderSins();
         renderAdvices();
         if (typeof renderKnowledge === 'function') renderKnowledge();
+        if (typeof renderTasbih === 'function') renderTasbih();
         lastP = renderStats();
       } catch { }
     })();
@@ -4947,6 +5163,7 @@
 
     function tickPrayer() {
       const n = new Date(), mins = n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60;
+      if (localISODate(n) !== TODAY) { flushDeedsNow(); location.reload(); return; }
       document.getElementById('liveClock').textContent = '🕒 ' + fmtHM(n.getHours(), n.getMinutes(), n.getSeconds());
       // Auto-trigger Adhan ONLY after live timings load and at exact prayer minute (excluding Sunrise)
       const nowHM = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
@@ -6004,6 +6221,80 @@
       renderKnowledge();
     };
     renderKnowledge();
+
+    /* ---------- Electronic Animated Misbaha (12 Verified Adhkar + Neon Daily Sync) ---------- */
+    const TASBIH_LIST = [
+      { id: 't_subhan_azim', short: 'سبحان الله وبحمده، سبحان الله العظيم', text: 'سبحان الله وبحمده، سبحان الله العظيم', desc: '«كلمتانِ خفيفتانِ على اللسانِ، ثقيلتانِ في الميزانِ، حبيبتانِ إلى الرحمنِ»', src: 'متفق عليه (البخاري ومسلم)', target: 33 },
+      { id: 't_subhan_hamd', short: 'سبحان الله وبحمده', text: 'سبحان الله وبحمده', desc: '«مَن قالها في يومٍ مائةَ مرةٍ حُطَّت خطاياه وإن كانت مثلَ زبدِ البحر»', src: 'متفق عليه (البخاري ومسلم)', target: 100 },
+      { id: 't_tahlil_100', short: 'لا إله إلا الله وحده لا شريك له', text: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير', desc: '«مَن قالها مائة مرة في يوم كانت له عدل عشر رقاب وكُتبت له مائة حسنة ومُحيت عنه مائة سيئة»', src: 'متفق عليه (البخاري ومسلم)', target: 100 },
+      { id: 't_istighfar', short: 'أستغفر الله العظيم', text: 'أستغفر الله العظيم وأتوب إليه', desc: '«واللهِ إني لأستغفرُ اللهَ وأتوبُ إليه في اليومِ أكثرَ من سبعينَ مرةً»', src: 'صحيح البخاري', target: 100 },
+      { id: 't_salat_nabi', short: 'الصلاة على النبي ﷺ', text: 'اللهم صلِّ وسلم على نبينا محمد', desc: '«مَن صلَّى عليَّ واحدةً صلَّى اللهُ عليه عشراً»', src: 'صحيح مسلم', target: 100 },
+      { id: 't_hawqala', short: 'لا حول ولا قوة إلا بالله', text: 'لا حول ولا قوة إلا بالله', desc: '«كنزٌ من كنوزِ الجنةِ»', src: 'متفق عليه (البخاري ومسلم)', target: 33 },
+      { id: 't_subhan', short: 'سبحان الله', text: 'سبحان الله', desc: 'من الباقيات الصالحات وأحب الكلام إلى الله عز وجل', src: 'صحيح مسلم', target: 33 },
+      { id: 't_hamd', short: 'الحمد لله', text: 'الحمد لله', desc: '«والحمدُ للهِ تملأُ الميزانَ»', src: 'صحيح مسلم', target: 33 },
+      { id: 't_akbar', short: 'الله أكبر', text: 'الله أكبر', desc: '«أحبُّ الكلامِ إلى اللهِ أربع: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر»', src: 'صحيح مسلم', target: 33 },
+      { id: 't_la_ilaha', short: 'لا إله إلا الله', text: 'لا إله إلا الله', desc: '«أفضلُ الذِّكرِ لا إلهَ إلا اللهُ»', src: 'سنن الترمذي (حسّنه الألباني)', target: 100 },
+      { id: 't_sayyid', short: 'سيد الاستغفار', text: 'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت', desc: '«مَن قالها من النهار موقناً بها فمات من يومه قبل أن يمسي فهو من أهل الجنة»', src: 'صحيح البخاري', target: 3 },
+      { id: 't_hayy', short: 'يا حي يا قيوم', text: 'يا حيُّ يا قيومُ برحمتك أستغيث', desc: 'كان النبي ﷺ إذا كربه أمرٌ قال: «يا حي يا قيوم برحمتك أستغيث»', src: 'سنن الترمذي (حسّنه الألباني)', target: 33 },
+    ];
+    let tasbihIdx = 0;
+    function getTasbihMap() {
+      if (!state._tasbih || typeof state._tasbih !== 'object') state._tasbih = {};
+      return state._tasbih;
+    }
+    function renderTasbih() {
+      const item = TASBIH_LIST[tasbihIdx];
+      const map = getTasbihMap();
+      const cnt = Number(map[item.id] || 0);
+      const totalAll = Object.values(map).reduce((a, v) => a + Number(v || 0), 0);
+      document.getElementById('tasbihTotalBadge').textContent = `مجموع اليوم: ${ar(totalAll)}`;
+      document.getElementById('tDhikrTitle').textContent = item.text;
+      document.getElementById('tDhikrDesc').textContent = item.desc;
+      document.getElementById('tDhikrSrc').textContent = '📌 ' + item.src;
+      document.getElementById('tCountNum').textContent = ar(cnt);
+      document.getElementById('tTargetTxt').textContent = cnt >= item.target ? `✓ أتممت ${ar(item.target)} · استمر ∞` : `الهدف: ${ar(item.target)}`;
+      document.getElementById('tRoundHint').textContent = cnt >= item.target ? `✨ ما شاء الله! عدّيت الهدف بـ ${ar(cnt - item.target)}` : `باقي ${ar(item.target - cnt)} لإتمام الورد`;
+
+      const C = 2 * Math.PI * 82;
+      const pct = Math.min(1, cnt / item.target);
+      const ring = document.getElementById('tRingFg');
+      ring.style.strokeDasharray = C;
+      ring.style.strokeDashoffset = C * (1 - pct);
+
+      document.getElementById('tasbihChips').innerHTML = TASBIH_LIST.map((x, i) => {
+        const c = Number(map[x.id] || 0);
+        return `<button type="button" class="t-chip ${i === tasbihIdx ? 'active' : ''}" data-tidx="${i}">${x.short}${c > 0 ? ` (${ar(c)})` : ''}</button>`;
+      }).join('');
+    }
+    document.getElementById('tasbihTapBtn').onclick = () => {
+      const item = TASBIH_LIST[tasbihIdx];
+      const map = getTasbihMap();
+      map[item.id] = Number(map[item.id] || 0) + 1;
+      const track = document.getElementById('beadTrack');
+      track.classList.remove('shift');
+      void track.offsetWidth;
+      track.classList.add('shift');
+      if (navigator.vibrate) navigator.vibrate(15);
+      if (map[item.id] === item.target) toast(`✨ ما شاء الله! أتممت ${ar(item.target)} من «${item.short}»`);
+      save();
+      renderTasbih();
+    };
+    document.getElementById('tNextBtn').onclick = () => { tasbihIdx = (tasbihIdx + 1) % TASBIH_LIST.length; renderTasbih(); };
+    document.getElementById('tPrevBtn').onclick = () => { tasbihIdx = (tasbihIdx - 1 + TASBIH_LIST.length) % TASBIH_LIST.length; renderTasbih(); };
+    document.getElementById('tResetBtn').onclick = () => {
+      const item = TASBIH_LIST[tasbihIdx];
+      const map = getTasbihMap();
+      map[item.id] = 0;
+      save();
+      renderTasbih();
+      toast('↺ تم تصفير عدّاد هذا الذكر');
+    };
+    document.getElementById('tasbihChips').onclick = e => {
+      const b = e.target.closest('[data-tidx]'); if (!b) return;
+      tasbihIdx = Number(b.dataset.tidx);
+      renderTasbih();
+    };
+    renderTasbih();
 
     renderQada();
 
