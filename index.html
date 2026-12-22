@@ -6007,6 +6007,7 @@
         document.querySelectorAll('.view-pane').forEach(sec => sec.classList.toggle('hidden', sec.id !== viewId));
       }
       document.querySelectorAll('[data-view]').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewId));
+      if (viewId === 'sec-wird' && typeof renderWird === 'function') renderWird();
       if (viewId === 'sec-family') loadFamilyData();
       if (viewId === 'sec-settings') renderSettingsView();
       if (typeof updateQadaLockUI === 'function') {
@@ -7409,6 +7410,7 @@
         renderAdvices();
         if (typeof renderKnowledge === 'function') renderKnowledge();
         if (typeof renderTasbih === 'function') renderTasbih();
+        if (typeof renderWird === 'function') renderWird();
         lastP = renderStats();
       } catch { }
     })();
