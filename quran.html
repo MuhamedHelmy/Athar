@@ -301,7 +301,7 @@
 
     /* Mushaf Sheet */
     .mushaf-wrap {
-      max-width: 820px;
+      max-width: 720px;
       margin: 0 auto
     }
 
@@ -379,6 +379,35 @@
       text-align: justify;
       text-align-last: center;
       word-spacing: 2px;
+    }
+
+    /* Exact 15-line Madinah Mushaf Layout */
+    .mushaf-lines {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .m-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      white-space: nowrap;
+      font-family: "Amiri Quran", "Amiri", serif;
+      font-size: var(--m-font);
+      line-height: var(--m-lh, 2.08);
+      width: 100%;
+      overflow: visible;
+    }
+
+    .m-line.centered {
+      justify-content: center;
+      gap: 0.35em;
+    }
+
+    .m-word {
+      display: inline-block;
+      white-space: nowrap;
     }
 
     .v-num {
@@ -734,10 +763,11 @@
       #mBody {
         flex: 1;
         min-height: 0;
-        overflow: hidden;
+        overflow-y: auto;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: safe center;
+        -webkit-overflow-scrolling: touch;
       }
 
       .surah-hdr {
@@ -755,6 +785,10 @@
       .ayahs {
         line-height: 1.78;
         word-spacing: 1px;
+      }
+
+      .m-line {
+        line-height: var(--m-lh, 1.85);
       }
 
       .m-foot {
@@ -1088,8 +1122,8 @@
     }
     applyStyle();
     document.getElementById('themeBtn').onclick = () => { isNight = !isNight; localStorage.setItem('baqiyat-qtheme', isNight ? 'night' : 'paper'); applyStyle(); };
-    document.getElementById('fontUp').onclick = () => { fontSize = Math.min(38, fontSize + 2); localStorage.setItem('baqiyat-qfont', fontSize); applyStyle(); };
-    document.getElementById('fontDown').onclick = () => { fontSize = Math.max(17, fontSize - 2); localStorage.setItem('baqiyat-qfont', fontSize); applyStyle(); };
+    document.getElementById('fontUp').onclick = () => { fontSize = Math.min(34, fontSize + 2); localStorage.setItem('baqiyat-qfont', fontSize); applyStyle(); fitMushafPage(); };
+    document.getElementById('fontDown').onclick = () => { fontSize = Math.max(17, fontSize - 2); localStorage.setItem('baqiyat-qfont', fontSize); applyStyle(); fitMushafPage(); };
 
     function updateBookmarkUI() {
       const showGo = bookmarkPage > 0 && bookmarkPage !== curPage;
@@ -1098,7 +1132,28 @@
       document.getElementById('bmSave').textContent = bookmarkPage === curPage ? '🔖 علامتك هنا ✓' : '🔖 حفظ العلامة';
     }
 
-    const BASMALAH_RE = /^بِسْمِ\s+ٱللَّهِ\s+ٱلرَّحْمَٰنِ\s+ٱلرَّحِيمِ\s*/u;
+    const BASMALAH_RE = /^\uFEFF?\s*ب[\u064B-\u0670]*س[\u064B-\u0670]*م[\u064B-\u0670]*\s+[اٱ][\u064B-\u0670]*ل[\u064B-\u0670]*ل[\u064B-\u0670]*ه[\u064B-\u0670]*\s+[اٱ][\u064B-\u0670]*ل[\u064B-\u0670]*ر[\u064B-\u0670]*ح[\u064B-\u0670]*م[\u064B-\u0670]*ن[\u064B-\u0670]*\s+[اٱ][\u064B-\u0670]*ل[\u064B-\u0670]*ر[\u064B-\u0670]*ح[\u064B-\u0670]*ي[\u064B-\u0670]*م[\u064B-\u0670]*\s*/u;
+
+    async function fetchMushafPageData(p) {
+      if (pageCache.has(p)) return pageCache.get(p);
+      try {
+        const r = await fetch(`https://api.quran.com/api/v4/verses/by_page/${p}?words=true&word_fields=text_uthmani,line_number&per_page=50`);
+        if (r.ok) {
+          const j = await r.json();
+          if (j?.verses?.length) {
+            const payload = { mode: 'lines', verses: j.verses };
+            pageCache.set(p, payload);
+            return payload;
+          }
+        }
+      } catch { }
+      const r2 = await fetch(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`);
+      if (!r2.ok) throw new Error('fetch');
+      const j2 = await r2.json();
+      const payload2 = { mode: 'flow', data: j2.data };
+      pageCache.set(p, payload2);
+      return payload2;
+    }
 
     async function loadPage(p) {
       p = Math.max(1, Math.min(604, Number(p) || 1));
@@ -1122,52 +1177,107 @@
       if (!pageCache.has(p)) body.innerHTML = '<div class="m-loading">جاري تحميل الصفحة…</div>';
 
       try {
-        let data = pageCache.get(p);
-        if (!data) {
-          const r = await fetch(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`);
-          if (!r.ok) throw new Error('fetch');
-          const j = await r.json();
-          data = j.data;
-          pageCache.set(p, data);
-        }
-        const ayahs = data.ayahs || [];
-        if (!ayahs.length) throw new Error('empty');
-        const first = ayahs[0];
-        document.getElementById('mSurah').textContent = first.surah?.name || '';
-        document.getElementById('mJuz').textContent = `الجزء ${ar(first.juz)}`;
-        const mqt = document.getElementById('mQTitle');
-        if (mqt) mqt.textContent = `${first.surah?.name || 'المصحف'} · ص ${ar(p)}`;
+        const res = await fetchMushafPageData(p);
 
-        let html = '';
-        let lastSurah = null;
-        let inPara = false;
-        for (const a of ayahs) {
-          const sNum = a.surah.number;
-          if (sNum !== lastSurah && a.numberInSurah === 1) {
-            if (inPara) { html += '</div>'; inPara = false; }
-            html += `<div class="surah-hdr">${a.surah.name}</div>`;
-            if (sNum !== 1 && sNum !== 9) {
-              html += `<div class="basmalah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+        if (res.mode === 'lines') {
+          const verses = res.verses;
+          const [firstSNum] = verses[0].verse_key.split(':').map(Number);
+          const firstSurahName = `سورة ${SURAHS[firstSNum - 1]?.[0] || ''}`;
+          const juzNum = verses[0].juz_number || (jIdx + 1);
+          document.getElementById('mSurah').textContent = firstSurahName;
+          document.getElementById('mJuz').textContent = `الجزء ${ar(juzNum)}`;
+          const mqt = document.getElementById('mQTitle');
+          if (mqt) mqt.textContent = `${firstSurahName} · ص ${ar(p)}`;
+
+          // Group words into exact Madinah Mushaf 15 lines
+          const linesMap = new Map();
+          const surahLastLine = new Map();
+          for (const v of verses) {
+            const [sNum, aNum] = v.verse_key.split(':').map(Number);
+            for (const w of (v.words || [])) {
+              const ln = w.line_number;
+              if (!linesMap.has(ln)) linesMap.set(ln, []);
+              linesMap.get(ln).push({
+                sNum, aNum,
+                pos: w.position,
+                type: w.char_type_name,
+                txt: w.text_uthmani
+              });
+              surahLastLine.set(sNum, Math.max(surahLastLine.get(sNum) || 0, ln));
             }
           }
-          if (!inPara) { html += '<div class="ayahs">'; inPara = true; }
-          let txt = a.text;
-          if (a.numberInSurah === 1 && sNum !== 1 && sNum !== 9) {
-            txt = txt.replace(BASMALAH_RE, '').trim();
+
+          const sortedLines = [...linesMap.keys()].sort((a, b) => a - b);
+          const shownSurahs = new Set();
+          let html = '<div class="mushaf-lines">';
+          for (const ln of sortedLines) {
+            const tokens = linesMap.get(ln);
+            const firstTok = tokens[0];
+            if (firstTok && firstTok.aNum === 1 && firstTok.pos === 1 && !shownSurahs.has(firstTok.sNum)) {
+              shownSurahs.add(firstTok.sNum);
+              const sName = `سورة ${SURAHS[firstTok.sNum - 1]?.[0] || ''}`;
+              html += `<div class="surah-hdr">${sName}</div>`;
+              if (firstTok.sNum !== 1 && firstTok.sNum !== 9) {
+                html += `<div class="basmalah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
+              }
+            }
+            // Pair each ayah-end marker with its preceding word so justify space-between stays natural
+            const groups = [];
+            for (const tok of tokens) {
+              if (tok.type === 'end') {
+                const badge = `<span class="v-num">﴿${tok.txt}﴾</span>`;
+                if (groups.length) groups[groups.length - 1] += ` ${badge}`;
+                else groups.push(badge);
+              } else {
+                groups.push(tok.txt);
+              }
+            }
+            const lastTok = tokens[tokens.length - 1];
+            const isShortCentered = p <= 2 || (groups.length <= 4 && lastTok && surahLastLine.get(lastTok.sNum) === ln);
+            html += `<div class="m-line${isShortCentered ? ' centered' : ''}">${groups.map(g => `<span class="m-word">${g}</span>`).join('')}</div>`;
           }
-          html += `${txt}<span class="v-num">﴿${ar(a.numberInSurah)}﴾</span> `;
-          lastSurah = sNum;
-        }
-        if (inPara) html += '</div>';
-        body.className = '';
-        body.innerHTML = html;
-        if (window.innerWidth <= 900) {
-          fitMobileMushafPage();
+          html += '</div>';
+          body.className = '';
+          body.innerHTML = html;
+          fitMushafPage();
+        } else {
+          const ayahs = res.data?.ayahs || [];
+          if (!ayahs.length) throw new Error('empty');
+          const first = ayahs[0];
+          document.getElementById('mSurah').textContent = first.surah?.name || '';
+          document.getElementById('mJuz').textContent = `الجزء ${ar(first.juz)}`;
+          const mqt = document.getElementById('mQTitle');
+          if (mqt) mqt.textContent = `${first.surah?.name || 'المصحف'} · ص ${ar(p)}`;
+
+          let html = '';
+          let lastSurah = null;
+          let inPara = false;
+          for (const a of ayahs) {
+            const sNum = a.surah.number;
+            if (sNum !== lastSurah && a.numberInSurah === 1) {
+              if (inPara) { html += '</div>'; inPara = false; }
+              html += `<div class="surah-hdr">${a.surah.name}</div>`;
+              if (sNum !== 1 && sNum !== 9) {
+                html += `<div class="basmalah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`;
+              }
+            }
+            if (!inPara) { html += '<div class="ayahs">'; inPara = true; }
+            let txt = a.text;
+            if (a.numberInSurah === 1 && sNum !== 1 && sNum !== 9) {
+              txt = txt.replace(BASMALAH_RE, '').trim();
+            }
+            html += `${txt}<span class="v-num">﴿${ar(a.numberInSurah)}﴾</span> `;
+            lastSurah = sNum;
+          }
+          if (inPara) html += '</div>';
+          body.className = '';
+          body.innerHTML = html;
+          fitMushafPage();
         }
 
         // Prefetch next page for instant turning
         if (p < 604 && !pageCache.has(p + 1)) {
-          fetch(`https://api.alquran.cloud/v1/page/${p + 1}/quran-uthmani`).then(r => r.ok ? r.json() : null).then(j => { if (j?.data) pageCache.set(p + 1, j.data); }).catch(() => { });
+          fetchMushafPageData(p + 1).catch(() => { });
         }
       } catch {
         body.className = 'm-loading';
@@ -1197,22 +1307,41 @@
       if (e.key === 'ArrowRight') loadPage(curPage - 1);
     });
 
-    /* Mobile Auto-Fit Font Size (Zero-Scroll Full-Screen Mushaf) */
-    function fitMobileMushafPage() {
-      if (window.innerWidth > 900) return;
+    /* Auto-Fit Exact 15-Line Madinah Mushaf (Desktop + Mobile, Zero Line-Wrap, Zero Clipping) */
+    function fitMushafPage() {
       const bodyEl = document.getElementById('mBody');
       if (!bodyEl) return;
-      let sz = 22;
+      const isMob = window.innerWidth <= 900;
+      const lines = [...bodyEl.querySelectorAll('.m-line')];
+      let sz = isMob ? 23 : fontSize;
+      let lh = isMob ? 1.88 : 2.08;
       document.documentElement.style.setProperty('--m-font', sz + 'px');
-      // Shrink cleanly in 0.5px steps until the entire page fits inside the screen without scrolling
-      while (sz > 12 && bodyEl.scrollHeight > bodyEl.clientHeight + 2) {
+      document.documentElement.style.setProperty('--m-lh', String(lh));
+
+      const hasHorizontalOverflow = () => lines.some(l => l.scrollWidth > l.clientWidth + 1);
+      // 1. Fit every Mushaf line horizontally so exact 15-line breaks NEVER wrap or clip
+      while (sz > (isMob ? 10.5 : 14) && hasHorizontalOverflow()) {
         sz -= 0.5;
         document.documentElement.style.setProperty('--m-font', sz + 'px');
       }
+
+      // 2. On mobile, also fit vertically so the full 15-line page appears with zero scroll
+      if (isMob) {
+        while (sz > 10.5 && bodyEl.scrollHeight > bodyEl.clientHeight + 2) {
+          sz -= 0.5;
+          document.documentElement.style.setProperty('--m-font', sz + 'px');
+        }
+        while (lh > 1.48 && bodyEl.scrollHeight > bodyEl.clientHeight + 2) {
+          lh = Number((lh - 0.04).toFixed(2));
+          document.documentElement.style.setProperty('--m-lh', String(lh));
+        }
+        bodyEl.scrollTop = 0;
+      }
     }
-    window.addEventListener('resize', () => {
-      if (window.innerWidth <= 900) fitMobileMushafPage();
-    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => fitMushafPage());
+    }
+    window.addEventListener('resize', () => fitMushafPage());
 
     /* Touch swipe + Tap Left (Next Page) / Tap Right (Prev Page) on Mobile */
     let sx = 0, sy = 0, st = 0;
