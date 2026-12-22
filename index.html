@@ -5853,6 +5853,7 @@
 
   <script>
     let currentUser = null;
+    let wirdInitialized = false;
     try {
       const urlRef = new URLSearchParams(location.search).get('ref');
       if (urlRef && urlRef.trim().length >= 4) localStorage.setItem('athar-ref', urlRef.trim().toUpperCase().slice(0, 16));
@@ -7065,7 +7066,7 @@
         .map(d => ({ d, meta: getTimePriority(d) }))
         .sort((a, b) => b.meta.score - a.meta.score);
 
-      const pendingWird = (typeof getWirdItems === 'function' && typeof getWirdCounts === 'function')
+      const pendingWird = (wirdInitialized && typeof getWirdItems === 'function' && typeof getWirdCounts === 'function')
         ? getWirdItems().filter(it => Number(getWirdCounts()[it.id] || 0) < it.target)
         : [];
       const totalRem = remaining.length + pendingWird.length;
@@ -9713,6 +9714,7 @@
       return 'baqiyat-wird-prof-' + (currentUser ? ('u' + currentUser.id) : 'g');
     }
     let wirdProfile = { level: 0, pairIdx: 0, lastCompletedDate: '', pendingAdvance: null, custom: [] };
+    wirdInitialized = true;
     try {
       const savedProf = JSON.parse(localStorage.getItem(wirdStorageKey()) || 'null');
       if (savedProf && typeof savedProf === 'object') wirdProfile = { ...wirdProfile, ...savedProf };
