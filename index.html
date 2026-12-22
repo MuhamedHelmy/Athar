@@ -4525,25 +4525,38 @@
       }
 
       .filters-box {
-        padding: 7px 8px;
-        border-radius: 13px
+        background: transparent;
+        border: 0;
+        padding: 2px 0 6px;
+        margin-bottom: 2px
       }
 
       .filters-lbl {
         font-size: 11px;
-        margin-bottom: 5px
+        color: var(--muted);
+        font-weight: 600;
+        margin-bottom: 6px
       }
 
       .filters {
         flex-wrap: wrap;
-        gap: 5px;
+        gap: 6px;
         padding-bottom: 0
       }
 
       .f {
-        padding: 5px 10px;
+        padding: 5px 11px;
         font-size: 11.5px;
-        white-space: nowrap
+        white-space: nowrap;
+        background: rgba(255, 255, 255, .04);
+        border-color: rgba(255, 255, 255, .1)
+      }
+
+      .f.active {
+        color: #052017;
+        background: linear-gradient(135deg, #34c796, #5fe3b6);
+        border-color: transparent;
+        box-shadow: 0 3px 10px -3px rgba(52, 199, 150, .55)
       }
 
       .deeds {
@@ -4662,70 +4675,103 @@
       }
 
       .m-subtabs {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
+        display: block !important;
         position: sticky;
         top: 6px;
         z-index: 25;
-        background: rgba(8, 24, 19, .96);
+        background: rgba(8, 26, 20, .97);
         backdrop-filter: blur(14px);
-        padding: 8px;
-        border-radius: 16px;
-        border: 1px solid rgba(232, 199, 122, .32);
-        box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .85);
+        padding: 8px 10px;
+        border-radius: 15px;
+        border: 1px solid rgba(232, 199, 122, .38);
+        box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .9);
         overflow: visible;
       }
 
-      .m-subtabs-head {
-        grid-column: 1 / -1;
+      .m-subtabs-bar {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        padding: 2px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 4px 4px;
-        border-bottom: 1px solid rgba(255, 255, 255, .07);
-        margin-bottom: 1px;
-        font-size: 11px;
+        gap: 8px;
+        cursor: pointer;
       }
 
-      .m-subtabs-head b {
-        color: var(--gold);
-        font-weight: 700
+      .m-subtabs-cur {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #fff;
+        text-align: right;
       }
 
-      .m-subtabs-head span {
+      .m-subtabs-cur small {
+        font-size: 10.5px;
+        font-weight: 600;
         color: var(--muted);
-        font-size: 10.5px
       }
 
-      .m-subtabs button {
-        padding: 7px 4px;
-        font-size: 11px;
+      .m-subtabs-toggle {
+        background: linear-gradient(135deg, var(--gold), #f3dca3);
+        color: #06130f;
+        font-size: 11.5px;
+        font-weight: 800;
+        padding: 5px 11px;
+        border-radius: 99px;
+        white-space: nowrap;
+      }
+
+      .m-subtabs-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        margin-top: 9px;
+        padding-top: 9px;
+        border-top: 1px solid rgba(255, 255, 255, .08);
+      }
+
+      .m-subtabs:not(.open) .m-subtabs-grid {
+        display: none
+      }
+
+      .m-subtabs-grid button {
+        padding: 9px 8px;
+        font-size: 12px;
         font-weight: 700;
         border-radius: 11px;
-        background: rgba(255, 255, 255, .055);
-        border: 1px solid rgba(255, 255, 255, .12);
+        background: rgba(255, 255, 255, .05);
+        border: 1px solid rgba(255, 255, 255, .1);
         color: #dce6e0;
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
         align-items: center;
-        justify-content: center;
-        gap: 3px;
+        justify-content: flex-start;
+        gap: 7px;
         line-height: 1.2;
-        white-space: normal;
-        text-align: center;
-        transition: transform .12s ease, background .15s ease, border-color .15s ease;
+        white-space: nowrap;
+        text-align: right;
+        transition: transform .12s ease, background .15s ease;
       }
 
-      .m-subtabs button:active {
-        transform: scale(.95)
+      .m-subtabs-grid button:active {
+        transform: scale(.96)
       }
 
-      .m-subtabs button.active {
+      .m-subtabs-grid button.active {
+        color: #06130f;
+        background: linear-gradient(135deg, var(--gold), #f3dca3);
+        border-color: transparent;
         box-shadow: 0 4px 14px -4px rgba(232, 199, 122, .55);
       }
 
-      .m-subtabs button .mi {
+      .m-subtabs-grid button .mi {
         font-size: 16px;
         line-height: 1
       }
@@ -5818,9 +5864,35 @@
       ['sec-knowledge', '🧠', 'معلوماتك'],
     ];
     document.getElementById('mSubTabs').innerHTML =
-      `<div class="m-subtabs-head"><b>🧭 أقسام يومي</b><span>اضغط لاختيار القسم ▾</span></div>`
-      + MOBILE_SUBS.map(([id, ic, label], idx) =>
-        `<button type="button" class="${idx === 0 ? 'active' : ''}" data-view="${id}"><span class="mi">${ic}</span><span>${label}</span></button>`).join('');
+      `<button type="button" class="m-subtabs-bar" id="mSubToggleBtn">
+        <span class="m-subtabs-cur"><span id="mSubCurIc">✨</span><span><b id="mSubCurLbl">أعمال اليوم</b><small style="display:block">القسم المفتوح الآن</small></span></span>
+        <span class="m-subtabs-toggle" id="mSubToggleLbl">📂 الأقسام (${ar(MOBILE_SUBS.length)}) ▾</span>
+      </button>
+      <div class="m-subtabs-grid" id="mSubGrid">
+        ${MOBILE_SUBS.map(([id, ic, label], idx) =>
+          `<button type="button" class="${idx === 0 ? 'active' : ''}" data-view="${id}"><span class="mi">${ic}</span><span>${label}</span></button>`).join('')}
+      </div>`;
+    function updateMobileSubHeader(viewId) {
+      const m = MOBILE_SUBS.find(([id]) => id === viewId);
+      const box = document.getElementById('mSubTabs');
+      if (m) {
+        const icEl = document.getElementById('mSubCurIc');
+        const lbEl = document.getElementById('mSubCurLbl');
+        if (icEl) icEl.textContent = m[1];
+        if (lbEl) lbEl.textContent = m[2];
+      }
+      if (box) {
+        box.classList.remove('open');
+        const tl = document.getElementById('mSubToggleLbl');
+        if (tl) tl.textContent = `📂 الأقسام (${ar(MOBILE_SUBS.length)}) ▾`;
+      }
+    }
+    document.getElementById('mSubToggleBtn').onclick = () => {
+      const box = document.getElementById('mSubTabs');
+      const isOpen = box.classList.toggle('open');
+      const tl = document.getElementById('mSubToggleLbl');
+      if (tl) tl.textContent = isOpen ? '✕ إغلاق القائمة' : `📂 الأقسام (${ar(MOBILE_SUBS.length)}) ▾`;
+    };
 
     const AUTH_ONLY_VIEWS = {
       'sec-qada': { ic: '🕌', title: 'قضاء الصلوات الفائتة', desc: 'احسب صلواتك الفائتة واقضِها بالتدريج مع حفظ آمن ورمز سري خاص بحسابك فقط.' },
@@ -5877,7 +5949,8 @@
       const btn = e.target.closest('[data-view]'); if (btn) switchView(btn.dataset.view);
     };
     document.getElementById('mSubTabs').onclick = e => {
-      const btn = e.target.closest('[data-view]'); if (btn) switchView(btn.dataset.view);
+      const btn = e.target.closest('[data-view]');
+      if (btn) { switchView(btn.dataset.view); updateMobileSubHeader(btn.dataset.view); }
     };
 
     /* ---------- Daily Wisdom (36 Verified General + Morning/Evening/Last-Third/Occasions) ---------- */
@@ -8724,6 +8797,9 @@
       { id: 'tahlil_10', title: 'التهليل والتوحيد', count: 10, text: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.', virtue: 'عشر مرات صباحاً ومساءً (أو مائة مرة في اليوم) — صحيح البخاري ومسلم وأحمد' },
       { id: 'salat_10', title: 'الصلاة على النبي ﷺ', count: 10, text: 'اللهم صلِّ وسلم على نبينا محمد.', virtue: 'من صلّى عليّ حين يصبح عشراً وحين يمسي عشراً أدركته شفاعتي يوم القيامة — رواه الطبراني وحسّنه الألباني' },
       { id: 'subhan_100', title: 'سبحان الله وبحمده', count: 100, text: 'سبحان الله وبحمده.', virtue: 'لم يأتِ أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثل ما قال أو زاد عليه — صحيح مسلم' },
+      { id: 'tasbih_100', title: 'سبحان الله (١٠٠ مرة)', count: 100, text: 'سبحان الله.', virtue: 'من قال سبحان الله مائة مرة قبل طلوع الشمس وقبل غروبها كان أفضل من مائة بَدَنة — رواه النسائي وحسّنه الألباني' },
+      { id: 'tahmid_100', title: 'الحمد لله (١٠٠ مرة)', count: 100, text: 'الحمد لله.', virtue: 'من قال الحمد لله مائة مرة قبل طلوع الشمس وقبل غروبها كان أفضل من مائة فرس يُحمل عليها في سبيل الله — رواه النسائي وحسّنه الألباني' },
+      { id: 'takbir_100', title: 'الله أكبر (١٠٠ مرة)', count: 100, text: 'الله أكبر.', virtue: 'من قال الله أكبر مائة مرة قبل طلوع الشمس وقبل غروبها كان أفضل من عتق مائة رقبة — رواه النسائي وحسّنه الألباني' },
     ];
     const AZKAR_SETS = {
       sabah: [
@@ -8736,8 +8812,7 @@
         ...AZKAR_COMMON_MID.slice(0, 11),
         { id: 's_adad_3', title: 'سبحان الله وبحمده عدد خلقه', count: 3, text: 'سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.', virtue: 'ثلاث مرات في الصباح — صحيح مسلم' },
         { id: 's_ilm', title: 'سؤال العلم النافع والرزق الطيب', count: 1, text: 'اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.', virtue: 'يُقال بعد صلاة الفجر وفي الصباح — رواه ابن ماجه وصححه الألباني' },
-        AZKAR_COMMON_MID[11],
-        AZKAR_COMMON_MID[12],
+        ...AZKAR_COMMON_MID.slice(11),
         { id: 's_istighfar_100', title: 'الاستغفار والتوبة في اليوم', count: 100, text: 'أستغفر الله وأتوب إليه.', virtue: 'مائة مرة في اليوم — «والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة» (صحيح البخاري ومسلم)' },
       ],
       masaa: [
@@ -8749,8 +8824,7 @@
         { id: 'm_ushhid', title: 'الشهادة بالتوحيد في المساء', count: 4, text: 'اللهم إني أمسيتُ أُشهدك، وأُشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك.', virtue: 'أربع مرات مساءً — رواه أبو داود وحسّنه ابن باز' },
         ...AZKAR_COMMON_MID.slice(0, 11),
         { id: 'm_kalimat', title: 'أعوذ بكلمات الله التامات', count: 3, text: 'أعوذ بكلمات الله التامات من شر ما خلق.', virtue: 'من قالها حين يمسي ثلاثاً لم تضره حُمَة (لدغة) تلك الليلة — صحيح مسلم' },
-        AZKAR_COMMON_MID[11],
-        AZKAR_COMMON_MID[12],
+        ...AZKAR_COMMON_MID.slice(11),
         { id: 'm_istighfar_3', title: 'الاستغفار في المساء', count: 3, text: 'أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.', virtue: 'من قالها غُفر له وإن كان فرَّ من الزحف — رواه أبو داود والترمذي وصححه الألباني' },
       ],
     };
@@ -9586,12 +9660,13 @@
       return state._wird;
     }
     function getWirdItems() {
-      const lvl = Math.max(0, Number(wirdProfile.level || 0));
-      const pIdx = Math.max(0, Number(wirdProfile.pairIdx || 0)) % WIRD_TASBIH_POOL.length;
-      const baseTarget = Math.min(3000, 1000 + lvl * 200); // يبدأ ١٠٠٠ ويزيد +٢٠٠ بسقف واقعي ٣٠٠٠
+      const isLogged = !!currentUser;
+      const lvl = isLogged ? Math.max(0, Number(wirdProfile.level || 0)) : 0;
+      const pIdx = isLogged ? (Math.max(0, Number(wirdProfile.pairIdx || 0)) % WIRD_TASBIH_POOL.length) : 0;
+      const baseTarget = Math.min(3000, 200 + lvl * 200); // يبدأ ٢٠٠ ويزيد +٢٠٠ لكل مستوى مكتمل للمسجّلين فقط (سقف ٣٠٠٠)
       const isFri = WEEKDAY === 5;
       const salawatTarget = isFri
-        ? Math.min(10000, 3000 + lvl * 1000) // يوم الجمعة: يبدأ ٣٠٠٠ ويرتفع حتى ١٠٬٠٠٠
+        ? (isLogged ? Math.min(10000, 1000 + lvl * 1000) : 1000) // يوم الجمعة: يبدأ ١٠٠٠ ويرتفع حتى ١٠٬٠٠٠ للمسجّلين
         : baseTarget;
       const d1 = WIRD_TASBIH_POOL[pIdx];
       const d2 = WIRD_DHIKR2_POOL[pIdx];
@@ -9620,14 +9695,18 @@
       const coreDone = coreItems.filter(x => Number(counts[x.id] || 0) >= x.target).length;
       const allCoreDone = coreDone === coreItems.length;
 
-      document.getElementById('wirdLvlBadge').textContent = `المستوى ${ar((wirdProfile.level || 0) + 1)}${WEEKDAY === 5 ? ' · يوم الجمعة 🕌' : ''}`;
+      document.getElementById('wirdLvlBadge').textContent = currentUser
+        ? `المستوى ${ar((wirdProfile.level || 0) + 1)}${WEEKDAY === 5 ? ' · يوم الجمعة 🕌' : ''}`
+        : `وضع الزائر (٢٠٠ ثابت)${WEEKDAY === 5 ? ' · يوم الجمعة 🕌' : ''}`;
       document.getElementById('wirdDoneCount').textContent = `${ar(coreDone)} من ${ar(coreItems.length)}`;
       document.getElementById('wirdStatusTitle').textContent = allCoreDone
         ? '🏆 ما شاء الله! أتممت ورد اليوم بالكامل'
         : (WEEKDAY === 5 ? '🕌 جمعة مباركة — ورد الصلاة على النبي ﷺ مرفوع اليوم!' : 'ابدأ وردك اليوم بالعدّ الفعلي 🌿');
-      document.getElementById('wirdStatusDesc').textContent = allCoreDone
-        ? 'تم حفظ إنجازك اليوم — غداً بإذن الله يرتفع هدفك تدريجياً وتتجدد أذكار التسبيح والاستغفار ✨'
-        : 'لو أتممت العدّ بالكامل اليوم يرتفع هدفك غداً وتتجدد الأذكار — وإن لم يكتمل يتصفّر غداً ويبدأ معك بنفس الورد بدون تغيير.';
+      document.getElementById('wirdStatusDesc').textContent = !currentUser
+        ? 'تتصفح كزائر (الورد ثابت على ٢٠٠ يومياً) — سجّل دخولك مجاناً عشان يترقّى وردك تدريجياً كل ما تنجزه (+٢٠٠ كل مستوى) وتتجدد أذكارك ويُحفظ تقدمك 🌿'
+        : (allCoreDone
+          ? 'تم حفظ إنجازك اليوم — غداً بإذن الله يرتفع هدفك بـ +٢٠٠ وتتجدد أذكار التسبيح والاستغفار ✨'
+          : 'تبدأ بـ ٢٠٠ بسيطة للتشجيع — لو أتممت العدّ بالكامل اليوم يرتفع هدفك غداً (+٢٠٠ كل مستوى) وتتجدد الأذكار، وإن لم يكتمل يتصفّر غداً ويبدأ بنفس الورد.');
 
       listEl.innerHTML = items.map(it => {
         const cur = Math.min(it.target, Number(counts[it.id] || 0));
@@ -9691,14 +9770,19 @@
       const allCoreDone = coreItems.every(x => Number(counts[x.id] || 0) >= x.target);
       if (allCoreDone && wirdProfile.lastCompletedDate !== TODAY) {
         wirdProfile.lastCompletedDate = TODAY;
-        wirdProfile.pendingAdvance = {
-          forAfterDate: TODAY,
-          level: (wirdProfile.level || 0) + 1,
-          pairIdx: ((wirdProfile.pairIdx || 0) + 1) % WIRD_TASBIH_POOL.length,
-        };
-        saveWirdProfile();
-        confetti();
-        toast('🏆 ما شاء الله! أتممت ورد اليوم بالكامل — غداً يرتفع وردك تدريجياً وتتجدد أذكارك 🌿');
+        if (currentUser) {
+          wirdProfile.pendingAdvance = {
+            forAfterDate: TODAY,
+            level: (wirdProfile.level || 0) + 1,
+            pairIdx: ((wirdProfile.pairIdx || 0) + 1) % WIRD_TASBIH_POOL.length,
+          };
+          saveWirdProfile();
+          confetti();
+          toast('🏆 ما شاء الله! أتممت ورد اليوم — غداً يرتفع هدفك (+٢٠٠) وتتجدد أذكارك 🌿');
+        } else {
+          confetti();
+          toast('🏆 أحسنت! سجّل دخولك مجاناً عشان يترقّى وردك غداً لـ ٤٠٠ ويُحفظ تقدمك 🌿');
+        }
       } else if (prev < it.target && next >= it.target) {
         toast(`✨ أحسنت! أتممت «${it.title}»`);
       }
