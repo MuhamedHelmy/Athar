@@ -118,6 +118,7 @@ export async function ensureSchema() {
       await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS prefs JSONB NOT NULL DEFAULT '{}'::jsonb`;
       await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS referral_code TEXT`;
       await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS referred_by INTEGER REFERENCES users(id) ON DELETE SET NULL`;
+      await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS tracking_hidden BOOLEAN NOT NULL DEFAULT FALSE`;
       await sql`CREATE UNIQUE INDEX IF NOT EXISTS idx_users_ref_code ON users(referral_code) WHERE referral_code IS NOT NULL`;
       await sql`CREATE INDEX IF NOT EXISTS idx_users_ref_by ON users(referred_by) WHERE referred_by IS NOT NULL`;
       await sql`ALTER TABLE qada_prayers ADD COLUMN IF NOT EXISTS pin_code TEXT NOT NULL DEFAULT ''`;

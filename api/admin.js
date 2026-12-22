@@ -140,6 +140,19 @@ export async function POST(request) {
       return json({ ok: true });
     }
 
+    if (body.action === 'delete_user_tracking') {
+      const cookies = parseCookies(request);
+      const session = verifyToken(cookies[ADMIN_COOKIE]);
+      if (!session) return json({ error: 'غير مصرّح' }, 401);
+      const userId = Number(body.userId || 0);
+      if (!Number.isInteger(userId) || userId <= 0) return json({ error: 'معرّف غير صالح' }, 400);
+      await ensureSchema();
+      const sql = getSql();
+      await sql`DELETE FROM site_visits WHERE user_id = ${userId}`;
+      await sql`UPDATE users SET tracking_hidden = TRUE, last_seen_at = NULL WHERE id = ${userId}`;
+      return json({ ok: true });
+    }
+
     if (body.action === 'delete_feedback') {
       const cookies = parseCookies(request);
       const session = verifyToken(cookies[ADMIN_COOKIE]);
@@ -265,6 +278,7 @@ export async function GET(request) {
             CASE WHEN EXISTS (SELECT 1 FROM push_subscriptions ps WHERE ps.user_id = u.id AND ps.enabled = TRUE) THEN 'push' END
           ], NULL) AS used_sections
         FROM users u
+        WHERE COALESCE(u.tracking_hidden, FALSE) = FALSE
         ORDER BY last_active DESC
         LIMIT 50
       `,

@@ -407,6 +407,7 @@
                 <th>الأقسام المستخدمة</th>
                 <th>عدد الأطفال</th>
                 <th>تقدم الأطفال</th>
+                <th>إجراء</th>
               </tr>
             </thead>
             <tbody id="usersTbody"></tbody>
@@ -433,6 +434,17 @@
       </section>
 
       <p class="note">🔒 الخصوصية محفوظة: هذه اللوحة تعرض أرقاماً وإحصائيات عامة فقط ولا تعرض أي ذنوب أو صلوات قضاء أو تفاصيل أعمال المستخدمين.</p>
+    </div>
+  </div>
+
+  <!-- User Sections Details Modal -->
+  <div class="modal-bg" id="userSecModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:440px;border-color:var(--line);text-align:right">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+        <b id="uSecTitle" style="color:var(--gold);font-size:16px">الأقسام المستخدمة</b>
+        <button type="button" class="btn-cancel" id="uSecClose" style="padding:5px 12px;font-size:12px">إغلاق</button>
+      </div>
+      <div id="uSecChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
     </div>
   </div>
 
@@ -538,6 +550,7 @@
         : '<span style="color:var(--muted);font-size:12.5px">لا يوجد تفاعل مسجل للزوار بعد</span>';
 
       const users = data.recentUsers || [];
+      window._usersList = users;
       document.getElementById('usersTbody').innerHTML = users.length
         ? users.map((u, idx) => {
             const uProg = u.has_user_progress
@@ -545,9 +558,10 @@
               : '<span style="color:var(--muted)">لا يوجد</span>';
             const secsList = Array.isArray(u.used_sections) ? [...u.used_sections] : [];
             const invCnt = Number(u.invited_count || 0);
-            const secsParts = secsList.map(s => `<span class="badge gold" style="margin-inline-end:4px;margin-bottom:2px">${SEC_LABEL[s] || esc(s)}</span>`);
-            if (invCnt > 0) secsParts.push(`<span class="badge" style="margin-inline-end:4px;margin-bottom:2px">🌱 دعا ${ar(invCnt)}</span>`);
-            const secs = secsParts.length ? secsParts.join('') : '<span style="color:var(--muted)">—</span>';
+            const totalBadges = secsList.length + (invCnt > 0 ? 1 : 0);
+            const secsBtn = totalBadges
+              ? `<button type="button" class="view-btn" data-view-usec="${u.id}">👁️ ${ar(totalBadges)} أقسام</button>`
+              : '<span style="color:var(--muted)">—</span>';
             const kCnt = Number(u.kids_count || 0);
             const kProg = kCnt === 0
               ? '<span style="color:var(--muted)">—</span>'
@@ -562,12 +576,13 @@
               <td><span class="badge">${timeAgo(u.last_active)}</span> <small style="color:var(--muted)">(${fmtDate(u.last_active)})</small></td>
               <td>${ar(u.active_days)} يوم</td>
               <td>${uProg}</td>
-              <td style="white-space:normal;min-width:170px">${secs}</td>
+              <td>${secsBtn}</td>
               <td><span class="badge gold">${ar(kCnt)}</span></td>
               <td>${kProg}</td>
+              <td><button type="button" class="del-btn" data-del-user="${u.id}" data-user-name="${esc(u.name)}">🗑️ مسح</button></td>
             </tr>`;
           }).join('')
-        : '<tr><td colspan="10" style="text-align:center;color:var(--muted)">لا يوجد مستخدمون مسجّلون بعد</td></tr>';
+        : '<tr><td colspan="11" style="text-align:center;color:var(--muted)">لا يوجد مستخدمون مسجّلون بعد</td></tr>';
 
       const fbs = data.feedbackList || [];
       window._fbList = fbs;
@@ -585,17 +600,51 @@
 
     let pendingDelId = null;
     let pendingDelDay = null;
+    let pendingDelUser = null;
     let viewingFb = null;
     const delModal = document.getElementById('delModal');
     const viewFbModal = document.getElementById('viewFbModal');
+    const userSecModal = document.getElementById('userSecModal');
     const fbLabelText = t => t === 'bug' ? '🛠️ إبلاغ عن مشكلة' : t === 'suggestion' ? '💡 اقتراح إضافة' : '💬 ملاحظة عامة';
-    function openConfirmDelete({ id = null, day = null, title, desc }) {
+    function openConfirmDelete({ id = null, day = null, userId = null, title, desc }) {
       pendingDelId = id;
       pendingDelDay = day;
+      pendingDelUser = userId;
       document.getElementById('delModalTitle').textContent = title;
       document.getElementById('delModalDesc').textContent = desc;
       delModal.classList.add('open');
     }
+    document.getElementById('uSecClose').onclick = () => userSecModal.classList.remove('open');
+    userSecModal.onclick = e => { if (e.target === userSecModal) userSecModal.classList.remove('open'); };
+    document.getElementById('usersTbody').onclick = e => {
+      const vb = e.target.closest('[data-view-usec]');
+      if (vb) {
+        const u = (window._usersList || []).find(x => Number(x.id) === Number(vb.dataset.viewUsec));
+        if (!u) return;
+        const SEC_LBL = {
+          deeds: '✨ أعمال اليوم', wird: '🌿 ورد اليوم', tasbih: '📿 المسبحة', azkar: '☀️ أذكار الصباح والمساء',
+          duas: '🤲 الأدعية', stories: '📜 قصص وعِظة', knowledge: '🧠 زوّد معلوماتك', guidance: '📖 تذكرة',
+          quran: '📖 المصحف الشريف', qada: '🕋 قضاء الفوائت', kids: '🧸 ركن الأطفال', family: '🤝 مجموعات العائلة', push: '🔔 إشعارات الأذكار'
+        };
+        document.getElementById('uSecTitle').textContent = `أقسام ${u.name}`;
+        const chips = (Array.isArray(u.used_sections) ? u.used_sections : [])
+          .map(s => `<span class="badge gold" style="padding:6px 11px;font-size:12.5px">${SEC_LBL[s] || esc(s)}</span>`);
+        if (Number(u.invited_count || 0) > 0) {
+          chips.push(`<span class="badge" style="padding:6px 11px;font-size:12.5px">🌱 دعا ${ar(u.invited_count)} مستخدم</span>`);
+        }
+        document.getElementById('uSecChips').innerHTML = chips.join('');
+        userSecModal.classList.add('open');
+        return;
+      }
+      const db = e.target.closest('[data-del-user]');
+      if (db) {
+        openConfirmDelete({
+          userId: Number(db.dataset.delUser),
+          title: `تأكيد مسح تتبّع «${db.dataset.userName || ''}»`,
+          desc: 'سيتم حذف سجل تتبّع وزيارات هذا المستخدم من قاعدة البيانات وإخفاؤه من القائمة (بدون حذف حسابه أو أعماله المحفوظة).'
+        });
+      }
+    };
     function openFbView(id) {
       const f = (window._fbList || []).find(x => Number(x.id) === Number(id));
       if (!f) return;
@@ -643,16 +692,18 @@
         desc: 'هل أنت متأكد أنك تريد حذف هذه الرسالة نهائياً من لوحة الإدارة وقاعدة البيانات؟'
       });
     };
-    document.getElementById('delCancelBtn').onclick = () => { pendingDelId = null; pendingDelDay = null; delModal.classList.remove('open'); };
-    delModal.onclick = e => { if (e.target === delModal) { pendingDelId = null; pendingDelDay = null; delModal.classList.remove('open'); } };
+    document.getElementById('delCancelBtn').onclick = () => { pendingDelId = null; pendingDelDay = null; pendingDelUser = null; delModal.classList.remove('open'); };
+    delModal.onclick = e => { if (e.target === delModal) { pendingDelId = null; pendingDelDay = null; pendingDelUser = null; delModal.classList.remove('open'); } };
     document.getElementById('delConfirmBtn').onclick = async () => {
-      if (!pendingDelId && !pendingDelDay) return;
+      if (!pendingDelId && !pendingDelDay && !pendingDelUser) return;
       const btn = document.getElementById('delConfirmBtn');
       btn.disabled = true; btn.textContent = 'جاري الحذف…';
       try {
-        const payload = pendingDelDay
-          ? { action: 'delete_day', day: pendingDelDay }
-          : { action: 'delete_feedback', id: pendingDelId };
+        const payload = pendingDelUser
+          ? { action: 'delete_user_tracking', userId: pendingDelUser }
+          : pendingDelDay
+            ? { action: 'delete_day', day: pendingDelDay }
+            : { action: 'delete_feedback', id: pendingDelId };
         const r = await fetch('/api/admin', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -661,6 +712,7 @@
         if (r.ok) {
           pendingDelId = null;
           pendingDelDay = null;
+          pendingDelUser = null;
           delModal.classList.remove('open');
           await loadDashboard();
         }
