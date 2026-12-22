@@ -7507,6 +7507,12 @@
         if (typeof renderWird === 'function') renderWird();
         lastP = renderStats();
       } catch { }
+      finally {
+        const h = (location.hash || '').replace(/^#/, '');
+        if (h && h.startsWith('sec-') && document.getElementById(h)) {
+          switchView(h);
+        }
+      }
     })();
 
     // PRAYERS declared at top of script to avoid TDZ before prayer init
