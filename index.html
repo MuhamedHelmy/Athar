@@ -4793,53 +4793,70 @@
       position: sticky;
       top: 6px;
       z-index: 25;
-      background: rgba(8, 26, 20, .97);
+      background: linear-gradient(135deg, rgba(14, 43, 33, .98), rgba(8, 25, 19, .98));
       backdrop-filter: blur(14px);
-      padding: 8px 10px;
-      border-radius: 15px;
-      border: 1px solid rgba(232, 199, 122, .38);
-      box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .9);
+      padding: 6px 8px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(232, 199, 122, .52);
+      box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .9), 0 0 0 3px rgba(232, 199, 122, .08);
       overflow: visible;
     }
 
-    .m-subtabs-bar {
+    .m-subtabs .m-subtabs-bar {
       width: 100%;
       border: 0;
       background: transparent;
       color: var(--text);
       font: inherit;
-      padding: 2px;
+      padding: 5px 4px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       cursor: pointer;
     }
 
     .m-subtabs-cur {
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 13.5px;
+      gap: 9px;
+      font-size: 14px;
       font-weight: 800;
       color: #fff;
       text-align: right;
     }
 
     .m-subtabs-cur small {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
-      color: var(--muted);
+      color: #e8c77a;
+      opacity: .9;
     }
 
     .m-subtabs-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: linear-gradient(135deg, var(--gold), #f3dca3);
       color: #06130f;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 99px;
+      padding: 7px 12px;
+      border-radius: 11px;
       white-space: nowrap;
+      box-shadow: 0 4px 12px -4px rgba(232, 199, 122, .5);
+    }
+
+    .m-dd-chv {
+      width: 15px;
+      height: 15px;
+      transition: transform .22s ease;
+      flex: none;
+    }
+
+    .m-subtabs.open .m-dd-chv {
+      transform: rotate(180deg);
     }
 
     .m-subtabs-grid {
@@ -5982,10 +5999,11 @@
       ['sec-tasbih', '📿', 'المسبحة'],
       ['sec-knowledge', '🧠', 'معلوماتك'],
     ];
+    const M_DD_CHEVRON = '<svg class="m-dd-chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
     document.getElementById('mSubTabs').innerHTML =
-      `<button type="button" class="m-subtabs-bar" id="mSubToggleBtn">
-        <span class="m-subtabs-cur"><span id="mSubCurIc">✨</span><span><b id="mSubCurLbl">أعمال اليوم</b><small style="display:block">القسم المفتوح الآن</small></span></span>
-        <span class="m-subtabs-toggle" id="mSubToggleLbl">📂 الأقسام (${ar(MOBILE_SUBS.length)}) ▾</span>
+      `<button type="button" class="m-subtabs-bar" id="mSubToggleBtn" aria-expanded="false">
+        <span class="m-subtabs-cur"><span id="mSubCurIc" style="font-size:18px">✨</span><span><b id="mSubCurLbl">أعمال اليوم</b><small style="display:block">اضغط لاختيار قسم آخر</small></span></span>
+        <span class="m-subtabs-toggle" id="mSubToggleLbl"><span>الأقسام (${ar(MOBILE_SUBS.length)})</span>${M_DD_CHEVRON}</span>
       </button>
       <div class="m-subtabs-grid" id="mSubGrid">
         ${MOBILE_SUBS.map(([id, ic, label], idx) =>
@@ -6002,15 +6020,19 @@
       }
       if (box) {
         box.classList.remove('open');
+        const btn = document.getElementById('mSubToggleBtn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
         const tl = document.getElementById('mSubToggleLbl');
-        if (tl) tl.textContent = `📂 الأقسام (${ar(MOBILE_SUBS.length)}) ▾`;
+        if (tl) tl.innerHTML = `<span>الأقسام (${ar(MOBILE_SUBS.length)})</span>${M_DD_CHEVRON}`;
       }
     }
     document.getElementById('mSubToggleBtn').onclick = () => {
       const box = document.getElementById('mSubTabs');
       const isOpen = box.classList.toggle('open');
+      const btn = document.getElementById('mSubToggleBtn');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       const tl = document.getElementById('mSubToggleLbl');
-      if (tl) tl.textContent = isOpen ? '✕ إغلاق القائمة' : `📂 الأقسام (${ar(MOBILE_SUBS.length)}) ▾`;
+      if (tl) tl.innerHTML = isOpen ? `<span>إغلاق القائمة</span>${M_DD_CHEVRON}` : `<span>الأقسام (${ar(MOBILE_SUBS.length)})</span>${M_DD_CHEVRON}`;
     };
 
     const AUTH_ONLY_VIEWS = {
