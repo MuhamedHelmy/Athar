@@ -19,6 +19,20 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
 
+  // Cache-first for static immutable media (adhan.mp3, icons) to save >99% bandwidth
+  if (url.pathname === '/adhan.mp3' || url.pathname.endsWith('.png')) {
+    e.respondWith(
+      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }))
+    );
+    return;
+  }
+
   // Network-first so updates always appear immediately, fallback to cache if offline
   e.respondWith(
     fetch(req)

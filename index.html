@@ -8125,7 +8125,7 @@
         }).then(r => { if (!r.ok) toast('⚠️ تعذّر حفظ القضاء — تأكد من الاتصال'); }).catch(() => { });
       };
       if (immediate) send();
-      else qadaSyncTimer = setTimeout(send, 150);
+      else qadaSyncTimer = setTimeout(send, 800);
     }
     function renderQada() {
       const setup = document.getElementById('qadaSetup');
@@ -9258,7 +9258,8 @@
     renderQada();
 
     /* ---------- Family & Settings Logic ---------- */
-    async function loadFamilyData() {
+    let lastFamilyLoadedAt = 0;
+    async function loadFamilyData(force = false) {
       const kidsEl = document.getElementById('famKidsList');
       const grpEl = document.getElementById('famGroupsList');
       const noteEl = document.getElementById('famLoginNote');
@@ -9271,6 +9272,8 @@
       }
       noteEl.classList.add('hidden');
       ctrlEl.classList.remove('hidden');
+      if (!force && lastFamilyLoadedAt && (Date.now() - lastFamilyLoadedAt < 60000)) return;
+      lastFamilyLoadedAt = Date.now();
       try {
         const [kr, fr] = await Promise.all([fetch('/api/kids'), fetch('/api/family')]);
         if (kr.ok) {
@@ -9349,7 +9352,7 @@
       if (!r.ok) { toast(d.error || 'حصل خطأ'); return; }
       inp.value = '';
       toast(`✨ تم إنشاء المجموعة! كود الدعوة: ${d.code}`);
-      loadFamilyData();
+      loadFamilyData(true);
     };
     document.getElementById('famJoinForm').onsubmit = async e => {
       e.preventDefault();
@@ -9360,7 +9363,7 @@
       if (!r.ok) { toast(d.error || 'كود غير صحيح'); return; }
       inp.value = '';
       toast(`🎉 انضممت إلى مجموعة «${d.name}»!`);
-      loadFamilyData();
+      loadFamilyData(true);
     };
     document.getElementById('famGroupsList').onclick = async e => {
       const cp = e.target.closest('[data-copy-code]');
@@ -9373,7 +9376,7 @@
       if (lv) {
         await fetch('/api/family', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'leave', code: lv.dataset.leaveCode }) }).catch(() => { });
         toast('تمت مغادرة المجموعة');
-        loadFamilyData();
+        loadFamilyData(true);
       }
     };
 
@@ -9572,6 +9575,7 @@
     /* ---------- Real Web Push Notifications (Opt-in for Logged-in Users) ---------- */
     let pushPublicKey = '';
     let pushEnabledState = false;
+    let pushSettingsLoaded = false;
     function urlBase64ToUint8Array(base64String) {
       const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
       const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -9600,14 +9604,16 @@
         if (sub) sub.textContent = 'مغلقة افتراضياً — فعّلها لتصلك تسبيحة أو حديث أو آية حسب الوقت الذي تختاره (على الآيفون: ثبّت التطبيق أولاً)';
       }
     }
-    async function loadPushSettings() {
+    async function loadPushSettings(force = false) {
       if (!currentUser) return;
+      if (!force && pushSettingsLoaded) { updatePushUI(); return; }
       try {
         const r = await fetch('/api/auth/me?pushKey=1');
         if (!r.ok) return;
         const d = await r.json();
         pushPublicKey = d.publicKey || '';
         pushEnabledState = !!d.enabled;
+        pushSettingsLoaded = true;
         const sel = document.getElementById('pushIntervalSel');
         if (sel && d.intervalHours) sel.value = String(d.intervalHours);
         updatePushUI();

@@ -167,6 +167,7 @@ export async function ensureSchema() {
         )
       `;
       await sql`CREATE INDEX IF NOT EXISTS idx_push_user ON push_subscriptions(user_id)`;
+      await sql`CREATE INDEX IF NOT EXISTS idx_push_due ON push_subscriptions(last_sent_at) WHERE enabled = TRUE`;
       await sql`CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id)`;
       await sql`CREATE INDEX IF NOT EXISTS idx_kids_user ON kids(user_id)`;
       await sql`CREATE INDEX IF NOT EXISTS idx_visits_seen ON site_visits(last_seen DESC)`;
