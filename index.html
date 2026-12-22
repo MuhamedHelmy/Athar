@@ -4221,32 +4221,33 @@
       }
 
       header.top {
-        margin-bottom: 10px;
-        gap: 6px;
-        row-gap: 8px;
+        margin-bottom: 8px;
+        gap: 5px;
         width: 100%;
         max-width: 100%;
         min-width: 0;
         justify-content: space-between;
-        flex-wrap: wrap
+        flex-wrap: nowrap
       }
 
       .m-brand {
-        gap: 7px;
+        gap: 6px;
         min-width: 0;
-        flex-shrink: 0
+        flex-shrink: 1
       }
 
       .m-brand .logo {
-        width: 32px;
-        height: 32px;
-        border-radius: 10px;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
         flex: none
       }
 
       .m-brand b {
-        font-size: 14px;
-        white-space: nowrap
+        font-size: 13.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
       }
 
       .col {
@@ -4346,15 +4347,13 @@
       }
 
       #installBtn {
-        padding: 5px 8px;
-        font-size: 10.5px;
-        white-space: nowrap
+        display: none !important
       }
 
       .hero {
         grid-template-columns: minmax(0, 1fr);
-        padding: 13px 12px;
-        gap: 8px;
+        padding: 11px 12px;
+        gap: 6px;
         border-radius: 18px;
         min-width: 0;
         max-width: 100%
@@ -4366,13 +4365,26 @@
 
       .hero .date,
       .dt-pill {
-        font-size: 10.5px;
-        padding: 3px 8px
+        font-size: 10px;
+        padding: 3px 7px;
+        white-space: nowrap
       }
 
       .datetime-bar {
         gap: 4px;
-        margin-bottom: 6px;
+        margin-bottom: 5px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .datetime-bar::-webkit-scrollbar {
+        display: none
+      }
+
+      .hero-stats {
+        display: none !important
+      }
         padding-inline-end: 74px
       }
 
@@ -4458,40 +4470,41 @@
 
       .mg-row {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .mg-row > :nth-child(2) {
+        display: none !important
       }
 
       .mg-card {
         background: linear-gradient(155deg, rgba(16, 46, 36, .9), rgba(8, 25, 20, .92));
         border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 10px 11px;
+        border-radius: 13px;
+        padding: 8px 12px;
         text-align: start;
         color: var(--text);
         cursor: pointer;
         display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .mg-card:active {
-        transform: scale(.985)
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
       }
 
       .mg-top {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        font-size: 11px;
+        gap: 6px;
+        font-size: 11.5px;
         color: var(--muted);
       }
 
       .mg-main {
         display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 4px;
+        align-items: center;
+        gap: 8px;
       }
 
       .mg-main b {
@@ -4561,13 +4574,7 @@
       }
 
       .mg-week {
-        display: grid;
-        grid-template-columns: repeat(7, 1fr);
-        gap: 4px;
-        background: rgba(8, 25, 20, .72);
-        border: 1px solid var(--line2);
-        border-radius: 13px;
-        padding: 7px 6px;
+        display: none !important;
       }
 
       .mg-week .day {
