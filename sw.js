@@ -49,7 +49,7 @@ self.addEventListener('fetch', (e) => {
 
 // Real Web Push Notifications (works even when app/mobile is closed)
 self.addEventListener('push', (e) => {
-  let data = { title: 'أثر · تذكير بالذكر 🌙', body: 'سبحان الله وبحمده، سبحان الله العظيم\n📌 كلمتان خفيفتان على اللسان ثقيلتان في الميزان', url: '/' };
+  let data = { title: 'سبحان الله وبحمده', body: 'سبحان الله العظيم', url: '/' };
   try {
     if (e.data) data = { ...data, ...e.data.json() };
   } catch {
@@ -57,8 +57,8 @@ self.addEventListener('push', (e) => {
   }
   const notifTag = 'athar-dhikr';
   e.waitUntil(
-    self.registration.showNotification(data.title || 'أثر · الباقيات الصالحات 🌙', {
-      body: data.body || 'اذكر الله يذكرك 🌿',
+    self.registration.showNotification(data.title || 'سبحان الله وبحمده', {
+      body: data.body || 'سبحان الله العظيم',
       icon: '/icon-192.png',
       badge: '/icon-192.png',
       dir: 'rtl',
@@ -69,7 +69,7 @@ self.addEventListener('push', (e) => {
       tag: notifTag,
       renotify: true,
       actions: [
-        { action: 'open', title: '📿 افتح التطبيق' },
+        { action: 'open', title: 'افتح التطبيق' },
         { action: 'done', title: '✓ تم الذكر' },
       ],
       data: { url: data.url || '/' },
