@@ -42,7 +42,7 @@ function getContextPushMessages() {
     const hParts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'numeric' }).formatToParts(now);
     hm = Number(hParts.find(p => p.type === 'month')?.value || 0);
     hd = Number(hParts.find(p => p.type === 'day')?.value || 0);
-  } catch {}
+  } catch { }
 
   // 1) Prayer & Time-of-Day reminders (each as its own focused notification)
   if (hour >= 2 && hour < 5) {
@@ -146,13 +146,14 @@ export async function GET(request) {
       `;
       let sent = 0, removed = 0;
       const msg = pickPushMessage();
-      const payload = JSON.stringify({ ...msg, url: '/', tag: 'athar-dhikr-' + Date.now() });
+      const payload = JSON.stringify({ ...msg, url: '/', tag: 'athar-dhikr' });
 
       for (const s of due) {
         try {
           await webpush.sendNotification(
             { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-            payload
+            payload,
+            { TTL: 1800 }
           );
           await sql`UPDATE push_subscriptions SET last_sent_at = NOW() WHERE id = ${s.id}`;
           sent++;
@@ -196,7 +197,7 @@ export async function GET(request) {
       await sql`
         UPDATE users SET last_seen_at = NOW()
         WHERE id = ${user.id} AND (last_seen_at IS NULL OR last_seen_at < NOW() - INTERVAL '60 seconds')
-      `.catch(() => {});
+      `.catch(() => { });
       return json({ user });
     }
 
@@ -316,7 +317,7 @@ export async function POST(request) {
             url: '/',
             tag: 'athar-welcome',
           })
-        ).catch(() => {});
+        ).catch(() => { });
       }
       return json({ ok: true, enabled: true, intervalHours });
     }
@@ -345,11 +346,11 @@ export async function POST(request) {
       `;
       if (!subs.length) return json({ error: 'فعّل الإشعارات أولاً لتجربتها' }, 400);
       const msg = pickPushMessage();
-      const payload = JSON.stringify({ ...msg, url: '/', tag: 'athar-test-' + Date.now() });
+      const payload = JSON.stringify({ ...msg, url: '/', tag: 'athar-dhikr' });
       let sent = 0;
       for (const s of subs) {
         try {
-          await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload);
+          await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 1800 });
           sent++;
         } catch (err) {
           if (err?.statusCode === 404 || err?.statusCode === 410) {

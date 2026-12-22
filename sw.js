@@ -1,4 +1,4 @@
-const CACHE = 'baqiyat-v3';
+const CACHE = 'baqiyat-v4';
 const SHELL = ['/', '/index.html', '/quran.html', '/kids.html', '/login.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -41,6 +41,7 @@ self.addEventListener('push', (e) => {
   } catch {
     try { if (e.data) data.body = e.data.text(); } catch {}
   }
+  const notifTag = 'athar-dhikr';
   e.waitUntil(
     self.registration.showNotification(data.title || '🌙 الباقيات الصالحات', {
       body: data.body || 'اذكر الله يذكرك 🌿',
@@ -51,9 +52,18 @@ self.addEventListener('push', (e) => {
       vibrate: [180, 80, 180],
       silent: false,
       requireInteraction: true,
-      tag: data.tag || 'athar-dhikr',
+      tag: notifTag,
       renotify: true,
       data: { url: data.url || '/' },
+    }).then(() => {
+      // Keep visible ~20 seconds to read comfortably, then auto-close so it never gets stuck on screen
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          self.registration.getNotifications({ tag: notifTag })
+            .then((ns) => ns.forEach((n) => n.close()))
+            .finally(resolve);
+        }, 20000);
+      });
     })
   );
 });

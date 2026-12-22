@@ -4544,6 +4544,11 @@
       { type: '🌅 إشراقة الصباح', text: '﴿ وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ غُرُوبِهَا ﴾ — لا تنسَ أذكار الصباح', src: 'سورة طه · ١٣٠' },
       { type: '🌅 إشراقة الصباح', text: '«ركعتا الفجرِ خيرٌ من الدنيا وما فيها» — بارك الله لك في يومك وعملك', src: 'رواه مسلم' },
     ];
+    const DUHA_WISDOM = {
+      type: '☀️ وقت صلاة الضحى',
+      text: '«يُصبِحُ على كلِّ سُلامَى من أحدِكم صدقةٌ… ويُجزِئُ من ذلك ركعتانِ يركعُهما من الضُّحى» — صلِّ ركعتين الآن قبل الظهر',
+      src: 'رواه مسلم'
+    };
 
     const EVENING_WISDOMS = [
       { type: '🌆 إشراقة المساء', text: '«الآيتانِ من آخرِ سورةِ البقرةِ مَن قرأَ بهما في ليلةٍ كفَتاهُ»', src: 'متفق عليه (البخاري ومسلم)' },
@@ -4570,12 +4575,14 @@
         const parts = String(s || '').split(':').map(Number);
         return (parts.length >= 2 && !isNaN(parts[0]) && !isNaN(parts[1])) ? (parts[0] * 60 + parts[1]) : null;
       };
-      let fajrM = 5 * 60, dhuhrM = 12 * 60, maghribM = 18 * 60;
+      let fajrM = 5 * 60, sunriseM = 6 * 60 + 45, dhuhrM = 12 * 60, maghribM = 18 * 60;
       if (Array.isArray(PRAYERS) && PRAYERS.length >= 5) {
         const f = parseM(PRAYERS[0]?.[1]);
+        const sr = parseM(PRAYERS[1]?.[1]);
         const d = parseM(PRAYERS[2]?.[1]);
         const m = parseM(PRAYERS[4]?.[1]);
         if (f !== null) fajrM = f;
+        if (sr !== null) sunriseM = sr;
         if (d !== null) dhuhrM = d;
         if (m !== null) maghribM = m;
       }
@@ -4587,6 +4594,7 @@
         ? (curM >= lastThirdStart && curM < fajrM)
         : (curM >= lastThirdStart || curM < fajrM);
       if (inLastThird) return 'last_third';
+      if (curM >= sunriseM + 20 && curM < dhuhrM - 15) return 'duha';
       if (curM >= fajrM && curM < dhuhrM) return 'morning';
       if (curM >= maghribM || curM < fajrM) return 'evening';
       return 'day';
@@ -4672,6 +4680,10 @@
     function buildDailyWisdoms(period) {
       const items = [];
       if (period === 'last_third') items.push(...LAST_THIRD_WISDOMS);
+      else if (period === 'duha') {
+        items.push(DUHA_WISDOM);
+        items.push(MORNING_WISDOMS[daySeed % MORNING_WISDOMS.length]);
+      }
       else if (period === 'morning') items.push(MORNING_WISDOMS[daySeed % MORNING_WISDOMS.length]);
       else if (period === 'evening') items.push(EVENING_WISDOMS[daySeed % EVENING_WISDOMS.length]);
       items.push(...getOccasionWisdoms());
@@ -6031,7 +6043,12 @@
           }
         }
       }
-      let idx = PRAYERS.findIndex(([, t]) => { const [a, b] = t.split(':'); return a * 60 + +b > mins; });
+      // Next prayer countdown strictly among the 5 obligatory prayers (skips Sunrise)
+      let idx = PRAYERS.findIndex(([nm, t]) => {
+        if (nm === 'الشروق') return false;
+        const [a, b] = t.split(':');
+        return a * 60 + +b > mins;
+      });
       let target; if (idx < 0) { idx = 0; const [a, b] = PRAYERS[0][1].split(':'); target = a * 60 + +b + 1440; } else { const [a, b] = PRAYERS[idx][1].split(':'); target = a * 60 + +b; }
       const left = Math.max(0, Math.floor((target - mins) * 60)), hh = Math.floor(left / 3600), mm = Math.floor(left % 3600 / 60), ss = left % 60;
       document.getElementById('nextName').textContent = PRAYERS[idx][0];
@@ -7208,7 +7225,7 @@
 
     /* ---------- Complete Morning & Evening Adhkar (Auto-Advance + Neon Daily Sync) ---------- */
     const AZKAR_COMMON_TOP = [
-      { id: 'kursi', title: 'آية الكرسي', count: 1, text: '﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾', virtue: 'من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح — رواه النسائي وصححه الألباني' },
+      { id: 'kursi', title: 'آية الكرسي', count: 1, text: '﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَٰوَٰتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَٰوَٰتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾', virtue: 'من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح — رواه النسائي وصححه الألباني' },
       { id: 'ikhlas', title: 'سورة الإخلاص', count: 3, text: '﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴾', virtue: 'من قالها مع المعوذتين ثلاثاً حين يصبح وحين يمسي كفته من كل شيء — رواه أبو داود والترمذي' },
       { id: 'falaq', title: 'سورة الفلق', count: 3, text: '﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴾', virtue: 'ثلاث مرات صباحاً ومساءً — حصنٌ من الحسد والشرور' },
       { id: 'nas', title: 'سورة الناس', count: 3, text: '﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ ﴾', virtue: 'ثلاث مرات صباحاً ومساءً — تكفيك من كل شيء بإذن الله' },
