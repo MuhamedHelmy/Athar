@@ -4221,8 +4221,8 @@
       }
 
       header.top {
-        margin-bottom: 8px;
-        gap: 5px;
+        margin-bottom: 16px;
+        gap: 6px;
         width: 100%;
         max-width: 100%;
         min-width: 0;
@@ -4251,29 +4251,32 @@
       }
 
       .col {
-        gap: 10px;
+        gap: 18px;
         min-width: 0;
         max-width: 100%
       }
 
       .grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 10px;
+        gap: 18px;
         min-width: 0;
         max-width: 100%
       }
 
       .card {
-        padding: 12px 11px;
-        border-radius: 16px;
+        padding: 4px 0;
+        border-radius: 0;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
         min-width: 0;
         max-width: 100%;
-        overflow: hidden
+        overflow: visible
       }
 
       .card-h {
-        margin-bottom: 8px;
-        gap: 6px;
+        margin-bottom: 12px;
+        gap: 8px;
         flex-wrap: wrap
       }
 
@@ -4466,17 +4469,21 @@
       display: none
     }
 
-    /* Mobile Quick Glance (Next Prayer + Stage + 5 Prayers + 7-Day Week) */
+    /* Mobile Quick Glance (Unified Prayer Card) */
     .m-glance {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 0;
+      background: linear-gradient(160deg, rgba(16, 46, 36, .78), rgba(8, 25, 20, .86));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
     }
 
     .mg-row {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 6px;
+      gap: 0;
     }
 
     .mg-row> :nth-child(2) {
@@ -4484,10 +4491,11 @@
     }
 
     .mg-card {
-      background: linear-gradient(155deg, rgba(16, 46, 36, .9), rgba(8, 25, 20, .92));
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 8px 12px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 0;
+      padding: 11px 14px;
       text-align: start;
       color: var(--text);
       cursor: pointer;
@@ -4545,10 +4553,10 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 4px;
-      background: rgba(8, 25, 20, .82);
-      border: 1px solid var(--line2);
-      border-radius: 13px;
-      padding: 6px;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 8px 8px 10px;
     }
 
     .mg-p {
@@ -4643,20 +4651,20 @@
 
     .deeds {
       grid-template-columns: 1fr;
-      gap: 7px;
-      margin-top: 8px
+      gap: 11px;
+      margin-top: 14px
     }
 
     .done-drawer .done-inner {
       grid-template-columns: 1fr;
-      gap: 7px
+      gap: 11px
     }
 
     .deed {
-      padding: 9px 10px;
-      gap: 7px;
-      border-radius: 13px;
-      background: rgba(14, 42, 33, .62);
+      padding: 13px 14px;
+      gap: 9px;
+      border-radius: 16px;
+      background: rgba(14, 42, 33, .7);
     }
 
     .d-top {
