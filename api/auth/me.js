@@ -120,6 +120,51 @@ function pickPushMessage() {
   return PUSH_MESSAGES[Math.floor(Math.random() * PUSH_MESSAGES.length)];
 }
 
+// In-memory 60s cache per date for registered-user Wird completion counts (saves Neon queries)
+let wirdStatsCache = { date: '', at: 0, map: {} };
+async function getRegisteredWirdStats(sql, date) {
+  if (wirdStatsCache.date === date && Date.now() - wirdStatsCache.at < 60_000) {
+    return wirdStatsCache.map;
+  }
+  try {
+    const rows = await sql`
+      SELECT d.state, u.prefs
+      FROM daily_deeds d
+      JOIN users u ON u.id = d.user_id
+      WHERE d.deed_date = ${date}::date
+        AND d.state ? '_wird'
+    `;
+    const [yy, mm, dd] = date.split('-').map(Number);
+    const isFri = new Date(Date.UTC(yy, mm - 1, dd)).getUTCDay() === 5;
+    const map = {};
+    const bump = (id, tgt) => {
+      const k = `${id}:${tgt}`;
+      map[k] = (map[k] || 0) + 1;
+    };
+    for (const row of rows) {
+      const w = row.state?._wird;
+      if (!w || typeof w !== 'object') continue;
+      const savedT = (row.state?._wirdT && typeof row.state._wirdT === 'object') ? row.state._wirdT : {};
+      const lvl = Math.max(0, Number(row.prefs?.wirdProfile?.level || 0));
+      const baseTarget = Math.min(3000, 200 + lvl * 200);
+      const salawatTarget = isFri ? Math.min(10000, 1000 + lvl * 1000) : baseTarget;
+      const targets = {
+        w_quran: 1,
+        w_salawat: Number(savedT.w_salawat || salawatTarget),
+        w_dhikr1: Number(savedT.w_dhikr1 || baseTarget),
+        w_dhikr2: Number(savedT.w_dhikr2 || baseTarget),
+      };
+      for (const [id, tgt] of Object.entries(targets)) {
+        if (tgt > 0 && Number(w[id] || 0) >= tgt) bump(id, tgt);
+      }
+    }
+    wirdStatsCache = { date, at: Date.now(), map };
+    return map;
+  } catch {
+    return wirdStatsCache.map || {};
+  }
+}
+
 export async function GET(request) {
   try {
     const url = new URL(request.url);
@@ -190,7 +235,24 @@ export async function GET(request) {
       });
     }
 
-    if (!user) return json({ user: null });
+    const dateParam = url.searchParams.get('date');
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(dateParam || '')
+      ? dateParam
+      : new Date().toISOString().slice(0, 10);
+
+    if (!user) {
+      if (url.searchParams.get('init') === '1') {
+        try {
+          await ensureSchema();
+          const sql = getSql();
+          const wirdStats = await getRegisteredWirdStats(sql, date);
+          return json({ user: null, wirdStats });
+        } catch {
+          return json({ user: null, wirdStats: {} });
+        }
+      }
+      return json({ user: null });
+    }
 
     if (url.searchParams.get('init') !== '1') {
       const sql = getSql();
@@ -202,10 +264,6 @@ export async function GET(request) {
     }
 
     // Bundled startup payload: 1 API call instead of 5 (saves ~80% Vercel & Neon usage!)
-    const dateParam = url.searchParams.get('date');
-    const date = /^\d{4}-\d{2}-\d{2}$/.test(dateParam || '')
-      ? dateParam
-      : new Date().toISOString().slice(0, 10);
     const visitorId = String(url.searchParams.get('vid') || '').trim().slice(0, 64);
 
     await ensureSchema();
@@ -239,6 +297,7 @@ export async function GET(request) {
         WHERE user_id = ${user.id}
         LIMIT 1
       `,
+      getRegisteredWirdStats(sql, date),
       sql`UPDATE users SET last_seen_at = NOW() WHERE id = ${user.id}`,
     ];
     if (visitorId) {
@@ -253,7 +312,7 @@ export async function GET(request) {
       `);
     }
 
-    const [history, totals, customDeeds, qadaRows] = await Promise.all(queries);
+    const [history, totals, customDeeds, qadaRows, wirdStats] = await Promise.all(queries);
     const todayRow = history.find((r) => r.date === date);
     const qRow = qadaRows[0] || null;
     const pinCode = qRow ? String(qRow.pin_code || '') : '';
@@ -269,6 +328,7 @@ export async function GET(request) {
       customDeeds,
       qada: hasQada ? qRow : null,
       pinCode,
+      wirdStats,
     });
   } catch (err) {
     if (err && err.code === 'DATABASE_NOT_CONFIGURED') {

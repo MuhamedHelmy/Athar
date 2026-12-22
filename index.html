@@ -2096,6 +2096,33 @@
       background: rgba(52, 199, 150, .14)
     }
 
+    .wird-peers {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      margin: 0 0 9px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #8ee8c2;
+      background: rgba(52, 199, 150, .1);
+      border: 1px solid rgba(52, 199, 150, .25);
+      max-width: 100%;
+      line-height: 1.45;
+    }
+
+    .wird-peers.empty {
+      color: #e8c77a;
+      background: rgba(232, 199, 122, .08);
+      border-color: rgba(232, 199, 122, .22);
+    }
+
+    .wird-peers b {
+      color: #fff;
+      font-weight: 800;
+    }
+
     .wird-bar {
       height: 6px;
       border-radius: 99px;
@@ -5925,6 +5952,7 @@
   <script>
     let currentUser = null;
     let wirdInitialized = false;
+    let wirdCommunityStats = {};
     try {
       const urlRef = new URLSearchParams(location.search).get('ref');
       if (urlRef && urlRef.trim().length >= 4) localStorage.setItem('athar-ref', urlRef.trim().toUpperCase().slice(0, 16));
@@ -7432,8 +7460,12 @@
         if (!r.ok) return;
         const dd = await r.json();
         authChecked = true;
+        if (dd.wirdStats && typeof dd.wirdStats === 'object') {
+          wirdCommunityStats = dd.wirdStats;
+        }
         const user = dd.user;
         if (!user) {
+          if (typeof renderWird === 'function') renderWird();
           if (typeof startGuestPingOnce === 'function') startGuestPingOnce();
           return;
         }
@@ -9935,6 +9967,17 @@
         const done = cur >= it.target;
         const pct = Math.min(100, Math.round((cur / it.target) * 100));
         const isToggle = it.target === 1;
+        let peersHtml = '';
+        if (it.core) {
+          const pKey = `${it.id}:${it.target}`;
+          const pCnt = Math.max(0, Number(wirdCommunityStats[pKey] || 0));
+          const unit = pCnt === 1 ? 'شخص' : (pCnt === 2 ? 'شخصان' : (pCnt <= 10 ? 'أشخاص' : 'شخصاً'));
+          if (pCnt > 0) {
+            peersHtml = `<div class="wird-peers">👥 ${isToggle ? 'أتمّ حفظ صفحة اليوم' : `أتمّوا ورد الـ ${ar(it.target)} اليوم`}: <b>${ar(pCnt)}</b> ${unit}</div>`;
+          } else {
+            peersHtml = `<div class="wird-peers empty">🌟 كن أول من يُتمّ ${isToggle ? 'حفظ صفحة اليوم' : `ورد الـ ${ar(it.target)} اليوم`}</div>`;
+          }
+        }
         return `<div class="wird-card ${done ? 'done' : ''} ${it.friday ? 'friday-card' : ''}">
           <div class="wird-top">
             <div>
@@ -9943,6 +9986,7 @@
             </div>
             <span class="wird-cnt-pill">${done ? '✓ مكتمل' : (isToggle ? 'لم يُنجز' : `${ar(cur)} من ${ar(it.target)}`)}</span>
           </div>
+          ${peersHtml}
           <div class="wird-bar"><i style="width:${pct}%"></i></div>
           <div class="wird-btns">
             ${isToggle
@@ -9970,8 +10014,16 @@
       }
       const rst = e.target.closest('[data-wrst]');
       if (rst) {
+        const id = rst.dataset.wrst;
         const counts = getWirdCounts();
-        counts[rst.dataset.wrst] = 0;
+        const items = getWirdItems();
+        const it = items.find(x => x.id === id);
+        const wasDone = it && it.core && Number(counts[id] || 0) >= it.target;
+        counts[id] = 0;
+        if (currentUser && wasDone) {
+          const pKey = `${id}:${it.target}`;
+          wirdCommunityStats[pKey] = Math.max(0, Number(wirdCommunityStats[pKey] || 0) - 1);
+        }
         save();
         renderWird();
         return;
@@ -9987,6 +10039,16 @@
       const prev = Number(counts[id] || 0);
       const next = Math.max(0, Math.min(it.target, prev + delta));
       counts[id] = next;
+      if (currentUser && it.core) {
+        if (!state._wirdT || typeof state._wirdT !== 'object') state._wirdT = {};
+        state._wirdT[id] = it.target;
+        const pKey = `${id}:${it.target}`;
+        if (prev < it.target && next >= it.target) {
+          wirdCommunityStats[pKey] = Number(wirdCommunityStats[pKey] || 0) + 1;
+        } else if (prev >= it.target && next < it.target) {
+          wirdCommunityStats[pKey] = Math.max(0, Number(wirdCommunityStats[pKey] || 0) - 1);
+        }
+      }
       tasbihFeedback(15);
 
       const coreItems = items.filter(x => x.core);
