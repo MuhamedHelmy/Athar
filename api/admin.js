@@ -190,6 +190,8 @@ export async function GET(request) {
       guestCounts,
       kidsCount,
       famCount,
+      pushCount,
+      referredCount,
       recentUsers,
       dailyVisits,
       feedbackList,
@@ -220,6 +222,8 @@ export async function GET(request) {
       `,
       sql`SELECT COUNT(*)::int AS c FROM kids`,
       sql`SELECT COUNT(*)::int AS c FROM family_groups`,
+      sql`SELECT COUNT(DISTINCT user_id)::int AS c FROM push_subscriptions WHERE enabled = TRUE`,
+      sql`SELECT COUNT(*)::int AS c FROM users WHERE referred_by IS NOT NULL`,
       sql`
         SELECT
           u.id,
@@ -237,6 +241,7 @@ export async function GET(request) {
           ) AS last_active,
           (SELECT COUNT(*)::int FROM daily_deeds d WHERE d.user_id = u.id) AS active_days,
           (SELECT COUNT(*)::int FROM kids k WHERE k.user_id = u.id) AS kids_count,
+          (SELECT COUNT(*)::int FROM users r WHERE r.referred_by = u.id) AS invited_count,
           EXISTS (
             SELECT 1 FROM daily_deeds d
             WHERE d.user_id = u.id AND d.state::text <> '{}'
@@ -248,13 +253,16 @@ export async function GET(request) {
           ) AS has_kids_progress,
           ARRAY_REMOVE(ARRAY[
             CASE WHEN EXISTS (SELECT 1 FROM daily_deeds d WHERE d.user_id = u.id AND d.state::text <> '{}') THEN 'deeds' END,
+            CASE WHEN EXISTS (SELECT 1 FROM daily_deeds d WHERE d.user_id = u.id AND d.state ? '_wird') THEN 'wird' END,
             CASE WHEN EXISTS (SELECT 1 FROM daily_deeds d WHERE d.user_id = u.id AND d.state ? '_tasbih') THEN 'tasbih' END,
             CASE WHEN EXISTS (SELECT 1 FROM daily_deeds d WHERE d.user_id = u.id AND (d.state ? '_azkar_sabah' OR d.state ? '_azkar_masaa')) THEN 'azkar' END,
             CASE WHEN EXISTS (SELECT 1 FROM daily_deeds d WHERE d.user_id = u.id AND d.state ? '_kread') THEN 'knowledge' END,
             CASE WHEN EXISTS (SELECT 1 FROM daily_deeds d WHERE d.user_id = u.id AND d.state ? '_readAdvices') THEN 'guidance' END,
             CASE WHEN EXISTS (SELECT 1 FROM quran_bookmarks qb WHERE qb.user_id = u.id) THEN 'quran' END,
             CASE WHEN EXISTS (SELECT 1 FROM qada_prayers q WHERE q.user_id = u.id AND q.initial_total > 0) THEN 'qada' END,
-            CASE WHEN EXISTS (SELECT 1 FROM kids k WHERE k.user_id = u.id) THEN 'kids' END
+            CASE WHEN EXISTS (SELECT 1 FROM kids k WHERE k.user_id = u.id) THEN 'kids' END,
+            CASE WHEN EXISTS (SELECT 1 FROM family_members fm WHERE fm.user_id = u.id) THEN 'family' END,
+            CASE WHEN EXISTS (SELECT 1 FROM push_subscriptions ps WHERE ps.user_id = u.id AND ps.enabled = TRUE) THEN 'push' END
           ], NULL) AS used_sections
         FROM users u
         ORDER BY last_active DESC
@@ -318,6 +326,8 @@ export async function GET(request) {
         guestsWithProgressToday: guestCounts[0]?.guests_with_progress_today || 0,
         totalKids: kidsCount[0]?.c || 0,
         totalFamilyGroups: famCount[0]?.c || 0,
+        pushSubscribers: pushCount[0]?.c || 0,
+        referredUsers: referredCount[0]?.c || 0,
       },
       recentUsers,
       dailyVisits,

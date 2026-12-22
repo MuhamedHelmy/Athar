@@ -359,6 +359,11 @@
           <b id="kKids">٠</b>
           <small id="kFamSub">مجموعات العائلة: ٠</small>
         </div>
+        <div class="kpi">
+          <div class="k-top"><span>الإشعارات والدعوات</span><span>🔔</span></div>
+          <b id="kPush">٠</b>
+          <small id="kRefSub">مفعّلين الإشعارات · دعوات: ٠</small>
+        </div>
       </section>
 
       <section class="panel">
@@ -505,6 +510,8 @@
       document.getElementById('kGuestsSub').textContent = `اليوم: ${ar(s.guestsToday)} · أنجزوا أعمالاً: ${ar(s.guestsWithProgress)} (اليوم: ${ar(s.guestsWithProgressToday)})`;
       document.getElementById('kKids').textContent = ar(s.totalKids);
       document.getElementById('kFamSub').textContent = `مجموعات العائلة: ${ar(s.totalFamilyGroups)}`;
+      document.getElementById('kPush').textContent = ar(s.pushSubscribers || 0);
+      document.getElementById('kRefSub').textContent = `مفعّلين الإشعارات · سجّلوا بدعوة: ${ar(s.referredUsers || 0)}`;
       document.getElementById('lastUpdated').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG');
 
       const daily = data.dailyVisits || [];
@@ -521,9 +528,9 @@
         : '<tr><td colspan="7" style="text-align:center;color:var(--muted)">لا توجد زيارات مسجلة بعد</td></tr>';
 
       const SEC_LABEL = {
-        deeds: '✨ أعمال', tasbih: '📿 مسبحة', azkar: '☀️ أذكار', duas: '🤲 أدعية',
+        deeds: '✨ أعمال', wird: '🌿 ورد اليوم', tasbih: '📿 مسبحة', azkar: '☀️ أذكار', duas: '🤲 أدعية',
         stories: '📜 قصص', knowledge: '🧠 معلومات', guidance: '📖 تذكرة',
-        quran: '📖 مصحف', qada: '🕋 قضاء', kids: '🧸 أطفال'
+        quran: '📖 مصحف', qada: '🕋 قضاء', kids: '🧸 أطفال', family: '🤝 مجموعات', push: '🔔 إشعارات'
       };
       const gSecs = data.guestSections || [];
       document.getElementById('guestSecChips').innerHTML = gSecs.length
@@ -536,9 +543,11 @@
             const uProg = u.has_user_progress
               ? '<span class="badge">✓ يوجد تقدم</span>'
               : '<span style="color:var(--muted)">لا يوجد</span>';
-            const secs = Array.isArray(u.used_sections) && u.used_sections.length
-              ? u.used_sections.map(s => `<span class="badge gold" style="margin-inline-end:4px;margin-bottom:2px">${SEC_LABEL[s] || esc(s)}</span>`).join('')
-              : '<span style="color:var(--muted)">—</span>';
+            const secsList = Array.isArray(u.used_sections) ? [...u.used_sections] : [];
+            const invCnt = Number(u.invited_count || 0);
+            const secsParts = secsList.map(s => `<span class="badge gold" style="margin-inline-end:4px;margin-bottom:2px">${SEC_LABEL[s] || esc(s)}</span>`);
+            if (invCnt > 0) secsParts.push(`<span class="badge" style="margin-inline-end:4px;margin-bottom:2px">🌱 دعا ${ar(invCnt)}</span>`);
+            const secs = secsParts.length ? secsParts.join('') : '<span style="color:var(--muted)">—</span>';
             const kCnt = Number(u.kids_count || 0);
             const kProg = kCnt === 0
               ? '<span style="color:var(--muted)">—</span>'

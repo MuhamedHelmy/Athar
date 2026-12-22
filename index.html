@@ -2012,9 +2012,27 @@
       gap: 10px;
       flex-wrap: wrap
     }
-    .wird-hero-txt b { display: block; font-size: 14.5px; color: var(--gold); margin-bottom: 2px }
-    .wird-hero-txt small { display: block; font-size: 12px; color: #d6dfd9; line-height: 1.6 }
-    .wird-list { display: flex; flex-direction: column; gap: 11px }
+
+    .wird-hero-txt b {
+      display: block;
+      font-size: 14.5px;
+      color: var(--gold);
+      margin-bottom: 2px
+    }
+
+    .wird-hero-txt small {
+      display: block;
+      font-size: 12px;
+      color: #d6dfd9;
+      line-height: 1.6
+    }
+
+    .wird-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px
+    }
+
     .wird-card {
       background: rgba(14, 42, 33, .65);
       border: 1px solid var(--line);
@@ -2022,14 +2040,17 @@
       padding: 13px 14px;
       transition: border-color .2s ease
     }
+
     .wird-card.done {
       border-color: rgba(52, 199, 150, .55);
       background: rgba(52, 199, 150, .1)
     }
+
     .wird-card.friday-card {
       border-color: rgba(232, 199, 122, .5);
       background: linear-gradient(145deg, rgba(232, 199, 122, .12), rgba(14, 42, 33, .7))
     }
+
     .wird-top {
       display: flex;
       justify-content: space-between;
@@ -2037,8 +2058,20 @@
       gap: 8px;
       margin-bottom: 8px
     }
-    .wird-title { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.45 }
-    .wird-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px }
+
+    .wird-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.45
+    }
+
+    .wird-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px
+    }
+
     .wird-cnt-pill {
       flex: none;
       background: rgba(0, 0, 0, .28);
@@ -2050,11 +2083,13 @@
       border-radius: 99px;
       white-space: nowrap
     }
+
     .wird-card.done .wird-cnt-pill {
       border-color: var(--emerald);
       color: var(--emerald);
       background: rgba(52, 199, 150, .14)
     }
+
     .wird-bar {
       height: 6px;
       border-radius: 99px;
@@ -2062,6 +2097,7 @@
       overflow: hidden;
       margin-bottom: 10px
     }
+
     .wird-bar i {
       display: block;
       height: 100%;
@@ -2069,12 +2105,14 @@
       background: linear-gradient(90deg, var(--gold), var(--emerald));
       transition: width .2s ease
     }
+
     .wird-btns {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
       align-items: center
     }
+
     .wird-tap {
       flex: 1;
       min-width: 90px;
@@ -2089,7 +2127,11 @@
       cursor: pointer;
       transition: transform .1s ease
     }
-    .wird-tap:active { transform: scale(.96) }
+
+    .wird-tap:active {
+      transform: scale(.96)
+    }
+
     .wird-step {
       border: 1px solid var(--line);
       background: rgba(255, 255, 255, .06);
@@ -2101,8 +2143,15 @@
       border-radius: 10px;
       cursor: pointer
     }
-    .wird-step:hover { background: rgba(255, 255, 255, .13) }
-    .wird-step:active { transform: scale(.95) }
+
+    .wird-step:hover {
+      background: rgba(255, 255, 255, .13)
+    }
+
+    .wird-step:active {
+      transform: scale(.95)
+    }
+
     .wird-rst {
       border: 1px solid rgba(255, 255, 255, .1);
       background: transparent;
@@ -2113,6 +2162,7 @@
       border-radius: 10px;
       cursor: pointer
     }
+
     .wird-add-box {
       margin-top: 14px;
       padding: 13px 14px;
@@ -2120,8 +2170,19 @@
       background: rgba(255, 255, 255, .03);
       border: 1px dashed rgba(232, 199, 122, .32)
     }
-    .wird-add-box h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--gold) }
-    .wird-add-form { display: flex; gap: 8px; flex-wrap: wrap }
+
+    .wird-add-box h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--gold)
+    }
+
+    .wird-add-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
     .wird-add-form input {
       background: rgba(0, 0, 0, .28);
       border: 1px solid var(--line);
@@ -2132,8 +2193,17 @@
       border-radius: 11px;
       outline: 0
     }
-    .wird-add-form input[type="text"] { flex: 1; min-width: 160px }
-    .wird-add-form input.w-num { width: 105px; text-align: center }
+
+    .wird-add-form input[type="text"] {
+      flex: 1;
+      min-width: 160px
+    }
+
+    .wird-add-form input.w-num {
+      width: 105px;
+      text-align: center
+    }
+
     .wird-add-form button {
       border: 0;
       background: linear-gradient(135deg, var(--gold), #f3d997);
@@ -5038,14 +5108,16 @@
             <div class="card-h">
               <div>
                 <h3>🌿 ورد اليوم</h3>
-                <span style="font-size:12px;color:var(--muted)" id="wirdSub">ورد يومي متدرّج يُعدّ بالعداد ويتجدد تلقائياً عند إتمامه</span>
+                <span style="font-size:12px;color:var(--muted)" id="wirdSub">ورد يومي متدرّج يُعدّ بالعداد ويتجدد
+                  تلقائياً عند إتمامه</span>
               </div>
               <span class="tag gold" id="wirdLvlBadge">المستوى ١</span>
             </div>
             <div class="wird-hero">
               <div class="wird-hero-txt">
                 <b id="wirdStatusTitle">ابدأ وردك اليوم بخطوة ثابتة 🌿</b>
-                <small id="wirdStatusDesc">يتصفّر العداد يومياً — وعند إتمام الورد كاملاً يرتفع العدد تدريجياً غداً وتتجدد التسابيح (وفي يوم الجمعة يرتفع ورد الصلاة على النبي ﷺ حتى ١٠٬٠٠٠).</small>
+                <small id="wirdStatusDesc">يتصفّر العداد يومياً — وعند إتمام الورد كاملاً يرتفع العدد تدريجياً غداً
+                  وتتجدد التسابيح (وفي يوم الجمعة يرتفع ورد الصلاة على النبي ﷺ حتى ١٠٬٠٠٠).</small>
               </div>
               <span class="tag" id="wirdDoneCount">٠ من ٤</span>
             </div>
@@ -5053,8 +5125,10 @@
             <div class="wird-add-box">
               <h4>+ أضف وِرداً خاصاً بك</h4>
               <form class="wird-add-form" id="wirdAddForm">
-                <input type="text" id="wirdNewTitle" maxlength="70" placeholder="مثال: قراءة جزء من القرآن / استغفار ٥٠٠ مرة…" required />
-                <input type="text" inputmode="numeric" pattern="[0-9]*" id="wirdNewTarget" class="w-num" maxlength="5" placeholder="العدد (١٠٠)" value="100" />
+                <input type="text" id="wirdNewTitle" maxlength="70"
+                  placeholder="مثال: قراءة جزء من القرآن / استغفار ٥٠٠ مرة…" required />
+                <input type="text" inputmode="numeric" pattern="[0-9]*" id="wirdNewTarget" class="w-num" maxlength="5"
+                  placeholder="العدد (١٠٠)" value="100" />
                 <button type="submit">+ إضافة</button>
               </form>
             </div>
@@ -5811,9 +5885,9 @@
     const HOME_SUBS = [
       ['sec-deeds', '✨ أعمال اليوم'],
       ['sec-wird', '🌿 ورد اليوم'],
-      ['sec-pending', '⏳ ما لم يُنجز اليوم'],
-      ['sec-qada', '🕌 قضاء الفوائت'],
       ['sec-repent', '🤲 محاسبة النفس'],
+      ['sec-qada', '🕌 قضاء الفوائت'],
+      ['sec-pending', '⏳ ما لم يُنجز اليوم'],
       ['sec-guidance', '📖 تذكرة من الكتاب والسنة'],
       ['sec-stories', '📜 قصص وعِظة'],
       ['sec-seasons', '🌙 مواسم الخير الهجرية'],
@@ -5854,10 +5928,10 @@
     const MOBILE_SUBS = [
       ['sec-deeds', '✨', 'أعمال اليوم'],
       ['sec-wird', '🌿', 'ورد اليوم'],
+      ['sec-repent', '🤲', 'المحاسبة'],
+      ['sec-qada', '🕋', 'القضاء'],
       ['sec-pending', '⏳', 'المتبقي'],
       ['sec-side', '🕌', 'الصلاة'],
-      ['sec-qada', '🕋', 'القضاء'],
-      ['sec-repent', '🤲', 'المحاسبة'],
       ['sec-guidance', '📖', 'تذكرة'],
       ['sec-stories', '📜', 'قصص وعِظة'],
       ['sec-tasbih', '📿', 'المسبحة'],
@@ -5870,7 +5944,7 @@
       </button>
       <div class="m-subtabs-grid" id="mSubGrid">
         ${MOBILE_SUBS.map(([id, ic, label], idx) =>
-          `<button type="button" class="${idx === 0 ? 'active' : ''}" data-view="${id}"><span class="mi">${ic}</span><span>${label}</span></button>`).join('')}
+        `<button type="button" class="${idx === 0 ? 'active' : ''}" data-view="${id}"><span class="mi">${ic}</span><span>${label}</span></button>`).join('')}
       </div>`;
     function updateMobileSubHeader(viewId) {
       const m = MOBILE_SUBS.find(([id]) => id === viewId);
@@ -6991,29 +7065,46 @@
         .map(d => ({ d, meta: getTimePriority(d) }))
         .sort((a, b) => b.meta.score - a.meta.score);
 
-      badge.textContent = remaining.length ? `${ar(remaining.length)} متبقي` : 'مكتمل ✓';
+      const pendingWird = (typeof getWirdItems === 'function' && typeof getWirdCounts === 'function')
+        ? getWirdItems().filter(it => Number(getWirdCounts()[it.id] || 0) < it.target)
+        : [];
+      const totalRem = remaining.length + pendingWird.length;
 
-      if (remaining.length === 0) {
+      badge.textContent = totalRem ? `${ar(totalRem)} متبقي` : 'مكتمل ✓';
+
+      if (totalRem === 0) {
         nextBox.innerHTML = '';
-        sub.textContent = 'ما شاء الله! لا توجد أعمال متبقية اليوم';
-        box.innerHTML = `<div class="all-done"><b>🏆 ما شاء الله! أتممت كل أعمالك اليوم</b><p>تقبّل الله منك وجعل ما قدّمت في ميزان حسناتك — استمر على هذه الهمّة غداً بإذن الله.</p></div>`;
+        sub.textContent = 'ما شاء الله! لا توجد أعمال أو أوراد متبقية اليوم';
+        box.innerHTML = `<div class="all-done"><b>🏆 ما شاء الله! أتممت كل أعمالك ووردك اليوم</b><p>تقبّل الله منك وجعل ما قدّمت في ميزان حسناتك — استمر على هذه الهمّة غداً بإذن الله.</p></div>`;
         return;
       }
 
-      sub.textContent = remaining.length <= 3
-        ? `هانت! فاضل لك ${ar(remaining.length)} أعمال بس وتقفل يومك بالكامل 💪`
-        : `مرتّبة حسب الوقت الحالي — ابدأ بالأنسب لك الآن خطوة بخطوة ✨`;
+      sub.textContent = totalRem <= 3
+        ? `هانت! فاضل لك ${ar(totalRem)} بس وتقفل يومك بالكامل 💪`
+        : `مرتّبة حسب الوقت الحالي (شاملة ما لم يُنجز من ورد اليوم) — ابدأ خطوة بخطوة ✨`;
 
-      const top = remaining[0];
-      nextBox.innerHTML = `
-        <div class="next-up">
-          <div style="flex:1;min-width:200px">
-            <span class="nu-tag">🎯 الأنسب لك الآن</span>
-            <h4>${top.d.t}</h4>
-            <p>${top.meta.hint}</p>
-          </div>
-          <button type="button" class="shuffle-btn" data-open="${top.d.id}" style="padding:10px 16px;font-size:13.5px">افتح العمل الآن ←</button>
-        </div>`;
+      if (remaining.length) {
+        const top = remaining[0];
+        nextBox.innerHTML = `
+          <div class="next-up">
+            <div style="flex:1;min-width:200px">
+              <span class="nu-tag">🎯 الأنسب لك الآن</span>
+              <h4>${top.d.t}</h4>
+              <p>${top.meta.hint}</p>
+            </div>
+            <button type="button" class="shuffle-btn" data-open="${top.d.id}" style="padding:10px 16px;font-size:13.5px">افتح العمل الآن ←</button>
+          </div>`;
+      } else {
+        nextBox.innerHTML = `
+          <div class="next-up">
+            <div style="flex:1;min-width:200px">
+              <span class="nu-tag">🌿 المتبقي من ورد اليوم</span>
+              <h4>فاضل لك ${ar(pendingWird.length)} من ورد اليوم</h4>
+              <p>أتممت أعمال اليوم بالكامل — كمّل وردك اليوم عشان يترقّى مستواك غداً ✨</p>
+            </div>
+            <button type="button" class="shuffle-btn" onclick="switchView('sec-wird');if(typeof updateMobileSubHeader==='function')updateMobileSubHeader('sec-wird');" style="padding:10px 16px;font-size:13.5px">افتح ورد اليوم ←</button>
+          </div>`;
+      }
 
       const nowGroup = remaining.filter(x => x.meta.bucket === 'now');
       const laterGroup = remaining.filter(x => x.meta.bucket !== 'now');
@@ -7021,6 +7112,24 @@
       let html = '';
       if (nowGroup.length) {
         html += `<div class="nu-group-h">⏰ مناسب في هذا الوقت (${ar(nowGroup.length)})</div><div class="deeds">${nowGroup.map((x, i) => deedHTML(x.d, i)).join('')}</div>`;
+      }
+      if (pendingWird.length) {
+        const wCounts = getWirdCounts();
+        html += `<div class="nu-group-h" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span>🌿 المتبقي من ورد اليوم (${ar(pendingWird.length)})</span>
+          <button type="button" class="shuffle-btn" onclick="switchView('sec-wird');if(typeof updateMobileSubHeader==='function')updateMobileSubHeader('sec-wird');" style="font-size:12px;padding:5px 11px">افتح ورد اليوم ←</button>
+        </div>
+        <div class="wird-list" style="margin-bottom:14px">${pendingWird.map(it => {
+          const cur = Math.min(it.target, Number(wCounts[it.id] || 0));
+          const pct = Math.min(100, Math.round((cur / it.target) * 100));
+          return `<div class="wird-card" style="cursor:pointer" onclick="switchView('sec-wird');if(typeof updateMobileSubHeader==='function')updateMobileSubHeader('sec-wird');">
+            <div class="wird-top" style="margin-bottom:6px">
+              <div><div class="wird-title" style="font-size:14px">${esc(it.title)}</div></div>
+              <span class="wird-cnt-pill">${it.target === 1 ? 'لم يُنجز' : `${ar(cur)} من ${ar(it.target)}`}</span>
+            </div>
+            <div class="wird-bar" style="margin-bottom:0"><i style="width:${pct}%"></i></div>
+          </div>`;
+        }).join('')}</div>`;
       }
       if (laterGroup.length) {
         html += `<div class="nu-group-h">📋 بقية أعمال اليوم (${ar(laterGroup.length)})</div><div class="deeds">${laterGroup.map((x, i) => deedHTML(x.d, i)).join('')}</div>`;
@@ -7428,7 +7537,7 @@
         gain.connect(_tickAudioCtx.destination);
         osc.start(now);
         osc.stop(now + 0.034);
-      } catch {}
+      } catch { }
     }
     function tasbihFeedback(ms = 18) {
       if (vibEnabled && navigator.vibrate) navigator.vibrate(ms);
@@ -9607,7 +9716,7 @@
     try {
       const savedProf = JSON.parse(localStorage.getItem(wirdStorageKey()) || 'null');
       if (savedProf && typeof savedProf === 'object') wirdProfile = { ...wirdProfile, ...savedProf };
-    } catch {}
+    } catch { }
 
     function applyWirdDailyRollover() {
       const pa = wirdProfile.pendingAdvance;
@@ -9633,26 +9742,26 @@
         try {
           const savedProf = JSON.parse(localStorage.getItem(wirdStorageKey()) || 'null');
           if (savedProf && typeof savedProf === 'object') wirdProfile = { ...wirdProfile, ...savedProf };
-        } catch {}
+        } catch { }
       }
       document.getElementById('setVibToggle')?.addEventListener('click', () => {
-      vibEnabled = !vibEnabled;
-      localStorage.setItem('baqiyat-vib', vibEnabled ? '1' : '0');
-      saveUserPrefs({ vibEnabled });
+        vibEnabled = !vibEnabled;
+        localStorage.setItem('baqiyat-vib', vibEnabled ? '1' : '0');
+        saveUserPrefs({ vibEnabled });
+        updateFeedbackPrefUI();
+        if (vibEnabled && navigator.vibrate) navigator.vibrate(22);
+        toast(vibEnabled ? '📳 تم تفعيل الاهتزاز عند التسبيح والعد' : 'تم إيقاف الاهتزاز');
+      });
+      document.getElementById('setTickToggle')?.addEventListener('click', () => {
+        tickSoundEnabled = !tickSoundEnabled;
+        localStorage.setItem('baqiyat-tick', tickSoundEnabled ? '1' : '0');
+        saveUserPrefs({ tickSoundEnabled });
+        updateFeedbackPrefUI();
+        if (tickSoundEnabled) playBeadTick();
+        toast(tickSoundEnabled ? '🔊 تم تفعيل صوت «تك» الخفيف عند التسبيح والعد' : '🔇 تم إيقاف صوت «تك»');
+      });
       updateFeedbackPrefUI();
-      if (vibEnabled && navigator.vibrate) navigator.vibrate(22);
-      toast(vibEnabled ? '📳 تم تفعيل الاهتزاز عند التسبيح والعد' : 'تم إيقاف الاهتزاز');
-    });
-    document.getElementById('setTickToggle')?.addEventListener('click', () => {
-      tickSoundEnabled = !tickSoundEnabled;
-      localStorage.setItem('baqiyat-tick', tickSoundEnabled ? '1' : '0');
-      saveUserPrefs({ tickSoundEnabled });
-      updateFeedbackPrefUI();
-      if (tickSoundEnabled) playBeadTick();
-      toast(tickSoundEnabled ? '🔊 تم تفعيل صوت «تك» الخفيف عند التسبيح والعد' : '🔇 تم إيقاف صوت «تك»');
-    });
-    updateFeedbackPrefUI();
-    applyWirdDailyRollover();
+      applyWirdDailyRollover();
       renderWird();
     }
     function getWirdCounts() {
@@ -9724,17 +9833,18 @@
           <div class="wird-bar"><i style="width:${pct}%"></i></div>
           <div class="wird-btns">
             ${isToggle
-              ? `<button type="button" class="wird-tap" data-wadd="${it.id}" data-wn="${done ? -1 : 1}">${done ? '✓ تم الحفظ اليوم (اضغط للتراجع)' : '✓ أتممت هذا الورد اليوم'}</button>`
-              : `<button type="button" class="wird-tap" data-wadd="${it.id}" data-wn="1" ${done ? 'disabled' : ''}>${done ? '✓ اكتمل العدد' : '📿 +١'}</button>
+            ? `<button type="button" class="wird-tap" data-wadd="${it.id}" data-wn="${done ? -1 : 1}">${done ? '✓ تم الحفظ اليوم (اضغط للتراجع)' : '✓ أتممت هذا الورد اليوم'}</button>`
+            : `<button type="button" class="wird-tap" data-wadd="${it.id}" data-wn="1" ${done ? 'disabled' : ''}>${done ? '✓ اكتمل العدد' : '📿 +١'}</button>
                  <button type="button" class="wird-step" data-wadd="${it.id}" data-wn="10" ${done ? 'disabled' : ''}>+١٠</button>
                  <button type="button" class="wird-step" data-wadd="${it.id}" data-wn="33" ${done ? 'disabled' : ''}>+٣٣</button>
                  <button type="button" class="wird-step" data-wadd="${it.id}" data-wn="100" ${done ? 'disabled' : ''}>+١٠٠</button>
                  <button type="button" class="wird-rst" data-wrst="${it.id}" title="تصفير العداد">↺</button>`
-            }
+          }
             ${it.custom ? `<button type="button" class="wird-rst" data-wdel="${it.id}" title="حذف الورد الخاص" style="color:#ff9b9b">🗑️</button>` : ''}
           </div>
         </div>`;
       }).join('');
+      if (typeof renderPending === 'function') renderPending();
     }
     document.getElementById('wirdList')?.addEventListener('click', e => {
       const del = e.target.closest('[data-wdel]');
