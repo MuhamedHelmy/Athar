@@ -301,7 +301,7 @@
 
     /* Mushaf Sheet */
     .mushaf-wrap {
-      max-width: 720px;
+      max-width: 580px;
       margin: 0 auto
     }
 
@@ -1313,8 +1313,8 @@
       if (!bodyEl) return;
       const isMob = window.innerWidth <= 900;
       const lines = [...bodyEl.querySelectorAll('.m-line')];
-      let sz = isMob ? 23 : fontSize;
-      let lh = isMob ? 1.88 : 2.08;
+      let sz = isMob ? 26 : fontSize;
+      let lh = isMob ? 1.88 : 2.02;
       document.documentElement.style.setProperty('--m-font', sz + 'px');
       document.documentElement.style.setProperty('--m-lh', String(lh));
 

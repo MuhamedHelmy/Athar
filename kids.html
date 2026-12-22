@@ -811,6 +811,7 @@ function renderMemDropdown(){
   memSel.innerHTML = MEM_SURAHS.map(([num, nm]) =>
     `<option value="${num}" ${num===curNum?'selected':''} style="background:#1b1145;color:#fff">${doneSet.has(num)?'✓ ':''}${nm}</option>`).join('');
 }
+const KIDS_BASMALAH_RE = /^\uFEFF?\s*ب[\u064B-\u0670]*س[\u064B-\u0670]*م[\u064B-\u0670]*\s+[اٱ][\u064B-\u0670]*ل[\u064B-\u0670]*ل[\u064B-\u0670]*ه[\u064B-\u0670]*\s+[اٱ][\u064B-\u0670]*ل[\u064B-\u0670]*ر[\u064B-\u0670]*ح[\u064B-\u0670]*م[\u064B-\u0670]*ن[\u064B-\u0670]*\s+[اٱ][\u064B-\u0670]*ل[\u064B-\u0670]*ر[\u064B-\u0670]*ح[\u064B-\u0670]*ي[\u064B-\u0670]*م[\u064B-\u0670]*\s*/u;
 async function loadMemSurah(num){
   num = Number(num || 112);
   st.memSurah = num;
@@ -824,7 +825,7 @@ async function loadMemSurah(num){
       const j = await r.json();
       ayahs = (j.data?.ayahs || []).map(a => ({
         text: (num !== 1 && num !== 9 && a.numberInSurah === 1)
-          ? a.text.replace(/^بِسْمِ\s+ٱللَّهِ\s+ٱلرَّحْمَٰنِ\s+ٱلرَّحِيمِ\s*/u, '').trim()
+          ? a.text.replace(KIDS_BASMALAH_RE, '').trim()
           : a.text,
         audio: a.audio
       }));
@@ -841,10 +842,16 @@ function renderVerse(){
   const total = curMemAyahs.length || 1;
   const v = Math.min(Number(st.verse || 0), total);
   const done = v >= total;
-  const sName = (MEM_SURAHS.find(x => x[0] === Number(st.memSurah || 112)) || [112,'السورة'])[1];
-  document.getElementById('verse').textContent = done
-    ? `🎉 أحسنت! حفظت ${sName} كلها — ما شاء الله!`
-    : (curMemAyahs[v]?.text || '');
+  const curNum = Number(st.memSurah || 112);
+  const sName = (MEM_SURAHS.find(x => x[0] === curNum) || [112,'السورة'])[1];
+  const vEl = document.getElementById('verse');
+  if(done){
+    vEl.textContent = `🎉 أحسنت! حفظت ${sName} كلها — ما شاء الله!`;
+  } else if(v === 0 && curNum !== 1 && curNum !== 9){
+    vEl.innerHTML = `<div style="font-size:15px;color:#ffd54a;margin-bottom:8px;opacity:.92">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div>${curMemAyahs[v]?.text || ''}</div>`;
+  } else {
+    vEl.textContent = curMemAyahs[v]?.text || '';
+  }
   document.getElementById('vSteps').innerHTML = curMemAyahs.map((_, i) =>
     `<button type="button" data-vjump="${i}" class="${i < v ? 'ok' : ''} ${i === v ? 'cur' : ''}">${ar(i + 1)}</button>`).join('');
   document.getElementById('vNext').textContent = done ? 'السورة الجاية ←' : 'حفظتها! ✓';
