@@ -2478,6 +2478,26 @@
       border-color: var(--gold)
     }
 
+    .modal-close-foot {
+      border: 1px solid var(--line2);
+      background: rgba(255, 255, 255, .06);
+      color: var(--muted);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: .2s;
+      white-space: nowrap
+    }
+
+    .modal-close-foot:hover {
+      color: var(--text);
+      border-color: rgba(232, 199, 122, .45);
+      background: rgba(255, 255, 255, .12)
+    }
+
     .modal-quote {
       font-family: "Amiri";
       font-size: 20px;
@@ -6960,7 +6980,7 @@
       <h5>${det.label}</h5>
       <ul>${det.items.map(it => `<li>${it.t}${it.s ? `<small>${it.s}</small>` : ''}</li>`).join('')}</ul>
     </div>
-    <div class="modal-foot">${foot}${delBtn}</div>
+    <div class="modal-foot" style="flex-wrap:wrap;gap:8px">${foot}${delBtn}<button type="button" class="modal-close-foot" data-close-modal="1">إغلاق</button></div>
   `;
       document.getElementById('deedModal').classList.add('open');
     }
@@ -6969,7 +6989,7 @@
       document.getElementById('deedModal').classList.remove('open');
     }
     document.getElementById('deedModal').onclick = async e => {
-      if (e.target.id === 'deedModal' || e.target.closest('#closeModal')) { closeDeedModal(); return; }
+      if (e.target.id === 'deedModal' || e.target.closest('#closeModal, [data-close-modal]')) { closeDeedModal(); return; }
       const del = e.target.closest('[data-del-custom]');
       if (del) {
         const cid = Number(del.dataset.delCustom);
@@ -6984,7 +7004,11 @@
         return;
       }
       const act = e.target.closest('[data-toggle],[data-add],[data-prayer]');
-      if (act) { handleDeedAction(act); openDeedModal(activeModalId); }
+      if (act) {
+        handleDeedAction(act);
+        if (act.dataset.toggle) { closeDeedModal(); }
+        else { openDeedModal(activeModalId); }
+      }
     };
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && activeModalId) closeDeedModal(); });
     function renderDeeds(anim) {
@@ -8546,6 +8570,9 @@
         <div class="modal-sec">
           <h5>💡 العِبر والدروس المستفادة</h5>
           <ul>${s.lessons.map(l => `<li>${l}</li>`).join('')}</ul>
+        </div>
+        <div class="modal-foot" style="justify-content:flex-end">
+          <button type="button" class="modal-close-foot" data-close-modal="1" style="width:100%">إغلاق</button>
         </div>
       `;
       document.getElementById('deedModal').classList.add('open');
