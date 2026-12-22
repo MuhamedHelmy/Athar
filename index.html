@@ -443,58 +443,360 @@
     }
 
     /* ---------- Levels & Badges Page ---------- */
-    .lvl-hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-    .lvl-stat{padding:16px;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid var(--line2);text-align:center}
-    .lvl-stat b{font-family:"IBM Plex Sans Arabic";font-size:28px;color:var(--gold);display:block;line-height:1.1}
-    .lvl-stat small{font-size:12px;color:var(--muted)}
-    .lvl-road{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-    .lr-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line2);flex-wrap:wrap}
-    .lr-item.now{border-color:var(--gold);background:rgba(232,199,122,.1)}
-    .lr-item.done{border-color:rgba(52,199,150,.35);background:rgba(52,199,150,.08)}
-    .lr-item.locked{opacity:.65}
-    .lr-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.06);flex:none}
-    .lr-body{flex:1;min-width:180px}
-    .lr-body h4{font-family:"IBM Plex Sans Arabic";font-size:16px;margin-bottom:3px}
-    .lr-body p{font-size:12.5px;color:var(--muted);line-height:1.6}
-    .badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
-    .bg-card{padding:14px 12px;border-radius:16px;text-align:center;background:rgba(0,0,0,.22);border:1px solid var(--line2);transition:.2s}
-    .bg-card.earned{border-color:var(--gold);background:linear-gradient(150deg,rgba(232,199,122,.14),rgba(52,199,150,.06))}
-    .bg-card.locked{opacity:.5;filter:grayscale(.8)}
-    .bg-card .bi{font-size:32px;display:block;margin-bottom:6px}
-    .bg-card b{font-size:13.5px;display:block;margin-bottom:3px}
-    .bg-card small{font-size:11.5px;color:var(--muted);line-height:1.5;display:block}
+    .lvl-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px
+    }
+
+    .lvl-stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, .25);
+      border: 1px solid var(--line2);
+      text-align: center
+    }
+
+    .lvl-stat b {
+      font-family: "IBM Plex Sans Arabic";
+      font-size: 28px;
+      color: var(--gold);
+      display: block;
+      line-height: 1.1
+    }
+
+    .lvl-stat small {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .lvl-road {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px
+    }
+
+    .lr-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, .22);
+      border: 1px solid var(--line2);
+      flex-wrap: wrap
+    }
+
+    .lr-item.now {
+      border-color: var(--gold);
+      background: rgba(232, 199, 122, .1)
+    }
+
+    .lr-item.done {
+      border-color: rgba(52, 199, 150, .35);
+      background: rgba(52, 199, 150, .08)
+    }
+
+    .lr-item.locked {
+      opacity: .65
+    }
+
+    .lr-ic {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      background: rgba(255, 255, 255, .06);
+      flex: none
+    }
+
+    .lr-body {
+      flex: 1;
+      min-width: 180px
+    }
+
+    .lr-body h4 {
+      font-family: "IBM Plex Sans Arabic";
+      font-size: 16px;
+      margin-bottom: 3px
+    }
+
+    .lr-body p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px
+    }
+
+    .bg-card {
+      padding: 14px 12px;
+      border-radius: 16px;
+      text-align: center;
+      background: rgba(0, 0, 0, .22);
+      border: 1px solid var(--line2);
+      transition: .2s
+    }
+
+    .bg-card.earned {
+      border-color: var(--gold);
+      background: linear-gradient(150deg, rgba(232, 199, 122, .14), rgba(52, 199, 150, .06))
+    }
+
+    .bg-card.locked {
+      opacity: .5;
+      filter: grayscale(.8)
+    }
+
+    .bg-card .bi {
+      font-size: 32px;
+      display: block;
+      margin-bottom: 6px
+    }
+
+    .bg-card b {
+      font-size: 13.5px;
+      display: block;
+      margin-bottom: 3px
+    }
+
+    .bg-card small {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      display: block
+    }
 
     /* ---------- Qada (Missed Prayers) Section ---------- */
-    .qada-calc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-    .qada-calc label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
-    .qada-calc input{width:100%;padding:11px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid var(--line2);color:var(--text);font:inherit;font-size:16px;font-weight:700;text-align:center;outline:0}
-    .qada-calc input:focus{border-color:var(--gold)}
-    .qada-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
-    .q-card{padding:15px 12px;border-radius:18px;background:rgba(0,0,0,.24);border:1px solid var(--line2);text-align:center;display:flex;flex-direction:column;gap:8px;transition:.2s}
-    .q-card.zero{border-color:rgba(52,199,150,.4);background:rgba(52,199,150,.09)}
-    .q-card h4{font-family:"IBM Plex Sans Arabic";font-size:17px;color:var(--gold)}
-    .q-card .q-num{font-family:"IBM Plex Sans Arabic";font-size:30px;line-height:1;color:var(--text)}
-    .q-card.zero .q-num{color:var(--emerald)}
-    .q-card small{font-size:11.5px;color:var(--muted)}
-    .q-acts{display:flex;gap:6px;margin-top:4px}
-    .q-done{flex:1;border:0;padding:9px 8px;border-radius:12px;background:linear-gradient(135deg,var(--emerald),#5ee6b0);color:#04261b;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}
-    .q-done:active{transform:scale(.95)}
-    .q-done:disabled{opacity:.4;cursor:default}
-    .q-undo{width:34px;border:1px solid var(--line2);background:var(--card);color:var(--muted);border-radius:11px;cursor:pointer;font-size:14px}
-    .q-undo:hover{color:var(--gold);border-color:var(--gold)}
-    .qada-fiqh{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line2);display:flex;flex-direction:column;gap:10px}
-    .qf-card{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line2);font-size:13px;line-height:1.85;color:#d6dfd9}
-    .qf-card b{color:var(--gold)}
+    .qada-calc {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px
+    }
+
+    .qada-calc label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600
+    }
+
+    .qada-calc input {
+      width: 100%;
+      padding: 11px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, .28);
+      border: 1px solid var(--line2);
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      outline: 0
+    }
+
+    .qada-calc input:focus {
+      border-color: var(--gold)
+    }
+
+    .qada-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 10px;
+      margin: 14px 0
+    }
+
+    .q-card {
+      padding: 15px 12px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, .24);
+      border: 1px solid var(--line2);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: .2s
+    }
+
+    .q-card.zero {
+      border-color: rgba(52, 199, 150, .4);
+      background: rgba(52, 199, 150, .09)
+    }
+
+    .q-card h4 {
+      font-family: "IBM Plex Sans Arabic";
+      font-size: 17px;
+      color: var(--gold)
+    }
+
+    .q-card .q-num {
+      font-family: "IBM Plex Sans Arabic";
+      font-size: 30px;
+      line-height: 1;
+      color: var(--text)
+    }
+
+    .q-card.zero .q-num {
+      color: var(--emerald)
+    }
+
+    .q-card small {
+      font-size: 11.5px;
+      color: var(--muted)
+    }
+
+    .q-acts {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px
+    }
+
+    .q-done {
+      flex: 1;
+      border: 0;
+      padding: 9px 8px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), #5ee6b0);
+      color: #04261b;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .q-done:active {
+      transform: scale(.95)
+    }
+
+    .q-done:disabled {
+      opacity: .4;
+      cursor: default
+    }
+
+    .q-undo {
+      width: 34px;
+      border: 1px solid var(--line2);
+      background: var(--card);
+      color: var(--muted);
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 14px
+    }
+
+    .q-undo:hover {
+      color: var(--gold);
+      border-color: var(--gold)
+    }
+
+    .qada-fiqh {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--line2);
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .qf-card {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, .22);
+      border: 1px solid var(--line2);
+      font-size: 13px;
+      line-height: 1.85;
+      color: #d6dfd9
+    }
+
+    .qf-card b {
+      color: var(--gold)
+    }
 
     /* ---------- Family & Settings ---------- */
-    .fam-box{padding:16px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid var(--line2);margin-bottom:14px}
-    .fam-box h4{font-family:"IBM Plex Sans Arabic";font-size:17px;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-    .fam-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.035);border:1px solid var(--line2);margin-bottom:8px;flex-wrap:wrap}
-    .fam-row:last-child{margin-bottom:0}
-    .fam-code{display:inline-flex;align-items:center;gap:6px;font-family:monospace;font-size:14px;font-weight:700;padding:4px 10px;border-radius:10px;background:rgba(232,199,122,.14);color:var(--gold);border:1px solid var(--line);cursor:pointer}
-    .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line2);margin-bottom:10px;flex-wrap:wrap}
-    .set-row b{display:block;font-size:14.5px}
-    .set-row small{color:var(--muted);font-size:12px}
+    .fam-box {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, .22);
+      border: 1px solid var(--line2);
+      margin-bottom: 14px
+    }
+
+    .fam-box h4 {
+      font-family: "IBM Plex Sans Arabic";
+      font-size: 17px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .fam-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, .035);
+      border: 1px solid var(--line2);
+      margin-bottom: 8px;
+      flex-wrap: wrap
+    }
+
+    .fam-row:last-child {
+      margin-bottom: 0
+    }
+
+    .fam-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(232, 199, 122, .14);
+      color: var(--gold);
+      border: 1px solid var(--line);
+      cursor: pointer
+    }
+
+    .set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, .22);
+      border: 1px solid var(--line2);
+      margin-bottom: 10px;
+      flex-wrap: wrap
+    }
+
+    .set-row b {
+      display: block;
+      font-size: 14.5px
+    }
+
+    .set-row small {
+      color: var(--muted);
+      font-size: 12px
+    }
 
     @media (max-width:900px) {
       .m-subtabs {
@@ -694,9 +996,18 @@
     }
 
     @media (max-width: 520px) {
-      .ref-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px }
-      .ref-stat b { font-size: 17px }
-      .ref-stat small { font-size: 10px }
+      .ref-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px
+      }
+
+      .ref-stat b {
+        font-size: 17px
+      }
+
+      .ref-stat small {
+        font-size: 10px
+      }
     }
 
     main {
@@ -1636,35 +1947,203 @@
     }
 
     /* ---------- Filters & deeds ---------- */
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px
+    .filters-box {
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(232, 199, 122, .22);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 4px
     }
 
-    .filters::-webkit-scrollbar {
-      display: none
+    .filters-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-bottom: 0
     }
 
     .f {
       white-space: nowrap;
-      border: 1px solid var(--line2);
-      background: var(--card);
-      color: var(--muted);
-      padding: 8px 16px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      background: rgba(255, 255, 255, .05);
+      color: #d6dfd9;
+      padding: 6px 13px;
       border-radius: 99px;
       cursor: pointer;
       font: inherit;
-      font-size: 13.5px;
-      transition: .2s
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: .18s
+    }
+
+    .f:hover {
+      border-color: rgba(232, 199, 122, .45);
+      color: #fff
     }
 
     .f.active {
+      color: #06130f;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--gold), #f3dca3);
+      font-weight: 800;
+      box-shadow: 0 3px 12px -4px rgba(232, 199, 122, .55)
+    }
+
+    /* ---------- Daily Wird (ورد اليوم) ---------- */
+    .wird-hero {
+      background: linear-gradient(145deg, rgba(52, 199, 150, .12), rgba(232, 199, 122, .08));
+      border: 1px solid rgba(232, 199, 122, .3);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+    .wird-hero-txt b { display: block; font-size: 14.5px; color: var(--gold); margin-bottom: 2px }
+    .wird-hero-txt small { display: block; font-size: 12px; color: #d6dfd9; line-height: 1.6 }
+    .wird-list { display: flex; flex-direction: column; gap: 11px }
+    .wird-card {
+      background: rgba(14, 42, 33, .65);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+      transition: border-color .2s ease
+    }
+    .wird-card.done {
+      border-color: rgba(52, 199, 150, .55);
+      background: rgba(52, 199, 150, .1)
+    }
+    .wird-card.friday-card {
+      border-color: rgba(232, 199, 122, .5);
+      background: linear-gradient(145deg, rgba(232, 199, 122, .12), rgba(14, 42, 33, .7))
+    }
+    .wird-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px
+    }
+    .wird-title { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.45 }
+    .wird-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px }
+    .wird-cnt-pill {
+      flex: none;
+      background: rgba(0, 0, 0, .28);
+      border: 1px solid rgba(232, 199, 122, .35);
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap
+    }
+    .wird-card.done .wird-cnt-pill {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: rgba(52, 199, 150, .14)
+    }
+    .wird-bar {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .08);
+      overflow: hidden;
+      margin-bottom: 10px
+    }
+    .wird-bar i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      transition: width .2s ease
+    }
+    .wird-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+    .wird-tap {
+      flex: 1;
+      min-width: 90px;
+      border: 1px solid rgba(52, 199, 150, .5);
+      background: linear-gradient(135deg, rgba(52, 199, 150, .24), rgba(29, 143, 104, .36));
+      color: #fff;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: transform .1s ease
+    }
+    .wird-tap:active { transform: scale(.96) }
+    .wird-step {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .06);
+      color: var(--gold);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer
+    }
+    .wird-step:hover { background: rgba(255, 255, 255, .13) }
+    .wird-step:active { transform: scale(.95) }
+    .wird-rst {
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      cursor: pointer
+    }
+    .wird-add-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px dashed rgba(232, 199, 122, .32)
+    }
+    .wird-add-box h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--gold) }
+    .wird-add-form { display: flex; gap: 8px; flex-wrap: wrap }
+    .wird-add-form input {
+      background: rgba(0, 0, 0, .28);
+      border: 1px solid var(--line);
       color: var(--text);
-      border-color: var(--gold);
-      background: rgba(232, 199, 122, .1)
+      font: inherit;
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      outline: 0
+    }
+    .wird-add-form input[type="text"] { flex: 1; min-width: 160px }
+    .wird-add-form input.w-num { width: 105px; text-align: center }
+    .wird-add-form button {
+      border: 0;
+      background: linear-gradient(135deg, var(--gold), #f3d997);
+      color: #06130f;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 11px;
+      cursor: pointer
     }
 
     .deeds {
@@ -2085,6 +2564,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 12px
     }
+
     .pwd-box {
       margin-top: 12px;
       padding: 10px 12px;
@@ -2092,6 +2572,7 @@
       background: rgba(0, 0, 0, .2);
       border: 1px solid var(--line2);
     }
+
     .pwd-box summary {
       cursor: pointer;
       list-style: none;
@@ -2103,9 +2584,21 @@
       color: var(--gold);
       user-select: none;
     }
-    .pwd-box summary::-webkit-details-marker { display: none }
-    .pwd-box[open] summary { margin-bottom: 12px }
-    .pwd-err { font-size: 12px; color: #f87171; min-height: 16px }
+
+    .pwd-box summary::-webkit-details-marker {
+      display: none
+    }
+
+    .pwd-box[open] summary {
+      margin-bottom: 12px
+    }
+
+    .pwd-err {
+      font-size: 12px;
+      color: #f87171;
+      min-height: 16px
+    }
+
     .read-btn {
       padding: 7px 14px;
       border-radius: 99px;
@@ -2120,13 +2613,25 @@
       flex: none;
       transition: .18s ease;
     }
-    .read-btn:hover { border-color: var(--gold); background: rgba(232, 199, 122, .12) }
+
+    .read-btn:hover {
+      border-color: var(--gold);
+      background: rgba(232, 199, 122, .12)
+    }
+
     .read-btn.on {
       border-color: rgba(52, 199, 150, .55);
       background: rgba(52, 199, 150, .18);
       color: var(--emerald);
     }
-    @media (max-width:600px) { .cd-row { grid-template-columns: 1fr; gap: 10px } }
+
+    @media (max-width:600px) {
+      .cd-row {
+        grid-template-columns: 1fr;
+        gap: 10px
+      }
+    }
+
     .pwd-box {
       margin-top: 12px;
       padding: 10px 12px;
@@ -2134,6 +2639,7 @@
       background: rgba(0, 0, 0, .2);
       border: 1px solid var(--line2);
     }
+
     .pwd-box summary {
       cursor: pointer;
       list-style: none;
@@ -2145,10 +2651,27 @@
       color: var(--gold);
       user-select: none;
     }
-    .pwd-box summary::-webkit-details-marker { display: none }
-    .pwd-box[open] summary { margin-bottom: 12px }
-    .pwd-err { font-size: 12px; color: #f87171; min-height: 16px }
-    @media (max-width:600px) { .cd-row { grid-template-columns: 1fr; gap: 10px } }
+
+    .pwd-box summary::-webkit-details-marker {
+      display: none
+    }
+
+    .pwd-box[open] summary {
+      margin-bottom: 12px
+    }
+
+    .pwd-err {
+      font-size: 12px;
+      color: #f87171;
+      min-height: 16px
+    }
+
+    @media (max-width:600px) {
+      .cd-row {
+        grid-template-columns: 1fr;
+        gap: 10px
+      }
+    }
 
     /* ---------- Animated Electronic Misbaha (Tasbih) ---------- */
     .tasbih-shell {
@@ -2160,6 +2683,7 @@
       max-width: 640px;
       margin: 0 auto;
     }
+
     .tasbih-top {
       width: 100%;
       display: flex;
@@ -2171,6 +2695,7 @@
       border-radius: 18px;
       padding: 16px 14px;
     }
+
     .t-nav-btn {
       width: 40px;
       height: 40px;
@@ -2184,8 +2709,18 @@
       place-items: center;
       flex: none;
     }
-    .t-nav-btn:hover { background: rgba(232, 199, 122, .15); border-color: var(--gold) }
-    .t-dhikr-box { flex: 1; text-align: center; min-width: 0 }
+
+    .t-nav-btn:hover {
+      background: rgba(232, 199, 122, .15);
+      border-color: var(--gold)
+    }
+
+    .t-dhikr-box {
+      flex: 1;
+      text-align: center;
+      min-width: 0
+    }
+
     .t-dhikr-box h4 {
       font-family: "Amiri", "IBM Plex Sans Arabic", serif;
       font-size: 24px;
@@ -2193,8 +2728,20 @@
       color: var(--gold);
       margin-bottom: 6px;
     }
-    .t-dhikr-box p { font-size: 13px; color: #d6dfd9; line-height: 1.7 }
-    .t-dhikr-box small { display: inline-block; margin-top: 6px; font-size: 11.5px; color: var(--muted) }
+
+    .t-dhikr-box p {
+      font-size: 13px;
+      color: #d6dfd9;
+      line-height: 1.7
+    }
+
+    .t-dhikr-box small {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted)
+    }
+
     .bead-track {
       position: relative;
       width: 100%;
@@ -2206,6 +2753,7 @@
       gap: 11px;
       overflow: hidden;
     }
+
     .bead-track::before {
       content: '';
       position: absolute;
@@ -2216,6 +2764,7 @@
       background: linear-gradient(90deg, transparent, rgba(232, 199, 122, .5), transparent);
       z-index: 0;
     }
+
     .t-bead {
       position: relative;
       z-index: 1;
@@ -2226,8 +2775,19 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, .55), inset 0 1px 2px rgba(255, 255, 255, .6);
       transition: transform .22s cubic-bezier(.22, 1, .36, 1);
     }
-    .t-bead:nth-child(1), .t-bead:nth-child(7) { transform: translateY(7px) scale(.82); opacity: .65 }
-    .t-bead:nth-child(2), .t-bead:nth-child(6) { transform: translateY(3px) scale(.92); opacity: .85 }
+
+    .t-bead:nth-child(1),
+    .t-bead:nth-child(7) {
+      transform: translateY(7px) scale(.82);
+      opacity: .65
+    }
+
+    .t-bead:nth-child(2),
+    .t-bead:nth-child(6) {
+      transform: translateY(3px) scale(.92);
+      opacity: .85
+    }
+
     .t-bead.big {
       width: 34px;
       height: 34px;
@@ -2235,17 +2795,57 @@
       background: radial-gradient(circle at 32% 30%, #6ef2c4, #1d8f68 58%, #0a3a2a);
       box-shadow: 0 0 18px rgba(52, 199, 150, .48), inset 0 1px 3px rgba(255, 255, 255, .65);
     }
-    .bead-track.shift .t-bead { animation: beadSlide .24s ease }
-    @keyframes beadSlide {
-      0% { transform: translateX(0) scale(1) }
-      45% { transform: translateX(-16px) scale(1.12) }
-      100% { transform: translateX(0) scale(1) }
+
+    .bead-track.shift .t-bead {
+      animation: beadSlide .24s ease
     }
-    .tasbih-btn-wrap { position: relative; width: 204px; height: 204px; display: grid; place-items: center }
-    .tasbih-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none }
-    .tasbih-ring circle { fill: none; stroke-width: 7 }
-    .tasbih-ring .bg { stroke: rgba(255, 255, 255, .08) }
-    .tasbih-ring .fg { stroke: var(--emerald); stroke-linecap: round; transition: stroke-dashoffset .25s ease }
+
+    @keyframes beadSlide {
+      0% {
+        transform: translateX(0) scale(1)
+      }
+
+      45% {
+        transform: translateX(-16px) scale(1.12)
+      }
+
+      100% {
+        transform: translateX(0) scale(1)
+      }
+    }
+
+    .tasbih-btn-wrap {
+      position: relative;
+      width: 204px;
+      height: 204px;
+      display: grid;
+      place-items: center
+    }
+
+    .tasbih-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none
+    }
+
+    .tasbih-ring circle {
+      fill: none;
+      stroke-width: 7
+    }
+
+    .tasbih-ring .bg {
+      stroke: rgba(255, 255, 255, .08)
+    }
+
+    .tasbih-ring .fg {
+      stroke: var(--emerald);
+      stroke-linecap: round;
+      transition: stroke-dashoffset .25s ease
+    }
+
     .tasbih-tap {
       width: 170px;
       height: 170px;
@@ -2264,14 +2864,38 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
+
     .tasbih-tap:active {
       transform: scale(.94);
       box-shadow: 0 8px 20px rgba(0, 0, 0, .6), 0 0 26px rgba(52, 199, 150, .4);
     }
-    .tasbih-tap b { font-size: 46px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums }
-    .tasbih-tap span { font-size: 12.5px; color: var(--emerald); font-weight: 700 }
-    .tasbih-tap small { font-size: 11px; color: var(--muted) }
-    .tasbih-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100% }
+
+    .tasbih-tap b {
+      font-size: 46px;
+      line-height: 1;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums
+    }
+
+    .tasbih-tap span {
+      font-size: 12.5px;
+      color: var(--emerald);
+      font-weight: 700
+    }
+
+    .tasbih-tap small {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .tasbih-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      width: 100%
+    }
+
     .t-chip {
       padding: 6px 11px;
       border-radius: 99px;
@@ -2283,27 +2907,38 @@
       cursor: pointer;
       white-space: nowrap;
     }
+
     .t-chip.active {
       background: rgba(232, 199, 122, .16);
       border-color: rgba(232, 199, 122, .5);
       color: var(--gold);
       font-weight: 700;
     }
-    body.calm-mode {
-      filter: brightness(.84) sepia(.14);
+
+    body.calm-mode::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      background: rgba(16, 10, 2, .26);
     }
+
     body.calm-mode .card,
     body.calm-mode .hero {
       box-shadow: none !important;
     }
+
     .dt-click {
       cursor: pointer;
       transition: border-color .18s ease, background .18s ease;
     }
+
     .dt-click:hover {
       border-color: var(--gold) !important;
       background: rgba(232, 199, 122, .14) !important;
     }
+
     .cal-head {
       display: flex;
       align-items: center;
@@ -2311,9 +2946,25 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-    .cal-title { text-align: center; flex: 1 }
-    .cal-title b { display: block; font-size: 16px; color: var(--gold) }
-    .cal-title small { display: block; font-size: 12px; color: var(--emerald); margin-top: 2px }
+
+    .cal-title {
+      text-align: center;
+      flex: 1
+    }
+
+    .cal-title b {
+      display: block;
+      font-size: 16px;
+      color: var(--gold)
+    }
+
+    .cal-title small {
+      display: block;
+      font-size: 12px;
+      color: var(--emerald);
+      margin-top: 2px
+    }
+
     .cal-wk {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -2324,11 +2975,13 @@
       margin-bottom: 6px;
       font-weight: 700;
     }
+
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 5px;
     }
+
     .cal-cell {
       border-radius: 11px;
       padding: 6px 3px;
@@ -2342,17 +2995,46 @@
       justify-content: center;
       gap: 2px;
     }
-    .cal-cell.empty { background: transparent; border-color: transparent }
-    .cal-cell .cg { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.1 }
-    .cal-cell .ch { font-size: 10px; color: var(--gold); line-height: 1.1 }
-    .cal-cell.is-white { background: rgba(232, 199, 122, .11); border-color: rgba(232, 199, 122, .32) }
-    .cal-cell.is-fri { background: rgba(52, 199, 150, .08); border-color: rgba(52, 199, 150, .24) }
-    .cal-cell.is-occ { background: rgba(124, 196, 255, .14); border-color: rgba(124, 196, 255, .45) }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent
+    }
+
+    .cal-cell .cg {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1
+    }
+
+    .cal-cell .ch {
+      font-size: 10px;
+      color: var(--gold);
+      line-height: 1.1
+    }
+
+    .cal-cell.is-white {
+      background: rgba(232, 199, 122, .11);
+      border-color: rgba(232, 199, 122, .32)
+    }
+
+    .cal-cell.is-fri {
+      background: rgba(52, 199, 150, .08);
+      border-color: rgba(52, 199, 150, .24)
+    }
+
+    .cal-cell.is-occ {
+      background: rgba(124, 196, 255, .14);
+      border-color: rgba(124, 196, 255, .45)
+    }
+
     .cal-cell.is-today {
       background: linear-gradient(135deg, rgba(232, 199, 122, .3), rgba(52, 199, 150, .25));
       border: 2px solid var(--gold);
       box-shadow: 0 0 14px rgba(232, 199, 122, .25);
     }
+
     .cal-legend {
       display: flex;
       flex-wrap: wrap;
@@ -2362,9 +3044,27 @@
       font-size: 11px;
       color: var(--muted);
     }
-    .cal-legend span { display: inline-flex; align-items: center; gap: 4px }
-    .cal-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block }
-    .cal-occ-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px }
+
+    .cal-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .cal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block
+    }
+
+    .cal-occ-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
     .cal-occ-item {
       font-size: 12px;
       padding: 7px 10px;
@@ -2376,7 +3076,14 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .duas-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px }
+
+    .duas-cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px
+    }
+
     .dua-card {
       background: rgba(255, 255, 255, .035);
       border: 1px solid var(--line2);
@@ -2384,6 +3091,7 @@
       padding: 14px;
       margin-bottom: 10px;
     }
+
     .dua-card .d-txt {
       font-family: "Amiri", "IBM Plex Sans Arabic", serif;
       font-size: 20px;
@@ -2391,6 +3099,7 @@
       color: #f6f3e8;
       margin: 8px 0;
     }
+
     .dua-card .d-foot {
       display: flex;
       align-items: center;
@@ -2400,6 +3109,7 @@
       padding-top: 8px;
       border-top: 1px solid var(--line2);
     }
+
     .share-mini {
       padding: 5px 10px;
       border-radius: 99px;
@@ -2411,7 +3121,11 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .share-mini:hover { background: rgba(232, 199, 122, .22) }
+
+    .share-mini:hover {
+      background: rgba(232, 199, 122, .22)
+    }
+
     .tm-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -2422,6 +3136,7 @@
       background: rgba(0, 0, 0, .25);
       border: 1px solid var(--line2);
     }
+
     .tm-tab {
       padding: 10px 8px;
       border-radius: 11px;
@@ -2435,15 +3150,18 @@
       transition: .18s ease;
       text-align: center;
     }
+
     .tm-tab.active {
       background: linear-gradient(135deg, rgba(232, 199, 122, .22), rgba(52, 199, 150, .14));
       border-color: rgba(232, 199, 122, .45);
       color: var(--gold);
     }
+
     .tasbih-shell.hidden,
     .azkar-reader.hidden {
       display: none !important;
     }
+
     .azkar-reader {
       max-width: 660px;
       margin: 0 auto;
@@ -2451,6 +3169,7 @@
       flex-direction: column;
       gap: 12px;
     }
+
     .az-head {
       display: flex;
       align-items: center;
@@ -2458,6 +3177,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
     .az-card {
       background: linear-gradient(155deg, rgba(16, 46, 36, .85), rgba(8, 25, 20, .94));
       border: 1px solid var(--line);
@@ -2465,6 +3185,7 @@
       padding: 20px 18px;
       text-align: center;
     }
+
     .az-title {
       display: inline-block;
       padding: 4px 12px;
@@ -2475,6 +3196,7 @@
       font-weight: 700;
       margin-bottom: 12px;
     }
+
     .az-text {
       font-family: "Amiri", "IBM Plex Sans Arabic", serif;
       font-size: 23px;
@@ -2482,6 +3204,7 @@
       color: #f6f3e8;
       margin-bottom: 12px;
     }
+
     .az-virtue {
       font-size: 12.5px;
       color: var(--muted);
@@ -2489,15 +3212,18 @@
       padding-top: 10px;
       border-top: 1px solid var(--line2);
     }
+
     .az-count-btn {
       width: 100%;
+      position: relative;
+      overflow: hidden;
       padding: 15px 18px;
       border-radius: 16px;
       border: 2px solid rgba(52, 199, 150, .48);
       background: linear-gradient(135deg, rgba(52, 199, 150, .22), rgba(29, 143, 104, .35));
       color: #fff;
       font: inherit;
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -2507,48 +3233,174 @@
       transition: transform .1s ease, box-shadow .18s ease;
       -webkit-tap-highlight-color: transparent;
     }
-    .az-count-btn:hover { box-shadow: 0 8px 24px rgba(52, 199, 150, .22) }
-    .az-count-btn:active { transform: scale(.97) }
+
+    .az-count-btn::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      bottom: 0;
+      height: 4px;
+      width: var(--azp, 0%);
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      transition: width .2s ease;
+    }
+
+    .az-pill-cnt {
+      background: rgba(0, 0, 0, .28);
+      border: 1px solid rgba(232, 199, 122, .4);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 99px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .az-count-btn:hover {
+      box-shadow: 0 8px 24px rgba(52, 199, 150, .22)
+    }
+
+    .az-count-btn:active {
+      transform: scale(.97)
+    }
+
     .az-count-btn.done {
       background: rgba(52, 199, 150, .14);
       border-color: var(--emerald);
       color: var(--emerald);
     }
+
     .az-nav {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       gap: 8px;
       align-items: center;
     }
-    .az-nav button { justify-content: center; width: 100% }
+
+    .az-nav button {
+      justify-content: center;
+      width: 100%
+    }
+
     @media (max-width:600px) {
-      .tm-tabs { gap: 4px; padding: 4px; margin-bottom: 10px }
-      .tm-tab { font-size: 10.5px; padding: 8px 2px; white-space: nowrap }
+      .tm-tabs {
+        gap: 4px;
+        padding: 4px;
+        margin-bottom: 10px
+      }
+
+      .tm-tab {
+        font-size: 10.5px;
+        padding: 8px 2px;
+        white-space: nowrap
+      }
+
       .tasbih-shell.hidden,
-    .azkar-reader.hidden {
-      display: none !important;
+      .azkar-reader.hidden {
+        display: none !important;
+      }
+
+      .azkar-reader {
+        gap: 10px
+      }
+
+      .az-card {
+        padding: 14px 12px;
+        border-radius: 15px
+      }
+
+      .az-text {
+        font-size: 18.5px;
+        line-height: 1.85;
+        max-height: 42vh;
+        overflow-y: auto;
+        padding-inline: 2px
+      }
+
+      .az-virtue {
+        font-size: 11.5px;
+        padding-top: 8px
+      }
+
+      .az-count-btn {
+        padding: 14px 14px;
+        font-size: 15.5px;
+        border-radius: 14px
+      }
+
+      .az-nav {
+        gap: 6px
+      }
+
+      .az-nav .shuffle-btn {
+        padding: 8px 6px;
+        font-size: 11.5px
+      }
     }
-    .azkar-reader { gap: 10px }
-      .az-card { padding: 14px 12px; border-radius: 15px }
-      .az-text { font-size: 18.5px; line-height: 1.85; max-height: 42vh; overflow-y: auto; padding-inline: 2px }
-      .az-virtue { font-size: 11.5px; padding-top: 8px }
-      .az-count-btn { padding: 14px 14px; font-size: 15.5px; border-radius: 14px }
-      .az-nav { gap: 6px }
-      .az-nav .shuffle-btn { padding: 8px 6px; font-size: 11.5px }
-    }
+
     @media (max-width:900px) {
-      .tasbih-shell { gap: 10px; padding: 2px 0 6px }
-      .tasbih-top { padding: 11px 10px; gap: 7px; border-radius: 15px }
-      .t-nav-btn { width: 34px; height: 34px; font-size: 14px }
-      .t-dhikr-box h4 { font-size: 19px; line-height: 1.45; margin-bottom: 4px }
-      .t-dhikr-box p { font-size: 12px; line-height: 1.55 }
-      .t-dhikr-box small { font-size: 10.5px; margin-top: 3px }
-      .bead-track { height: 44px; gap: 8px }
-      .t-bead { width: 18px; height: 18px }
-      .t-bead.big { width: 28px; height: 28px }
-      .tasbih-btn-wrap { width: 182px; height: 182px }
-      .tasbih-tap { width: 154px; height: 154px }
-      .tasbih-tap b { font-size: 40px }
+      .tasbih-shell {
+        gap: 10px;
+        padding: 2px 0 6px
+      }
+
+      .tasbih-top {
+        padding: 11px 10px;
+        gap: 7px;
+        border-radius: 15px
+      }
+
+      .t-nav-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 14px
+      }
+
+      .t-dhikr-box h4 {
+        font-size: 19px;
+        line-height: 1.45;
+        margin-bottom: 4px
+      }
+
+      .t-dhikr-box p {
+        font-size: 12px;
+        line-height: 1.55
+      }
+
+      .t-dhikr-box small {
+        font-size: 10.5px;
+        margin-top: 3px
+      }
+
+      .bead-track {
+        height: 44px;
+        gap: 8px
+      }
+
+      .t-bead {
+        width: 18px;
+        height: 18px
+      }
+
+      .t-bead.big {
+        width: 28px;
+        height: 28px
+      }
+
+      .tasbih-btn-wrap {
+        width: 182px;
+        height: 182px
+      }
+
+      .tasbih-tap {
+        width: 154px;
+        height: 154px
+      }
+
+      .tasbih-tap b {
+        font-size: 40px
+      }
+
       .tasbih-chips {
         flex-wrap: nowrap;
         justify-content: flex-start;
@@ -2556,7 +3408,10 @@
         padding: 2px 2px 6px;
         scrollbar-width: none;
       }
-      .tasbih-chips::-webkit-scrollbar { display: none }
+
+      .tasbih-chips::-webkit-scrollbar {
+        display: none
+      }
     }
 
     .modal-del {
@@ -2955,6 +3810,7 @@
       opacity: 1;
       transform: translate(-50%, 0)
     }
+
     .adhan-float-stop {
       position: fixed;
       top: 0;
@@ -2973,13 +3829,18 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, .55);
       color: var(--text);
     }
-    .adhan-float-stop.show { display: flex }
+
+    .adhan-float-stop.show {
+      display: flex
+    }
+
     .adhan-bar-info {
       display: flex;
       align-items: center;
       gap: 9px;
       min-width: 0;
     }
+
     .adhan-bar-info b {
       font-size: 13px;
       color: var(--gold);
@@ -2988,17 +3849,20 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .adhan-bar-info small {
       font-size: 11px;
       color: var(--muted);
       display: block;
     }
+
     .adhan-bar-acts {
       display: flex;
       align-items: center;
       gap: 6px;
       flex: none;
     }
+
     .adhan-bar-btn {
       padding: 7px 12px;
       border-radius: 10px;
@@ -3011,6 +3875,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
+
     .adhan-bar-btn.stop {
       border-color: rgba(255, 138, 122, .45);
       background: rgba(192, 57, 43, .25);
@@ -3047,21 +3912,27 @@
     }
 
     /* Mobile Quick Glance Dashboard (hidden on desktop) */
-    .m-glance { display: none }
+    .m-glance {
+      display: none
+    }
+
     .qada-privacy-shell {
       position: relative;
       border-radius: 16px;
       min-height: 240px;
     }
+
     .qada-blur-body {
       transition: filter .25s ease, opacity .25s ease;
     }
+
     .qada-blur-body.locked {
       filter: blur(13px);
       opacity: .55;
       pointer-events: none;
       user-select: none;
     }
+
     .qada-lock-overlay {
       position: absolute;
       inset: 0;
@@ -3074,7 +3945,11 @@
       background: rgba(6, 19, 15, .48);
       backdrop-filter: blur(4px);
     }
-    .qada-lock-overlay.hidden { display: none }
+
+    .qada-lock-overlay.hidden {
+      display: none
+    }
+
     .qada-lock-card {
       width: 100%;
       max-width: 340px;
@@ -3085,18 +3960,21 @@
       text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, .55);
     }
+
     .qada-lock-card h4 {
       font-family: "IBM Plex Sans Arabic";
       font-size: 18px;
       color: var(--gold);
       margin: 6px 0 6px;
     }
+
     .qada-lock-card p {
       font-size: 12.5px;
       color: var(--muted);
       line-height: 1.65;
       margin-bottom: 14px;
     }
+
     .qada-pin-input {
       width: 100%;
       padding: 11px 14px;
@@ -3111,13 +3989,18 @@
       margin-bottom: 10px;
       outline: none;
     }
-    .qada-pin-input:focus { border-color: var(--gold) }
+
+    .qada-pin-input:focus {
+      border-color: var(--gold)
+    }
+
     .qada-lock-err {
       font-size: 12px;
       color: #f87171;
       min-height: 18px;
       margin-bottom: 8px;
     }
+
     .qada-lock-sub {
       margin-top: 10px;
       background: none;
@@ -3127,7 +4010,11 @@
       cursor: pointer;
       text-decoration: underline;
     }
-    .qada-lock-sub:hover { color: var(--gold) }
+
+    .qada-lock-sub:hover {
+      color: var(--gold)
+    }
+
     .done-drawer {
       grid-column: 1 / -1;
       margin-top: 6px;
@@ -3136,6 +4023,7 @@
       background: rgba(255, 255, 255, .02);
       padding: 8px 10px;
     }
+
     .done-drawer summary {
       cursor: pointer;
       list-style: none;
@@ -3148,7 +4036,11 @@
       padding: 4px 2px;
       user-select: none;
     }
-    .done-drawer summary::-webkit-details-marker { display: none }
+
+    .done-drawer summary::-webkit-details-marker {
+      display: none
+    }
+
     .auth-gate-box {
       text-align: center;
       padding: 28px 18px;
@@ -3158,9 +4050,26 @@
       max-width: 440px;
       margin: 12px auto;
     }
-    .auth-gate-box .ag-ic { font-size: 38px; margin-bottom: 8px }
-    .auth-gate-box h3 { font-family: "IBM Plex Sans Arabic"; font-size: 20px; color: var(--gold); margin-bottom: 8px }
-    .auth-gate-box p { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin-bottom: 16px }
+
+    .auth-gate-box .ag-ic {
+      font-size: 38px;
+      margin-bottom: 8px
+    }
+
+    .auth-gate-box h3 {
+      font-family: "IBM Plex Sans Arabic";
+      font-size: 20px;
+      color: var(--gold);
+      margin-bottom: 8px
+    }
+
+    .auth-gate-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 16px
+    }
+
     .guest-bar {
       display: flex;
       align-items: center;
@@ -3175,6 +4084,7 @@
       font-size: 12.5px;
       color: #f3e4b8;
     }
+
     .guest-bar a {
       padding: 6px 12px;
       border-radius: 10px;
@@ -3185,13 +4095,19 @@
       text-decoration: none;
       white-space: nowrap;
     }
-    .guest-bar.hidden { display: none }
-    .tab.is-locked::after, .sub-link.is-locked::after {
+
+    .guest-bar.hidden {
+      display: none
+    }
+
+    .tab.is-locked::after,
+    .sub-link.is-locked::after {
       content: '🔒';
       margin-inline-start: auto;
       font-size: 11px;
       opacity: .75;
     }
+
     .done-drawer .done-inner {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -3200,52 +4116,268 @@
     }
 
     @media (max-width:900px) {
-      html, body { overflow-x: clip; max-width: 100% }
-      .app { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 100%; overflow-x: clip }
-      aside.side { display: none }
-      main { padding: 10px 10px 94px; min-width: 0; max-width: 100%; width: 100% }
-      .search, .me .txt { display: none }
-      .m-only { display: flex }
-      header.top { margin-bottom: 10px; gap: 6px; row-gap: 8px; width: 100%; max-width: 100%; min-width: 0; justify-content: space-between; flex-wrap: wrap }
-      .m-brand { gap: 7px; min-width: 0; flex-shrink: 0 }
-      .m-brand .logo { width: 32px; height: 32px; border-radius: 10px; flex: none }
-      .m-brand b { font-size: 14px; white-space: nowrap }
-      .col { gap: 10px; min-width: 0; max-width: 100% }
-      .grid { grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; max-width: 100% }
-      .card { padding: 12px 11px; border-radius: 16px; min-width: 0; max-width: 100%; overflow: hidden }
-      .card-h { margin-bottom: 8px; gap: 6px; flex-wrap: wrap }
-      .card-h h3 { font-size: 15.5px }
+
+      html,
+      body {
+        overflow-x: clip;
+        max-width: 100%
+      }
+
+      .app {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip
+      }
+
+      aside.side {
+        display: none
+      }
+
+      main {
+        padding: 10px 10px 94px;
+        min-width: 0;
+        max-width: 100%;
+        width: 100%
+      }
+
+      .search,
+      .me .txt {
+        display: none
+      }
+
+      .m-only {
+        display: flex
+      }
+
+      header.top {
+        margin-bottom: 10px;
+        gap: 6px;
+        row-gap: 8px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        justify-content: space-between;
+        flex-wrap: wrap
+      }
+
+      .m-brand {
+        gap: 7px;
+        min-width: 0;
+        flex-shrink: 0
+      }
+
+      .m-brand .logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        flex: none
+      }
+
+      .m-brand b {
+        font-size: 14px;
+        white-space: nowrap
+      }
+
+      .col {
+        gap: 10px;
+        min-width: 0;
+        max-width: 100%
+      }
+
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        min-width: 0;
+        max-width: 100%
+      }
+
+      .card {
+        padding: 12px 11px;
+        border-radius: 16px;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden
+      }
+
+      .card-h {
+        margin-bottom: 8px;
+        gap: 6px;
+        flex-wrap: wrap
+      }
+
+      .card-h h3 {
+        font-size: 15.5px
+      }
 
       /* Compact, calm Hero on mobile */
-      .top-actions { gap: 5px; flex: 1 1 auto; justify-content: flex-end; flex-wrap: wrap }
-      .top-actions .icon-btn { display: grid; width: 32px; height: 32px; border-radius: 10px; font-size: 14px }
-      .login-btn { padding: 7px 11px; font-size: 11.5px; border-radius: 10px }
-      .cal-wk { font-size: 9.5px; gap: 2px }
-      .cal-grid { gap: 3px }
-      .cal-cell { min-height: 44px; padding: 4px 1px; border-radius: 8px }
-      .cal-cell .cg { font-size: 12px }
-      .cal-cell .ch { font-size: 9px }
-      .dua-card { padding: 12px 11px }
-      .dua-card .d-txt { font-size: 18px; line-height: 1.8 }
-      .me { padding: 3px 6px; gap: 4px }
-      .me .av { width: 28px; height: 28px; font-size: 12px }
-      #installBtn { padding: 5px 8px; font-size: 10.5px; white-space: nowrap }
-      .hero { grid-template-columns: minmax(0, 1fr); padding: 13px 12px; gap: 8px; border-radius: 18px; min-width: 0; max-width: 100% }
-      .hero > div:first-child { min-width: 0 }
-      .hero .date, .dt-pill { font-size: 10.5px; padding: 3px 8px }
-      .datetime-bar { gap: 4px; margin-bottom: 6px; padding-inline-end: 74px }
-      .hero h2 { font-size: 17.5px; margin-bottom: 2px; padding-inline-end: 74px }
-      .wisdom { margin-top: 8px; padding: 8px 10px; border-radius: 12px; max-width: 100% }
-      .wisdom-h { margin-bottom: 3px }
-      .ayah { font-size: 13px; line-height: 1.65 }
-      .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px }
-      .chip { padding: 6px 5px; font-size: 10.5px; border-radius: 10px; justify-content: center; flex-direction: row; flex-wrap: wrap; gap: 3px; text-align: center }
-      .chip b { font-size: 12.5px; white-space: nowrap }
-      .chip svg { width: 13px; height: 13px; flex: none }
-      .ring-wrap { position: absolute; left: 12px; top: 12px; width: 64px; height: 64px; z-index: 2 }
-      .ring-center b { font-size: 17px }
-      .ring-center small { font-size: 8px; margin-top: 0 }
-      .moon { display: none }
+      .top-actions {
+        gap: 5px;
+        flex: 1 1 auto;
+        justify-content: flex-end;
+        flex-wrap: wrap
+      }
+
+      .top-actions .icon-btn {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        font-size: 14px
+      }
+
+      .login-btn {
+        padding: 7px 11px;
+        font-size: 11.5px;
+        border-radius: 10px
+      }
+
+      .cal-wk {
+        font-size: 9.5px;
+        gap: 2px
+      }
+
+      .cal-grid {
+        gap: 3px
+      }
+
+      .cal-cell {
+        min-height: 44px;
+        padding: 4px 1px;
+        border-radius: 8px
+      }
+
+      .cal-cell .cg {
+        font-size: 12px
+      }
+
+      .cal-cell .ch {
+        font-size: 9px
+      }
+
+      .dua-card {
+        padding: 12px 11px
+      }
+
+      .dua-card .d-txt {
+        font-size: 18px;
+        line-height: 1.8
+      }
+
+      .me {
+        padding: 3px 6px;
+        gap: 4px
+      }
+
+      .me .av {
+        width: 28px;
+        height: 28px;
+        font-size: 12px
+      }
+
+      #installBtn {
+        padding: 5px 8px;
+        font-size: 10.5px;
+        white-space: nowrap
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 13px 12px;
+        gap: 8px;
+        border-radius: 18px;
+        min-width: 0;
+        max-width: 100%
+      }
+
+      .hero>div:first-child {
+        min-width: 0
+      }
+
+      .hero .date,
+      .dt-pill {
+        font-size: 10.5px;
+        padding: 3px 8px
+      }
+
+      .datetime-bar {
+        gap: 4px;
+        margin-bottom: 6px;
+        padding-inline-end: 74px
+      }
+
+      .hero h2 {
+        font-size: 17.5px;
+        margin-bottom: 2px;
+        padding-inline-end: 74px
+      }
+
+      .wisdom {
+        margin-top: 8px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        max-width: 100%
+      }
+
+      .wisdom-h {
+        margin-bottom: 3px
+      }
+
+      .ayah {
+        font-size: 13px;
+        line-height: 1.65
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+        margin-top: 8px
+      }
+
+      .chip {
+        padding: 6px 5px;
+        font-size: 10.5px;
+        border-radius: 10px;
+        justify-content: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 3px;
+        text-align: center
+      }
+
+      .chip b {
+        font-size: 12.5px;
+        white-space: nowrap
+      }
+
+      .chip svg {
+        width: 13px;
+        height: 13px;
+        flex: none
+      }
+
+      .ring-wrap {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        width: 64px;
+        height: 64px;
+        z-index: 2
+      }
+
+      .ring-center b {
+        font-size: 17px
+      }
+
+      .ring-center small {
+        font-size: 8px;
+        margin-top: 0
+      }
+
+      .moon {
+        display: none
+      }
 
       /* Mobile Quick Glance (Next Prayer + Stage + 5 Prayers + 7-Day Week) */
       .m-glance {
@@ -3253,11 +4385,13 @@
         flex-direction: column;
         gap: 8px;
       }
+
       .mg-row {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 8px;
       }
+
       .mg-card {
         background: linear-gradient(155deg, rgba(16, 46, 36, .9), rgba(8, 25, 20, .92));
         border: 1px solid var(--line);
@@ -3270,7 +4404,11 @@
         flex-direction: column;
         gap: 4px;
       }
-      .mg-card:active { transform: scale(.985) }
+
+      .mg-card:active {
+        transform: scale(.985)
+      }
+
       .mg-top {
         display: flex;
         align-items: center;
@@ -3278,23 +4416,27 @@
         font-size: 11px;
         color: var(--muted);
       }
+
       .mg-main {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 4px;
       }
+
       .mg-main b {
         font-family: "IBM Plex Sans Arabic";
         font-size: 15px;
         color: var(--gold);
       }
+
       .mg-main span {
         font-size: 12px;
         font-weight: 700;
         color: var(--mint);
         font-variant-numeric: tabular-nums;
       }
+
       .mg-bar {
         height: 5px;
         border-radius: 99px;
@@ -3302,6 +4444,7 @@
         overflow: hidden;
         margin-top: 2px;
       }
+
       .mg-bar i {
         display: block;
         height: 100%;
@@ -3309,6 +4452,7 @@
         background: linear-gradient(90deg, var(--gold), var(--mint));
         transition: width .4s ease;
       }
+
       .mg-prayers {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
@@ -3318,6 +4462,7 @@
         border-radius: 13px;
         padding: 6px;
       }
+
       .mg-p {
         display: flex;
         flex-direction: column;
@@ -3328,17 +4473,23 @@
         font-size: 10.5px;
         color: var(--muted);
       }
+
       .mg-p b {
         font-size: 11px;
         color: var(--text);
         font-variant-numeric: tabular-nums;
       }
+
       .mg-p.is-next {
         background: rgba(232, 199, 122, .16);
         border: 1px solid rgba(232, 199, 122, .4);
         color: var(--gold);
       }
-      .mg-p.is-next b { color: var(--gold) }
+
+      .mg-p.is-next b {
+        color: var(--gold)
+      }
+
       .mg-week {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
@@ -3348,75 +4499,256 @@
         border-radius: 13px;
         padding: 7px 6px;
       }
-      .mg-week .day { font-size: 10px; gap: 3px }
-      .mg-week .day .c { width: 26px; height: 26px; font-size: 9.5px }
-      .mg-week .day .c svg { width: 13px; height: 13px }
+
+      .mg-week .day {
+        font-size: 10px;
+        gap: 3px
+      }
+
+      .mg-week .day .c {
+        width: 26px;
+        height: 26px;
+        font-size: 9.5px
+      }
+
+      .mg-week .day .c svg {
+        width: 13px;
+        height: 13px
+      }
 
       /* Athkar-app-style ultra-clean compact deed rows on mobile */
-      .season-banner { padding: 8px 10px; font-size: 11.5px; margin-bottom: 8px; border-radius: 12px }
-      .filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; gap: 6px }
-      .filters::-webkit-scrollbar { display: none }
-      .f { padding: 5px 11px; font-size: 11.5px; white-space: nowrap; flex: none }
-      .deeds { grid-template-columns: 1fr; gap: 7px; margin-top: 8px }
-      .done-drawer .done-inner { grid-template-columns: 1fr; gap: 7px }
+      .season-banner {
+        padding: 8px 10px;
+        font-size: 11.5px;
+        margin-bottom: 8px;
+        border-radius: 12px
+      }
+
+      .filters-box {
+        padding: 7px 8px;
+        border-radius: 13px
+      }
+
+      .filters-lbl {
+        font-size: 11px;
+        margin-bottom: 5px
+      }
+
+      .filters {
+        flex-wrap: wrap;
+        gap: 5px;
+        padding-bottom: 0
+      }
+
+      .f {
+        padding: 5px 10px;
+        font-size: 11.5px;
+        white-space: nowrap
+      }
+
+      .deeds {
+        grid-template-columns: 1fr;
+        gap: 7px;
+        margin-top: 8px
+      }
+
+      .done-drawer .done-inner {
+        grid-template-columns: 1fr;
+        gap: 7px
+      }
+
       .deed {
         padding: 9px 10px;
         gap: 7px;
         border-radius: 13px;
         background: rgba(14, 42, 33, .62);
       }
-      .d-top { gap: 9px; align-items: center }
-      .d-ic { width: 34px; height: 34px; border-radius: 10px; flex: none }
-      .d-ic svg.i { width: 16px; height: 16px }
-      .d-ic svg.mini { width: 42px; height: 42px }
-      .d-body { min-width: 0; flex: 1 }
-      .d-body h4 { font-size: 13.5px; margin-bottom: 1px; line-height: 1.3 }
-      .d-body p { display: none }
-      .d-meta { margin-top: 2px; gap: 5px; font-size: 10.5px }
-      .d-meta .d-more { display: none }
-      .d-meta .tag { padding: 1px 6px; font-size: 10px }
-      .check { width: 32px; height: 32px; border-radius: 10px; flex: none }
-      .p5-bar { gap: 4px; padding-top: 7px; border-top: 1px solid rgba(255, 255, 255, .06) }
-      .p5-btn { font-size: 11px; padding: 6px 2px; border-radius: 8px }
-      .d-counter-bar { padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, .06) }
-      .d-counter-bar .num { font-size: 12.5px }
-      .d-counter-bar .tap.main { padding: 5px 12px !important; font-size: 12px; border-radius: 9px }
+
+      .d-top {
+        gap: 9px;
+        align-items: center
+      }
+
+      .d-ic {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        flex: none
+      }
+
+      .d-ic svg.i {
+        width: 16px;
+        height: 16px
+      }
+
+      .d-ic svg.mini {
+        width: 42px;
+        height: 42px
+      }
+
+      .d-body {
+        min-width: 0;
+        flex: 1
+      }
+
+      .d-body h4 {
+        font-size: 13.5px;
+        margin-bottom: 1px;
+        line-height: 1.3
+      }
+
+      .d-body p {
+        display: none
+      }
+
+      .d-meta {
+        margin-top: 2px;
+        gap: 5px;
+        font-size: 10.5px
+      }
+
+      .d-meta .d-more {
+        display: none
+      }
+
+      .d-meta .tag {
+        padding: 1px 6px;
+        font-size: 10px
+      }
+
+      .check {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        flex: none
+      }
+
+      .p5-bar {
+        gap: 4px;
+        padding-top: 7px;
+        border-top: 1px solid rgba(255, 255, 255, .06)
+      }
+
+      .p5-btn {
+        font-size: 11px;
+        padding: 6px 2px;
+        border-radius: 8px
+      }
+
+      .d-counter-bar {
+        padding-top: 6px;
+        border-top: 1px solid rgba(255, 255, 255, .06)
+      }
+
+      .d-counter-bar .num {
+        font-size: 12.5px
+      }
+
+      .d-counter-bar .tap.main {
+        padding: 5px 12px !important;
+        font-size: 12px;
+        border-radius: 9px
+      }
 
       /* Hide side column on mobile unless "الصلاة والتقدم" tab is selected */
-      .grid:not(.m-show-side) .side-col { display: none !important }
-      .grid.m-show-side .side-col { display: flex !important; flex-direction: column; gap: 10px }
+      .grid:not(.m-show-side) .side-col {
+        display: none !important
+      }
+
+      .grid.m-show-side .side-col {
+        display: flex !important;
+        flex-direction: column;
+        gap: 10px
+      }
+
       .m-subtabs {
         display: grid !important;
         grid-template-columns: repeat(3, 1fr);
-        gap: 5px;
+        gap: 6px;
         position: sticky;
         top: 6px;
         z-index: 25;
-        background: rgba(6, 19, 15, .94);
-        backdrop-filter: blur(12px);
-        padding: 6px;
-        border-radius: 14px;
-        border: 1px solid var(--line);
+        background: rgba(8, 24, 19, .96);
+        backdrop-filter: blur(14px);
+        padding: 8px;
+        border-radius: 16px;
+        border: 1px solid rgba(232, 199, 122, .32);
+        box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .85);
         overflow: visible;
       }
+
+      .m-subtabs-head {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px 4px;
+        border-bottom: 1px solid rgba(255, 255, 255, .07);
+        margin-bottom: 1px;
+        font-size: 11px;
+      }
+
+      .m-subtabs-head b {
+        color: var(--gold);
+        font-weight: 700
+      }
+
+      .m-subtabs-head span {
+        color: var(--muted);
+        font-size: 10.5px
+      }
+
       .m-subtabs button {
-        padding: 6px 3px;
-        font-size: 10.5px;
-        border-radius: 10px;
+        padding: 7px 4px;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, .055);
+        border: 1px solid rgba(255, 255, 255, .12);
+        color: #dce6e0;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 2px;
+        gap: 3px;
         line-height: 1.2;
         white-space: normal;
         text-align: center;
+        transition: transform .12s ease, background .15s ease, border-color .15s ease;
       }
-      .m-subtabs button .mi { font-size: 15px; line-height: 1 }
-      .modal-bg { padding: 12px }
-      .modal { padding: 18px 16px; border-radius: 20px; max-height: 90vh }
-      .modal-h h3 { font-size: 18px }
-      .cd-form input, .cd-form textarea, .cd-form select { font-size: 16px }
+
+      .m-subtabs button:active {
+        transform: scale(.95)
+      }
+
+      .m-subtabs button.active {
+        box-shadow: 0 4px 14px -4px rgba(232, 199, 122, .55);
+      }
+
+      .m-subtabs button .mi {
+        font-size: 16px;
+        line-height: 1
+      }
+
+      .modal-bg {
+        padding: 12px
+      }
+
+      .modal {
+        padding: 18px 16px;
+        border-radius: 20px;
+        max-height: 90vh
+      }
+
+      .modal-h h3 {
+        font-size: 18px
+      }
+
+      .cd-form input,
+      .cd-form textarea,
+      .cd-form select {
+        font-size: 16px
+      }
 
       .bottom-nav {
         display: flex;
@@ -3546,16 +4878,21 @@
           <input placeholder="ابحث عن عمل أو ذكر أو سورة…" />
         </label>
         <div class="top-actions">
-          <button type="button" class="shuffle-btn" id="installBtn" title="تثبيت كتطبيق على جهازك">📲 ثبّت التطبيق</button>
-          <button type="button" class="icon-btn" id="calmBtn" aria-label="وضع الهدوء الليلي" title="وضع الهدوء الليلي">🌙</button>
-          <button type="button" class="icon-btn" onclick="openFeedbackModal()" aria-label="اقتراح أو مشكلة" title="اقتراح أو إبلاغ عن مشكلة"><svg viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="shuffle-btn" id="installBtn" title="تثبيت كتطبيق على جهازك">📲 ثبّت
+            التطبيق</button>
+          <button type="button" class="icon-btn" id="calmBtn" aria-label="وضع الهدوء الليلي"
+            title="وضع الهدوء الليلي">🌙</button>
+          <button type="button" class="icon-btn" onclick="openFeedbackModal()" aria-label="اقتراح أو مشكلة"
+            title="اقتراح أو إبلاغ عن مشكلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
             </svg></button>
-          <button type="button" class="icon-btn" onclick="switchView('sec-settings')" aria-label="الإعدادات" title="الإعدادات"><svg viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="icon-btn" onclick="switchView('sec-settings')" aria-label="الإعدادات"
+            title="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg></button>
           <div id="authArea">
             <a class="login-btn" href="login.html">تسجيل الدخول</a>
@@ -3638,12 +4975,43 @@
               <button type="button" class="shuffle-btn" id="addDeedBtn">+ أضف عمل أساسي</button>
             </div>
             <div class="guest-bar" id="guestBanner">
-              <span>👋 تتصفح كزائر — سجّل دخولك مجاناً لحفظ تقدمك وفتح القضاء، محاسبة النفس، الترقيات، العائلة وركن الأطفال.</span>
+              <span>👋 تتصفح كزائر — سجّل دخولك مجاناً لحفظ تقدمك وفتح القضاء، محاسبة النفس، الترقيات، العائلة وركن
+                الأطفال.</span>
               <a href="login.html">تسجيل الدخول ←</a>
             </div>
             <div class="season-banner" id="seasonBanner"></div>
-            <div class="filters" id="filters"></div>
+            <div class="filters-box">
+              <div class="filters-lbl">🔎 تصفية الأعمال حسب النوع:</div>
+              <div class="filters" id="filters"></div>
+            </div>
             <div class="deeds" id="deeds"></div>
+          </section>
+
+          <!-- Daily Wird Section (Open to Everyone — Progressive & Auto-Reset Daily) -->
+          <section class="card view-pane hidden" id="sec-wird">
+            <div class="card-h">
+              <div>
+                <h3>🌿 ورد اليوم</h3>
+                <span style="font-size:12px;color:var(--muted)" id="wirdSub">ورد يومي متدرّج يُعدّ بالعداد ويتجدد تلقائياً عند إتمامه</span>
+              </div>
+              <span class="tag gold" id="wirdLvlBadge">المستوى ١</span>
+            </div>
+            <div class="wird-hero">
+              <div class="wird-hero-txt">
+                <b id="wirdStatusTitle">ابدأ وردك اليوم بخطوة ثابتة 🌿</b>
+                <small id="wirdStatusDesc">يتصفّر العداد يومياً — وعند إتمام الورد كاملاً يرتفع العدد تدريجياً غداً وتتجدد التسابيح (وفي يوم الجمعة يرتفع ورد الصلاة على النبي ﷺ حتى ١٠٬٠٠٠).</small>
+              </div>
+              <span class="tag" id="wirdDoneCount">٠ من ٤</span>
+            </div>
+            <div class="wird-list" id="wirdList"></div>
+            <div class="wird-add-box">
+              <h4>+ أضف وِرداً خاصاً بك</h4>
+              <form class="wird-add-form" id="wirdAddForm">
+                <input type="text" id="wirdNewTitle" maxlength="70" placeholder="مثال: قراءة جزء من القرآن / استغفار ٥٠٠ مرة…" required />
+                <input type="text" inputmode="numeric" pattern="[0-9]*" id="wirdNewTarget" class="w-num" maxlength="5" placeholder="العدد (١٠٠)" value="100" />
+                <button type="submit">+ إضافة</button>
+              </form>
+            </div>
           </section>
 
           <!-- Members-Only Login Gate -->
@@ -3652,8 +5020,11 @@
               <div class="ag-ic" id="authGateIc">🔒</div>
               <h3 id="authGateTitle">هذا القسم للأعضاء المسجّلين</h3>
               <p id="authGateDesc">سجّل دخولك أو أنشئ حساباً مجانياً في ثوانٍ لحفظ تقدمك وبياناتك بأمان على حسابك.</p>
-              <a class="modal-act" href="login.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%;margin-bottom:10px">تسجيل الدخول / إنشاء حساب مجاني ←</a>
-              <button type="button" class="qada-lock-sub" onclick="switchView('sec-deeds')">العودة إلى أعمال اليوم</button>
+              <a class="modal-act" href="login.html"
+                style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%;margin-bottom:10px">تسجيل
+                الدخول / إنشاء حساب مجاني ←</a>
+              <button type="button" class="qada-lock-sub" onclick="switchView('sec-deeds')">العودة إلى أعمال
+                اليوم</button>
             </div>
           </section>
 
@@ -3741,7 +5112,8 @@
             <div class="card-h">
               <div>
                 <h3>🕌 قضاء الصلوات الفائتة</h3>
-                <span style="font-size:12px;color:var(--muted)">احسب الفوائت واقضِها بالتدريج بدون مشقة — محمي بالبلور ورمز سري</span>
+                <span style="font-size:12px;color:var(--muted)">احسب الفوائت واقضِها بالتدريج بدون مشقة — محمي بالبلور
+                  ورمز سري</span>
               </div>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
                 <button type="button" class="shuffle-btn" id="qadaLockNowBtn" style="display:none">🔒 إخفاء</button>
@@ -3753,16 +5125,24 @@
             <div class="qada-privacy-shell" id="qadaPrivacyShell">
               <div class="qada-blur-body locked" id="qadaBlurBody">
                 <div id="qadaSetup">
-                  <p style="font-size:13.5px;color:#d6dfd9;margin-bottom:12px;line-height:1.7">أدخل المدة التقريبية التي فاتتك فيها الصلاة (سنوات، شهور، أو أيام) وسنحسب لك عدد الصلوات الخمس الفائتة لتقضيها واحدة واحدة:</p>
+                  <p style="font-size:13.5px;color:#d6dfd9;margin-bottom:12px;line-height:1.7">أدخل المدة التقريبية التي
+                    فاتتك فيها الصلاة (سنوات، شهور، أو أيام) وسنحسب لك عدد الصلوات الخمس الفائتة لتقضيها واحدة واحدة:
+                  </p>
                   <form id="qadaForm">
                     <div class="qada-calc">
-                      <div><label for="qYears">سنوات</label><input id="qYears" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="0" value="0" /></div>
-                      <div><label for="qMonths">شهور</label><input id="qMonths" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="0" value="0" /></div>
-                      <div><label for="qDays">أيام</label><input id="qDays" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="0" value="0" /></div>
+                      <div><label for="qYears">سنوات</label><input id="qYears" type="text" inputmode="numeric"
+                          pattern="[0-9]*" maxlength="2" placeholder="0" value="0" /></div>
+                      <div><label for="qMonths">شهور</label><input id="qMonths" type="text" inputmode="numeric"
+                          pattern="[0-9]*" maxlength="2" placeholder="0" value="0" /></div>
+                      <div><label for="qDays">أيام</label><input id="qDays" type="text" inputmode="numeric"
+                          pattern="[0-9]*" maxlength="3" placeholder="0" value="0" /></div>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap">
-                      <button type="submit" class="modal-act" style="flex:1;min-width:190px">احسب الصلوات الفائتة وابدأ القضاء ✓</button>
-                      <button type="button" class="shuffle-btn hidden" id="qadaClearAllBtn" style="border-color:rgba(255,107,107,.45);color:#ff9b9b;padding:10px 14px">🗑️ تصفير الكل</button>
+                      <button type="submit" class="modal-act" style="flex:1;min-width:190px">احسب الصلوات الفائتة وابدأ
+                        القضاء ✓</button>
+                      <button type="button" class="shuffle-btn hidden" id="qadaClearAllBtn"
+                        style="border-color:rgba(255,107,107,.45);color:#ff9b9b;padding:10px 14px">🗑️ تصفير
+                        الكل</button>
                     </div>
                   </form>
                 </div>
@@ -3770,10 +5150,12 @@
                 <div id="qadaBoard" class="hidden">
                   <div class="lvl-hero">
                     <div class="lvl-stat"><b id="qRemTotal">٠</b><small>صلاة متبقية</small></div>
-                    <div class="lvl-stat"><b id="qDoneTotal" style="color:var(--emerald)">٠</b><small>صلاة قضيتها بحمد الله</small></div>
+                    <div class="lvl-stat"><b id="qDoneTotal" style="color:var(--emerald)">٠</b><small>صلاة قضيتها بحمد
+                        الله</small></div>
                   </div>
                   <div class="bar" style="margin:6px 0 8px"><i id="qBar" style="width:0"></i></div>
-                  <div class="bar-l" style="margin-bottom:14px"><span id="qPctTxt">٠٪ مكتمل</span><button type="button" class="shuffle-btn" id="qadaFullDayBtn">✓ قضيت يوم كامل (٥ صلوات)</button></div>
+                  <div class="bar-l" style="margin-bottom:14px"><span id="qPctTxt">٠٪ مكتمل</span><button type="button"
+                      class="shuffle-btn" id="qadaFullDayBtn">✓ قضيت يوم كامل (٥ صلوات)</button></div>
                   <div class="qada-grid" id="qadaGrid"></div>
                 </div>
               </div>
@@ -3783,7 +5165,8 @@
                   <div style="font-size:28px">🔒</div>
                   <h4 id="qadaLockTitle">خصوصية قضاء الفوائت</h4>
                   <p id="qadaLockDesc">أدخل الرمز السري (٤ أرقام) لإزالة البلور وعرض صلواتك الفائتة</p>
-                  <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" class="qada-pin-input" id="qadaPinInput" placeholder="••••" autocomplete="off" />
+                  <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" class="qada-pin-input"
+                    id="qadaPinInput" placeholder="••••" autocomplete="off" />
                   <div class="qada-lock-err" id="qadaLockErr"></div>
                   <button type="submit" class="modal-act" style="width:100%" id="qadaPinSubmit">فتح القسم 🔓</button>
                   <button type="button" class="qada-lock-sub" id="qadaPinAltBtn"></button>
@@ -3792,10 +5175,17 @@
             </div>
 
             <div class="qada-fiqh">
-              <div class="advice-quote" style="margin-bottom:4px">«فَدَيْنُ اللَّهِ أَحَقُّ أَنْ يُقْضَى» — متفق عليه · «مَن نسي صلاةً أو نام عنها فكفارتها أن يصليها إذا ذكرها» — رواه مسلم</div>
-              <div class="qf-card"><b>١) قول الجمهور (المذاهب الأربعة):</b> يجب قضاء الصلوات الفائتة ولو كثرت، ويجوز قضاؤها بالتدريج دون مشقة؛ كأن يصلي مع كل صلاة حاضرة صلاةً فائتةً من جنسها (فجر مع الفجر، وظهر مع الظهر…) حتى يغلب على ظنه براءة ذمته.</div>
-              <div class="qf-card"><b>٢) قول شيخ الإسلام ابن تيمية وطائفة من أهل العلم:</b> من ترك الصلاة عمداً زمناً طويلاً ثم تاب توبةً صادقة؛ لا يجب عليه قضاء ما مضى لأن الصلاة عبادة مؤقتة بوقتها، بل يُكثر من التوبة النصوح والنوافل والاستغفار والعمل الصالح.</div>
-              <div class="qf-card"><b>💡 الخلاصة العملية:</b> إن استطعت القضاء بالتدريج مع التوبة الصادقة فذلك <b>أحوط وأبرأ للذمة</b> خروجاً من الخلاف، وإن شقّ عليك العدد الكبير فلا تيأس أبداً — استمر على قدر طاقتك وأكثر من النوافل والتوبة فرحمة الله واسعة.</div>
+              <div class="advice-quote" style="margin-bottom:4px">«فَدَيْنُ اللَّهِ أَحَقُّ أَنْ يُقْضَى» — متفق عليه ·
+                «مَن نسي صلاةً أو نام عنها فكفارتها أن يصليها إذا ذكرها» — رواه مسلم</div>
+              <div class="qf-card"><b>١) قول الجمهور (المذاهب الأربعة):</b> يجب قضاء الصلوات الفائتة ولو كثرت، ويجوز
+                قضاؤها بالتدريج دون مشقة؛ كأن يصلي مع كل صلاة حاضرة صلاةً فائتةً من جنسها (فجر مع الفجر، وظهر مع الظهر…)
+                حتى يغلب على ظنه براءة ذمته.</div>
+              <div class="qf-card"><b>٢) قول شيخ الإسلام ابن تيمية وطائفة من أهل العلم:</b> من ترك الصلاة عمداً زمناً
+                طويلاً ثم تاب توبةً صادقة؛ لا يجب عليه قضاء ما مضى لأن الصلاة عبادة مؤقتة بوقتها، بل يُكثر من التوبة
+                النصوح والنوافل والاستغفار والعمل الصالح.</div>
+              <div class="qf-card"><b>💡 الخلاصة العملية:</b> إن استطعت القضاء بالتدريج مع التوبة الصادقة فذلك <b>أحوط
+                  وأبرأ للذمة</b> خروجاً من الخلاف، وإن شقّ عليك العدد الكبير فلا تيأس أبداً — استمر على قدر طاقتك وأكثر
+                من النوافل والتوبة فرحمة الله واسعة.</div>
             </div>
           </section>
 
@@ -3804,7 +5194,8 @@
             <div class="card-h">
               <div>
                 <h3>📜 قصص وعِظة موثّقة</h3>
-                <span style="font-size:12px;color:var(--muted)">قصص ثابتة من الصحيحين وسيرة الصحابة وآثار التفسير — بمصادرها الدقيقة</span>
+                <span style="font-size:12px;color:var(--muted)">قصص ثابتة من الصحيحين وسيرة الصحابة وآثار التفسير —
+                  بمصادرها الدقيقة</span>
               </div>
             </div>
             <div class="advice-list" id="storiesList"></div>
@@ -3815,7 +5206,8 @@
             <div class="card-h">
               <div>
                 <h3>🧠 زوّد معلوماتك الدينية</h3>
-                <span style="font-size:12px;color:var(--muted)">معلومات دينية موثّقة تتجدد عشوائياً كل يوم — متاحة للجميع</span>
+                <span style="font-size:12px;color:var(--muted)">معلومات دينية موثّقة تتجدد عشوائياً كل يوم — متاحة
+                  للجميع</span>
               </div>
               <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
                 <span class="tag gold" id="knowBadge">٠ / ٥ اليوم</span>
@@ -3830,7 +5222,8 @@
             <div class="card-h">
               <div>
                 <h3>📿 المسبحة والأذكار</h3>
-                <span style="font-size:12px;color:var(--muted)">اختر المسبحة الحرة أو أذكار الصباح والمساء كاملة مع العد التلقائي</span>
+                <span style="font-size:12px;color:var(--muted)">اختر المسبحة الحرة أو أذكار الصباح والمساء كاملة مع العد
+                  التلقائي</span>
               </div>
               <span class="tag gold" id="tasbihTotalBadge">مجموع اليوم: ٠</span>
             </div>
@@ -3844,13 +5237,15 @@
 
             <div class="tasbih-shell" id="tasbihPane">
               <div class="tasbih-top">
-                <button type="button" class="t-nav-btn" id="tPrevBtn" aria-label="الذكر السابق" title="الذكر السابق">▶</button>
+                <button type="button" class="t-nav-btn" id="tPrevBtn" aria-label="الذكر السابق"
+                  title="الذكر السابق">▶</button>
                 <div class="t-dhikr-box">
                   <h4 id="tDhikrTitle">—</h4>
                   <p id="tDhikrDesc">—</p>
                   <small id="tDhikrSrc">—</small>
                 </div>
-                <button type="button" class="t-nav-btn" id="tNextBtn" aria-label="الذكر التالي" title="الذكر التالي">◀</button>
+                <button type="button" class="t-nav-btn" id="tNextBtn" aria-label="الذكر التالي"
+                  title="الذكر التالي">◀</button>
               </div>
 
               <div class="bead-track" id="beadTrack" aria-hidden="true">
@@ -3911,7 +5306,8 @@
             <div class="card-h">
               <div>
                 <h3>👨‍👩‍👧‍👦 العائلة والأصدقاء</h3>
-                <span style="font-size:12px;color:var(--muted)">﴿ وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ ﴾ — شجّع أهلك وأصحابك على الطاعة</span>
+                <span style="font-size:12px;color:var(--muted)">﴿ وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ ﴾ —
+                  شجّع أهلك وأصحابك على الطاعة</span>
               </div>
               <a class="shuffle-btn" href="kids.html" style="text-decoration:none">🧸 ركن الأطفال ←</a>
             </div>
@@ -3919,13 +5315,15 @@
               <div class="ref-head">
                 <div>
                   <h4>🌱 الدالّ على الخير كفاعله — شارك أثرك</h4>
-                  <p class="ref-hadith">«مَن دلَّ على خيرٍ فله مثلُ أجرِ فاعلِه» (رواه مسلم) — كل من يسجّل من رابطك أو من رابط من دعوتهم يمتد أثره كصدقة جارية في سلسلتك</p>
+                  <p class="ref-hadith">«مَن دلَّ على خيرٍ فله مثلُ أجرِ فاعلِه» (رواه مسلم) — كل من يسجّل من رابطك أو
+                    من رابط من دعوتهم يمتد أثره كصدقة جارية في سلسلتك</p>
                 </div>
                 <span class="tag gold" id="refMilestone">🌱 بداية الأثر</span>
               </div>
               <div class="ref-stats">
                 <div class="ref-stat"><b id="refDirect">٠</b><small>سجّلوا من رابطك</small></div>
-                <div class="ref-stat"><b id="refChain" style="color:var(--emerald)">٠</b><small>سلسلة أثرك الممتدّة</small></div>
+                <div class="ref-stat"><b id="refChain" style="color:var(--emerald)">٠</b><small>سلسلة أثرك
+                    الممتدّة</small></div>
                 <div class="ref-stat"><b id="refDays">٠</b><small id="refPtsSub">أيام طاعة في سلسلتك</small></div>
               </div>
               <div class="ref-link-row">
@@ -3938,27 +5336,36 @@
               </div>
             </div>
             <div class="fam-box">
-              <h4><span>🧸 أطفالي في ركن الأطفال</span><a href="kids.html" style="font-size:12px;color:var(--emerald)">إدارة الأطفال ←</a></h4>
-              <div id="famKidsList"><div class="sin-empty">جاري التحميل…</div></div>
+              <h4><span>🧸 أطفالي في ركن الأطفال</span><a href="kids.html"
+                  style="font-size:12px;color:var(--emerald)">إدارة الأطفال ←</a></h4>
+              <div id="famKidsList">
+                <div class="sin-empty">جاري التحميل…</div>
+              </div>
             </div>
             <div class="fam-box">
               <h4>🤝 مجموعات التشجيع في الخير</h4>
-              <div style="font-size:12.5px;color:#d6dfd9;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;line-height:1.8">
+              <div
+                style="font-size:12.5px;color:#d6dfd9;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;line-height:1.8">
                 <b style="color:var(--gold)">إزاي تشتغل المجموعة في ٣ خطوات بسيطة؟</b><br>
                 ١) اكتب اسم مجموعة تحت ودوس <b>+ إنشاء</b> هيطلعلك <b>كود من ٦ أحرف</b>.<br>
                 ٢) ابعت الكود لأهلك أو أصحابك (بزرار واتساب أو النسخ).<br>
-                ٣) هما يكتبوا الكود في خانة <b>«انضمام»</b> عندهم، فتظهروا سوا وتتابعوا نقاط بعض اليومية للتشجيع في الخير 🌿
+                ٣) هما يكتبوا الكود في خانة <b>«انضمام»</b> عندهم، فتظهروا سوا وتتابعوا نقاط بعض اليومية للتشجيع في
+                الخير 🌿
               </div>
-              <div id="famLoginNote" class="sin-empty hidden">سجّل دخولك أولاً عشان تنشئ مجموعة عائلة أو أصدقاء أو تنضم بكود دعوة — <a href="login.html" style="color:var(--gold)">تسجيل الدخول ←</a></div>
+              <div id="famLoginNote" class="sin-empty hidden">سجّل دخولك أولاً عشان تنشئ مجموعة عائلة أو أصدقاء أو تنضم
+                بكود دعوة — <a href="login.html" style="color:var(--gold)">تسجيل الدخول ←</a></div>
               <div id="famControls">
                 <div style="font-size:12px;color:var(--muted);margin-bottom:5px">✨ إنشاء مجموعة جديدة:</div>
                 <form class="sin-form" id="famCreateForm" style="margin-bottom:12px">
-                  <input id="famNewName" placeholder="اكتب اسم المجموعة (مثال: عائلتنا / أصدقاء الخير)…" maxlength="50" />
+                  <input id="famNewName" placeholder="اكتب اسم المجموعة (مثال: عائلتنا / أصدقاء الخير)…"
+                    maxlength="50" />
                   <button type="submit">+ إنشاء</button>
                 </form>
-                <div style="font-size:12px;color:var(--muted);margin-bottom:5px">🔑 عندك كود دعوة من حد؟ اكتبه هنا عشان تنضم لمجموعته:</div>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:5px">🔑 عندك كود دعوة من حد؟ اكتبه هنا عشان
+                  تنضم لمجموعته:</div>
                 <form class="sin-form" id="famJoinForm">
-                  <input id="famJoinCode" placeholder="اكتب الكود هنا (٦ أحرف)…" maxlength="12" dir="ltr" style="text-align:right;text-transform:uppercase" />
+                  <input id="famJoinCode" placeholder="اكتب الكود هنا (٦ أحرف)…" maxlength="12" dir="ltr"
+                    style="text-align:right;text-transform:uppercase" />
                   <button type="submit">انضمام ✓</button>
                 </form>
                 <div id="famGroupsList"></div>
@@ -3986,7 +5393,8 @@
               </div>
             </div>
             <div class="set-row">
-              <div><b>🔔 الأذان التلقائي (الشيخ حمد الدغريري)</b><small>تشغيل صوت الأذان تلقائياً عند دخول وقت الصلاة</small></div>
+              <div><b>🔔 الأذان التلقائي (الشيخ حمد الدغريري)</b><small>تشغيل صوت الأذان تلقائياً عند دخول وقت
+                  الصلاة</small></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
                 <button type="button" class="adhan-btn" id="setAdhanToggle">مفعّل</button>
                 <button type="button" class="adhan-btn" id="setAdhanTest">▶ جرّب</button>
@@ -3995,10 +5403,12 @@
             <div class="set-row" style="align-items:flex-start;flex-wrap:wrap;gap:10px">
               <div style="flex:1;min-width:210px">
                 <b>📲 إشعارات الأذكار والتسبيح (تصل حتى والموبايل مغلق)</b>
-                <small id="pushStatusSub">مغلقة افتراضياً — فعّلها لتصلك تسبيحة أو حديث أو آية حسب الوقت الذي تختاره</small>
+                <small id="pushStatusSub">مغلقة افتراضياً — فعّلها لتصلك تسبيحة أو حديث أو آية حسب الوقت الذي
+                  تختاره</small>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-                <select id="pushIntervalSel" aria-label="تكرار الإشعارات" style="background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--text);font:inherit;font-size:12.5px;padding:7px 10px;border-radius:10px;cursor:pointer">
+                <select id="pushIntervalSel" aria-label="تكرار الإشعارات"
+                  style="background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--text);font:inherit;font-size:12.5px;padding:7px 10px;border-radius:10px;cursor:pointer">
                   <option value="1">كل ساعة</option>
                   <option value="2">كل ساعتين</option>
                   <option value="3" selected>كل ٣ ساعات</option>
@@ -4015,7 +5425,8 @@
               <button type="button" class="shuffle-btn" id="setLocBtn">📍 تحديث موقعي</button>
             </div>
             <div class="set-row">
-              <div><b>📲 تثبيت التطبيق على جهازك</b><small>استخدم «الباقيات الصالحات» كتطبيق مستقل على الموبايل أو الكمبيوتر</small></div>
+              <div><b>📲 تثبيت التطبيق على جهازك</b><small>استخدم «الباقيات الصالحات» كتطبيق مستقل على الموبايل أو
+                  الكمبيوتر</small></div>
               <button type="button" class="shuffle-btn" id="setInstallBtn">📲 ثبّت التطبيق</button>
             </div>
           </section>
@@ -4095,25 +5506,25 @@
 
   <!-- Mobile bottom nav -->
   <nav class="bottom-nav">
-    <button type="button" class="bn active" data-view="sec-deeds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linejoin="round">
+    <button type="button" class="bn active" data-view="sec-deeds"><svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
         <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
       </svg>يومي</button>
-    <button type="button" class="bn" onclick="location.href='quran.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="1.8" stroke-linejoin="round">
+    <button type="button" class="bn" onclick="location.href='quran.html'"><svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
         <path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5zM12 6v14" />
       </svg>المصحف</button>
-    <button type="button" class="bn" onclick="location.href='kids.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        stroke-width="1.8" stroke-linecap="round">
+    <button type="button" class="bn" onclick="location.href='kids.html'"><svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
         <circle cx="12" cy="12" r="9" />
         <path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01" />
       </svg>الأطفال</button>
-    <button type="button" class="bn" data-view="sec-levels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linejoin="round">
+    <button type="button" class="bn" data-view="sec-levels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linejoin="round">
         <path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6" />
       </svg>الترقيات</button>
-    <button type="button" class="bn" data-view="sec-family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round">
+    <button type="button" class="bn" data-view="sec-family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="9" cy="8" r="3.5" />
         <path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6" />
         <circle cx="17.5" cy="9" r="2.5" />
@@ -4184,7 +5595,8 @@
         <span>🔊</span>
         <span id="adhanStatusTxt">جاري تشغيل الأذان الآن… استمع وردّد مع المؤذن</span>
       </div>
-      <button type="button" id="adhanManualPlay" class="modal-act" style="display:none;width:100%;margin-bottom:14px">🔊 اضغط هنا لتشغيل صوت الأذان</button>
+      <button type="button" id="adhanManualPlay" class="modal-act" style="display:none;width:100%;margin-bottom:14px">🔊
+        اضغط هنا لتشغيل صوت الأذان</button>
       <div class="modal-sec">
         <h5>🔊 ردّد مع المؤذن</h5>
         <ul>
@@ -4226,7 +5638,9 @@
         </div>
         <button type="button" class="t-nav-btn" id="calNext" aria-label="الشهر التالي">◀</button>
       </div>
-      <div class="cal-wk"><span>السبت</span><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span></div>
+      <div class="cal-wk">
+        <span>السبت</span><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span>
+      </div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-legend">
         <span><i class="cal-dot" style="background:var(--gold)"></i>اليوم</span>
@@ -4248,9 +5662,11 @@
         <h3>✨ بطاقة مشاركة — أثر</h3>
         <button type="button" class="modal-close" id="closeShareModal" aria-label="إغلاق">×</button>
       </div>
-      <canvas id="shareCanvas" width="1080" height="1080" style="width:100%;max-width:360px;border-radius:18px;border:1px solid var(--line);margin:0 auto 12px;display:block"></canvas>
+      <canvas id="shareCanvas" width="1080" height="1080"
+        style="width:100%;max-width:360px;border-radius:18px;border:1px solid var(--line);margin:0 auto 12px;display:block"></canvas>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-        <button type="button" class="modal-act" id="shareNativeBtn" style="flex:1;min-width:130px">📤 مشاركة الصورة</button>
+        <button type="button" class="modal-act" id="shareNativeBtn" style="flex:1;min-width:130px">📤 مشاركة
+          الصورة</button>
         <button type="button" class="shuffle-btn" id="shareDlBtn">⬇️ حفظ الصورة</button>
         <button type="button" class="shuffle-btn" id="shareCopyBtn">📋 نسخ النص</button>
       </div>
@@ -4262,7 +5678,8 @@
       <div class="modal-h">
         <div>
           <h3>💬 اقتراح أو إبلاغ عن مشكلة</h3>
-          <small style="color:var(--muted);font-size:12.5px">لو في حاجة مضايقاك أو مشكلة أو فكرة تحب نضيفها — ابعتلنا وهتوصلنا فوراً</small>
+          <small style="color:var(--muted);font-size:12.5px">لو في حاجة مضايقاك أو مشكلة أو فكرة تحب نضيفها — ابعتلنا
+            وهتوصلنا فوراً</small>
         </div>
         <button type="button" class="modal-close" id="closeFbModal" aria-label="إغلاق">×</button>
       </div>
@@ -4281,7 +5698,8 @@
         </div>
         <div>
           <label for="fbMsg">اكتب المشكلة أو الاقتراح *</label>
-          <textarea id="fbMsg" required maxlength="1500" placeholder="اشرح لنا المشكلة أو الميزة اللي تحب نضيفها في الموقع…"></textarea>
+          <textarea id="fbMsg" required maxlength="1500"
+            placeholder="اشرح لنا المشكلة أو الميزة اللي تحب نضيفها في الموقع…"></textarea>
         </div>
         <button type="submit" class="modal-act" id="fbSubmit" style="width:100%">إرسال الرسالة ✉️</button>
       </form>
@@ -4308,7 +5726,7 @@
     try {
       const urlRef = new URLSearchParams(location.search).get('ref');
       if (urlRef && urlRef.trim().length >= 4) localStorage.setItem('athar-ref', urlRef.trim().toUpperCase().slice(0, 16));
-    } catch {}
+    } catch { }
     let PRAYERS = [['الفجر', '05:14'], ['الشروق', '06:46'], ['الظهر', '11:55'], ['العصر', '14:40'], ['المغرب', '17:00'], ['العشاء', '18:24']];
     let authChecked = false;
     const ar = n => Number(n).toLocaleString('ar-EG');
@@ -4336,6 +5754,7 @@
     /* ---------- Sidebar tabs + "يومي" dropdown view switcher ---------- */
     const HOME_SUBS = [
       ['sec-deeds', '✨ أعمال اليوم'],
+      ['sec-wird', '🌿 ورد اليوم'],
       ['sec-pending', '⏳ ما لم يُنجز اليوم'],
       ['sec-qada', '🕌 قضاء الفوائت'],
       ['sec-repent', '🤲 محاسبة النفس'],
@@ -4377,24 +5796,27 @@
     });
 
     const MOBILE_SUBS = [
-      ['sec-deeds',    '✨', 'أعمال اليوم'],
-      ['sec-pending',  '⏳', 'المتبقي'],
-      ['sec-side',     '🕌', 'الصلاة'],
-      ['sec-qada',     '🕋', 'القضاء'],
-      ['sec-repent',   '🤲', 'المحاسبة'],
+      ['sec-deeds', '✨', 'أعمال اليوم'],
+      ['sec-wird', '🌿', 'ورد اليوم'],
+      ['sec-pending', '⏳', 'المتبقي'],
+      ['sec-side', '🕌', 'الصلاة'],
+      ['sec-qada', '🕋', 'القضاء'],
+      ['sec-repent', '🤲', 'المحاسبة'],
       ['sec-guidance', '📖', 'تذكرة'],
-      ['sec-stories',  '📜', 'قصص وعِظة'],
-      ['sec-tasbih',   '📿', 'المسبحة'],
-      ['sec-knowledge','🧠', 'معلوماتك'],
+      ['sec-stories', '📜', 'قصص وعِظة'],
+      ['sec-tasbih', '📿', 'المسبحة'],
+      ['sec-knowledge', '🧠', 'معلوماتك'],
     ];
-    document.getElementById('mSubTabs').innerHTML = MOBILE_SUBS.map(([id, ic, label], idx) =>
-      `<button type="button" class="${idx === 0 ? 'active' : ''}" data-view="${id}"><span class="mi">${ic}</span><span>${label}</span></button>`).join('');
+    document.getElementById('mSubTabs').innerHTML =
+      `<div class="m-subtabs-head"><b>🧭 أقسام يومي</b><span>اضغط لاختيار القسم ▾</span></div>`
+      + MOBILE_SUBS.map(([id, ic, label], idx) =>
+        `<button type="button" class="${idx === 0 ? 'active' : ''}" data-view="${id}"><span class="mi">${ic}</span><span>${label}</span></button>`).join('');
 
     const AUTH_ONLY_VIEWS = {
-      'sec-qada':     { ic: '🕌', title: 'قضاء الصلوات الفائتة', desc: 'احسب صلواتك الفائتة واقضِها بالتدريج مع حفظ آمن ورمز سري خاص بحسابك فقط.' },
-      'sec-repent':   { ic: '🤲', title: 'محاسبة النفس والاستغفار', desc: 'مساحة سرية بينك وبين الله لتسجيل تقصيرك والاستغفار عنه يومياً — خاصة بحسابك فقط.' },
-      'sec-levels':   { ic: '🏆', title: 'الترقيات والأوسمة', desc: 'اجمع النقاط التراكمية وتدرّج في المراحل المفتوحة واحفظ سلسلة أيامك المتواصلة على حسابك.' },
-      'sec-family':   { ic: '👨‍👩‍👧‍👦', title: 'العائلة والأصدقاء', desc: 'أنشئ مجموعة لأهلك أو أصحابك بكود دعوة وتابعوا تقدمكم في الطاعات معاً.' },
+      'sec-qada': { ic: '🕌', title: 'قضاء الصلوات الفائتة', desc: 'احسب صلواتك الفائتة واقضِها بالتدريج مع حفظ آمن ورمز سري خاص بحسابك فقط.' },
+      'sec-repent': { ic: '🤲', title: 'محاسبة النفس والاستغفار', desc: 'مساحة سرية بينك وبين الله لتسجيل تقصيرك والاستغفار عنه يومياً — خاصة بحسابك فقط.' },
+      'sec-levels': { ic: '🏆', title: 'الترقيات والأوسمة', desc: 'اجمع النقاط التراكمية وتدرّج في المراحل المفتوحة واحفظ سلسلة أيامك المتواصلة على حسابك.' },
+      'sec-family': { ic: '👨‍👩‍👧‍👦', title: 'العائلة والأصدقاء', desc: 'أنشئ مجموعة لأهلك أو أصحابك بكود دعوة وتابعوا تقدمكم في الطاعات معاً.' },
       'sec-settings': { ic: '⚙️', title: 'الإعدادات الشخصية', desc: 'تحكّم في بيانات حسابك ومواقيت الصلاة وصوت الأذان المتزامن مع حسابك.' },
     };
 
@@ -4776,9 +6198,9 @@
 
     /* ---------- Progressive Infinite Levels (Neutral Stages — Never Hits a Dead End) ---------- */
     const BASE_LEVELS = [
-      { minPts: 0,    icon: '🌱', wird: 2,  dhikr: 15,  sunan: 4,  randomCount: 1, maxSpecial: 1, summary: 'بداية خفيفة (٧ أعمال): الصلوات الخمس، غض البصر، أذكار الصباح والمساء، ورد صفحتين + عمل متجدد' },
-      { minPts: 300,  icon: '⭐', wird: 4,  dhikr: 33,  sunan: 6,  randomCount: 2, maxSpecial: 2, summary: 'يُفتح ذكر الوضوء ودعاء الخروج وسبحان الله وبحمده + ورد ٤ صفحات + عملين متجددين' },
-      { minPts: 900,  icon: '🌙', wird: 6,  dhikr: 50,  sunan: 8,  randomCount: 3, maxSpecial: 3, summary: 'يُفتح قيام الليل والاستماع للقرآن ٣٠ دقيقة + ورد ٦ صفحات + ٣ أعمال متجددة' },
+      { minPts: 0, icon: '🌱', wird: 2, dhikr: 15, sunan: 4, randomCount: 1, maxSpecial: 1, summary: 'بداية خفيفة (٧ أعمال): الصلوات الخمس، غض البصر، أذكار الصباح والمساء، ورد صفحتين + عمل متجدد' },
+      { minPts: 300, icon: '⭐', wird: 4, dhikr: 33, sunan: 6, randomCount: 2, maxSpecial: 2, summary: 'يُفتح ذكر الوضوء ودعاء الخروج وسبحان الله وبحمده + ورد ٤ صفحات + عملين متجددين' },
+      { minPts: 900, icon: '🌙', wird: 6, dhikr: 50, sunan: 8, randomCount: 3, maxSpecial: 3, summary: 'يُفتح قيام الليل والاستماع للقرآن ٣٠ دقيقة + ورد ٦ صفحات + ٣ أعمال متجددة' },
       { minPts: 2000, icon: '💎', wird: 10, dhikr: 100, sunan: 12, randomCount: 4, maxSpecial: 9, summary: 'ورد ١٠ صفحات (نصف جزء) + ١٠٠ تسبيحة + السنن الرواتب كاملة + ٤ أعمال متجددة' },
       { minPts: 4000, icon: '🏆', wird: 20, dhikr: 200, sunan: 12, randomCount: 5, maxSpecial: 9, summary: 'جزء قرآن يومياً (٢٠ صفحة) + ٢٠٠ تسبيحة + كل الأعمال و٥ أعمال متجددة' },
     ];
@@ -5731,6 +7153,7 @@
         sessionStorage.setItem('baqiyat-last-ping', String(Date.now()));
         refreshAuthLocks();
         if (typeof syncAdhanPrefForUser === 'function') syncAdhanPrefForUser();
+        if (typeof syncWirdFromUser === 'function') syncWirdFromUser();
         const firstName = user.name.trim().split(/\s+/)[0] || user.name;
         setGreet(firstName);
         const area = document.getElementById('authArea');
@@ -5953,7 +7376,7 @@
       saveUserPrefs({ adhanEnabled });
       updateAdhanUI();
       if (adhanEnabled && 'Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().catch(() => {});
+        Notification.requestPermission().catch(() => { });
       }
       if (!adhanEnabled) stopAdhan();
       toast(adhanEnabled ? '🔔 تم تفعيل الأذان التلقائي' : '🔕 تم إيقاف الأذان التلقائي');
@@ -6014,7 +7437,7 @@
         adhanManualBtn.style.display = 'none';
         adhanFloatStop.classList.add('show');
         adhanStatusTxt.textContent = 'جاري تشغيل الأذان الآن… استمع وردّد مع المؤذن';
-      }).catch(() => {});
+      }).catch(() => { });
     };
     document.getElementById('adhanTest').onclick = () => startAdhan('');
     document.getElementById('stopAdhanBtn').onclick = stopAdhan;
@@ -6444,7 +7867,7 @@
     renderSeasons();
 
     /* ---------- Qada (Missed Prayers) Tracker ---------- */
-    const QADA_KEYS = [['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+    const QADA_KEYS = [['fajr', 'الفجر'], ['dhuhr', 'الظهر'], ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء']];
     let qadaState = null;
     let qadaSyncTimer = null;
     function saveQada(immediate = false) {
@@ -7299,16 +8722,18 @@
       const isDone = cur >= item.count;
       const doneTotal = list.filter(x => Number(map[x.id] || 0) >= x.count).length;
       document.getElementById('azStepTxt').textContent = `الذكر ${ar(i + 1)} من ${ar(list.length)}`;
-      document.getElementById('azDoneTxt').textContent = `مكتمل: ${ar(doneTotal)} / ${ar(list.length)}`;
+      document.getElementById('azDoneTxt').textContent = `مكتمل: ${ar(doneTotal)} من ${ar(list.length)}`;
       document.getElementById('azBar').style.width = Math.round((doneTotal / list.length) * 100) + '%';
       document.getElementById('azTitle').textContent = `${item.title} (${ar(item.count)} ${item.count === 1 ? 'مرة' : 'مرات'})`;
       document.getElementById('azText').textContent = item.text;
       document.getElementById('azVirtue').textContent = '📌 ' + item.virtue;
       const btn = document.getElementById('azCountBtn');
       btn.classList.toggle('done', isDone);
-      btn.textContent = isDone
+      const pctBtn = Math.min(100, Math.round((cur / Math.max(1, item.count)) * 100));
+      btn.style.setProperty('--azp', pctBtn + '%');
+      btn.innerHTML = isDone
         ? (i < list.length - 1 ? '✓ اكتمل هذا الذكر — اضغط للتالي ◀' : '🎉 ما شاء الله! أتممت جميع الأذكار ✓')
-        : `اضغط للعد · ${ar(cur)} / ${ar(item.count)}`;
+        : `<span>📿 اضغط للعد</span><span class="az-pill-cnt">${ar(cur)} من ${ar(item.count)}</span>`;
     }
     document.getElementById('azCountBtn').onclick = () => {
       const list = AZKAR_SETS[tasbihMode];
@@ -7413,7 +8838,7 @@
       const cp = e.target.closest('[data-dcopy]');
       if (cp) {
         const d = list[Number(cp.dataset.dcopy)];
-        navigator.clipboard?.writeText(`${d.text}\n— ${d.src}\n(الباقيات الصالحات — أثر)`).catch(() => {});
+        navigator.clipboard?.writeText(`${d.text}\n— ${d.src}\n(الباقيات الصالحات — أثر)`).catch(() => { });
         if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('duas');
         toast('📋 تم نسخ الدعاء');
         return;
@@ -7542,7 +8967,7 @@
     document.getElementById('closeShareModal').onclick = () => shareModal.classList.remove('open');
     shareModal.onclick = e => { if (e.target === shareModal) shareModal.classList.remove('open'); };
     document.getElementById('shareCopyBtn').onclick = () => {
-      navigator.clipboard?.writeText(currentShareText).catch(() => {});
+      navigator.clipboard?.writeText(currentShareText).catch(() => { });
       toast('📋 تم نسخ النص للمشاركة');
     };
     document.getElementById('shareDlBtn').onclick = () => {
@@ -7624,20 +9049,20 @@
             const cc = Number(rf.chainCount || 0);
             document.getElementById('refMilestone').textContent =
               cc >= 25 ? '✨ صدقة جارية ممتدة' :
-              cc >= 10 ? '🌳 أثر ممتد' :
-              cc >= 3 ? '🌿 ناشر خير' :
-              cc >= 1 ? '🌱 أول أثر' : '🌱 ابدأ بسلسلة أثرك';
+                cc >= 10 ? '🌳 أثر ممتد' :
+                  cc >= 3 ? '🌿 ناشر خير' :
+                    cc >= 1 ? '🌱 أول أثر' : '🌱 ابدأ بسلسلة أثرك';
             document.getElementById('refLinkTxt').textContent = refUrl;
             document.getElementById('refWaBtn').href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
             document.getElementById('refCopyBtn').onclick = () => {
-              navigator.clipboard?.writeText(refUrl).catch(() => {});
+              navigator.clipboard?.writeText(refUrl).catch(() => { });
               toast('📋 تم نسخ رابطك الشخصي — شاركه واحتسب الأجر 🌿');
             };
             document.getElementById('refShareBtn').onclick = async () => {
               if (navigator.share) {
-                try { await navigator.share({ title: 'الباقيات الصالحات — أثر', text: 'جرّب معايا تطبيق الباقيات الصالحات لتنظيم الأذكار والورد والصلوات 🌿', url: refUrl }); return; } catch {}
+                try { await navigator.share({ title: 'الباقيات الصالحات — أثر', text: 'جرّب معايا تطبيق الباقيات الصالحات لتنظيم الأذكار والورد والصلوات 🌿', url: refUrl }); return; } catch { }
               }
-              navigator.clipboard?.writeText(shareMsg).catch(() => {});
+              navigator.clipboard?.writeText(shareMsg).catch(() => { });
               toast('📋 تم نسخ رسالة الدعوة بالرابط — الصقها وابعتها لأحبابك 🌿');
             };
           }
@@ -7663,7 +9088,7 @@
             }).join('')
             : '<div class="sin-empty">لسه معندكش مجموعات — أنشئ أول مجموعة فوق أو اكتب كود دعوة للانضمام 🌿</div>';
         }
-      } catch {}
+      } catch { }
     }
 
     document.getElementById('famCreateForm').onsubmit = async e => {
@@ -7691,13 +9116,13 @@
     document.getElementById('famGroupsList').onclick = async e => {
       const cp = e.target.closest('[data-copy-code]');
       if (cp) {
-        navigator.clipboard?.writeText(cp.dataset.copyCode).catch(() => {});
+        navigator.clipboard?.writeText(cp.dataset.copyCode).catch(() => { });
         toast(`📋 تم نسخ كود الدعوة: ${cp.dataset.copyCode}`);
         return;
       }
       const lv = e.target.closest('[data-leave-code]');
       if (lv) {
-        await fetch('/api/family', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'leave', code: lv.dataset.leaveCode }) }).catch(() => {});
+        await fetch('/api/family', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'leave', code: lv.dataset.leaveCode }) }).catch(() => { });
         toast('تمت مغادرة المجموعة');
         loadFamilyData();
       }
@@ -7776,7 +9201,7 @@
           }
         };
         document.getElementById('setLogoutBtn').onclick = async () => {
-          await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+          await fetch('/api/auth/logout', { method: 'POST' }).catch(() => { });
           location.reload();
         };
       }
@@ -7801,7 +9226,7 @@
 
     /* ---------- PWA Install & Service Worker ---------- */
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
+      navigator.serviceWorker.register('/sw.js').catch(() => { });
     }
     let deferredInstall = null;
     const installBtn = document.getElementById('installBtn');
@@ -7936,7 +9361,7 @@
         const sel = document.getElementById('pushIntervalSel');
         if (sel && d.intervalHours) sel.value = String(d.intervalHours);
         updatePushUI();
-      } catch {}
+      } catch { }
     }
     document.getElementById('pushToggleBtn')?.addEventListener('click', async () => {
       if (!currentUser) { toast('سجّل دخولك أولاً لتفعيل إشعارات الأذكار'); return; }
@@ -7947,7 +9372,7 @@
         try {
           const reg = await navigator.serviceWorker?.ready;
           const sub = await reg?.pushManager?.getSubscription();
-          if (sub) await sub.unsubscribe().catch(() => {});
+          if (sub) await sub.unsubscribe().catch(() => { });
           await fetch('/api/auth/me', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -8023,6 +9448,200 @@
       if (r && r.ok) toast('🔔 تم إرسال إشعار تجريبي لجهازك الآن!');
       else toast(d.error || 'تعذر إرسال الإشعار التجريبي');
     });
+    /* ---------- Daily Wird Engine (ورد اليوم — Public, Progressive, Realistic Caps, Friday Boost) ---------- */
+    const WIRD_TASBIH_POOL = [
+      { t: 'سبحان الله وبحمده، سبحان الله العظيم', sub: 'كلمتان خفيفتان على اللسان ثقيلتان في الميزان — متفق عليه' },
+      { t: 'أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه', sub: 'استغفار متجدد يفتح أبواب الرزق والمغفرة' },
+      { t: 'سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر', sub: 'الباقيات الصالحات — أحب الكلام إلى الله (رواه مسلم)' },
+      { t: 'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير', sub: 'حرزٌ وأجرٌ عظيم ومحوٌ للخطايا (متفق عليه)' },
+    ];
+    const WIRD_DHIKR2_POOL = [
+      { t: 'لا حول ولا قوة إلا بالله', sub: 'كنزٌ من كنوز الجنة — متفق عليه' },
+      { t: 'سبحان الله وبحمده', sub: 'حُطّت خطاياه وإن كانت مثل زبد البحر — متفق عليه' },
+      { t: 'لا إله إلا أنت سبحانك إني كنت من الظالمين', sub: 'دعاء ذي النون — ما دعا به مسلم إلا استُجيب له (رواه الترمذي)' },
+      { t: 'يا حي يا قيوم برحمتك أستغيث', sub: 'توسّل بأسماء الله الحسنى وتفريجٌ للكرب' },
+    ];
+
+    function wirdStorageKey() {
+      return 'baqiyat-wird-prof-' + (currentUser ? ('u' + currentUser.id) : 'g');
+    }
+    let wirdProfile = { level: 0, pairIdx: 0, lastCompletedDate: '', pendingAdvance: null, custom: [] };
+    try {
+      const savedProf = JSON.parse(localStorage.getItem(wirdStorageKey()) || 'null');
+      if (savedProf && typeof savedProf === 'object') wirdProfile = { ...wirdProfile, ...savedProf };
+    } catch {}
+
+    function applyWirdDailyRollover() {
+      const pa = wirdProfile.pendingAdvance;
+      if (pa && pa.forAfterDate && TODAY > pa.forAfterDate) {
+        wirdProfile.level = Number(pa.level || 0);
+        wirdProfile.pairIdx = Number(pa.pairIdx || 0) % WIRD_TASBIH_POOL.length;
+        wirdProfile.pendingAdvance = null;
+        saveWirdProfile();
+      }
+    }
+    function saveWirdProfile() {
+      localStorage.setItem(wirdStorageKey(), JSON.stringify(wirdProfile));
+      if (currentUser) {
+        currentUser.prefs = { ...(currentUser.prefs || {}), wird: wirdProfile };
+        if (typeof saveUserPrefs === 'function') saveUserPrefs({ wird: wirdProfile });
+      }
+    }
+    function syncWirdFromUser() {
+      if (currentUser && currentUser.prefs && currentUser.prefs.wird && typeof currentUser.prefs.wird === 'object') {
+        wirdProfile = { level: 0, pairIdx: 0, lastCompletedDate: '', pendingAdvance: null, custom: [], ...currentUser.prefs.wird };
+        localStorage.setItem(wirdStorageKey(), JSON.stringify(wirdProfile));
+      } else {
+        try {
+          const savedProf = JSON.parse(localStorage.getItem(wirdStorageKey()) || 'null');
+          if (savedProf && typeof savedProf === 'object') wirdProfile = { ...wirdProfile, ...savedProf };
+        } catch {}
+      }
+      applyWirdDailyRollover();
+      renderWird();
+    }
+    function getWirdCounts() {
+      if (!state._wird || typeof state._wird !== 'object') state._wird = {};
+      return state._wird;
+    }
+    function getWirdItems() {
+      const lvl = Math.max(0, Number(wirdProfile.level || 0));
+      const pIdx = Math.max(0, Number(wirdProfile.pairIdx || 0)) % WIRD_TASBIH_POOL.length;
+      const baseTarget = Math.min(3000, 1000 + lvl * 200); // يبدأ ١٠٠٠ ويزيد +٢٠٠ بسقف واقعي ٣٠٠٠
+      const isFri = WEEKDAY === 5;
+      const salawatTarget = isFri
+        ? Math.min(10000, 3000 + lvl * 1000) // يوم الجمعة: يبدأ ٣٠٠٠ ويرتفع حتى ١٠٬٠٠٠
+        : baseTarget;
+      const d1 = WIRD_TASBIH_POOL[pIdx];
+      const d2 = WIRD_DHIKR2_POOL[pIdx];
+      const core = [
+        { id: 'w_quran', title: '📖 حفظ صفحة من القرآن الكريم', sub: 'ورد ثابت يومياً — صفحة واحدة تصنع أثراً عظيماً مع الاستمرار', target: 1, fixed: true, core: true },
+        { id: 'w_salawat', title: '💚 اللهم صلِّ وسلِّم على نبينا محمد ﷺ', sub: isFri ? '🕌 ورد يوم الجمعة المبارك — أكثروا من الصلاة على النبي ﷺ اليوم!' : '«مَن صلّى عليّ واحدة صلّى الله عليه عشراً» — رواه مسلم', target: salawatTarget, friday: isFri, core: true },
+        { id: 'w_dhikr1', title: '📿 ' + d1.t, sub: d1.sub + ' · (يتجدد تلقائياً بعد إتمام الورد)', target: baseTarget, core: true },
+        { id: 'w_dhikr2', title: '✨ ' + d2.t, sub: d2.sub + ' · (يتجدد تلقائياً بعد إتمام الورد)', target: baseTarget, core: true },
+      ];
+      const custom = (Array.isArray(wirdProfile.custom) ? wirdProfile.custom : []).map(c => ({
+        id: c.id,
+        title: '🌿 ' + c.title,
+        sub: 'ورد خاص أضفته بنفسك',
+        target: Math.max(1, Math.min(10000, Number(c.target || 1))),
+        custom: true,
+        core: false
+      }));
+      return [...core, ...custom];
+    }
+    function renderWird() {
+      const listEl = document.getElementById('wirdList');
+      if (!listEl) return;
+      const items = getWirdItems();
+      const counts = getWirdCounts();
+      const coreItems = items.filter(x => x.core);
+      const coreDone = coreItems.filter(x => Number(counts[x.id] || 0) >= x.target).length;
+      const allCoreDone = coreDone === coreItems.length;
+
+      document.getElementById('wirdLvlBadge').textContent = `المستوى ${ar((wirdProfile.level || 0) + 1)}${WEEKDAY === 5 ? ' · يوم الجمعة 🕌' : ''}`;
+      document.getElementById('wirdDoneCount').textContent = `${ar(coreDone)} من ${ar(coreItems.length)}`;
+      document.getElementById('wirdStatusTitle').textContent = allCoreDone
+        ? '🏆 ما شاء الله! أتممت ورد اليوم بالكامل'
+        : (WEEKDAY === 5 ? '🕌 جمعة مباركة — ورد الصلاة على النبي ﷺ مرفوع اليوم!' : 'ابدأ وردك اليوم بالعدّ الفعلي 🌿');
+      document.getElementById('wirdStatusDesc').textContent = allCoreDone
+        ? 'تم حفظ إنجازك اليوم — غداً بإذن الله يرتفع هدفك تدريجياً وتتجدد أذكار التسبيح والاستغفار ✨'
+        : 'لو أتممت العدّ بالكامل اليوم يرتفع هدفك غداً وتتجدد الأذكار — وإن لم يكتمل يتصفّر غداً ويبدأ معك بنفس الورد بدون تغيير.';
+
+      listEl.innerHTML = items.map(it => {
+        const cur = Math.min(it.target, Number(counts[it.id] || 0));
+        const done = cur >= it.target;
+        const pct = Math.min(100, Math.round((cur / it.target) * 100));
+        const isToggle = it.target === 1;
+        return `<div class="wird-card ${done ? 'done' : ''} ${it.friday ? 'friday-card' : ''}">
+          <div class="wird-top">
+            <div>
+              <div class="wird-title">${esc(it.title)}</div>
+              <div class="wird-sub">${esc(it.sub)}</div>
+            </div>
+            <span class="wird-cnt-pill">${done ? '✓ مكتمل' : (isToggle ? 'لم يُنجز' : `${ar(cur)} من ${ar(it.target)}`)}</span>
+          </div>
+          <div class="wird-bar"><i style="width:${pct}%"></i></div>
+          <div class="wird-btns">
+            ${isToggle
+              ? `<button type="button" class="wird-tap" data-wadd="${it.id}" data-wn="${done ? -1 : 1}">${done ? '✓ تم الحفظ اليوم (اضغط للتراجع)' : '✓ أتممت هذا الورد اليوم'}</button>`
+              : `<button type="button" class="wird-tap" data-wadd="${it.id}" data-wn="1" ${done ? 'disabled' : ''}>${done ? '✓ اكتمل العدد' : '📿 +١'}</button>
+                 <button type="button" class="wird-step" data-wadd="${it.id}" data-wn="10" ${done ? 'disabled' : ''}>+١٠</button>
+                 <button type="button" class="wird-step" data-wadd="${it.id}" data-wn="33" ${done ? 'disabled' : ''}>+٣٣</button>
+                 <button type="button" class="wird-step" data-wadd="${it.id}" data-wn="100" ${done ? 'disabled' : ''}>+١٠٠</button>
+                 <button type="button" class="wird-rst" data-wrst="${it.id}" title="تصفير العداد">↺</button>`
+            }
+            ${it.custom ? `<button type="button" class="wird-rst" data-wdel="${it.id}" title="حذف الورد الخاص" style="color:#ff9b9b">🗑️</button>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    }
+    document.getElementById('wirdList')?.addEventListener('click', e => {
+      const del = e.target.closest('[data-wdel]');
+      if (del) {
+        wirdProfile.custom = (wirdProfile.custom || []).filter(c => c.id !== del.dataset.wdel);
+        saveWirdProfile();
+        renderWird();
+        toast('تم حذف الورد الخاص');
+        return;
+      }
+      const rst = e.target.closest('[data-wrst]');
+      if (rst) {
+        const counts = getWirdCounts();
+        counts[rst.dataset.wrst] = 0;
+        save();
+        renderWird();
+        return;
+      }
+      const add = e.target.closest('[data-wadd]');
+      if (!add) return;
+      const id = add.dataset.wadd;
+      const delta = Number(add.dataset.wn || 1);
+      const items = getWirdItems();
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      const counts = getWirdCounts();
+      const prev = Number(counts[id] || 0);
+      const next = Math.max(0, Math.min(it.target, prev + delta));
+      counts[id] = next;
+      if (navigator.vibrate) navigator.vibrate(15);
+
+      const coreItems = items.filter(x => x.core);
+      const allCoreDone = coreItems.every(x => Number(counts[x.id] || 0) >= x.target);
+      if (allCoreDone && wirdProfile.lastCompletedDate !== TODAY) {
+        wirdProfile.lastCompletedDate = TODAY;
+        wirdProfile.pendingAdvance = {
+          forAfterDate: TODAY,
+          level: (wirdProfile.level || 0) + 1,
+          pairIdx: ((wirdProfile.pairIdx || 0) + 1) % WIRD_TASBIH_POOL.length,
+        };
+        saveWirdProfile();
+        confetti();
+        toast('🏆 ما شاء الله! أتممت ورد اليوم بالكامل — غداً يرتفع وردك تدريجياً وتتجدد أذكارك 🌿');
+      } else if (prev < it.target && next >= it.target) {
+        toast(`✨ أحسنت! أتممت «${it.title}»`);
+      }
+      save();
+      if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('wird');
+      renderWird();
+    });
+    document.getElementById('wirdAddForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const titleEl = document.getElementById('wirdNewTitle');
+      const targetEl = document.getElementById('wirdNewTarget');
+      const title = titleEl.value.trim();
+      const target = Math.max(1, Math.min(10000, Number(String(targetEl.value || '1').replace(/\D/g, '')) || 1));
+      if (title.length < 2) { toast('اكتب اسم الورد أولاً'); return; }
+      if (!Array.isArray(wirdProfile.custom)) wirdProfile.custom = [];
+      wirdProfile.custom.push({ id: 'wc_' + Date.now(), title, target });
+      saveWirdProfile();
+      titleEl.value = '';
+      targetEl.value = '100';
+      renderWird();
+      toast('🌿 تمت إضافة وردك الخاص بنجاح');
+    });
+    applyWirdDailyRollover();
+    renderWird();
   </script>
 </body>
 

@@ -380,13 +380,14 @@ export async function POST(request) {
       return json({ ok: true });
     }
 
-    // Save user preferences (adhanEnabled, timeFmt, zakatFitrYear) in Neon
+    // Save user preferences (adhanEnabled, timeFmt, zakatFitrYear, wird) in Neon
     if (body.prefs && typeof body.prefs === 'object') {
       const cur = (user.prefs && typeof user.prefs === 'object') ? user.prefs : {};
       const next = { ...cur };
       if (typeof body.prefs.adhanEnabled === 'boolean') next.adhanEnabled = body.prefs.adhanEnabled;
       if (body.prefs.timeFmt === '12' || body.prefs.timeFmt === '24') next.timeFmt = body.prefs.timeFmt;
       if (Number.isInteger(body.prefs.zakatFitrYear)) next.zakatFitrYear = body.prefs.zakatFitrYear;
+      if (body.prefs.wird && typeof body.prefs.wird === 'object') next.wird = body.prefs.wird;
       await sql`UPDATE users SET prefs = ${JSON.stringify(next)}::jsonb WHERE id = ${user.id}`;
       return json({ ok: true, prefs: next });
     }
