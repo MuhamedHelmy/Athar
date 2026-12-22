@@ -391,18 +391,19 @@
     .m-line {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 0.26em;
       white-space: nowrap;
       font-family: "Amiri Quran", "Amiri", serif;
       font-size: var(--m-font);
-      line-height: var(--m-lh, 2.08);
+      line-height: var(--m-lh, 2.04);
       width: 100%;
       overflow: visible;
     }
 
     .m-line.centered {
       justify-content: center;
-      gap: 0.35em;
+      gap: 0.26em;
     }
 
     .m-word {
@@ -649,7 +650,197 @@
       transform: translate(-50%, 0)
     }
 
+    .desk-arrow {
+      display: none;
+    }
+
+    @media (min-width:901px) {
+      html, body {
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .app {
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      aside.side {
+        height: 100vh;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: 1fr 276px;
+        align-items: center;
+        gap: 18px;
+        height: 100vh;
+        padding: 12px 20px;
+        overflow: hidden;
+      }
+
+      .mushaf-stage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        height: 100%;
+        min-width: 0;
+      }
+
+      .desk-arrow {
+        display: grid;
+        place-items: center;
+        width: 50px;
+        height: 86px;
+        flex: none;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: rgba(11, 33, 27, .78);
+        color: var(--gold);
+        font-size: 32px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+        user-select: none;
+      }
+
+      .desk-arrow:hover:not(:disabled) {
+        background: rgba(232, 199, 122, .16);
+        border-color: var(--gold);
+        transform: scale(1.04);
+      }
+
+      .desk-arrow.next {
+        background: linear-gradient(135deg, rgba(232, 199, 122, .22), rgba(232, 199, 122, .08));
+        border-color: rgba(232, 199, 122, .45);
+      }
+
+      .desk-arrow:disabled {
+        opacity: .25;
+        cursor: not-allowed;
+      }
+
+      .mushaf-wrap {
+        width: 100%;
+        max-width: 580px;
+        height: calc(100vh - 24px);
+        max-height: 940px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mushaf {
+        flex: 1;
+        min-height: 0;
+        height: 100%;
+        padding: 16px 26px 14px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .m-head {
+        flex: none;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+
+      #mBody {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: safe center;
+      }
+
+      .m-foot {
+        flex: none;
+        margin-top: 10px;
+        padding-top: 8px;
+      }
+
+      .pager {
+        display: none;
+      }
+
+      .desk-tools {
+        height: calc(100vh - 24px);
+        max-height: 940px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 2px 0;
+      }
+
+      .desk-tools .toolbar {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        gap: 12px;
+      }
+
+      .desk-tools .tb-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+      }
+
+      .desk-tools .tb-selects {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .desk-tools .sel,
+      .desk-tools .page-jump {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .desk-tools .tb-btns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+
+      .desk-tools .tb-btns .tbtn {
+        justify-content: center;
+        padding: 9px 8px;
+        font-size: 12.5px;
+      }
+
+      .desk-tools #themeBtn,
+      .desk-tools #bmSave,
+      .desk-tools #bmGo,
+      .desk-tools #addWirdBtn {
+        grid-column: 1 / -1;
+      }
+
+      .desk-tools .khatma-bar {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+      }
+    }
+
     @media (max-width:900px) {
+      .desk-tools,
+      .desk-arrow {
+        display: none !important;
+      }
+
+      .mushaf-stage {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
       html, body {
         height: 100dvh;
         overflow: hidden;
@@ -915,65 +1106,75 @@
         <button type="button" class="tbtn gold" id="mJumpBm" style="display:none">🔖 علامتي</button>
       </div>
 
-      <section class="toolbar">
-        <div class="tb-row">
-          <div class="tb-selects">
-            <select class="sel" id="surahSel" aria-label="اختر السورة"></select>
-            <select class="sel" id="juzSel" aria-label="اختر الجزء"></select>
-            <label class="page-jump">صفحة <input id="pageIn" type="number" min="1" max="604" value="1" /> من ٦٠٤</label>
-          </div>
-        </div>
-        <div class="tb-row">
-          <div class="tb-btns">
-            <button type="button" class="tbtn" id="fontDown" title="تصغير الخط">أ-</button>
-            <button type="button" class="tbtn" id="fontUp" title="تكبير الخط">أ+</button>
-            <button type="button" class="tbtn" id="themeBtn">🌙 ليلي</button>
-          </div>
-          <div class="tb-btns">
-            <button type="button" class="tbtn gold" id="bmSave">🔖 حفظ العلامة</button>
-            <button type="button" class="tbtn" id="bmGo" style="display:none">↩ ارجع لعلامتي</button>
-            <button type="button" class="tbtn mint" id="addWirdBtn">✓ أضف لوردي</button>
-          </div>
-        </div>
-      </section>
+      <div class="mushaf-stage">
+        <button type="button" class="desk-arrow prev" id="deskPrevBtn" title="الصفحة السابقة">›</button>
+        <div class="mushaf-wrap">
+          <article class="mushaf" id="mushaf">
+            <div class="m-head">
+              <span id="mSurah">—</span>
+              <span id="mJuz">—</span>
+            </div>
+            <div id="mBody" class="m-loading">جاري تحميل الصفحة…</div>
+            <div class="m-tap-hint" aria-hidden="true"><span>›</span><span>‹</span></div>
+            <div class="m-foot" id="mFoot">—</div>
+          </article>
 
-      <details class="khatma-bar" id="khatmaBar">
-        <summary>
-          <span>🎯 خطة ختم القرآن الكريم</span>
-          <span id="khatmaSum" style="font-size:12px;color:#34c796">—</span>
-        </summary>
-        <div class="khatma-body">
-          <div class="khatma-opts" id="khatmaOpts">
-            <button type="button" class="khatma-opt" data-kdays="30">٣٠ يوم (٢٠ صفحة/يوم)</button>
-            <button type="button" class="khatma-opt" data-kdays="60">٦٠ يوم (١٠ صفحات/يوم)</button>
-            <button type="button" class="khatma-opt" data-kdays="90">٩٠ يوم (٧ صفحات/يوم)</button>
-            <button type="button" class="khatma-opt" data-kdays="120">١٢٠ يوم (٥ صفحات/يوم)</button>
-          </div>
-          <div class="khatma-prog"><i id="khatmaFill" style="width:0%"></i></div>
-          <div class="khatma-meta">
-            <span id="khatmaLeft">—</span>
-            <span id="khatmaPace">—</span>
+          <div class="pager">
+            <button type="button" class="pbtn" id="prevBtn">→ الصفحة السابقة</button>
+            <span class="p-indicator" id="pInd">١ / ٦٠٤</span>
+            <button type="button" class="pbtn next" id="nextBtn">الصفحة التالية ←</button>
           </div>
         </div>
-      </details>
-
-      <div class="mushaf-wrap">
-        <article class="mushaf" id="mushaf">
-          <div class="m-head">
-            <span id="mSurah">—</span>
-            <span id="mJuz">—</span>
-          </div>
-          <div id="mBody" class="m-loading">جاري تحميل الصفحة…</div>
-          <div class="m-tap-hint" aria-hidden="true"><span>›</span><span>‹</span></div>
-          <div class="m-foot" id="mFoot">—</div>
-        </article>
-
-        <div class="pager">
-          <button type="button" class="pbtn" id="prevBtn">→ الصفحة السابقة</button>
-          <span class="p-indicator" id="pInd">١ / ٦٠٤</span>
-          <button type="button" class="pbtn next" id="nextBtn">الصفحة التالية ←</button>
-        </div>
+        <button type="button" class="desk-arrow next" id="deskNextBtn" title="الصفحة التالية">‹</button>
       </div>
+
+      <aside class="desk-tools" aria-label="فهرس وأدوات المصحف">
+        <section class="toolbar">
+          <div style="font-size:13.5px;font-weight:800;color:var(--gold);display:flex;align-items:center;justify-content:space-between;padding-bottom:6px;border-bottom:1px solid var(--line2)">
+            <span>📖 الفهرس والتحكم</span>
+            <span id="deskPageBadge" style="font-size:12px;color:var(--muted)">١ / ٦٠٤</span>
+          </div>
+          <div class="tb-row">
+            <div class="tb-selects">
+              <select class="sel" id="surahSel" aria-label="اختر السورة"></select>
+              <select class="sel" id="juzSel" aria-label="اختر الجزء"></select>
+              <label class="page-jump">صفحة <input id="pageIn" type="number" min="1" max="604" value="1" /> من ٦٠٤</label>
+            </div>
+          </div>
+          <div class="tb-row">
+            <div class="tb-btns">
+              <button type="button" class="tbtn" id="fontDown" title="تصغير الخط">أ-</button>
+              <button type="button" class="tbtn" id="fontUp" title="تكبير الخط">أ+</button>
+              <button type="button" class="tbtn" id="themeBtn">🌙 ليلي</button>
+            </div>
+            <div class="tb-btns">
+              <button type="button" class="tbtn gold" id="bmSave">🔖 حفظ العلامة</button>
+              <button type="button" class="tbtn" id="bmGo" style="display:none">↩ ارجع لعلامتي</button>
+              <button type="button" class="tbtn mint" id="addWirdBtn">✓ أضف لوردي</button>
+            </div>
+          </div>
+        </section>
+
+        <details class="khatma-bar" id="khatmaBar" open>
+          <summary>
+            <span>🎯 خطة ختم القرآن</span>
+            <span id="khatmaSum" style="font-size:12px;color:#34c796">—</span>
+          </summary>
+          <div class="khatma-body">
+            <div class="khatma-opts" id="khatmaOpts">
+              <button type="button" class="khatma-opt" data-kdays="30">٣٠ يوم (٢٠ ص/يوم)</button>
+              <button type="button" class="khatma-opt" data-kdays="60">٦٠ يوم (١٠ ص/يوم)</button>
+              <button type="button" class="khatma-opt" data-kdays="90">٩٠ يوم (٧ ص/يوم)</button>
+              <button type="button" class="khatma-opt" data-kdays="120">١٢٠ يوم (٥ ص/يوم)</button>
+            </div>
+            <div class="khatma-prog"><i id="khatmaFill" style="width:0%"></i></div>
+            <div class="khatma-meta">
+              <span id="khatmaLeft">—</span>
+              <span id="khatmaPace">—</span>
+            </div>
+          </div>
+        </details>
+      </aside>
     </main>
   </div>
 
@@ -1162,9 +1363,15 @@
       if (typeof renderKhatma === 'function') renderKhatma();
       document.getElementById('pageIn').value = p;
       document.getElementById('pInd').textContent = `${ar(p)} / ٦٠٤`;
+      const dBadge = document.getElementById('deskPageBadge');
+      if (dBadge) dBadge.textContent = `${ar(p)} / ٦٠٤`;
       document.getElementById('mFoot').textContent = `— ${ar(p)} —`;
       document.getElementById('prevBtn').disabled = p <= 1;
       document.getElementById('nextBtn').disabled = p >= 604;
+      const dPrev = document.getElementById('deskPrevBtn');
+      const dNext = document.getElementById('deskNextBtn');
+      if (dPrev) dPrev.disabled = p <= 1;
+      if (dNext) dNext.disabled = p >= 604;
       updateBookmarkUI();
 
       // Sync dropdowns
@@ -1290,6 +1497,7 @@
     juzSel.onchange = () => loadPage(Number(juzSel.value));
     document.getElementById('pageIn').onchange = e => loadPage(Number(e.target.value));
     document.getElementById('prevBtn').onclick = () => loadPage(curPage - 1);
+    document.getElementById('deskPrevBtn').onclick = () => loadPage(curPage - 1);
     let qGuestEngaged = false;
     function markQuranGuestProgress() {
       if (currentUser || qGuestEngaged) return;
@@ -1299,6 +1507,7 @@
       fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ action: 'ping', visitorId: vid, page: '/quran', hasProgress: true, section: 'quran' }) }).catch(() => { });
     }
     document.getElementById('nextBtn').onclick = () => { markQuranGuestProgress(); loadPage(curPage + 1); };
+    document.getElementById('deskNextBtn').onclick = () => { markQuranGuestProgress(); loadPage(curPage + 1); };
 
     /* Keyboard arrows */
     document.addEventListener('keydown', e => {
@@ -1325,18 +1534,17 @@
         document.documentElement.style.setProperty('--m-font', sz + 'px');
       }
 
-      // 2. On mobile, also fit vertically so the full 15-line page appears with zero scroll
-      if (isMob) {
-        while (sz > 10.5 && bodyEl.scrollHeight > bodyEl.clientHeight + 2) {
-          sz -= 0.5;
-          document.documentElement.style.setProperty('--m-font', sz + 'px');
-        }
-        while (lh > 1.48 && bodyEl.scrollHeight > bodyEl.clientHeight + 2) {
-          lh = Number((lh - 0.04).toFixed(2));
-          document.documentElement.style.setProperty('--m-lh', String(lh));
-        }
-        bodyEl.scrollTop = 0;
+      // 2. Fit vertically so all 15 Mushaf lines appear in full without scrolling (both Desktop full-screen & Mobile)
+      const minSz = isMob ? 10.5 : 14;
+      while (sz > minSz && bodyEl.scrollHeight > bodyEl.clientHeight + 2) {
+        sz -= 0.5;
+        document.documentElement.style.setProperty('--m-font', sz + 'px');
       }
+      while (lh > (isMob ? 1.48 : 1.56) && bodyEl.scrollHeight > bodyEl.clientHeight + 2) {
+        lh = Number((lh - 0.04).toFixed(2));
+        document.documentElement.style.setProperty('--m-lh', String(lh));
+      }
+      bodyEl.scrollTop = 0;
     }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => fitMushafPage());
