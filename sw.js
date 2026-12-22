@@ -1,4 +1,4 @@
-const CACHE = 'baqiyat-v4';
+const CACHE = 'baqiyat-v5';
 const SHELL = ['/', '/index.html', '/quran.html', '/kids.html', '/login.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -35,7 +35,7 @@ self.addEventListener('fetch', (e) => {
 
 // Real Web Push Notifications (works even when app/mobile is closed)
 self.addEventListener('push', (e) => {
-  let data = { title: '🌙 الباقيات الصالحات — أثر', body: 'سبحان الله وبحمده، سبحان الله العظيم', url: '/' };
+  let data = { title: 'أثر · تذكير بالذكر 🌙', body: 'سبحان الله وبحمده، سبحان الله العظيم\n📌 كلمتان خفيفتان على اللسان ثقيلتان في الميزان', url: '/' };
   try {
     if (e.data) data = { ...data, ...e.data.json() };
   } catch {
@@ -43,7 +43,7 @@ self.addEventListener('push', (e) => {
   }
   const notifTag = 'athar-dhikr';
   e.waitUntil(
-    self.registration.showNotification(data.title || '🌙 الباقيات الصالحات', {
+    self.registration.showNotification(data.title || 'أثر · الباقيات الصالحات 🌙', {
       body: data.body || 'اذكر الله يذكرك 🌿',
       icon: '/icon-192.png',
       badge: '/icon-192.png',
@@ -54,6 +54,10 @@ self.addEventListener('push', (e) => {
       requireInteraction: true,
       tag: notifTag,
       renotify: true,
+      actions: [
+        { action: 'open', title: '📿 افتح التطبيق' },
+        { action: 'done', title: '✓ تم الذكر' },
+      ],
       data: { url: data.url || '/' },
     }).then(() => {
       // Keep visible ~20 seconds to read comfortably, then auto-close so it never gets stuck on screen
@@ -70,6 +74,7 @@ self.addEventListener('push', (e) => {
 
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
+  if (e.action === 'done') return;
   const targetUrl = (e.notification.data && e.notification.data.url) || '/';
   e.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
