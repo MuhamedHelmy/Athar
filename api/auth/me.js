@@ -385,6 +385,8 @@ export async function POST(request) {
       const cur = (user.prefs && typeof user.prefs === 'object') ? user.prefs : {};
       const next = { ...cur };
       if (typeof body.prefs.adhanEnabled === 'boolean') next.adhanEnabled = body.prefs.adhanEnabled;
+      if (typeof body.prefs.vibEnabled === 'boolean') next.vibEnabled = body.prefs.vibEnabled;
+      if (typeof body.prefs.tickSoundEnabled === 'boolean') next.tickSoundEnabled = body.prefs.tickSoundEnabled;
       if (body.prefs.timeFmt === '12' || body.prefs.timeFmt === '24') next.timeFmt = body.prefs.timeFmt;
       if (Number.isInteger(body.prefs.zakatFitrYear)) next.zakatFitrYear = body.prefs.zakatFitrYear;
       if (body.prefs.wird && typeof body.prefs.wird === 'object') next.wird = body.prefs.wird;

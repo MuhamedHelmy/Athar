@@ -5402,6 +5402,16 @@
             </div>
             <div class="set-row" style="align-items:flex-start;flex-wrap:wrap;gap:10px">
               <div style="flex:1;min-width:210px">
+                <b>📿 تفاعل المسبحة والأذكار والورد (اهتزاز وصوت «تك»)</b>
+                <small>مغلق افتراضياً — فعّل الاهتزاز أو صوت «تك» الخفيف عند التسبيح والعد حسب رغبتك</small>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="adhan-btn off" id="setVibToggle">📳 الاهتزاز: مغلق</button>
+                <button type="button" class="adhan-btn off" id="setTickToggle">🔇 صوت «تك»: مغلق</button>
+              </div>
+            </div>
+            <div class="set-row" style="align-items:flex-start;flex-wrap:wrap;gap:10px">
+              <div style="flex:1;min-width:210px">
                 <b>📲 إشعارات الأذكار والتسبيح (تصل حتى والموبايل مغلق)</b>
                 <small id="pushStatusSub">مغلقة افتراضياً — فعّلها لتصلك تسبيحة أو حديث أو آية حسب الوقت الذي
                   تختاره</small>
@@ -7096,7 +7106,7 @@
       }
       renderDeeds(false);
       if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('deeds');
-      if (!was && prog(d) >= 1) { toast(d.infinite ? `✨ ما شاء الله! استمر في «${d.t}» بلا توقف` : `✨ ما شاء الله! أتممت «${d.t}» · +${ar(d.target ? Math.round(d.target * d.pts) : d.pts)} نقطة`); if (navigator.vibrate) navigator.vibrate(30); }
+      if (!was && prog(d) >= 1) { toast(d.infinite ? `✨ ما شاء الله! استمر في «${d.t}» بلا توقف` : `✨ ما شاء الله! أتممت «${d.t}» · +${ar(d.target ? Math.round(d.target * d.pts) : d.pts)} نقطة`); tasbihFeedback(25); }
       const p = renderStats();
       if (lastP < .7 && p >= .7) toast('🔥 يومك اتحسب في السلسلة! كمّل كده');
       if (lastP < 1 && p >= 1) { confetti(); toast('🏆 أتممت كل أعمال اليوم — تقبّل الله منك'); }
@@ -7153,6 +7163,7 @@
         sessionStorage.setItem('baqiyat-last-ping', String(Date.now()));
         refreshAuthLocks();
         if (typeof syncAdhanPrefForUser === 'function') syncAdhanPrefForUser();
+        if (typeof updateFeedbackPrefUI === 'function') updateFeedbackPrefUI();
         if (typeof syncWirdFromUser === 'function') syncWirdFromUser();
         const firstName = user.name.trim().split(/\s+/)[0] || user.name;
         setGreet(firstName);
@@ -7323,16 +7334,62 @@
     adhanAudio.playsInline = true;
     adhanAudio.volume = 0.5;
     let adhanEnabled = false;
+    let vibEnabled = localStorage.getItem('baqiyat-vib') === '1';
+    let tickSoundEnabled = localStorage.getItem('baqiyat-tick') === '1';
+    let _tickAudioCtx = null;
+    function playBeadTick() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!_tickAudioCtx) _tickAudioCtx = new AC();
+        if (_tickAudioCtx.state === 'suspended') _tickAudioCtx.resume();
+        const now = _tickAudioCtx.currentTime;
+        const osc = _tickAudioCtx.createOscillator();
+        const gain = _tickAudioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(320, now + 0.028);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+        osc.connect(gain);
+        gain.connect(_tickAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.034);
+      } catch {}
+    }
+    function tasbihFeedback(ms = 18) {
+      if (vibEnabled && navigator.vibrate) navigator.vibrate(ms);
+      if (tickSoundEnabled) playBeadTick();
+    }
+    function updateFeedbackPrefUI() {
+      const vb = document.getElementById('setVibToggle');
+      const tb = document.getElementById('setTickToggle');
+      if (vb) {
+        vb.classList.toggle('off', !vibEnabled);
+        vb.textContent = vibEnabled ? '📳 الاهتزاز: مفعّل' : '📳 الاهتزاز: مغلق';
+      }
+      if (tb) {
+        tb.classList.toggle('off', !tickSoundEnabled);
+        tb.textContent = tickSoundEnabled ? '🔊 صوت «تك»: مفعّل' : '🔇 صوت «تك»: مغلق';
+      }
+    }
     let lastFiredAdhan = '';
     let adhanIsActive = false;
     let adhanStartedAt = 0;
     function adhanStorageKey() { return currentUser ? ('baqiyat-adhan-u' + currentUser.id) : null; }
     function syncAdhanPrefForUser() {
-      if (!currentUser) { adhanEnabled = false; }
-      else {
+      if (!currentUser) {
+        adhanEnabled = false;
+        vibEnabled = localStorage.getItem('baqiyat-vib') === '1';
+        tickSoundEnabled = localStorage.getItem('baqiyat-tick') === '1';
+      } else {
         const p = currentUser.prefs || {};
         if (typeof p.adhanEnabled === 'boolean') adhanEnabled = p.adhanEnabled;
         else adhanEnabled = localStorage.getItem(adhanStorageKey()) !== '0';
+        vibEnabled = typeof p.vibEnabled === 'boolean' ? p.vibEnabled : (localStorage.getItem('baqiyat-vib') === '1');
+        tickSoundEnabled = typeof p.tickSoundEnabled === 'boolean' ? p.tickSoundEnabled : (localStorage.getItem('baqiyat-tick') === '1');
+        localStorage.setItem('baqiyat-vib', vibEnabled ? '1' : '0');
+        localStorage.setItem('baqiyat-tick', tickSoundEnabled ? '1' : '0');
         if (p.timeFmt === '12' || p.timeFmt === '24') {
           timeFmt = p.timeFmt;
           localStorage.setItem('baqiyat-timefmt', timeFmt);
@@ -8626,7 +8683,7 @@
       track.classList.remove('shift');
       void track.offsetWidth;
       track.classList.add('shift');
-      if (navigator.vibrate) navigator.vibrate(15);
+      tasbihFeedback(15);
       if (map[item.id] === item.target) toast(`✨ ما شاء الله! أتممت ${ar(item.target)} من «${item.short}»`);
       save();
       if (authChecked && !currentUser && typeof markGuestProgress === 'function') markGuestProgress('tasbih');
@@ -8746,7 +8803,7 @@
         return;
       }
       map[item.id] = cur + 1;
-      if (navigator.vibrate) navigator.vibrate(15);
+      tasbihFeedback(15);
       const finishedNow = map[item.id] >= item.count;
       const allDone = list.every(x => Number(map[x.id] || 0) >= x.count);
       if (allDone) {
@@ -9130,6 +9187,7 @@
 
     function renderSettingsView() {
       if (typeof loadPushSettings === 'function') loadPushSettings();
+      if (typeof updateFeedbackPrefUI === 'function') updateFeedbackPrefUI();
       const acc = document.getElementById('setAccountBox');
       if (!currentUser) {
         acc.innerHTML = '<div class="sin-empty">أنت تتصفح كزائر حالياً — <a href="login.html" style="color:var(--gold)">سجّل دخولك لحفظ بياناتك ←</a></div>';
@@ -9497,7 +9555,24 @@
           if (savedProf && typeof savedProf === 'object') wirdProfile = { ...wirdProfile, ...savedProf };
         } catch {}
       }
-      applyWirdDailyRollover();
+      document.getElementById('setVibToggle')?.addEventListener('click', () => {
+      vibEnabled = !vibEnabled;
+      localStorage.setItem('baqiyat-vib', vibEnabled ? '1' : '0');
+      saveUserPrefs({ vibEnabled });
+      updateFeedbackPrefUI();
+      if (vibEnabled && navigator.vibrate) navigator.vibrate(22);
+      toast(vibEnabled ? '📳 تم تفعيل الاهتزاز عند التسبيح والعد' : 'تم إيقاف الاهتزاز');
+    });
+    document.getElementById('setTickToggle')?.addEventListener('click', () => {
+      tickSoundEnabled = !tickSoundEnabled;
+      localStorage.setItem('baqiyat-tick', tickSoundEnabled ? '1' : '0');
+      saveUserPrefs({ tickSoundEnabled });
+      updateFeedbackPrefUI();
+      if (tickSoundEnabled) playBeadTick();
+      toast(tickSoundEnabled ? '🔊 تم تفعيل صوت «تك» الخفيف عند التسبيح والعد' : '🔇 تم إيقاف صوت «تك»');
+    });
+    updateFeedbackPrefUI();
+    applyWirdDailyRollover();
       renderWird();
     }
     function getWirdCounts() {
@@ -9604,7 +9679,7 @@
       const prev = Number(counts[id] || 0);
       const next = Math.max(0, Math.min(it.target, prev + delta));
       counts[id] = next;
-      if (navigator.vibrate) navigator.vibrate(15);
+      tasbihFeedback(15);
 
       const coreItems = items.filter(x => x.core);
       const allCoreDone = coreItems.every(x => Number(counts[x.id] || 0) >= x.target);
@@ -9640,6 +9715,23 @@
       renderWird();
       toast('🌿 تمت إضافة وردك الخاص بنجاح');
     });
+    document.getElementById('setVibToggle')?.addEventListener('click', () => {
+      vibEnabled = !vibEnabled;
+      localStorage.setItem('baqiyat-vib', vibEnabled ? '1' : '0');
+      saveUserPrefs({ vibEnabled });
+      updateFeedbackPrefUI();
+      if (vibEnabled && navigator.vibrate) navigator.vibrate(22);
+      toast(vibEnabled ? '📳 تم تفعيل الاهتزاز عند التسبيح والعد' : 'تم إيقاف الاهتزاز');
+    });
+    document.getElementById('setTickToggle')?.addEventListener('click', () => {
+      tickSoundEnabled = !tickSoundEnabled;
+      localStorage.setItem('baqiyat-tick', tickSoundEnabled ? '1' : '0');
+      saveUserPrefs({ tickSoundEnabled });
+      updateFeedbackPrefUI();
+      if (tickSoundEnabled) playBeadTick();
+      toast(tickSoundEnabled ? '🔊 تم تفعيل صوت «تك» الخفيف عند التسبيح والعد' : '🔇 تم إيقاف صوت «تك»');
+    });
+    updateFeedbackPrefUI();
     applyWirdDailyRollover();
     renderWird();
   </script>
