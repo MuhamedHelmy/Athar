@@ -392,7 +392,14 @@
       </section>
 
       <section class="panel">
-        <h2><span>🕒 آخر دخول وظهور للمستخدمين المسجّلين</span><small>بيانات عامة فقط (بدون أي تفاصيل شخصية)</small></h2>
+        <h2 style="flex-wrap:wrap;gap:10px">
+          <span>🕒 نشاط المستخدمين المسجّلين (اليوم / آخر يوم)</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" id="userFilterBtns">
+            <button type="button" class="view-btn" data-uf="all" style="background:rgba(232,199,122,.26);border-color:var(--gold)">الكل</button>
+            <button type="button" class="view-btn" data-uf="today">🟢 نشط اليوم بس</button>
+            <button type="button" class="view-btn" data-uf="done">✓ أنجز في آخر يوم</button>
+          </div>
+        </h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -402,9 +409,10 @@
                 <th>البريد</th>
                 <th>تاريخ التسجيل</th>
                 <th>آخر ظهور / دخول</th>
+                <th>نشاط اليوم / آخر يوم</th>
                 <th>أيام النشاط</th>
                 <th>تقدم المستخدم</th>
-                <th>الأقسام المستخدمة</th>
+                <th>الأقسام والتفاصيل</th>
                 <th>عدد الأطفال</th>
                 <th>تقدم الأطفال</th>
                 <th>إجراء</th>
@@ -551,38 +559,8 @@
 
       const users = data.recentUsers || [];
       window._usersList = users;
-      document.getElementById('usersTbody').innerHTML = users.length
-        ? users.map((u, idx) => {
-            const uProg = u.has_user_progress
-              ? '<span class="badge">✓ يوجد تقدم</span>'
-              : '<span style="color:var(--muted)">لا يوجد</span>';
-            const secsList = Array.isArray(u.used_sections) ? [...u.used_sections] : [];
-            const invCnt = Number(u.invited_count || 0);
-            const totalBadges = secsList.length + (invCnt > 0 ? 1 : 0);
-            const secsBtn = totalBadges
-              ? `<button type="button" class="view-btn" data-view-usec="${u.id}">👁️ ${ar(totalBadges)} أقسام</button>`
-              : '<span style="color:var(--muted)">—</span>';
-            const kCnt = Number(u.kids_count || 0);
-            const kProg = kCnt === 0
-              ? '<span style="color:var(--muted)">—</span>'
-              : (u.has_kids_progress
-                  ? '<span class="badge">✓ يوجد تقدم</span>'
-                  : '<span style="color:var(--muted)">لا يوجد</span>');
-            return `<tr>
-              <td>${ar(idx + 1)}</td>
-              <td><b>${esc(u.name)}</b></td>
-              <td style="color:var(--muted)">${esc(u.email)}</td>
-              <td>${fmtDate(u.created_at)}</td>
-              <td><span class="badge">${timeAgo(u.last_active)}</span> <small style="color:var(--muted)">(${fmtDate(u.last_active)})</small></td>
-              <td>${ar(u.active_days)} يوم</td>
-              <td>${uProg}</td>
-              <td>${secsBtn}</td>
-              <td><span class="badge gold">${ar(kCnt)}</span></td>
-              <td>${kProg}</td>
-              <td><button type="button" class="del-btn" data-del-user="${u.id}" data-user-name="${esc(u.name)}">🗑️ مسح</button></td>
-            </tr>`;
-          }).join('')
-        : '<tr><td colspan="11" style="text-align:center;color:var(--muted)">لا يوجد مستخدمون مسجّلون بعد</td></tr>';
+      window._userFilter = window._userFilter || 'all';
+      renderUsersTable();
 
       const fbs = data.feedbackList || [];
       window._fbList = fbs;
@@ -597,6 +575,76 @@
           </tr>`).join('')
         : '<tr><td colspan="5" style="text-align:center;color:var(--muted)">لا توجد رسائل أو مقترحات بعد</td></tr>';
     }
+
+    function renderUsersTable() {
+      const all = window._usersList || [];
+      const flt = window._userFilter || 'all';
+      const users = all.filter(u => {
+        if (flt === 'today') return !!u.latest_day?.isToday;
+        if (flt === 'done') return !!u.latest_day?.didSomething;
+        return true;
+      });
+      document.querySelectorAll('#userFilterBtns [data-uf]').forEach(b => {
+        const active = b.dataset.uf === flt;
+        b.style.background = active ? 'rgba(232,199,122,.28)' : 'rgba(232,199,122,.08)';
+        b.style.borderColor = active ? 'var(--gold)' : 'var(--line)';
+      });
+      document.getElementById('usersTbody').innerHTML = users.length
+        ? users.map((u, idx) => {
+            const ld = u.latest_day || {};
+            const dayTag = ld.isToday ? 'اليوم' : (ld.date || '—');
+            let latestCell = '<span style="color:var(--muted)">تصفّح فقط</span>';
+            if (ld.didSomething) {
+              const parts = [];
+              if (ld.pct > 0) parts.push(`${ar(ld.pct)}٪`);
+              else if (ld.pts > 0) parts.push(`${ar(ld.pts)} نقطة`);
+              if (ld.wird) parts.push('ورد');
+              if (ld.quranPage) parts.push(`مصحف ص ${ar(ld.quranPage)}`);
+              if (!parts.length && Array.isArray(ld.sections) && ld.sections.length) parts.push(`${ar(ld.sections.length)} أقسام`);
+              latestCell = `<span class="badge">${esc(dayTag)} · ${parts.join(' · ')}</span>`;
+            } else if (ld.isToday) {
+              latestCell = '<span class="badge gold">اليوم · تصفّح فقط</span>';
+            } else if (ld.date) {
+              latestCell = `<span style="color:var(--muted);font-size:12px">${esc(ld.date)} · تصفّح فقط</span>`;
+            }
+
+            const uProg = u.has_user_progress
+              ? '<span class="badge">✓ يوجد تقدم</span>'
+              : '<span style="color:var(--muted)">لا يوجد</span>';
+            const secsList = Array.isArray(u.used_sections) ? [...u.used_sections] : [];
+            const invCnt = Number(u.invited_count || 0);
+            const totalBadges = secsList.length + (invCnt > 0 ? 1 : 0);
+            const secsBtn = (totalBadges || ld.didSomething)
+              ? `<button type="button" class="view-btn" data-view-usec="${u.id}">👁️ التفاصيل (${ar(totalBadges)})</button>`
+              : '<span style="color:var(--muted)">—</span>';
+            const kCnt = Number(u.kids_count || 0);
+            const kProg = kCnt === 0
+              ? '<span style="color:var(--muted)">—</span>'
+              : (u.has_kids_progress
+                  ? '<span class="badge">✓ يوجد تقدم</span>'
+                  : '<span style="color:var(--muted)">لا يوجد</span>');
+            return `<tr>
+              <td>${ar(idx + 1)}</td>
+              <td><b>${esc(u.name)}</b></td>
+              <td style="color:var(--muted)">${esc(u.email)}</td>
+              <td>${fmtDate(u.created_at)}</td>
+              <td><span class="badge">${timeAgo(u.last_active)}</span> <small style="color:var(--muted)">(${fmtDate(u.last_active)})</small></td>
+              <td>${latestCell}</td>
+              <td>${ar(u.active_days)} يوم</td>
+              <td>${uProg}</td>
+              <td>${secsBtn}</td>
+              <td><span class="badge gold">${ar(kCnt)}</span></td>
+              <td>${kProg}</td>
+              <td><button type="button" class="del-btn" data-del-user="${u.id}" data-user-name="${esc(u.name)}">🗑️ مسح</button></td>
+            </tr>`;
+          }).join('')
+        : '<tr><td colspan="12" style="text-align:center;color:var(--muted)">لا يوجد مستخدمون مطابقون لهذا الفلتر</td></tr>';
+    }
+    document.getElementById('userFilterBtns').onclick = e => {
+      const b = e.target.closest('[data-uf]'); if (!b) return;
+      window._userFilter = b.dataset.uf;
+      renderUsersTable();
+    };
 
     let pendingDelId = null;
     let pendingDelDay = null;
@@ -626,13 +674,45 @@
           duas: '🤲 الأدعية', stories: '📜 قصص وعِظة', knowledge: '🧠 زوّد معلوماتك', guidance: '📖 تذكرة',
           quran: '📖 المصحف الشريف', qada: '🕋 قضاء الفوائت', kids: '🧸 ركن الأطفال', family: '🤝 مجموعات العائلة', push: '🔔 إشعارات الأذكار'
         };
-        document.getElementById('uSecTitle').textContent = `أقسام ${u.name}`;
-        const chips = (Array.isArray(u.used_sections) ? u.used_sections : [])
-          .map(s => `<span class="badge gold" style="padding:6px 11px;font-size:12.5px">${SEC_LBL[s] || esc(s)}</span>`);
-        if (Number(u.invited_count || 0) > 0) {
-          chips.push(`<span class="badge" style="padding:6px 11px;font-size:12.5px">🌱 دعا ${ar(u.invited_count)} مستخدم</span>`);
+        document.getElementById('uSecTitle').textContent = `نشاط ${u.name}`;
+        const ld = u.latest_day || {};
+        const dayLbl = ld.isToday ? `اليوم (${ld.date || ''})` : (ld.date || 'آخر يوم');
+        let html = `<div style="width:100%;padding:11px 12px;border-radius:12px;background:rgba(52,199,150,.08);border:1px solid rgba(52,199,150,.28);margin-bottom:10px">
+          <div style="font-size:12.5px;font-weight:800;color:var(--mint);margin-bottom:6px">📅 نشاط آخر يوم: ${esc(dayLbl)}</div>`;
+        if (ld.didSomething) {
+          const statsLine = [];
+          if (ld.pct > 0 || ld.pts > 0) statsLine.push(`أعمال اليوم: <b>${ar(ld.pct)}٪</b> (${ar(ld.pts)} نقطة)`);
+          if (ld.quranPage) statsLine.push(`المصحف: <b>صفحة ${ar(ld.quranPage)}</b>`);
+          if (statsLine.length) {
+            html += `<div style="font-size:12.5px;color:#e6f0ec;margin-bottom:6px">${statsLine.join(' · ')}</div>`;
+          }
+          if (ld.wird) {
+            const wp = [];
+            if (ld.wird.quran) wp.push('حفظ صفحة قرآن ✓');
+            if (ld.wird.salawat > 0) wp.push(`صلاة على النبي: ${ar(ld.wird.salawat)}`);
+            if (ld.wird.dhikr1 > 0) wp.push(`تسبيح ١: ${ar(ld.wird.dhikr1)}`);
+            if (ld.wird.dhikr2 > 0) wp.push(`تسبيح ٢: ${ar(ld.wird.dhikr2)}`);
+            if (wp.length) {
+              html += `<div style="font-size:12px;color:#f4dd9e;margin-bottom:6px">🌿 ورد اليوم: ${wp.join(' · ')}</div>`;
+            }
+          }
+          if (Array.isArray(ld.sections) && ld.sections.length) {
+            html += `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">${ld.sections.map(s => `<span class="badge" style="padding:4px 9px;font-size:11.5px">${SEC_LBL[s] || esc(s)}</span>`).join('')}</div>`;
+          }
+        } else {
+          html += `<div style="font-size:12px;color:var(--muted)">فتح الموقع وتصفّح فقط بدون تسجيل إنجاز في هذا اليوم</div>`;
         }
-        document.getElementById('uSecChips').innerHTML = chips.join('');
+        html += `</div>`;
+
+        const chips = (Array.isArray(u.used_sections) ? u.used_sections : [])
+          .map(s => `<span class="badge gold" style="padding:5px 10px;font-size:12px">${SEC_LBL[s] || esc(s)}</span>`);
+        if (Number(u.invited_count || 0) > 0) {
+          chips.push(`<span class="badge" style="padding:5px 10px;font-size:12px">🌱 دعا ${ar(u.invited_count)} مستخدم</span>`);
+        }
+        if (chips.length) {
+          html += `<div style="width:100%"><div style="font-size:12px;color:var(--muted);margin-bottom:6px">🧭 إجمالي الأقسام التي استخدمها على حسابه:</div><div style="display:flex;flex-wrap:wrap;gap:6px">${chips.join('')}</div></div>`;
+        }
+        document.getElementById('uSecChips').innerHTML = html;
         userSecModal.classList.add('open');
         return;
       }

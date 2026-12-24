@@ -276,8 +276,22 @@ export async function GET(request) {
             CASE WHEN EXISTS (SELECT 1 FROM kids k WHERE k.user_id = u.id) THEN 'kids' END,
             CASE WHEN EXISTS (SELECT 1 FROM family_members fm WHERE fm.user_id = u.id) THEN 'family' END,
             CASE WHEN EXISTS (SELECT 1 FROM push_subscriptions ps WHERE ps.user_id = u.id AND ps.enabled = TRUE) THEN 'push' END
-          ], NULL) AS used_sections
+          ], NULL) AS used_sections,
+          TO_CHAR(ld.deed_date, 'YYYY-MM-DD') AS latest_deed_date,
+          ld.state AS latest_deed_state,
+          (SELECT qb.page FROM quran_bookmarks qb WHERE qb.user_id = u.id LIMIT 1) AS quran_page,
+          (SELECT TO_CHAR(qb.updated_at, 'YYYY-MM-DD') FROM quran_bookmarks qb WHERE qb.user_id = u.id LIMIT 1) AS quran_updated_date,
+          (SELECT TO_CHAR(MAX(kp.progress_date), 'YYYY-MM-DD') FROM kid_daily_progress kp JOIN kids k ON k.id = kp.kid_id WHERE k.user_id = u.id AND (kp.stars > 0 OR kp.state::text <> '{}')) AS latest_kid_date,
+          (SELECT v.used_sections FROM site_visits v WHERE v.user_id = u.id ORDER BY v.last_seen DESC LIMIT 1) AS latest_visit_sections,
+          (SELECT TO_CHAR(v.last_seen, 'YYYY-MM-DD') FROM site_visits v WHERE v.user_id = u.id ORDER BY v.last_seen DESC LIMIT 1) AS latest_visit_date
         FROM users u
+        LEFT JOIN LATERAL (
+          SELECT d.deed_date, d.state
+          FROM daily_deeds d
+          WHERE d.user_id = u.id
+          ORDER BY d.deed_date DESC
+          LIMIT 1
+        ) ld ON TRUE
         WHERE COALESCE(u.tracking_hidden, FALSE) = FALSE
         ORDER BY last_active DESC
         LIMIT 50
@@ -324,6 +338,59 @@ export async function GET(request) {
       `,
     ]);
 
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const enrichedUsers = recentUsers.map((u) => {
+      const lastActiveDate = u.last_active ? new Date(u.last_active).toISOString().slice(0, 10) : '';
+      const isToday = lastActiveDate === todayIso;
+      const targetDay = isToday ? todayIso : (u.latest_deed_date || u.latest_visit_date || lastActiveDate);
+      const hasDeedOnDay = u.latest_deed_date && u.latest_deed_date === targetDay && u.latest_deed_state && typeof u.latest_deed_state === 'object';
+      const st = hasDeedOnDay ? u.latest_deed_state : {};
+      const pct = Number(st._pct || 0);
+      const pts = Number(st._pts || 0);
+
+      const daySecs = new Set();
+      if (pts > 0 || pct > 0) daySecs.add('deeds');
+      if (st._wird && typeof st._wird === 'object') {
+        const wVals = Object.values(st._wird).map(Number).filter((n) => n > 0);
+        if (wVals.length) daySecs.add('wird');
+      }
+      if (st._tasbih && typeof st._tasbih === 'object' && Object.values(st._tasbih).some((n) => Number(n) > 0)) daySecs.add('tasbih');
+      if ((Array.isArray(st._azkar_sabah) && st._azkar_sabah.length) || (Array.isArray(st._azkar_masaa) && st._azkar_masaa.length) || (st._azkar_sabah && Object.keys(st._azkar_sabah).length) || (st._azkar_masaa && Object.keys(st._azkar_masaa).length)) daySecs.add('azkar');
+      if (Array.isArray(st._kread) && st._kread.length) daySecs.add('knowledge');
+      if (Array.isArray(st._readAdvices) && st._readAdvices.length) daySecs.add('guidance');
+      if (u.quran_updated_date === targetDay) daySecs.add('quran');
+      if (u.latest_kid_date === targetDay) daySecs.add('kids');
+      if (u.latest_visit_date === targetDay && Array.isArray(u.latest_visit_sections)) {
+        for (const s of u.latest_visit_sections) if (s) daySecs.add(String(s));
+      }
+
+      const w = (st._wird && typeof st._wird === 'object') ? st._wird : {};
+      const wirdSummary = {
+        quran: Number(w.w_quran || 0) >= 1,
+        salawat: Number(w.w_salawat || 0),
+        dhikr1: Number(w.w_dhikr1 || 0),
+        dhikr2: Number(w.w_dhikr2 || 0),
+      };
+      const hasWirdToday = wirdSummary.quran || wirdSummary.salawat > 0 || wirdSummary.dhikr1 > 0 || wirdSummary.dhikr2 > 0;
+      const didSomething = pts > 0 || pct > 0 || hasWirdToday || daySecs.size > 0;
+
+      // Strip raw state so private notes/sins are never sent to admin frontend
+      const { latest_deed_state, latest_visit_sections, ...cleanUser } = u;
+      return {
+        ...cleanUser,
+        latest_day: {
+          date: targetDay,
+          isToday,
+          pct,
+          pts,
+          sections: [...daySecs],
+          wird: hasWirdToday ? wirdSummary : null,
+          quranPage: (u.quran_updated_date === targetDay && u.quran_page) ? Number(u.quran_page) : null,
+          didSomething,
+        },
+      };
+    });
+
     return json({
       admin: session.u,
       stats: {
@@ -343,7 +410,7 @@ export async function GET(request) {
         pushSubscribers: pushCount[0]?.c || 0,
         referredUsers: referredCount[0]?.c || 0,
       },
-      recentUsers,
+      recentUsers: enrichedUsers,
       dailyVisits,
       feedbackList,
       guestSections,
