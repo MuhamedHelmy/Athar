@@ -6688,9 +6688,42 @@
     let state = {};
     let filter = 'all';
     const storageKey = () => currentUser ? `baqiyat-u${currentUser.id}-${TODAY}` : KEY;
+    const pendingSyncKey = () => currentUser ? `baqiyat-pend-u${currentUser.id}-${TODAY}` : '';
     let dirtyDeeds = false;
-    function flushDeedsNow() {
+    function mergeOfflineState(serverSt, localSt) {
+      const s = (serverSt && typeof serverSt === 'object') ? serverSt : {};
+      const l = (localSt && typeof localSt === 'object') ? localSt : {};
+      const out = { ...s, ...l };
+      // Merge nested counter maps (_wird, _tasbih, _wirdT) taking the max progress
+      for (const mapKey of ['_wird', '_tasbih', '_wirdT']) {
+        if ((s[mapKey] && typeof s[mapKey] === 'object') || (l[mapKey] && typeof l[mapKey] === 'object')) {
+          const m = { ...(s[mapKey] || {}) };
+          for (const [k, v] of Object.entries(l[mapKey] || {})) {
+            m[k] = Math.max(Number(m[k] || 0), Number(v || 0));
+          }
+          out[mapKey] = m;
+        }
+      }
+      // Merge array fields (prayers, _kread, _readAdvices, _azkar_sabah, _azkar_masaa) as unique union
+      const allKeys = new Set([...Object.keys(s), ...Object.keys(l)]);
+      for (const k of allKeys) {
+        if (Array.isArray(s[k]) || Array.isArray(l[k])) {
+          const a = Array.isArray(s[k]) ? s[k] : [];
+          const b = Array.isArray(l[k]) ? l[k] : [];
+          out[k] = [...new Set([...a, ...b])];
+        } else if (typeof s[k] === 'number' && typeof l[k] === 'number' && k !== '_pct' && k !== '_pts') {
+          out[k] = Math.max(s[k], l[k]);
+        }
+      }
+      return out;
+    }
+    function flushDeedsNow(showSyncToast = false) {
       if (!currentUser || !dirtyDeeds) return;
+      const pKey = pendingSyncKey();
+      if (!navigator.onLine) {
+        if (pKey) localStorage.setItem(pKey, '1');
+        return;
+      }
       dirtyDeeds = false;
       clearTimeout(syncTimer);
       fetch('/api/deeds', {
@@ -6698,18 +6731,39 @@
         headers: { 'Content-Type': 'application/json' },
         keepalive: true,
         body: JSON.stringify({ date: TODAY, state })
-      }).catch(() => { });
+      }).then(r => {
+        if (r && r.ok) {
+          if (pKey) localStorage.removeItem(pKey);
+          if (showSyncToast) toast('✓ تمت مزامنة تقدمك الأوفلاين مع حسابك');
+        } else {
+          dirtyDeeds = true;
+          if (pKey) localStorage.setItem(pKey, '1');
+        }
+      }).catch(() => {
+        dirtyDeeds = true;
+        if (pKey) localStorage.setItem(pKey, '1');
+      });
     }
-    window.addEventListener('pagehide', flushDeedsNow);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) flushDeedsNow(); });
+    window.addEventListener('pagehide', () => flushDeedsNow(false));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) flushDeedsNow(false); });
+    window.addEventListener('online', () => {
+      if (!currentUser) return;
+      const pKey = pendingSyncKey();
+      if (dirtyDeeds || (pKey && localStorage.getItem(pKey) === '1')) {
+        dirtyDeeds = true;
+        flushDeedsNow(true);
+      }
+    });
     const save = () => {
       state._pct = Math.round(dayScore(state) * 100);
       state._pts = DEEDS.reduce((a, d) => a + pts(d), 0);
       if (!currentUser) return;
       localStorage.setItem(storageKey(), JSON.stringify(state));
+      const pKey = pendingSyncKey();
+      if (pKey) localStorage.setItem(pKey, '1');
       dirtyDeeds = true;
       clearTimeout(syncTimer);
-      syncTimer = setTimeout(flushDeedsNow, 1800);
+      syncTimer = setTimeout(() => flushDeedsNow(false), 1800);
     };
     const progOf = (d, sObj) => {
       if (d.prayers) {
@@ -7478,6 +7532,7 @@
           return;
         }
         currentUser = user;
+        try { localStorage.setItem('baqiyat-last-user', JSON.stringify({ id: user.id, name: user.name })); } catch { }
         sessionStorage.setItem('baqiyat-last-ping', String(Date.now()));
         refreshAuthLocks();
         if (typeof syncAdhanPrefForUser === 'function') syncAdhanPrefForUser();
@@ -7506,7 +7561,8 @@
         out.setAttribute('aria-label', 'تسجيل الخروج');
         out.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
         out.onclick = async () => {
-          flushDeedsNow();
+          flushDeedsNow(false);
+          try { localStorage.removeItem('baqiyat-last-user'); } catch { }
           await fetch('/api/auth/logout', { method: 'POST' }).catch(() => { });
           location.reload();
         };
@@ -7533,10 +7589,29 @@
             if (row.date !== TODAY && pctVal >= .7) completedDates.add(row.date);
           }
         }
-        state = (dd.state && typeof dd.state === 'object') ? dd.state : {};
+        const serverState = (dd.state && typeof dd.state === 'object') ? dd.state : {};
+        const pKey = pendingSyncKey();
+        let hadOfflinePending = false;
+        if (pKey && localStorage.getItem(pKey) === '1') {
+          try {
+            const localSaved = JSON.parse(localStorage.getItem(storageKey()) || 'null');
+            if (localSaved && typeof localSaved === 'object') {
+              state = mergeOfflineState(serverState, localSaved);
+              hadOfflinePending = true;
+            } else {
+              state = serverState;
+            }
+          } catch { state = serverState; }
+        } else {
+          state = serverState;
+        }
         const initPts = prevTotalPts + Number(state._pts || 0);
         currentLvlIdx = levelIdxForPts(initPts);
         DEEDS = buildTodayDeeds(currentLvlIdx);
+        if (hadOfflinePending) {
+          state._pct = Math.round(dayScore(state) * 100);
+          state._pts = DEEDS.reduce((a, d) => a + pts(d), 0);
+        }
         if (isZakatFitrWindow()) { activeDayPeriod = null; refreshWisdomPlaylist(false); }
         localStorage.setItem(storageKey(), JSON.stringify(state));
         renderDeeds(false);
@@ -7546,7 +7621,33 @@
         if (typeof renderTasbih === 'function') renderTasbih();
         if (typeof renderWird === 'function') renderWird();
         lastP = renderStats();
-      } catch { }
+        if (hadOfflinePending) {
+          dirtyDeeds = true;
+          flushDeedsNow(true);
+        }
+      } catch {
+        // Offline launch fallback: restore last logged-in user's local today progress so offline work syncs later
+        try {
+          const cachedU = JSON.parse(localStorage.getItem('baqiyat-last-user') || 'null');
+          if (cachedU && cachedU.id) {
+            currentUser = cachedU;
+            refreshAuthLocks();
+            const firstName = String(cachedU.name || 'صديقي').trim().split(/\s+/)[0] || 'صديقي';
+            setGreet(firstName);
+            const savedOff = JSON.parse(localStorage.getItem(storageKey()) || 'null');
+            if (savedOff && typeof savedOff === 'object') {
+              state = savedOff;
+              renderDeeds(false);
+              renderSins();
+              renderAdvices();
+              if (typeof renderKnowledge === 'function') renderKnowledge();
+              if (typeof renderTasbih === 'function') renderTasbih();
+              if (typeof renderWird === 'function') renderWird();
+              lastP = renderStats();
+            }
+          }
+        } catch { }
+      }
       finally {
         const h = (location.hash || '').replace(/^#/, '');
         if (h && h.startsWith('sec-') && document.getElementById(h)) {
@@ -9597,6 +9698,8 @@
           }
         };
         document.getElementById('setLogoutBtn').onclick = async () => {
+          flushDeedsNow(false);
+          try { localStorage.removeItem('baqiyat-last-user'); } catch { }
           await fetch('/api/auth/logout', { method: 'POST' }).catch(() => { });
           location.reload();
         };
