@@ -281,7 +281,7 @@ export async function GET(request) {
           ld.state AS latest_deed_state,
           (SELECT qb.page FROM quran_bookmarks qb WHERE qb.user_id = u.id LIMIT 1) AS quran_page,
           (SELECT TO_CHAR(qb.updated_at, 'YYYY-MM-DD') FROM quran_bookmarks qb WHERE qb.user_id = u.id LIMIT 1) AS quran_updated_date,
-          (SELECT TO_CHAR(MAX(kp.progress_date), 'YYYY-MM-DD') FROM kid_daily_progress kp JOIN kids k ON k.id = kp.kid_id WHERE k.user_id = u.id AND (kp.stars > 0 OR kp.state::text <> '{}')) AS latest_kid_date,
+          (SELECT TO_CHAR(MAX(kp.deed_date), 'YYYY-MM-DD') FROM kid_daily_progress kp JOIN kids k ON k.id = kp.kid_id WHERE k.user_id = u.id AND (kp.stars > 0 OR kp.state::text <> '{}')) AS latest_kid_date,
           (SELECT v.used_sections FROM site_visits v WHERE v.user_id = u.id ORDER BY v.last_seen DESC LIMIT 1) AS latest_visit_sections,
           (SELECT TO_CHAR(v.last_seen, 'YYYY-MM-DD') FROM site_visits v WHERE v.user_id = u.id ORDER BY v.last_seen DESC LIMIT 1) AS latest_visit_date
         FROM users u
