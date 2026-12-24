@@ -5599,6 +5599,20 @@
                 <span style="font-size:12px;color:var(--muted)">تخصيص حسابك والصوت والمواقيت والتطبيق</span>
               </div>
             </div>
+            <!-- Always-Visible Easy App Install Card for Everyone (Guests & Logged-in) -->
+            <div class="fam-box" id="setInstallCard" style="border:1.5px solid rgba(232,199,122,.45);background:linear-gradient(135deg,rgba(232,199,122,.1),rgba(52,199,150,.07));margin-bottom:14px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <div style="flex:1;min-width:200px">
+                  <h4 style="margin:0 0 4px;color:var(--gold)">📲 تثبيت «أثر» كتطبيق على موبايلك</h4>
+                  <div id="setInstallSub" style="font-size:12.5px;color:#d6e4dd;line-height:1.65">نزّله على شاشتك الرئيسية في ثواني عشان تفتحه زي أي تطبيق عادي بدون متصفح (مفتوح للجميع بدون تسجيل).</div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                  <button type="button" id="setInstallBtn" style="background:linear-gradient(135deg,var(--gold),#f3dca3);color:#06130f;border:0;padding:10px 16px;border-radius:12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap">📲 ثبّت التطبيق الآن</button>
+                  <button type="button" class="shuffle-btn" id="setInstallGuideBtn" style="font-size:12px;padding:8px 11px">❓ طريقة التثبيت</button>
+                </div>
+              </div>
+              <div id="setInstallSteps" class="hidden" style="margin-top:12px;padding:12px 13px;border-radius:12px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1);font-size:12.5px;line-height:1.9;color:#e8f2ed"></div>
+            </div>
             <div class="fam-box">
               <h4>👤 بيانات الحساب</h4>
               <div id="setAccountBox"></div>
@@ -5651,11 +5665,6 @@
             <div class="set-row">
               <div><b>📍 موقع مواقيت الصلاة</b><small>تحديث مواعيد الصلاة بدقة حسب موقعك الحالي</small></div>
               <button type="button" class="shuffle-btn" id="setLocBtn">📍 تحديث موقعي</button>
-            </div>
-            <div class="set-row">
-              <div><b>📲 تثبيت التطبيق على جهازك</b><small>استخدم «الباقيات الصالحات» كتطبيق مستقل على الموبايل أو
-                  الكمبيوتر</small></div>
-              <button type="button" class="shuffle-btn" id="setInstallBtn">📲 ثبّت التطبيق</button>
             </div>
           </section>
         </div>
@@ -9608,7 +9617,6 @@
     document.getElementById('setAdhanToggle').onclick = () => { adhanToggleBtn.click(); renderSettingsView(); };
     document.getElementById('setAdhanTest').onclick = () => startAdhan('');
     document.getElementById('setLocBtn').onclick = () => requestLocation();
-    document.getElementById('setInstallBtn').onclick = () => { if (installBtn) installBtn.click(); };
 
     renderDeeds(true); renderSins(); lastP = renderStats();
 
@@ -9618,30 +9626,99 @@
     }
     let deferredInstall = null;
     const installBtn = document.getElementById('installBtn');
+    const setInstallBtn = document.getElementById('setInstallBtn');
+    const setInstallGuideBtn = document.getElementById('setInstallGuideBtn');
+    const setInstallSteps = document.getElementById('setInstallSteps');
+    const setInstallSub = document.getElementById('setInstallSub');
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isAndroid = /android/i.test(navigator.userAgent);
+
+    function renderInstallStepsHTML() {
+      const iosBlock = `
+        <div style="margin-bottom:8px">
+          <b style="color:var(--gold);display:block;margin-bottom:3px">📱 على الآيفون (متصفح Safari):</b>
+          ١. اضغط على زرار <b>المشاركة (⬆️)</b> في أسفل الشاشة.<br/>
+          ٢. انزل لتحت شوية واضغط <b>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</b>.<br/>
+          ٣. اضغط <b>«إضافة» (Add)</b> فوق — وهتلاقيه نزل على موبايلك زي أي تطبيق!
+        </div>`;
+      const androidBlock = `
+        <div style="margin-bottom:8px">
+          <b style="color:var(--gold);display:block;margin-bottom:3px">🤖 على الأندرويد (متصفح Chrome):</b>
+          ١. اضغط على <b>الثلاث نقاط (⋮)</b> في أعلى يمين أو يسار المتصفح.<br/>
+          ٢. اختر <b>«تثبيت التطبيق»</b> أو <b>«الإضافة إلى الشاشة الرئيسية»</b>.<br/>
+          ٣. اضغط <b>«تثبيت»</b> — وهينزل على شاشتك في ثواني!
+        </div>`;
+      const deskBlock = `
+        <div>
+          <b style="color:var(--gold);display:block;margin-bottom:3px">💻 على الكمبيوتر (Chrome أو Edge):</b>
+          اضغط على أيقونة <b>التثبيت (⊕)</b> في آخر شريط العنوان فوق، ثم اضغط <b>«تثبيت»</b>.
+        </div>`;
+      if (isIOS) return iosBlock + androidBlock;
+      if (isAndroid) return androidBlock + iosBlock;
+      return deskBlock + androidBlock + iosBlock;
+    }
+
+    function updateSettingsInstallUI() {
+      if (!setInstallBtn) return;
+      if (isStandalone) {
+        setInstallBtn.textContent = '✓ التطبيق مثبّت على جهازك';
+        setInstallBtn.disabled = true;
+        setInstallBtn.style.opacity = '.75';
+        setInstallBtn.style.background = 'rgba(52,199,150,.2)';
+        setInstallBtn.style.color = '#8ee8c2';
+        if (setInstallSub) setInstallSub.textContent = 'أنت تستخدم «أثر» الآن كتطبيق مثبّت على جهازك — جزاك الله خيراً 🌿';
+        if (setInstallGuideBtn) setInstallGuideBtn.classList.add('hidden');
+      } else {
+        setInstallBtn.textContent = deferredInstall ? '📲 ثبّت التطبيق بضغطة واحدة' : '📲 ثبّت التطبيق الآن';
+      }
+    }
     if (isStandalone && installBtn) installBtn.style.display = 'none';
+    if (setInstallSteps) setInstallSteps.innerHTML = renderInstallStepsHTML();
+    updateSettingsInstallUI();
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstall = e;
       if (installBtn) installBtn.style.display = 'inline-flex';
+      updateSettingsInstallUI();
     });
     window.addEventListener('appinstalled', () => {
       deferredInstall = null;
       if (installBtn) installBtn.style.display = 'none';
+      if (setInstallBtn) {
+        setInstallBtn.textContent = '✓ تم التثبيت بنجاح';
+        setInstallBtn.disabled = true;
+      }
+      if (setInstallSteps) setInstallSteps.classList.add('hidden');
       toast('🎉 تم تثبيت تطبيق الباقيات الصالحات على جهازك!');
     });
-    if (installBtn) {
-      installBtn.onclick = async () => {
-        if (deferredInstall) {
-          deferredInstall.prompt();
-          await deferredInstall.userChoice;
-          deferredInstall = null;
-        } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
-          toast('📲 على آيفون: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»');
-        } else {
-          toast('📲 من قائمة المتصفح (⋮) اختر «تثبيت التطبيق / Install App»');
-        }
+
+    async function triggerAppInstall(fromSettings) {
+      if (isStandalone) {
+        toast('✓ التطبيق مثبّت بالفعل على جهازك!');
+        return;
+      }
+      if (deferredInstall) {
+        deferredInstall.prompt();
+        const choice = await deferredInstall.userChoice.catch(() => null);
+        if (choice && choice.outcome === 'accepted') deferredInstall = null;
+        updateSettingsInstallUI();
+        return;
+      }
+      if (fromSettings && setInstallSteps) {
+        setInstallSteps.classList.remove('hidden');
+        setInstallSteps.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        switchView('sec-settings');
+        if (setInstallSteps) setInstallSteps.classList.remove('hidden');
+      }
+    }
+    if (installBtn) installBtn.onclick = () => triggerAppInstall(false);
+    if (setInstallBtn) setInstallBtn.onclick = () => triggerAppInstall(true);
+    if (setInstallGuideBtn) {
+      setInstallGuideBtn.onclick = () => {
+        if (setInstallSteps) setInstallSteps.classList.toggle('hidden');
       };
     }
 
