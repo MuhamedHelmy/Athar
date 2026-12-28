@@ -491,16 +491,76 @@
 
     .lr-item.now {
       border-color: var(--gold);
-      background: rgba(232, 199, 122, .1)
+      background: linear-gradient(135deg, rgba(232, 199, 122, .16), rgba(232, 199, 122, .05));
+      box-shadow: 0 8px 24px -14px rgba(232, 199, 122, .55)
     }
 
     .lr-item.done {
-      border-color: rgba(52, 199, 150, .35);
-      background: rgba(52, 199, 150, .08)
+      border-color: rgba(52, 199, 150, .45);
+      background: linear-gradient(135deg, rgba(52, 199, 150, .14), rgba(52, 199, 150, .04))
     }
 
     .lr-item.locked {
+      opacity: .46;
+      background: rgba(0, 0, 0, .16);
+      border-style: dashed
+    }
+
+    .lr-item.locked .lr-ic {
+      filter: grayscale(1);
       opacity: .65
+    }
+
+    .lvl-road-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 18px;
+      flex-wrap: wrap
+    }
+
+    .lvl-road-pager button {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .lvl-road-pager button:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold)
+    }
+
+    .lvl-road-pager button:disabled {
+      opacity: .32;
+      cursor: not-allowed
+    }
+
+    .lvl-more-hint {
+      width: 100%;
+      margin-top: 12px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      border: 1px dashed rgba(232, 199, 122, .3);
+      background: rgba(232, 199, 122, .05);
+      color: var(--gold);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .lvl-more-hint:hover {
+      background: rgba(232, 199, 122, .12);
+      border-color: var(--gold)
     }
 
     .lr-ic {
@@ -3731,7 +3791,12 @@
       font-size: 10.5px;
       color: var(--muted);
       width: 20%;
-      text-align: center
+      text-align: center;
+      transition: opacity .25s
+    }
+
+    .step:not(.on) {
+      opacity: .42
     }
 
     .step i {
@@ -3741,22 +3806,28 @@
       display: grid;
       place-items: center;
       background: #0d241d;
-      border: 1px solid var(--line2);
+      border: 1px dashed rgba(255, 255, 255, .18);
       font-style: normal;
-      font-size: 16px
+      font-size: 16px;
+      filter: grayscale(1);
+      opacity: .75
     }
 
     .step.on i {
-      background: linear-gradient(135deg, var(--gold), #f6e2ae);
-      border: 0
+      background: linear-gradient(135deg, var(--emerald), #6be3b9);
+      border: 0;
+      filter: none;
+      opacity: 1
     }
 
     .step.on {
-      color: var(--text)
+      color: var(--text);
+      font-weight: 700
     }
 
     .step.now i {
-      box-shadow: 0 0 0 4px rgba(232, 199, 122, .18)
+      background: linear-gradient(135deg, var(--gold), #f6e2ae);
+      box-shadow: 0 0 0 4px rgba(232, 199, 122, .22), 0 6px 16px -6px rgba(232, 199, 122, .65)
     }
 
     .week {
@@ -5319,8 +5390,13 @@
               <div class="lvl-stat"><b id="totalScoreNum">٠</b><small>مجموع نقاطك التراكمي</small></div>
               <div class="lvl-stat"><b id="todayScoreNum">٠</b><small>نقاطك اليوم</small></div>
             </div>
-            <div class="nu-group-h">📈 خريطة المستويات (تزداد الأعمال والأعداد تدريجياً)</div>
+            <div class="nu-group-h">📈 خريطة المستويات (مراحل مفتوحة بلا نهاية ∞)</div>
             <div class="lvl-road" id="lvlRoad"></div>
+            <div class="lvl-road-pager" id="lvlRoadPager">
+              <button type="button" id="lvlRoadPrev">→ المراحل السابقة</button>
+              <span id="lvlRoadRange" style="font-size:12px;color:var(--muted);font-weight:700">المراحل ١ – ٥</span>
+              <button type="button" id="lvlRoadNext">المراحل القادمة ←</button>
+            </div>
             <div class="nu-group-h">🎖️ أوسمة الإنجاز</div>
             <div class="badges-grid" id="badgesGrid"></div>
           </section>
@@ -5695,6 +5771,7 @@
               <div class="step"><i>💎</i>المرحلة ٤</div>
               <div class="step"><i>🏆</i>المرحلة ٥</div>
             </div>
+            <button type="button" class="lvl-more-hint" onclick="switchView('sec-levels')">∞ مراحل مفتوحة بلا نهاية — استعرض المراحل القادمة ←</button>
           </section>
 
           <section class="card">
@@ -7345,14 +7422,18 @@
       }
       return s;
     }
+    let lvlRoadOffset = 0;
+    let lastLvlArgs = null;
     function renderLevelsPage(todayPts, totalPts, lvlIdx, streak, doneCount) {
+      lastLvlArgs = [todayPts, totalPts, lvlIdx, streak, doneCount];
       const cur = getLevelConfig(lvlIdx);
       document.getElementById('lvlTopBadge').textContent = `${cur.name} ${cur.icon}`;
       document.getElementById('totalScoreNum').textContent = ar(totalPts);
       document.getElementById('todayScoreNum').textContent = ar(todayPts);
 
-      // Show a sliding window of 5 stages (always includes next upcoming stage!)
-      const startIdx = Math.max(0, lvlIdx - 2);
+      // Show a browsable 5-stage window (defaults around current stage, user can page forward infinitely!)
+      const baseStart = Math.max(0, lvlIdx - 2);
+      const startIdx = Math.max(0, baseStart + lvlRoadOffset);
       const roadList = Array.from({ length: 5 }, (_, k) => getLevelConfig(startIdx + k));
       document.getElementById('lvlRoad').innerHTML = roadList.map(lv => {
         const cls = lv.idx < lvlIdx ? 'done' : lv.idx === lvlIdx ? 'now' : 'locked';
@@ -7366,6 +7447,10 @@
           <span class="tag ${lv.idx <= lvlIdx ? 'gold' : ''}">${status}</span>
         </div>`;
       }).join('');
+      const prevBtn = document.getElementById('lvlRoadPrev');
+      const rngEl = document.getElementById('lvlRoadRange');
+      if (prevBtn) prevBtn.disabled = startIdx <= 0;
+      if (rngEl) rngEl.textContent = `المراحل ${ar(startIdx + 1)} – ${ar(startIdx + 5)} (∞)`;
 
       const badges = [
         { ic: '🌱', t: 'أول خطوة', d: 'أتممت أول عمل صالح', ok: doneCount >= 1 || totalPts > 0 },
@@ -7381,6 +7466,20 @@
         `<div class="bg-card ${b.ok ? 'earned' : 'locked'}"><span class="bi">${b.ic}</span><b>${b.t}</b><small>${b.ok ? '✓ مفتوح' : b.d}</small></div>`
       ).join('');
     }
+    document.getElementById('lvlRoadPrev')?.addEventListener('click', () => {
+      if (!lastLvlArgs) return;
+      const baseStart = Math.max(0, lastLvlArgs[2] - 2);
+      if (baseStart + lvlRoadOffset > 0) {
+        lvlRoadOffset -= 5;
+        if (baseStart + lvlRoadOffset < 0) lvlRoadOffset = -baseStart;
+        renderLevelsPage(...lastLvlArgs);
+      }
+    });
+    document.getElementById('lvlRoadNext')?.addEventListener('click', () => {
+      if (!lastLvlArgs) return;
+      lvlRoadOffset += 5;
+      renderLevelsPage(...lastLvlArgs);
+    });
     function renderStats() {
       const total = DEEDS.length, done = DEEDS.filter(d => prog(d) >= 1).length;
       const p = DEEDS.reduce((a, d) => a + prog(d), 0) / total;
