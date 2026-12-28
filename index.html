@@ -1144,9 +1144,9 @@
     .me {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 5px 5px 5px 14px;
-      border-radius: 16px;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
       background: var(--card);
       border: 1px solid var(--line2)
     }
@@ -1154,12 +1154,25 @@
     .avatar {
       width: 36px;
       height: 36px;
-      border-radius: 12px;
+      border-radius: 11px;
+      border: 0;
+      padding: 0;
       display: grid;
       place-items: center;
-      font-weight: 700;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .3px;
       color: var(--bg);
-      background: linear-gradient(135deg, var(--emerald), #9be7c9)
+      background: linear-gradient(135deg, var(--emerald), #9be7c9);
+      cursor: pointer;
+      transition: transform .18s, filter .18s;
+      white-space: nowrap
+    }
+
+    .avatar:hover {
+      filter: brightness(1.06);
+      transform: scale(1.03)
     }
 
     .me b {
@@ -7643,23 +7656,25 @@
         if (typeof syncAdhanPrefForUser === 'function') syncAdhanPrefForUser();
         if (typeof updateFeedbackPrefUI === 'function') updateFeedbackPrefUI();
         if (typeof syncWirdFromUser === 'function') syncWirdFromUser();
-        const firstName = user.name.trim().split(/\s+/)[0] || user.name;
+        const parts = String(user.name || '').trim().split(/\s+/).filter(Boolean);
+        const firstName = parts[0] || user.name;
+        const c1 = (parts[0] || '').charAt(0).toUpperCase();
+        const c2 = (parts[1] || '').charAt(0).toUpperCase();
+        const initials = c2
+          ? ((/[\u0600-\u06FF]/.test(c1) || /[\u0600-\u06FF]/.test(c2)) ? `${c1} ${c2}` : `${c1}${c2}`)
+          : (c1 || 'أ');
         setGreet(firstName);
         const area = document.getElementById('authArea');
         area.innerHTML = '';
         const me = document.createElement('div');
         me.className = 'me';
-        const txt = document.createElement('div');
-        txt.className = 'txt';
-        const b = document.createElement('b');
-        b.textContent = user.name;
-        const sm = document.createElement('small');
-        sm.id = 'meLvl';
-        sm.textContent = '★ المستوى ١';
-        txt.append(b, sm);
-        const av = document.createElement('div');
+        const av = document.createElement('button');
+        av.type = 'button';
         av.className = 'avatar';
-        av.textContent = firstName.charAt(0);
+        av.textContent = initials;
+        av.title = `${user.name} — الإعدادات والحساب`;
+        av.setAttribute('aria-label', `${user.name} — الإعدادات`);
+        av.onclick = () => switchView('sec-settings');
         const out = document.createElement('button');
         out.className = 'logout-btn';
         out.title = 'تسجيل الخروج';
@@ -7671,7 +7686,7 @@
           await fetch('/api/auth/logout', { method: 'POST' }).catch(() => { });
           location.reload();
         };
-        me.append(txt, av, out);
+        me.append(av, out);
         area.appendChild(me);
 
         qadaState = dd.qada || null;
