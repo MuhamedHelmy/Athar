@@ -6571,6 +6571,7 @@
       { minPts: 2000, icon: '💎', wird: 10, dhikr: 100, sunan: 12, randomCount: 4, maxSpecial: 9, summary: 'ورد ١٠ صفحات (نصف جزء) + ١٠٠ تسبيحة + السنن الرواتب كاملة + ٤ أعمال متجددة' },
       { minPts: 4000, icon: '🏆', wird: 20, dhikr: 200, sunan: 12, randomCount: 5, maxSpecial: 9, summary: 'جزء قرآن يومياً (٢٠ صفحة) + ٢٠٠ تسبيحة + كل الأعمال و٥ أعمال متجددة' },
     ];
+    const EXTRA_LEVEL_ICONS = ['👑', '🌟', '🕌', '📿', '✨', '🕋', '🏅', '🌿', '☀️', '💫'];
     function getLevelConfig(lvlIdx) {
       if (lvlIdx < BASE_LEVELS.length) {
         return { ...BASE_LEVELS[lvlIdx], idx: lvlIdx, name: `المرحلة ${ar(lvlIdx + 1)}` };
@@ -6580,7 +6581,7 @@
         ...BASE_LEVELS[BASE_LEVELS.length - 1],
         idx: lvlIdx,
         minPts: 4000 + extra * 1000,
-        icon: '🏆',
+        icon: EXTRA_LEVEL_ICONS[(extra - 1) % EXTRA_LEVEL_ICONS.length],
         name: `المرحلة ${ar(lvlIdx + 1)}`,
         summary: `استمرارية متقدمة — جزء قرآن يومياً + ٢٠٠ تسبيحة + ٦ أعمال عشوائية متجددة`
       };
